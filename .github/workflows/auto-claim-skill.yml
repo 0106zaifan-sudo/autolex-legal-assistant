@@ -1,0 +1,35 @@
+name: AutoClaim Skill Tests
+
+on:
+  push:
+    branches:
+      - feature/auto-sales-claim-compliance-skill-v01
+    paths:
+      - 'skills/auto-sales-claim-compliance/**'
+      - '.github/workflows/auto-claim-skill.yml'
+  pull_request:
+    paths:
+      - 'skills/auto-sales-claim-compliance/**'
+      - '.github/workflows/auto-claim-skill.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Python standard library unit tests
+        working-directory: skills/auto-sales-claim-compliance
+        run: python -m unittest discover -s tests -v
+      - name: Run non-blocking synthetic benchmark
+        working-directory: skills/auto-sales-claim-compliance
+        run: python scripts/evaluate.py --dataset evals/seed_cases.json --output synthetic-eval.json
+      - name: Produce claim evidence matrix
+        working-directory: skills/auto-sales-claim-compliance
+        run: python scripts/evidence_matrix.py -i examples/sample_input.json -o synthetic-evidence-matrix.md
