@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 LEGAL_SNAPSHOT = "2026-12-07"
 MAX_TEXT_LENGTH = 50000
 
@@ -41,12 +41,13 @@ SOURCES = {
 
 PATTERNS = {
     "restricted_superlative": re.compile(r"国家级|最高级|最佳"),
-    "ranking_claim": re.compile(r"全国第一|行业第一|全球第一|全网第一|销量第一|第一名"),
+    "ranking_claim": re.compile(r"全国第一|行业第一|同级第一|全球第一|全网第一|销量第一|第一名"),
     "driving_overclaim": re.compile(r"全自动驾驶|完全自动驾驶|无人驾驶|无需接管|不用看路|无需驾驶员|不需要驾驶员|解放双手|自动驾驶"),
-    "range_claim": re.compile(r"(?:CLTC|WLTC|NEDC|纯电|综合|实际|实测)?\s*续航[^，。；;\n]{0,28}?(?:[2-9]\d{2}|1\d{3})\s*(?:km|KM|公里)", re.I),
+    "range_claim": re.compile(r"(?:CLTC|WLTC|NEDC|纯电|综合|实际|实测)?\s*续航[^，。；;\n]{0,28}?(?:(?:[2-9]\d{2}|1\d{3})\s*(?:km|KM|公里)|[一二三四五六七八九]百(?:[零一二三四五六七八九十]{0,3})?公里)", re.I),
     "price_claim": re.compile(r"(?:只要|仅需|起售价|售价|到手价|低至|首付|限时价|优惠价|购车价)[^，。；;\n]{0,24}?\d+(?:\.\d+)?\s*(?:万元|万|元)"),
     "commitment_claim": re.compile(r"终身免费|永久免费|永不收费|免费升级|保证升级|必定升级"),
-    "safety_guarantee": re.compile(r"100\s*%\s*安全|零事故|绝对安全|永不发生事故"),
+    "safety_guarantee": re.compile(r"100\s*%\s*安全|零事故|绝对安全|永不发生事故|永不起火"),
+    "charging_claim": re.compile(r"(?:充电|快充)[^。！？；;\n]{0,32}?\d{1,3}\s*(?:分钟|分|min|小时|h)[^。！？；;\n]{0,25}?(?:\d{1,3}\s*%|(?:续航|补能)[^。！？；;\n]{0,12}\d{2,4}\s*(?:km|公里))|\d{1,3}\s*(?:分钟|分|min|小时|h)\s*(?:充电|快充)[^。！？；;\n]{0,20}?\d{1,3}\s*%", re.I),
 }
 RISK_ORDER = {"high": 3, "medium": 2, "needs_review": 1}
 
@@ -57,10 +58,26 @@ def clause_for(text: str, start: int, end: int) -> str:
     return text[left:min(rights) if rights else len(text)]
 
 
-def driving_negated(clause: str, phrase: str) -> bool:
-    if phrase != "自动驾驶":
+def assertion_negated(clause: str, phrase: str) -> bool:
+    """Conservative lexical guard: negated warnings are not product promises.
+
+    This is deliberately incomplete. Semantic review still needs a human/LLM.
+    """
+    i = clause.find(phrase)
+    if i < 0:
         return False
-    return bool(re.search(r"(?:并非|不是|不等于|不能作为|不代表|并不属于|不可作为|非)\s*自动驾驶", clause))
+    prefix = clause[:i]
+    if re.search(r"(?:并非|不是|非|不等于|不属于|不具备|不支持|不可能|无法保证|不承诺|不能实现|不可实现)\s*$", prefix):
+        return True
+    if re.search(r"(?:切勿|不得|不要|请勿|不应|避免)\s*(?:将|把)?[^。！？；;\n]{0,18}(?:视为|当作|作为|理解为|称为|误认为)\s*$", prefix):
+        return True
+    if re.search(r"(?:介绍|科普|讲解|比较|区分|探讨)[^。！？；;\n]{0,25}" + re.escape(phrase) + r"[^。！？；;\n]{0,25}(?:区别|差异|概念)", clause):
+        return True
+    return False
+
+
+def driving_negated(clause: str, phrase: str) -> bool:
+    return assertion_negated(clause, phrase)
 
 
 def evidence_links(evidence: list[dict[str, Any]], quote: str) -> list[dict[str, Any]]:
@@ -109,6 +126,8 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             "删除或改为有出处、适用条件且可证明的具体产品指标。", ["完整宣传版面", "比较口径与技术证据"])
 
     for match in PATTERNS["ranking_claim"].finditer(text):
+        if match.group() == "行业第一" and text[match.end():].startswith("梯队"):
+            continue
         add("market_ranking", match, "medium", ["AD-4", "AD-11", "AUCL-9"],
             "排名类主张需要注明对象、地区、时间、统计口径及可靠来源。",
             "给出可核验出处、统计口径及适用时间；无法核验时删去。", ["排名报告及发布机构", "数据范围与时间"])
@@ -148,10 +167,18 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             ["服务条款", "OTA功能规划及正式承诺依据", "权益适用范围"])
 
     for match in PATTERNS["safety_guarantee"].finditer(text):
+        if assertion_negated(clause_for(text, match.start(), match.end()), match.group()):
+            continue
         add("safety_guarantee", match, "high", ["AD-4", "AD-28", "AUCL-9"],
             "对车辆安全作绝对性效果保证，存在明显误导风险；不直接作违法认定。",
             "删除绝对安全承诺；如需描述安全性能，采用有条件、可验证的指标。",
             ["产品安全测试及统计数据", "主张适用范围"])
+
+    for match in PATTERNS["charging_claim"].finditer(text):
+        add("charging_performance", match, "medium", ["AD-8", "AD-11", "AUCL-9"],
+            "补能效率主张需要核对电池容量、SOC区间、温度及充电设施条件，文案不得省略关键限定。",
+            "注明适用车型、电池版本、充电SOC区间及测试条件，使用可复核的实测数据。",
+            ["适用车型及电池配置", "充电测试报告", "SOC范围及充电桩条件"])
 
     findings.sort(key=lambda f: (f["span"]["start"], f["span"]["end"], f["category"]))
     for i, finding in enumerate(findings, 1):
