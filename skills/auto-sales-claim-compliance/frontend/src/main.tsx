@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, CheckCircle2, ChevronRight, ClipboardCheck, FileText, Image, ScanLine, ShieldCheck, Sparkles, Upload, Download, AlertTriangle, LoaderCircle, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, ChevronRight, FileText, Image, ScanLine, ShieldCheck, Sparkles, Upload, Download, AlertTriangle, LoaderCircle, X } from 'lucide-react';
 import './style.css';
 
 const demoText = '真正的全自动驾驶\nCLTC续航800公里\n限时价低至19.9万元，终身免费升级\n本功能仅为 L2 级\n辅助驾驶，驾驶员须随时接管。';
@@ -83,12 +83,14 @@ function App() {
 
   function changeMode(next: typeof mode) {
     setMode(next);
+    setResult(undefined);
     setFile(undefined);
     setConsent(false);
     setError('');
   }
 
   async function loadDemo() {
+    setResult(undefined);
     setLoading(true);
     setError('');
     try {
@@ -143,35 +145,31 @@ function App() {
     <header className="topbar">
       <div className="top-inner">
         <a href="#workspace" className="brand"><span className="logo"><ShieldCheck size={24}/></span>AutoClaim <strong>Review</strong></a>
-        <nav aria-label="工作台导航"><a href="#workspace" className="current">审核工作台</a>{result && <a href="#results">审核结果</a>}</nav>
         <span className="edition">V0.5</span>
       </div>
     </header>
     <main id="workspace">
       <section className="intro">
-        <div className="kicker"><ClipboardCheck size={17}/> 汽车销售宣传初审</div>
-        <h1>宣传合规核验工作台</h1>
-        <p>定位宣传主张，核对产品事实和法规线索，生成可追溯的人工复核材料。</p>
+        <h1>宣传合规核验</h1>
       </section>
-      <form onSubmit={submit}>
+      <form onSubmit={submit} onChange={() => setResult(undefined)}>
         <fieldset disabled={loading} className="intake">
           <section className="panel material">
-            <div className="panel-head"><div><h2>待审材料</h2><p>粘贴文案，或上传完整宣传物料。</p></div>
-              <button type="button" className="button subtle" onClick={loadDemo}><Sparkles size={17}/>载入演示</button>
+            <div className="panel-head"><div><h2>宣传材料</h2></div>
+              <button type="button" className="button subtle" onClick={loadDemo}><Sparkles size={17}/>载入示例</button>
             </div>
             <div className="segments" aria-label="材料类型">
               <button type="button" aria-pressed={mode === 'text'} onClick={() => changeMode('text')}><FileText size={17}/>文字材料</button>
               <button type="button" aria-pressed={mode === 'visual'} onClick={() => changeMode('visual')}><Image size={17}/>图片 / 图文 PDF</button>
             </div>
-            {mode === 'text' && <label className="field">宣传文案<textarea rows={7} maxLength={50000} value={text} onChange={e => {setText(e.target.value); setConsent(false);}} placeholder="粘贴完整文案，包括脚注、活动条件和免责声明…" disabled={!!file}/></label>}
+            {mode === 'text' && <label className="field">宣传文案<textarea rows={7} maxLength={50000} value={text} onChange={e => {setText(e.target.value); setConsent(false);}} placeholder="粘贴宣传文案…" disabled={!!file}/></label>}
             <input type="file" ref={upload} aria-label="上传审核材料" hidden key={mode}
               accept={mode === 'text' ? '.txt,.md' : '.png,.jpg,.jpeg,.webp,.pdf'}
-              onChange={e => {setFile(e.target.files?.[0]); setFullOcr(false); setConsent(false); e.target.value = '';}}/>
-            {file ? <div className="file"><FileText size={20}/><span>{file.name}</span><button type="button" className="icon" aria-label="移除文件" onClick={() => {setFile(undefined); setFullOcr(false); setConsent(false);}}><X size={18}/></button></div>
+              onChange={e => {setFile(e.target.files?.[0]); setFullOcr(false); setConsent(false); setResult(undefined); e.target.value = '';}}/>
+            {file ? <div className="file"><FileText size={20}/><span>{file.name}</span><button type="button" className="icon" aria-label="移除文件" onClick={() => {setFile(undefined); setFullOcr(false); setConsent(false); setResult(undefined);}}><X size={18}/></button></div>
               : <button type="button" className={'upload ' + (mode === 'visual' ? 'large' : '')} onClick={() => upload.current?.click()}>
-                <Upload size={mode === 'visual' ? 25 : 17}/><span>选择{mode === 'visual' ? '图片或 PDF' : '文字文件'}</span><small>{mode === 'visual' ? 'PNG、JPG、WebP、PDF · 12 MB · PDF 最多 6 页' : 'UTF-8 的 TXT / MD · 12 MB'}</small>
+                <Upload size={mode === 'visual' ? 25 : 17}/><span>选择{mode === 'visual' ? '图片或 PDF' : '文字文件'}</span><small>{mode === 'visual' ? 'PNG / JPG / PDF' : 'TXT / MD'}</small>
               </button>}
-            {mode === 'visual' && <p className="hint">PDF 文字层可离线审核。图片或扫描页需要千问 OCR。</p>}
           </section>
           <section className="panel settings">
             <h2>审核设置</h2>
@@ -182,10 +180,8 @@ function App() {
             </div>
             <details className="settings-block">
               <summary>产品事实与证明材料</summary>
-              <p className="hint">事实比对目前支持续航和价格。车型名称应一致，续航需登记工况。</p>
               <label className="field">产品事实 JSON<textarea rows={4} value={facts} onChange={e => setFacts(e.target.value)}/></label>
               <label className="field">证明材料 JSON<textarea rows={4} value={evidence} onChange={e => setEvidence(e.target.value)}/></label>
-              <p className="hint">证据填写 id、claim_quote（完整主张引文），可附 type 和 product_model。证据仍待人工核验。</p>
             </details>
             <details className="settings-block" open={showOptions || undefined}>
               <summary>百炼模型与授权 <span className="connection">{cloudAvailable ? '密钥已配置' : '本地模式'}</span></summary>
@@ -196,7 +192,7 @@ function App() {
                   {file?.name.toLowerCase().endsWith('.pdf') && <label><input type="checkbox" checked={fullOcr} onChange={e => {setFullOcr(e.target.checked); setConsent(false);}}/>整份 PDF 补充 OCR（最多 3 页）</label>}
                   <label><input type="checkbox" checked={vision} onChange={e => {setVision(e.target.checked); setConsent(false);}}/>标题与免责声明视觉关系</label>
                 </>}
-                {!cloudAvailable && <p className="hint">在服务端设置 DASHSCOPE_API_KEY 并重启后，可使用云端模型。</p>}
+                {!cloudAvailable && <p className="hint">云端模型未连接</p>}
                 {showOptions && <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}/>我授权将本次相关图片或文字发往阿里云百炼，并了解可能计费。</label>}
               </div>
             </details>
@@ -246,8 +242,8 @@ function App() {
               {selected === f.id && <div className="finding-body">
                 <p className="hint">字符 {f.span.start}–{f.span.end} · {f.source === 'qwen_candidate' ? '千问候选' : '本地规则'}{visual && (visual.finding_locations[f.id]?.length ? ' · 第 ' + [...new Set(visual.finding_locations[f.id].map(x => x.page))].join('、') + ' 页' : ' · 未定位')}</p>
                 <p>{f.reason}</p>
-                <h4>产品事实与证据</h4><p>{factLabels[f.fact_check.status] || f.fact_check.status}</p>
-                {f.fact_check.comparisons?.map(row => <p className="hint" key={row.id}>{row.id}{row.source_id && ' / ' + row.source_id} · {factLabels[row.status]}</p>)}
+                <h4>产品事实与证据</h4><p title={f.fact_check.status}>{factLabels[f.fact_check.status] || '需人工核验'}</p>
+                {f.fact_check.comparisons?.map(row => <p className="hint" key={row.id}>{row.id}{row.source_id && ' / ' + row.source_id} · {factLabels[row.status] || '需人工核验'}</p>)}
                 <p className="hint">登记证据：{f.submitted_evidence.map(e => e.id).join('、') || '暂无匹配'}。<br/>待补材料：{f.requested_evidence.join('、')}。</p>
                 <h4>修改方向</h4><p>{f.revision_suggestion}</p>
                 <h4>法源线索 · 待核对现行效力</h4><ul className="laws">{f.legal_bases.map(law => <li key={law.id}><a href={law.url} target="_blank" rel="noreferrer">{law.title} · {law.provision} <ArrowUpRight size={14}/></a></li>)}</ul>
@@ -258,7 +254,6 @@ function App() {
           </section>
         </div>
       </section>}
-      <footer>AutoClaim Review <span>中国大陆汽车宣传 · 内部审核辅助</span></footer>
     </main>
   </>;
 }
