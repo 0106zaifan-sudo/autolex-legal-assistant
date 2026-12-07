@@ -207,6 +207,42 @@ def ocr_page(page: VisualPage, api_key: str, *, model: str = 'qwen3.5-ocr',
     return VisualPage(page.number, page.png, page.width, page.height, lines, 'qwen_ocr')
 
 
+
+def merge_native_and_ocr(native: VisualPage, recognized: VisualPage) -> VisualPage:
+    """Add image-embedded OCR text to a PDF text layer without double listing exact duplicates.
+
+    The OCR service returns *measured* image rectangles, never inferred locations.
+    Keep conflicting readings separate for an operator to inspect; do not silently
+    choose between different source text.
+    """
+    if native.number != recognized.number or native.width != recognized.width or native.height != recognized.height:
+        raise ValueError('OCR 与原始 PDF 页码或尺寸不一致，拒绝合并')
+    if native.png != recognized.png or recognized.origin != 'qwen_ocr':
+        raise ValueError('OCR 结果不属于当前原始页面')
+    if not native.lines:
+        return recognized
+
+    def normalized(value: str) -> str:
+        return re.sub(r'[^\\w]+', '', value, flags=re.UNICODE).casefold()
+
+    def overlaps(rect_a: list[int], rect_b: list[int]) -> bool:
+        ax0,ay0,ax1,ay1 = rect_a
+        bx0,by0,bx1,by1 = rect_b
+        intersection=max(0,min(ax1,bx1)-max(ax0,bx0))*max(0,min(ay1,by1)-max(ay0,by0))
+        area_a=max(1,(ax1-ax0)*(ay1-ay0))
+        area_b=max(1,(bx1-bx0)*(by1-by0))
+        return intersection / min(area_a,area_b) >= 0.50
+
+    combined = [dict(line) for line in native.lines]
+    for line in recognized.lines:
+        same_line = any(normalized(line['text']) == normalized(old['text']) and
+                        overlaps(line['rect'],old['rect']) for old in combined)
+        if not same_line:
+            combined.append(dict(line))
+    combined.sort(key=lambda line: (line['rect'][1],line['rect'][0]))
+    return VisualPage(native.number, native.png, native.width,native.height,combined,'pdf_text_plus_qwen_ocr')
+
+
 def match_findings(findings: list[dict], regions: list[dict]) -> tuple[dict[str, list[dict]], list[str]]:
     """Link original quote spans to actual returned text lines, never inferred boxes."""
     mapped, unmatched = {}, []
