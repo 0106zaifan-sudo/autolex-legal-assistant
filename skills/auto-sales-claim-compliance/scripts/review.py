@@ -137,9 +137,20 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
         if driving_negated(clause, match.group()):
             continue
         assist = bool(re.search(r"(?:L\s*[012]|辅助驾驶|组合驾驶辅助|驾驶辅助)", clause, re.I))
-        risk = "high" if assist else "needs_review"
+        # OCR frequently separates the headline and the small-print qualification
+        # into different lines. Escalate only when the SAME ad explicitly states
+        # it is merely L0-L2 assistance while claiming full autonomy. This is
+        # an audit priority, NOT a finding that the advertisement is illegal.
+        cross_line_qualification = bool(
+            match.group() in ("全自动驾驶", "完全自动驾驶") and
+            re.search(r"(?:仅为|只有|属于|仅支持|只支持)\s*L\s*[012]\s*(?:级)?\s*(?:组合)?辅助驾驶", text, re.I)
+        )
+        risk = "high" if assist or cross_line_qualification else "needs_review"
         add("driving_automation", match, risk, ["MIIT-2025", "AD-4", "AD-8"],
-            ("在辅助驾驶上下文中出现可能被理解为自动驾驶的表述。" if assist else
+            ("同一宣传材料含L0-L2辅助驾驶限定语，与全自动驾驶主张可能产生冲突；应核实标题和限定语的相对位置及消费者理解。"
+             if cross_line_qualification else
+             "在辅助驾驶上下文中出现可能被理解为自动驾驶的表述。"
+             if assist else
              "涉及自动驾驶能力主张，需先核对真实自动化等级、获批功能与适用场景；不能凭关键词认定不合规。"),
             "使用产品实际获准的功能名称，并准确说明驾驶员义务、系统边界和使用条件。",
             ["产品准入资料", "用户手册相关章节", "功能测试报告", "实际功能命名"])
