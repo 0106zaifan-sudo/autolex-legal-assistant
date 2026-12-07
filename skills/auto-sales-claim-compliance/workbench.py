@@ -1,4 +1,4 @@
-"""AutoClaim Review V0.3 — private, stateless legal-review demonstration workbench.
+"""AutoClaim Review V0.4 — private, stateless legal-review demonstration workbench.
 
 Run: streamlit run workbench.py --server.address 0.0.0.0 --server.port 8502
 """
@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import streamlit as st  # noqa: E402
+from visual_workbench import render_visual  # noqa: E402
 from v03 import run_pipeline  # noqa: E402
 from evidence_matrix import markdown as matrix_markdown  # noqa: E402
 
@@ -108,6 +109,11 @@ def main() -> None:
             st.caption('不进行任何外部 AI 请求；全部文本在工作台本地处理。')
         st.divider()
         st.caption('无账号、无数据库、无自动发布。Codespaces 端口必须保持 Private。')
+
+    material_type = st.radio('材料类型', ['文字材料', '图片 / 图文 PDF'], horizontal=True)
+    if material_type == '图片 / 图文 PDF':
+        render_visual(st, use_ai=use_ai, model=model, api_available=api_available)
+        return
 
     if 'material_text' not in st.session_state:
         st.session_state['material_text'] = DEMO
