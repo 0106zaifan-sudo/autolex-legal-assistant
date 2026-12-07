@@ -143,7 +143,7 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
         # an audit priority, NOT a finding that the advertisement is illegal.
         cross_line_qualification = bool(
             match.group() in ("全自动驾驶", "完全自动驾驶") and
-            re.search(r"(?:仅为|只有|属于|仅支持|只支持)\s*L\s*[012]\s*(?:级)?\s*(?:组合)?辅助驾驶", text, re.I)
+            re.search(r"(?:仅为|只有|属于|仅支持|只支持)\s*L\s*[012]\s*(?:级)?\s*(?:组\s*合\s*)?辅\s*助\s*驾\s*驶", text, re.I)
         )
         risk = "high" if assist or cross_line_qualification else "needs_review"
         add("driving_automation", match, risk, ["MIIT-2025", "AD-4", "AD-8"],

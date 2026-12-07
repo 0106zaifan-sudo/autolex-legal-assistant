@@ -2,6 +2,10 @@
 
 适用于 Agent Skills 目录规范的中国大陆汽车销售宣传**风险初筛** Skill。包含 `SKILL.md` 工作流程、法源目录、离线规则程序及回归测试；独立于 AutoLex 既有代码，不改动原应用。
 
+## V0.5 React 审核工作台
+
+Codespaces 快速启动和验收见 [V0.5 验收说明](V05_ACCEPTANCE.md)。原有 CLI 和 Streamlit 入口可继续使用。
+
 ## 开始使用
 
 ```bash

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoClaim Review · {{ report.material_id }}</title>
+<style>
+body{font:16px/1.65 system-ui,sans-serif;color:#14253e;max-width:880px;margin:40px auto;padding:0 20px}
+article{border-top:1px solid #ccd8e6;padding:14px 0;break-inside:avoid}
+small{color:#48617d}blockquote{margin:0;padding:10px 16px;background:#edf4fc;white-space:pre-wrap}
+a{color:#1355a0}dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}dd{margin:0}
+</style>
+</head>
+<body>
+<small>AutoClaim Review · v{{ report.workbench_version }}</small>
+<h1>汽车销售宣传审核报告</h1>
+<dl><dt>材料编号</dt><dd>{{ report.material_id or '未填写' }}</dd>
+<dt>车型 / 渠道</dt><dd>{{ report.product_model or '未填写' }} / {{ report.channel or '未填写' }}</dd>
+<dt>主张数</dt><dd>{{ report.finding_count }}</dd>
+<dt>法源快照</dt><dd>{{ report.legal_snapshot_date }}</dd>
+<dt>语义处理</dt><dd>{{ report.ai_status }}</dd></dl>
+<p>{{ report.scope_note }} 结论须由法务人工复核。</p>
+{% for warning in report.warnings %}<p>{{ warning }}</p>{% endfor %}
+{% set risk = {'high':'高优先级','medium':'需核验证据','needs_review':'待复核'} %}
+{% for f in report.findings %}
+<article>
+<h2>{{ f.id }} · {{ risk.get(f.risk, f.risk) }}</h2>
+<blockquote>{{ f.quote }}</blockquote>
+<dl>
+<dt>原文位置</dt><dd>字符 {{ f.span.start }}–{{ f.span.end }}{% if report.visual_review %}{% for location in report.visual_review.finding_locations.get(f.id, []) %} · 第 {{ location.page }} 页（{{ location.source }}）{% else %} · 未定位{% endfor %}{% endif %}</dd>
+<dt>核验原因</dt><dd>{{ f.reason }}</dd>
+<dt>事实对照</dt><dd>{{ f.fact_check.status }}{% if f.fact_check.fact_ids %} · {{ f.fact_check.fact_ids|join('、') }}{% endif %}</dd>
+<dt>登记证据</dt><dd>{% for e in f.submitted_evidence %}{{ e.id }}（待核验）{% if not loop.last %}、{% endif %}{% else %}暂无匹配{% endfor %}</dd>
+<dt>待补材料</dt><dd>{{ f.requested_evidence|join('、') }}</dd>
+<dt>修改方向</dt><dd>{{ f.revision_suggestion }}</dd>
+<dt>法源线索</dt><dd>{% for law in f.legal_bases %}<a href="{{ law.url }}">{{ law.title }} · {{ law.provision }}</a><br>{% endfor %}</dd>
+</dl>
+</article>
+{% else %}<p>当前规则及所选模型无主张命中，仍需人工复核完整材料。</p>{% endfor %}
+</body></html>

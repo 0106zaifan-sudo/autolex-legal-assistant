@@ -6,6 +6,7 @@ when the operator explicitly enables the model; no credentials are persisted.
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import urllib.error
@@ -112,7 +113,10 @@ def parse_qwen_candidates(response_text: str, source_text: str) -> list[dict]:
         start = matches[0]
         if _warning_not_claim(source_text, start, quote):
             continue
-        accepted.append(_candidate(source_text, start, start + len(quote), cat, "qwen_candidate"))
+        candidate = _candidate(source_text, start, start + len(quote), cat, "qwen_candidate")
+        candidate['risk'] = 'needs_review'
+        candidate['reason'] = '模型抽取的原文候选；分类、语境及法源线索均待人工复核。'
+        accepted.append(candidate)
     return accepted
 
 
@@ -162,8 +166,9 @@ def qwen_extract(text: str, *, api_key: str, model: str = 'qwen-plus',
                 candidate = error_json.get("code") or error_json.get("Code")
                 if candidate is None and isinstance(error_json.get("error"), dict):
                     candidate = error_json["error"].get("code")
-                if isinstance(candidate, str):
-                    reason = re.sub(r"[^A-Za-z0-9_.-]", "", candidate)[:80] or "unknown"
+                if (isinstance(candidate, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,79}", candidate)
+                        and api_key not in candidate and not candidate.lower().startswith("sk-")):
+                    reason = candidate
         except (ValueError, OSError, TypeError):
             pass
         raise RuntimeError(f"百炼接口返回 HTTP {exc.code}（服务端错误码：{reason}），请核对模型权限、账户状态及接口地域") from None
@@ -229,22 +234,27 @@ def check_facts(findings: list[dict], payload: dict) -> None:
             f['fact_check'] = {'status': 'human_context_review_required', 'fact_ids': []}
             continue
         kind, claimed, standard = target
-        comparable = [x for x in facts if x.get('kind') == kind and isinstance(x.get('value'), (int,float)) and not isinstance(x.get('value'), bool)]
-        status, ids = 'no_comparable_fact', []
-        for fact in comparable:
-            ids.append(fact['id'])
-            if expected_model and fact.get('product_model') and fact['product_model'] != expected_model:
-                status = 'product_scope_mismatch_pending_review'
+        checks = []
+        for fact in facts:
+            value = fact.get('value')
+            if (fact.get('kind') != kind or type(value) not in (int, float)
+                    or not 0 < value <= 10**12 or not math.isfinite(value)):
                 continue
-            if standard and fact.get('standard') and str(fact['standard']).upper() != standard:
-                status = 'test_standard_mismatch_pending_review'
-                continue
-            if abs(float(fact['value']) - claimed) > 0.00001:
-                status = 'numeric_conflict_pending_human_review'
-                break
-            status = 'numeric_match_unverified'
-            break
-        f['fact_check'] = {'status': status, 'fact_ids': ids, 'claimed_value': claimed,
+            if expected_model and fact.get('product_model') != expected_model:
+                state = 'product_scope_mismatch_pending_review'
+            elif standard and str(fact.get('standard', '')).upper() != standard:
+                state = 'test_standard_mismatch_pending_review'
+            elif abs(value - claimed) > 0.00001:
+                state = 'numeric_conflict_pending_human_review'
+            else:
+                state = 'numeric_match_unverified'
+            checks.append({'id': fact['id'], 'source_id': fact.get('source_id'), 'status': state})
+        priority = ('numeric_conflict_pending_human_review', 'numeric_match_unverified',
+                    'test_standard_mismatch_pending_review', 'product_scope_mismatch_pending_review')
+        status = next((state for state in priority if any(row['status'] == state for row in checks)),
+                      'no_comparable_fact')
+        ids = [row['id'] for row in checks if row['status'] == status]
+        f['fact_check'] = {'status': status, 'fact_ids': ids, 'comparisons': checks, 'claimed_value': claimed,
                            'unit': 'km' if kind == 'range_km' else 'CNY',
                            'warning': '上传或录入的事实未经独立验证；数值匹配也不等于证据充分或可发布。'}
 
@@ -254,6 +264,7 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
                  transport=None) -> dict:
     initial = review(payload)  # validates input and retains v0.2 behavior
     text = payload['text']
+    check_facts([], payload)  # Validate evidence inputs before any billable request.
     supplement = local_semantic_candidates(text)
     ai_status = 'disabled'
     if use_qwen:
@@ -267,7 +278,8 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
             {'id': x['id'], 'type': x.get('type', 'unspecified'), 'status': 'submitted_unverified'}
             for x in payload.get('evidence', [])
             if isinstance(x.get('claim_quote'), str) and x['claim_quote'] and
-            (f['quote'] in x['claim_quote'] or x['claim_quote'] in f['quote'])
+            x['claim_quote'].strip() == f['quote'] and
+            (not x.get('product_model') or x['product_model'] == payload.get('product_model'))
         ]
     highest = max((f['risk'] for f in findings), key=RISK_ORDER.__getitem__, default='no_rule_hit')
     recommendations = {'high':'hold_for_legal_review', 'medium':'collect_product_evidence_and_review',

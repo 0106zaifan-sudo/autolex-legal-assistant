@@ -36,9 +36,19 @@ jobs:
         run: |
           python scripts/evaluate.py --dataset evals/seed_cases.json --output synthetic-eval.json
           python scripts/evaluate_v03.py --dataset evals/seed_cases.json --output synthetic-eval-v03.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: skills/auto-sales-claim-compliance/frontend/package-lock.json
+      - name: Type-check and build the React workbench
+        working-directory: skills/auto-sales-claim-compliance/frontend
+        run: |
+          npm ci
+          npm run build
       - name: Check workbench and multimodal modules compile
         working-directory: skills/auto-sales-claim-compliance
-        run: python -m py_compile workbench.py visual_workbench.py scripts/visual.py scripts/v03.py
+        run: python -m py_compile service.py workbench.py visual_workbench.py scripts/visual.py scripts/v03.py
       - name: Produce claim evidence matrix
         working-directory: skills/auto-sales-claim-compliance
         run: python scripts/evidence_matrix.py -i examples/sample_input.json -o synthetic-evidence-matrix.md

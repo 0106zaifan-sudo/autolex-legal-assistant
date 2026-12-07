@@ -10,6 +10,7 @@ import io
 import json
 import math
 import re
+import unicodedata
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
@@ -71,7 +72,7 @@ def read_visual(content: bytes, filename: str) -> list[VisualPage]:
         return [_image_png(content)]
     if lower != 'pdf' or not content.startswith(b'%PDF-'):
         raise ValueError('图文模式仅支持 JPEG、PNG、WebP 和 PDF')
-    import fitz
+    import pymupdf as fitz
     pages = []
     try:
         doc = fitz.open(stream=content, filetype='pdf')
@@ -94,11 +95,12 @@ def read_visual(content: bytes, filename: str) -> list[VisualPage]:
                         text = ''.join(span.get('text', '') for span in line.get('spans', []))
                         if not text.strip():
                             continue
-                        x0, y0, x1, y1 = line['bbox']
+                        x0, y0, x1, y1 = fitz.Rect(line['bbox']) * page.rotation_matrix
                         rect = [int(max(0, min(pix.width, round(c * zoom)))) if j % 2 == 0
                                 else int(max(0, min(pix.height, round(c * zoom))))
                                 for j, c in enumerate((x0, y0, x1, y1))]
-                        lines.append({'text': text, 'rect': rect, 'source': 'pdf_native'})
+                        lines.append({'text': text, 'rect': rect if rect[2] > rect[0] and rect[3] > rect[1] else None,
+                                      'source': 'pdf_native'})
                 pages.append(VisualPage(i + 1, pix.tobytes('png'), pix.width, pix.height,
                                         lines, 'pdf_text' if lines else 'unrecognized_image'))
     except (ValueError, RuntimeError) as exc:
@@ -172,7 +174,7 @@ def _parse_ocr(data: dict, width: int, height: int) -> list[dict]:
         if right <= left or bottom <= top:
             continue
         lines.append({'text': text, 'rect': [left, top, right, bottom], 'source': 'qwen_ocr'})
-    return lines
+    return deduplicate_lines(lines)
 
 
 def ocr_page(page: VisualPage, api_key: str, *, model: str = 'qwen3.5-ocr',
@@ -208,6 +210,29 @@ def ocr_page(page: VisualPage, api_key: str, *, model: str = 'qwen3.5-ocr',
 
 
 
+def normalized_line(text: str) -> str:
+    # Keep decimal points, signs, and other punctuation that can change a claim.
+    return re.sub(r'\s+', '', unicodedata.normalize('NFKC', text)).casefold()
+
+
+def boxes_overlap(a, b) -> bool:
+    if not a or not b:
+        return False
+    ax0, ay0, ax1, ay1 = a
+    bx0, by0, bx1, by1 = b
+    intersection = max(0, min(ax1, bx1) - max(ax0, bx0)) * max(0, min(ay1, by1) - max(ay0, by0))
+    return intersection >= 0.5 * min((ax1 - ax0) * (ay1 - ay0), (bx1 - bx0) * (by1 - by0))
+
+
+def deduplicate_lines(lines: list[dict]) -> list[dict]:
+    kept = []
+    for line in lines:
+        if not any(normalized_line(line['text']) == normalized_line(other['text'])
+                   and boxes_overlap(line['rect'], other['rect']) for other in kept):
+            kept.append(line)
+    return kept
+
+
 def merge_native_and_ocr(native: VisualPage, recognized: VisualPage) -> VisualPage:
     """Add image-embedded OCR text to a PDF text layer without double listing exact duplicates.
 
@@ -222,24 +247,8 @@ def merge_native_and_ocr(native: VisualPage, recognized: VisualPage) -> VisualPa
     if not native.lines:
         return recognized
 
-    def normalized(value: str) -> str:
-        return re.sub(r'[^\w]+', '', value, flags=re.UNICODE).casefold()
-
-    def overlaps(rect_a: list[int], rect_b: list[int]) -> bool:
-        ax0,ay0,ax1,ay1 = rect_a
-        bx0,by0,bx1,by1 = rect_b
-        intersection=max(0,min(ax1,bx1)-max(ax0,bx0))*max(0,min(ay1,by1)-max(ay0,by0))
-        area_a=max(1,(ax1-ax0)*(ay1-ay0))
-        area_b=max(1,(bx1-bx0)*(by1-by0))
-        return intersection / min(area_a,area_b) >= 0.50
-
-    combined = [dict(line) for line in native.lines]
-    for line in recognized.lines:
-        same_line = any(normalized(line['text']) == normalized(old['text']) and
-                        overlaps(line['rect'],old['rect']) for old in combined)
-        if not same_line:
-            combined.append(dict(line))
-    combined.sort(key=lambda line: (line['rect'][1],line['rect'][0]))
+    combined = deduplicate_lines([*native.lines, *recognized.lines])
+    combined.sort(key=lambda line: (line['rect'][1], line['rect'][0]) if line['rect'] else (float('inf'), 0))
     return VisualPage(native.number, native.png, native.width,native.height,combined,'pdf_text_plus_qwen_ocr')
 
 
@@ -250,7 +259,7 @@ def match_findings(findings: list[dict], regions: list[dict]) -> tuple[dict[str,
         span = f.get('span', {})
         start, end = span.get('start', -1), span.get('end', -1)
         matches = [r for r in regions if isinstance(start, int) and isinstance(end, int)
-                   and 0 <= start < end and start < r['end'] and end > r['start']]
+                   and r['rect'] and 0 <= start < end and start < r['end'] and end > r['start']]
         if matches:
             mapped[f['id']] = [{'page': r['page'], 'rect': r['rect'], 'source': r['source']}
                                for r in matches]
@@ -323,7 +332,14 @@ def parse_visual_observations(raw: str, page: VisualPage) -> list[dict]:
     if not isinstance(data, dict) or not isinstance(data.get('observations'), list) or len(data['observations']) > 12:
         raise RuntimeError('视觉模型返回的提示结构异常')
     allowed = {'possible_qualification_conflict', 'disclaimer_visibility', 'visual_hierarchy_review'}
-    indexed = {line['text'].strip(): line for line in page.lines if line.get('text', '').strip()}
+    indexed = {}
+    ambiguous = set()
+    for line in page.lines:
+        quote = line['text'].strip()
+        if quote and line['rect']:
+            if quote in indexed:
+                ambiguous.add(quote)
+            indexed[quote] = line
     result = []
     for o in data['observations']:
         if not isinstance(o, dict) or o.get('type') not in allowed:
@@ -331,7 +347,8 @@ def parse_visual_observations(raw: str, page: VisualPage) -> list[dict]:
         headline, disclaimer = o.get('headline'), o.get('disclaimer')
         if not isinstance(headline, str) or not isinstance(disclaimer, str):
             continue
-        if headline not in indexed or disclaimer not in indexed or headline == disclaimer:
+        if (headline not in indexed or disclaimer not in indexed or headline == disclaimer
+                or headline in ambiguous or disclaimer in ambiguous):
             continue
         result.append({'page': page.number, 'type': o['type'],
                        'headline': headline, 'disclaimer': disclaimer,
@@ -341,6 +358,11 @@ def parse_visual_observations(raw: str, page: VisualPage) -> list[dict]:
                        'explanation': '仅为视觉模型对主文案与限定语关系的候选提示；引文与坐标已与OCR或PDF原文绑定，是否误导需人工复核。'})
     return result
 
+
+
+def is_semantic_provider_error(exc: RuntimeError) -> bool:
+    return str(exc).startswith((
+        '百炼接口返回 HTTP', '百炼接口连接失败或超时', '百炼返回内容无法按审核主张结构解析'))
 
 
 def analyze_visual_with_fallback(payload: dict, pages: list[VisualPage], *, use_qwen: bool = False,
@@ -357,9 +379,7 @@ def analyze_visual_with_fallback(payload: dict, pages: list[VisualPage], *, use_
     except RuntimeError as exc:
         # Only the optional remote semantic provider may degrade; errors in
         # local image parsing, evidence checks or other modules must surface.
-        semantic_error = str(exc).startswith((
-            '百炼接口返回 HTTP', '百炼接口连接失败或超时', '百炼返回内容无法按审核主张结构解析'))
-        if not use_qwen or not semantic_error:
+        if not use_qwen or not is_semantic_provider_error(exc):
             raise
         result = analyze_visual(payload, pages, use_qwen=False)
         report = result['report']
