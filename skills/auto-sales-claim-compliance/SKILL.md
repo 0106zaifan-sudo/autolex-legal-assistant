@@ -56,3 +56,15 @@ description: 审查中国大陆汽车销售宣传、智能辅助驾驶营销文�
 python3 -m unittest discover -s tests -v
 
 审核人、复核日期和材料版本应写入正式审核表；任何结果均不应自动批准投放。
+
+
+## V0.2：逐项主张与证据核验、持续评测
+
+1. 遵循前文输入、法规适用和风险初筛流程；再把宣传主张分为事实性、比较性、暗示性、绝对性、主观性。
+2. 对具体事实性主张核对证明材料的车型、配置、测试条件、来源和时间；对脚本未识别的隐含主张、图片表达明确标记“语义核验待完成”，不得声称规则已经覆盖。
+3. 对每项被规则识别的主张生成独立证据登记。示例命令：python3 scripts/evidence_matrix.py -i examples/sample_input.json -o evidence_matrix.md；追加 --format json 可输出结构化结果。
+4. 证据状态仅初步标记为 not_submitted、submitted_unverified 或 scope_mismatch_pending_check。即使证据文件写有 verified:true 也不能自动降低风险或批准发布。
+5. 运行合成评测：python3 scripts/evaluate.py --dataset evals/seed_cases.json --output eval_report.json。样本是合成案例的临时标签，**不是独立法律专家 Gold Set**，不能据此推断真实业务准确率。
+6. 回归命令：python3 -m unittest discover -s tests -v。保留误报漏报样本，详见 evals/known_limitations.md。
+
+方法参考 Anthropic Marketing Claims Review 的主张—证明关系、Anthropic Skill Creator 的分层加载与评测，以及 obra/superpowers 的回归验证。中国法源映射、规则代码和测试案例均独立编写；不得将外国监管规定直接作为中国法律依据。
