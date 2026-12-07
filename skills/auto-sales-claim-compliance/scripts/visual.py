@@ -223,7 +223,7 @@ def merge_native_and_ocr(native: VisualPage, recognized: VisualPage) -> VisualPa
         return recognized
 
     def normalized(value: str) -> str:
-        return re.sub(r'[^\\w]+', '', value, flags=re.UNICODE).casefold()
+        return re.sub(r'[^\w]+', '', value, flags=re.UNICODE).casefold()
 
     def overlaps(rect_a: list[int], rect_b: list[int]) -> bool:
         ax0,ay0,ax1,ay1 = rect_a
