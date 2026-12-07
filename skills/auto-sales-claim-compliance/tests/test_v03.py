@@ -146,3 +146,26 @@ class V03Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ProviderErrorCodeTests(unittest.TestCase):
+    def test_bailian_403_exposes_code_only_and_not_raw_sensitive_message(self):
+        import io
+        import urllib.error
+        def denied(req, timeout):
+            body = json.dumps({'code':'AccessDenied.Unpurchased',
+                               'message':'account denied: sk-do-not-leak-private-key'}).encode()
+            raise urllib.error.HTTPError(req.full_url,403,'Forbidden',{},io.BytesIO(body))
+        with self.assertRaisesRegex(RuntimeError,'AccessDenied.Unpurchased') as ctx:
+            qwen_extract('测试宣传主张',api_key='synthetic-private',transport=denied)
+        self.assertNotIn('sk-do-not-leak',str(ctx.exception))
+        self.assertNotIn('synthetic-private',str(ctx.exception))
+
+    def test_bailian_error_unknown_body_not_echoed(self):
+        import io
+        import urllib.error
+        def denied(req, timeout):
+            raise urllib.error.HTTPError(req.full_url,403,'Forbidden',{},io.BytesIO(b'<html>sensitive</html>'))
+        with self.assertRaisesRegex(RuntimeError,'unknown') as ctx:
+            qwen_extract('测试宣传主张',api_key='synthetic-private',transport=denied)
+        self.assertNotIn('sensitive',str(ctx.exception))
