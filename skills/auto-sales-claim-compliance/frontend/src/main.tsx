@@ -66,12 +66,14 @@ function App() {
   const [pageIndex, setPageIndex] = useState(0);
   const [marked, setMarked] = useState(true);
   const [selected, setSelected] = useState('');
+  const [imageSize, setImageSize] = useState({width:0, height:0});
   const [filter, setFilter] = useState('');
   const upload = useRef<HTMLInputElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
   const findings = result?.report.findings ?? [];
   const visual = result?.report.visual_review;
   const page = result?.pages[pageIndex];
+  const selectedBox = selected && page ? visual?.finding_locations[selected]?.find(b => b.page === page.page) : undefined;
   const showOptions = semantic || (mode === 'visual' && (ocr || fullOcr || vision));
 
   useEffect(() => {
@@ -220,24 +222,31 @@ function App() {
         <div className="notice"><CheckCircle2 size={18}/>{result.report.ai_status === 'candidate_extraction_only' ? '已启用千问主张候选抽取' : '本次审核采用本地规则'} · 法源效力与证据真实性待人工核验</div>
         <div className={'review-grid ' + (page ? 'with-preview' : '')}>
           {page && <section className="panel preview">
-            <div className="panel-head"><h3>原图对照</h3><select aria-label="查看页码" value={pageIndex} onChange={e => setPageIndex(Number(e.target.value))}>{result.pages.map((p, i) => <option value={i} key={p.page}>第 {p.page} 页</option>)}</select></div>
+            <div className="panel-head"><h3>原图对照</h3><select aria-label="查看页码" value={pageIndex} onChange={e => {setImageSize({width:0,height:0}); setPageIndex(Number(e.target.value));}}>{result.pages.map((p, i) => <option value={i} key={p.page}>第 {p.page} 页</option>)}</select></div>
             <div className="segments"><button aria-pressed={marked} onClick={() => setMarked(true)}>风险标注</button><button aria-pressed={!marked} onClick={() => setMarked(false)}>原图</button></div>
-            <img alt={`第 ${page.page} 页${marked ? '风险标注' : '原图'}`} src={'data:image/png;base64,' + (marked ? page.marked_png : page.original_png)}/>
+            <div className="image-stage">
+              <img alt={`第 ${page.page} 页${marked ? '风险标注' : '原图'}`} src={'data:image/png;base64,' + (marked ? page.marked_png : page.original_png)}
+                onLoad={e => setImageSize({width:e.currentTarget.naturalWidth,height:e.currentTarget.naturalHeight})}/>
+              {marked && selectedBox && imageSize.width > 0 && imageSize.height > 0 && <span
+                className="focus-box" aria-hidden="true"
+                style={{left:100*selectedBox.rect[0]/imageSize.width+'%', top:100*selectedBox.rect[1]/imageSize.height+'%',
+                        width:100*(selectedBox.rect[2]-selectedBox.rect[0])/imageSize.width+'%',
+                        height:100*(selectedBox.rect[3]-selectedBox.rect[1])/imageSize.height+'%'}}/>}
+            </div>
             <a className="button subtle" download={exportName + `_p${page.page}.png`} href={'data:image/png;base64,' + page.marked_png}><Download size={16}/>下载本页标注</a>
-            <p className="hint">标记对应原文行。红色为高优先级，橙色为需核验证据，蓝色为待复核。</p>
             {visual && <details className="settings-block"><summary>识别原文与来源</summary>
               <p className="hint">第 {page.page} 页 · {visual.page_sources[pageIndex]}</p>
               <ul className="lines">{visual.regions.filter(r => r.page === page.page).map((r, i) => <li key={i}>{r.text}<small>{r.source}{!r.rect && ' · 未定位'}</small></li>)}</ul>
             </details>}
           </section>}
           <section className="panel findings">
-            <div className="panel-head"><h3>逐项复核</h3><select aria-label="风险筛选" value={filter} onChange={e => setFilter(e.target.value)}><option value="">全部等级</option>{Object.entries(riskLabels).map(([k,v]) => <option key={k} value={k}>{v}</option>)}</select></div>
+            <div className="panel-head"><h3>逐项复核</h3><select aria-label="风险筛选" value={filter} onChange={e => {setFilter(e.target.value);setSelected('');}}><option value="">全部等级</option>{Object.entries(riskLabels).map(([k,v]) => <option key={k} value={k}>{v}</option>)}</select></div>
             {!findings.some(f => !filter || f.risk === filter) && <p className="hint">当前筛选无主张。完整材料仍需人工复核。</p>}
             {findings.filter(f => !filter || f.risk === filter).map(f => <article className="finding" key={f.id}>
               <button className="finding-toggle" type="button" aria-expanded={selected === f.id} onClick={() => {
                 setSelected(selected === f.id ? '' : f.id);
                 const box = visual?.finding_locations[f.id]?.[0];
-                if (box) setPageIndex(result.pages.findIndex(p => p.page === box.page));
+                if (box) {setImageSize({width:0,height:0});setPageIndex(result.pages.findIndex(p => p.page === box.page));}
               }}><div><small>{f.id}</small><strong>{f.quote}</strong></div><span className={'risk ' + f.risk}>{riskLabels[f.risk]}</span><ChevronRight size={17}/></button>
               {selected === f.id && <div className="finding-body">
                 <p className="hint">字符 {f.span.start}–{f.span.end} · {f.source === 'qwen_candidate' ? '千问候选' : '本地规则'}{visual && (visual.finding_locations[f.id]?.length ? ' · 第 ' + [...new Set(visual.finding_locations[f.id].map(x => x.page))].join('、') + ' 页' : ' · 未定位')}</p>
