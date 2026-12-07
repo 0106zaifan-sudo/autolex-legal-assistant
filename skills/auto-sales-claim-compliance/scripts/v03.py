@@ -152,7 +152,21 @@ def qwen_extract(text: str, *, api_key: str, model: str = 'qwen-plus',
         with opener(req, timeout=35) as res:
             raw = res.read(250000)
     except urllib.error.HTTPError as exc:
-        raise RuntimeError(f"百炼接口返回 HTTP {exc.code}，请检查密钥、地域、额度和模型权限") from None
+        # The provider error CODE helps distinguish model access, account
+        # arrears and workspace issues. Do not show raw provider responses or
+        # credentials in UI/logs (server text may contain sensitive details).
+        reason = "unknown"
+        try:
+            error_json = json.loads(exc.read(8192))
+            if isinstance(error_json, dict):
+                candidate = error_json.get("code") or error_json.get("Code")
+                if candidate is None and isinstance(error_json.get("error"), dict):
+                    candidate = error_json["error"].get("code")
+                if isinstance(candidate, str):
+                    reason = re.sub(r"[^A-Za-z0-9_.-]", "", candidate)[:80] or "unknown"
+        except (ValueError, OSError, TypeError):
+            pass
+        raise RuntimeError(f"百炼接口返回 HTTP {exc.code}（服务端错误码：{reason}），请核对模型权限、账户状态及接口地域") from None
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise RuntimeError("百炼接口连接失败或超时；未使用模型结果") from None
     try:
