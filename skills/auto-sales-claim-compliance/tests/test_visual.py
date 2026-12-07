@@ -217,3 +217,26 @@ class SemanticFallbackTests(unittest.TestCase):
     def test_missing_api_key_remains_explicit_error(self):
         with self.assertRaisesRegex(ValueError,'DASHSCOPE_API_KEY'):
             analyze_visual_with_fallback({'material_id':'T'},[self.page],use_qwen=True,api_key='')
+
+
+class CrossLineAdTests(unittest.TestCase):
+    def test_l2_footnote_escalates_full_auto_headline(self):
+        from v03 import run_pipeline
+        copy = "真正的全自动驾驶\n示例电动车 PRO\nCLTC续航800公里\n* 仅为L2级辅助驾驶，驾驶员须随时接管。"
+        report = run_pipeline({'text': copy})
+        items = [f for f in report['findings'] if f['category'] == 'driving_automation']
+        self.assertTrue(items)
+        self.assertEqual(items[0]['risk'], 'high')
+        self.assertIn('限定语', items[0]['reason'])
+        self.assertTrue(report['human_review_required'])
+
+    def test_unqualified_full_auto_stays_context_review(self):
+        from v03 import run_pipeline
+        report = run_pipeline({'text': '某测试车实现全自动驾驶。'})
+        items = [f for f in report['findings'] if f['category'] == 'driving_automation']
+        self.assertEqual(items[0]['risk'], 'needs_review')
+
+    def test_negated_headline_does_not_escalate(self):
+        from v03 import run_pipeline
+        report = run_pipeline({'text': '本车并非全自动驾驶。\n仅为L2级辅助驾驶。'})
+        self.assertFalse(any(f['category'] == 'driving_automation' for f in report['findings']))
