@@ -1,0 +1,13 @@
+{
+  "version": "0.3.0",
+  "dataset_id": "auto-claims-seed-v02",
+  "label_status": "synthetic_provisional_not_expert_gold",
+  "statement": "仅是参与开发的合成案例分类回归测试，不是新样本泛化性能或法律审查准确率。",
+  "cases": 42,
+  "exact_category_matches": 42,
+  "category_tp": 31,
+  "category_fp": 0,
+  "category_fn": 0,
+  "mismatches": [],
+  "human_review_required": true
+}

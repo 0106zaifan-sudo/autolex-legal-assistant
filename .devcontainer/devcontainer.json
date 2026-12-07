@@ -1,0 +1,18 @@
+{
+  "name": "AutoClaim Review V0.3 (Python)",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bullseye",
+  "postCreateCommand": "python -m pip install -r skills/auto-sales-claim-compliance/requirements-workbench.txt && cd skills/auto-sales-claim-compliance && python -m unittest discover -s tests -q",
+  "forwardPorts": [8502],
+  "portsAttributes": {
+    "8502": {
+      "label": "AutoClaim Review (Private)",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    }
+  }
+}
