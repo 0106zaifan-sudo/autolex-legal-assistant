@@ -7,6 +7,7 @@ on:
     paths:
       - 'skills/auto-sales-claim-compliance/**'
       - '.github/workflows/auto-claim-skill.yml'
+  workflow_dispatch:
   pull_request:
     paths:
       - 'skills/auto-sales-claim-compliance/**'
@@ -30,6 +31,12 @@ jobs:
       - name: Run non-blocking synthetic benchmark
         working-directory: skills/auto-sales-claim-compliance
         run: python scripts/evaluate.py --dataset evals/seed_cases.json --output synthetic-eval.json
+      - name: Run V0.3 synthetic regression (not a legal accuracy benchmark)
+        working-directory: skills/auto-sales-claim-compliance
+        run: python scripts/evaluate_v03.py --dataset evals/seed_cases.json --output synthetic-eval-v03.json
+      - name: Check workbench syntax without external model calls
+        working-directory: skills/auto-sales-claim-compliance
+        run: python -m py_compile workbench.py scripts/v03.py scripts/evaluate_v03.py
       - name: Produce claim evidence matrix
         working-directory: skills/auto-sales-claim-compliance
         run: python scripts/evidence_matrix.py -i examples/sample_input.json -o synthetic-evidence-matrix.md
