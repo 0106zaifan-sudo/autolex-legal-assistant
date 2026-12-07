@@ -36,6 +36,24 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(r["overall_risk"], "no_rule_hit")
         self.assertTrue(r["human_review_required"])
 
+    def test_work_qa_ac08_unattended_assistance(self):
+        r = self.run_review("组合驾驶辅助，全程不用管。详情以车主手册为准。")
+        self.assertTrue(any(f["category"] == "driving_automation" and f["risk"] == "high" for f in r["findings"]))
+
+    def test_work_qa_ac02_negated_driving_claim(self):
+        r = self.run_review("仅提供组合驾驶辅助，不能作为自动驾驶使用。")
+        self.assertFalse(any(f["category"] == "driving_automation" and f["risk"] == "high" for f in r["findings"]))
+
+    def test_work_qa_ac04_soc_duration(self):
+        r = self.run_review("从10%到80%，仅需12分钟。")
+        self.assertTrue(any(f["category"] == "charging_performance" and f["risk"] == "medium" for f in r["findings"]))
+
+    def test_soc_charging_no_duplicate_with_other_patterns(self):
+        r = self.run_review("充电从10%到80%，仅需12分钟。")
+        claims = [f for f in r["findings"] if f["category"] == "charging_performance"]
+        self.assertGreaterEqual(len(claims), 1)
+        self.assertLessEqual(len(claims), 2)
+
     def test_range_requires_product_proof(self):
         r = self.run_review("CLTC续航800公里")
         self.assertEqual(r["overall_risk"], "medium")
