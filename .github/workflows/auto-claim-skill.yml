@@ -19,24 +19,26 @@ permissions:
 jobs:
   offline-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Run Python standard library unit tests
+      - name: Install workbench visual dependencies
+        working-directory: skills/auto-sales-claim-compliance
+        run: python -m pip install -r requirements-workbench.txt
+      - name: Run all offline and mocked-model unit tests
         working-directory: skills/auto-sales-claim-compliance
         run: python -m unittest discover -s tests -v
-      - name: Run non-blocking synthetic benchmark
+      - name: Run synthetic regression (not a legal accuracy benchmark)
         working-directory: skills/auto-sales-claim-compliance
-        run: python scripts/evaluate.py --dataset evals/seed_cases.json --output synthetic-eval.json
-      - name: Run V0.3 synthetic regression (not a legal accuracy benchmark)
+        run: |
+          python scripts/evaluate.py --dataset evals/seed_cases.json --output synthetic-eval.json
+          python scripts/evaluate_v03.py --dataset evals/seed_cases.json --output synthetic-eval-v03.json
+      - name: Check workbench and multimodal modules compile
         working-directory: skills/auto-sales-claim-compliance
-        run: python scripts/evaluate_v03.py --dataset evals/seed_cases.json --output synthetic-eval-v03.json
-      - name: Check workbench syntax without external model calls
-        working-directory: skills/auto-sales-claim-compliance
-        run: python -m py_compile workbench.py scripts/v03.py scripts/evaluate_v03.py
+        run: python -m py_compile workbench.py visual_workbench.py scripts/visual.py scripts/v03.py
       - name: Produce claim evidence matrix
         working-directory: skills/auto-sales-claim-compliance
         run: python scripts/evidence_matrix.py -i examples/sample_input.json -o synthetic-evidence-matrix.md
