@@ -24,3 +24,19 @@ Python 3.10+，仅使用标准库，无需模型 API 密钥或外部依赖。
 ## 未来迭代
 
 基于真实脱敏的广告样本建立人工标注 Gold Set，评估误报/漏报；结合产品手册和检测报告进行证据绑定；扩充图像/视频分析、版本管理和法规更新提醒。
+
+
+## V0.2 更新（2026-12-07）
+
+本版新增部分充电性能主张、续航中文数字、排名表达、辅助驾驶及安全承诺的否定语境过滤，以及主张—证据矩阵和离线规则评测。
+
+运行命令：
+
+    python3 -m unittest discover -s tests -v
+    python3 scripts/evaluate.py --dataset evals/seed_cases.json --output eval_report.json
+    python3 scripts/evidence_matrix.py -i examples/sample_input.json -o evidence_matrix.md
+    python3 scripts/evidence_matrix.py -i examples/sample_input.json --format json -o evidence_matrix.json
+
+42 条合成案例是临时人工设计标签，包含开发时已参考的样本，不构成真实广告法务 Gold Set 或业务准确率。2026-12-07 本地结果：33/33 单元测试通过，42 条合成案例中 35 条类别集合完全匹配（类别 TP=25、FP=1、FN=6）。具体盲区见 [evals/known_limitations.md](evals/known_limitations.md)。规则未命中不能视为合规，提交证据不等于验证证明力，更不能自动批准发布。
+
+架构思路参考 [Anthropic Marketing Claims Review](https://github.com/anthropics/claude-for-legal/blob/main/product-legal/skills/marketing-claims-review/SKILL.md)、[Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) 和 [obra/superpowers](https://github.com/obra/superpowers)。中国法源映射、规则程序与合成测试独立编写。
