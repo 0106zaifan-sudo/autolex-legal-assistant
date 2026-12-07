@@ -52,37 +52,38 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
 
     st.subheader('02 · 模型与隐私设置')
     do_ocr = st.checkbox('使用千问 OCR 识别图片/扫描页（可能产生费用）', value=False,
-                         disabled=not pending and not is_pdf, key='v04_do_ocr')
+                         disabled=not pending, key='v04_do_ocr')
     force_ocr = bool(st.checkbox(
-        '图文 PDF 增强：同时 OCR 有文字层的页面，补充识别嵌入图片内的小字（按整页计费）',
-        value=False, disabled=not is_pdf or not do_ocr, key='v04_force_full_ocr'
-    ) and is_pdf and do_ocr)
+        '图文 PDF 增强：对整份 PDF 进行 OCR，包括有文字层的页面（按整页计费）',
+        value=False, disabled=not is_pdf, key='v04_force_full_ocr'
+    ) and is_pdf)
+    ocr_enabled = do_ocr or force_ocr
     ocr_targets = pages if force_ocr else pending
-    if do_ocr and len(ocr_targets) > MAX_OCR_PAGES:
+    if ocr_enabled and len(ocr_targets) > MAX_OCR_PAGES:
         st.error(f'本次申请 OCR {len(ocr_targets)} 页，最多允许 {MAX_OCR_PAGES} 页；请拆分 PDF 后再处理。')
     visual_check = st.checkbox('额外分析主标题与免责声明的视觉关系（千问视觉模型，按需计费）', value=False, key='v04_visual_check')
     permission = st.checkbox('我确认该材料允许发送至阿里云百炼，且已删除不必要的个人信息和商业秘密',
                              value=False, key='v04_permission')
-    if do_ocr or use_ai or visual_check:
+    if ocr_enabled or use_ai or visual_check:
         st.warning('OCR 会上传图片；千问语义增强会上传识别得到的宣传文字。两者分别计费。不会把产品事实 JSON 自动发送给模型。')
     else:
         st.caption('本地 PDF 数字文字可以完全离线核验。对纯图片如未启用 OCR，无法抽取文字，不会假装成功。')
 
     config_key = hashlib.sha256(json.dumps([digest, material_id, product_model, channel, facts_raw,
-                                          use_ai, model, do_ocr, force_ocr, visual_check], ensure_ascii=False).encode()).hexdigest()
+                                          use_ai, model, do_ocr, force_ocr, visual_check, permission], ensure_ascii=False).encode()).hexdigest()
     if st.button('开始图文合规核验', type='primary', use_container_width=True):
         st.session_state.pop('v04_result', None)
-        if (do_ocr or use_ai or visual_check) and (not api_available or not permission):
+        if (ocr_enabled or use_ai or visual_check) and (not api_available or not permission):
             st.error('请先配置 DASHSCOPE_API_KEY，并明确勾选云端处理授权；否则请关闭云端模式。')
-        elif pending and not do_ocr:
+        elif pending and not ocr_enabled:
             st.error('文件中存在图片/扫描页，必须明确开启 OCR 才能完成图文核验。')
-        elif do_ocr and len(ocr_targets) > MAX_OCR_PAGES:
+        elif ocr_enabled and len(ocr_targets) > MAX_OCR_PAGES:
             st.error('OCR 页数超过当前上限。')
         else:
             try:
                 facts = json.loads(facts_raw.strip() or '[]')
                 run_pages = list(pages)
-                if do_ocr:
+                if ocr_enabled:
                     with st.spinner('调用千问 OCR 提取文字及位置…'):
                         for i, page in enumerate(run_pages):
                             if not page.lines or force_ocr:
