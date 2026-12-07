@@ -4,6 +4,7 @@ Run: streamlit run workbench.py --server.address 0.0.0.0 --server.port 8502
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -91,6 +92,13 @@ def show_findings(report: dict) -> None:
             st.caption('法律结论：待人工复核。模型输出和证据登记均不构成发布许可。')
 
 
+def review_input_signature(payload: dict, *, use_ai: bool, model: str) -> str:
+    """Tie each cached Streamlit report to the EXACT input and review configuration."""
+    content = json.dumps({'payload':payload,'use_ai':use_ai,'model':model},
+                         sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(content.encode('utf-8')).hexdigest()
+
+
 def main() -> None:
     st.set_page_config(page_title='AutoClaim Review · 法务审核工作台', page_icon='⚖️', layout='wide')
     st.title('AutoClaim Review')
@@ -128,12 +136,15 @@ def main() -> None:
             st.session_state['material_text'] = DEMO
             st.session_state['facts_text'] = json.dumps(DEMO_FACTS, ensure_ascii=False, indent=2)
             st.session_state.pop('report', None)
+            st.session_state.pop('report_input_signature', None)
             st.rerun()
     uploaded = st.file_uploader('上传 .txt、.md 或可提取文字的 PDF（可选）', type=['txt', 'md', 'pdf'])
     if uploaded is not None:
         if st.button('导入文件文字'):
             try:
                 st.session_state['material_text'] = read_uploaded(uploaded)
+                st.session_state.pop('report', None)
+                st.session_state.pop('report_input_signature', None)
                 st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
@@ -148,6 +159,10 @@ def main() -> None:
         st.text_area('产品事实 JSON（range_km / price_yuan）', key='facts_text', height=165)
         st.caption('格式：[{"id":"FACT-01","kind":"range_km","value":750,"standard":"CLTC","product_model":"示例电动车 Pro","source_id":"DOC-01"}]')
 
+    current_input = {'text': st.session_state['material_text'], 'material_id': material_id,
+                     'product_model': product_model, 'channel': channel,
+                     'facts_text': st.session_state['facts_text']}
+    current_signature = review_input_signature(current_input, use_ai=use_ai, model=model)
     if st.button('执行合规核验', type='primary', use_container_width=True):
         if use_ai and not api_available:
             st.error('请先在 Codespaces Secrets 配置 DASHSCOPE_API_KEY，或切回本地规则模式。')
@@ -160,10 +175,16 @@ def main() -> None:
                     st.session_state['report'] = run_pipeline(
                         payload, use_qwen=use_ai, model=model,
                         endpoint=os.getenv('QWEN_API_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'))
+                    st.session_state['report_input_signature'] = current_signature
             except (ValueError, RuntimeError) as exc:
                 st.error(f'审核未完成：{exc}')
                 st.session_state.pop('report', None)
+                st.session_state.pop('report_input_signature', None)
 
+    if st.session_state.get('report') and st.session_state.get('report_input_signature') != current_signature:
+        st.session_state.pop('report', None)
+        st.session_state.pop('report_input_signature', None)
+        st.info('材料或设置已修改，请重新核验。')
     report = st.session_state.get('report')
     if not report:
         st.info('点击「执行合规核验」查看分项审核结果。演示案例使用虚构车型和数据。')
@@ -188,11 +209,11 @@ def main() -> None:
                        '核验状态': r['evidence_status'], '来源': report['semantic_mode']}
                       for r in matrix['rows']], use_container_width=True, hide_index=True)
         st.download_button('导出证据矩阵 Markdown', data=matrix_markdown(matrix),
-                           file_name=f'{material_id}_evidence_matrix.md', mime='text/markdown')
+                           file_name=f"{report['material_id']}_evidence_matrix.md", mime='text/markdown')
     with tab3:
         result = json.dumps(report, ensure_ascii=False, indent=2)
         st.json(report, expanded=False)
-        st.download_button('导出审核结果 JSON', data=result, file_name=f'{material_id}_review.json', mime='application/json')
+        st.download_button('导出审核结果 JSON', data=result, file_name=f"{report['material_id']}_review.json", mime='application/json')
     st.caption('声明：此工具是内部辅助审查工作流，不提供法规实时更新、证据真实性鉴定、法律最终意见或广告自动放行。')
 
 
