@@ -96,6 +96,13 @@ class V03Tests(unittest.TestCase):
                                    {'quote':'不要以为本产品是全自动驾驶','category':'delete_all_data'}]})
         self.assertEqual(parse_qwen_candidates(raw, '不要以为本产品是全自动驾驶。'), [])
 
+    def test_model_cannot_restore_negated_driving_overclaim(self):
+        text = '仅提供组合驾驶辅助，不能作为自动驾驶使用。'
+        for quote in ('自动驾驶', '不能作为自动驾驶使用'):
+            with self.subTest(quote=quote):
+                raw = json.dumps({'claims': [{'quote': quote, 'category': 'driving_automation'}]})
+                self.assertEqual(parse_qwen_candidates(raw, text), [])
+
     def test_model_unknown_schema_fails_closed(self):
         with self.assertRaises(ValueError):
             parse_qwen_candidates('[{"quote":"最佳"}]', '最佳')

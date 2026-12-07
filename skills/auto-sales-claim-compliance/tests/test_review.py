@@ -42,11 +42,26 @@ class ReviewTests(unittest.TestCase):
 
     def test_work_qa_ac02_negated_driving_claim(self):
         r = self.run_review("仅提供组合驾驶辅助，不能作为自动驾驶使用。")
-        self.assertFalse(any(f["category"] == "driving_automation" and f["risk"] == "high" for f in r["findings"]))
+        self.assertFalse(any(f["category"] == "driving_automation" for f in r["findings"]))
 
     def test_work_qa_ac04_soc_duration(self):
         r = self.run_review("从10%到80%，仅需12分钟。")
         self.assertTrue(any(f["category"] == "charging_performance" and f["risk"] == "medium" for f in r["findings"]))
+
+    def test_work_qa_driving_warning_and_later_claim_keep_separate_offsets(self):
+        text = "L2 组合驾驶辅助不能作为自动驾驶使用，但旗舰版宣称支持自动驾驶。"
+        claims = [f for f in self.run_review(text)["findings"] if f["category"] == "driving_automation"]
+        self.assertEqual([f["span"]["start"] for f in claims], [text.rindex("自动驾驶")])
+
+    def test_work_qa_unattended_phrase_in_warning_does_not_become_claim(self):
+        text = "使用 L2 组合驾驶辅助时，切勿理解为全程不用管，驾驶员须随时接管。"
+        self.assertEqual(self.run_review(text)["overall_risk"], "no_rule_hit")
+
+    def test_work_qa_soc_duration_does_not_match_impossible_or_incomplete_ranges(self):
+        for text in ("从110%到80%，仅需12分钟。", "从10%到180%，仅需12分钟。",
+                     "从80%到10%，仅需12分钟。", "推荐日常使用10%至80%的SOC区间。"):
+            with self.subTest(text=text):
+                self.assertEqual(self.run_review(text)["overall_risk"], "no_rule_hit")
 
     def test_soc_charging_no_duplicate_with_other_patterns(self):
         r = self.run_review("充电从10%到80%，仅需12分钟。")

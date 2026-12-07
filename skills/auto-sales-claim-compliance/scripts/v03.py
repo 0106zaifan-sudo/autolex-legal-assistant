@@ -16,7 +16,7 @@ from datetime import date
 from typing import Any
 from urllib.parse import urlsplit
 
-from review import MAX_TEXT_LENGTH, SOURCES, RISK_ORDER, review
+from review import MAX_TEXT_LENGTH, PATTERNS, RISK_ORDER, SOURCES, clause_bounds, driving_negated, review
 
 VERSION = "0.3.0"
 MAX_AI_INPUT = 12000
@@ -50,6 +50,15 @@ EXTRA_PATTERNS = (
 
 def _warning_not_claim(text: str, start: int, quote: str) -> bool:
     """Narrowly exclude explicit warnings; ambiguity remains a human-review item."""
+    terms = list(PATTERNS['driving_overclaim'].finditer(quote))
+    if terms:
+        negated = []
+        for term in terms:
+            position = start + term.start()
+            left, right = clause_bounds(text, position, start + term.end())
+            negated.append(driving_negated(text[left:right], term.group(), position - left))
+        if all(negated):
+            return True
     prefix = text[max(0, start - 34):start]
     if "驾驶" not in quote:
         return False
@@ -248,7 +257,7 @@ def check_facts(findings: list[dict], payload: dict) -> None:
                 state = 'numeric_conflict_pending_human_review'
             else:
                 state = 'numeric_match_unverified'
-            checks.append({'id': fact['id'], 'source_id': fact.get('source_id'), 'status': state})
+            checks.append({'id': fact['id'], 'source_id': fact.get('source_id'), 'value': value, 'status': state})
         priority = ('numeric_conflict_pending_human_review', 'numeric_match_unverified',
                     'test_standard_mismatch_pending_review', 'product_scope_mismatch_pending_review')
         status = next((state for state in priority if any(row['status'] == state for row in checks)),

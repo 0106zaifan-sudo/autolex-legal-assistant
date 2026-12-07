@@ -47,26 +47,39 @@ PATTERNS = {
     "price_claim": re.compile(r"(?:只要|仅需|起售价|售价|到手价|低至|首付|限时价|优惠价|购车价)[^，。；;\n]{0,24}?\d+(?:\.\d+)?\s*(?:万元|万|元)"),
     "commitment_claim": re.compile(r"终身免费|永久免费|永不收费|免费升级|保证升级|必定升级"),
     "safety_guarantee": re.compile(r"100\s*%\s*安全|零事故|绝对安全|永不发生事故|永不起火"),
-    "charging_claim": re.compile(r"(?:充电|快充)[^。！？；;\n]{0,32}?\d{1,3}\s*(?:分钟|分|min|小时|h)[^。！？；;\n]{0,25}?(?:\d{1,3}\s*%|(?:续航|补能)[^。！？；;\n]{0,12}\d{2,4}\s*(?:km|公里))|\d{1,3}\s*(?:分钟|分|min|小时|h)\s*(?:充电|快充)[^。！？；;\n]{0,20}?\d{1,3}\s*%|(?:从\s*)?\d{1,2}\s*%\s*(?:到|至|升至|充至)\s*\d{2,3}\s*%\s*[，,、]?\s*(?:仅需|只需|耗时|用时|最快)\s*\d{1,3}\s*(?:分钟|分|min)", re.I),
+    "charging_claim": re.compile(
+        r"(?:充电|快充)[^。！？；;\n]{0,32}?\d{1,3}\s*(?:分钟|分|min|小时|h)"
+        r"[^。！？；;\n]{0,25}?(?:\d{1,3}\s*%|(?:续航|补能)[^。！？；;\n]{0,12}\d{2,4}\s*(?:km|公里))"
+        r"|\d{1,3}\s*(?:分钟|分|min|小时|h)\s*(?:充电|快充)[^。！？；;\n]{0,20}?\d{1,3}\s*%"
+        r"|(?<![\d.])(?:从\s*)?(?P<soc_start>\d{1,2})\s*%\s*(?:到|至|升至|充至)\s*"
+        r"(?P<soc_end>100|[1-9]?\d)\s*%\s*[，,、]?\s*(?:仅需|只需|耗时|用时|最快)\s*\d{1,3}\s*(?:分钟|分|min)",
+        re.I,
+    ),
 }
 RISK_ORDER = {"high": 3, "medium": 2, "needs_review": 1}
 
 
-def clause_for(text: str, start: int, end: int) -> str:
+def clause_bounds(text: str, start: int, end: int) -> tuple[int, int]:
     left = max((text.rfind(sep, 0, start) for sep in "。！？；;\n"), default=-1) + 1
     rights = [pos for sep in "。！？；;\n" if (pos := text.find(sep, end)) != -1]
-    return text[left:min(rights) if rights else len(text)]
+    return left, min(rights, default=len(text))
 
 
-def assertion_negated(clause: str, phrase: str) -> bool:
+def clause_for(text: str, start: int, end: int) -> str:
+    left, right = clause_bounds(text, start, end)
+    return text[left:right]
+
+
+def assertion_negated(clause: str, phrase: str, occurrence: int | None = None) -> bool:
     """Conservative lexical guard: negated warnings are not product promises.
 
     This is deliberately incomplete. Semantic review still needs a human/LLM.
     """
-    i = clause.find(phrase)
+    i = clause.find(phrase) if occurrence is None else occurrence
     if i < 0:
         return False
-    prefix = clause[:i]
+    # A later contrast clause can assert the same phrase as an earlier warning.
+    prefix = re.split(r"[，,]\s*(?:但(?:是)?|却|然而|不过)", clause[:i])[-1]
     if re.search(r"(?:并非|不是|非|不等于|不属于|不具备|不支持|不可能|无法保证|不承诺|不能实现|不可实现)\s*$", prefix):
         return True
     if re.search(r"(?:切勿|不得|不要|请勿|不应|避免|不能|不可|不可以|禁止)\s*(?:将|把)?[^。！？；;\n]{0,18}(?:视为|当作|作为|理解为|称为|误认为)\s*$", prefix):
@@ -76,8 +89,8 @@ def assertion_negated(clause: str, phrase: str) -> bool:
     return False
 
 
-def driving_negated(clause: str, phrase: str) -> bool:
-    return assertion_negated(clause, phrase)
+def driving_negated(clause: str, phrase: str, occurrence: int | None = None) -> bool:
+    return assertion_negated(clause, phrase, occurrence)
 
 
 def evidence_links(evidence: list[dict[str, Any]], quote: str) -> list[dict[str, Any]]:
@@ -133,8 +146,9 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             "给出可核验出处、统计口径及适用时间；无法核验时删去。", ["排名报告及发布机构", "数据范围与时间"])
 
     for match in PATTERNS["driving_overclaim"].finditer(text):
-        clause = clause_for(text, match.start(), match.end())
-        if driving_negated(clause, match.group()):
+        left, right = clause_bounds(text, match.start(), match.end())
+        clause = text[left:right]
+        if driving_negated(clause, match.group(), match.start() - left):
             continue
         assist = bool(re.search(r"(?:L\s*[012]|辅助驾驶|组合驾驶辅助|驾驶辅助)", clause, re.I))
         # OCR frequently separates the headline and the small-print qualification
@@ -186,6 +200,8 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             ["产品安全测试及统计数据", "主张适用范围"])
 
     for match in PATTERNS["charging_claim"].finditer(text):
+        if match["soc_start"] is not None and int(match["soc_start"]) >= int(match["soc_end"]):
+            continue
         add("charging_performance", match, "medium", ["AD-8", "AD-11", "AUCL-9"],
             "补能效率主张需要核对电池容量、SOC区间、温度及充电设施条件，文案不得省略关键限定。",
             "注明适用车型、电池版本、充电SOC区间及测试条件，使用可复核的实测数据。",

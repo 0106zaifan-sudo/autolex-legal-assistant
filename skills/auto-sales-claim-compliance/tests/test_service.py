@@ -44,6 +44,26 @@ class ServiceTests(unittest.TestCase):
         self.assertNotIn('<b>demo</b>', data['readable_report'])
         self.assertIn('&lt;b&gt;demo&lt;/b&gt;', data['readable_report'])
 
+    def test_review_files_and_records_are_bound_to_the_same_response(self):
+        evidence = [{'id': 'DOC-A', 'claim_quote': 'CLTC续航800公里'}]
+        settings = {'material_id': 'AD-A', 'evidence': evidence}
+        a = self.submit(settings, upload=(io.BytesIO('CLTC续航800公里'.encode()), 'a.txt')).json
+        b = self.submit({'material_id': 'AD-B'}, upload=(io.BytesIO('欢迎试驾'.encode()), 'b.txt')).json
+        self.assertNotEqual(a['report']['report_id'], b['report']['report_id'])
+        for response, filename, material, records in [(a, 'a.txt', 'AD-A', evidence), (b, 'b.txt', 'AD-B', [])]:
+            report, html = response['report'], response['readable_report']
+            self.assertEqual(report['material_filename'], filename)
+            self.assertEqual(report['material_id'], material)
+            self.assertEqual(report['evidence'], records)
+            for expected in (report['report_id'], filename, material, '风险提示', '待补材料', '人工核验结论'):
+                self.assertIn(expected, html)
+        self.assertIn('DOC-A（待核验）', a['readable_report'])
+        self.assertNotIn('DOC-A', b['readable_report'])
+
+    def test_duplicate_registration_ids_keep_server_validation(self):
+        response = self.submit({'evidence': [{'id': 'DOC-1'}, {'id': 'DOC-1'}]}, '欢迎试驾')
+        self.assertEqual(response.status_code, 400)
+
     def test_native_pdf_demo_end_to_end(self):
         demo = self.client.get('/api/demo.pdf')
         self.assertEqual(demo.status_code, 200)
@@ -60,6 +80,7 @@ class ServiceTests(unittest.TestCase):
         self.assertNotEqual(raw, marked)
         with Image.open(io.BytesIO(marked)) as png:
             self.assertEqual(png.format, 'PNG')
+            self.assertEqual(png.size, (page['width'], page['height']))
 
     def test_pdf_with_scanned_page_reports_partial_coverage(self):
         with pymupdf.open(stream=service.demo_pdf(), filetype='pdf') as doc:

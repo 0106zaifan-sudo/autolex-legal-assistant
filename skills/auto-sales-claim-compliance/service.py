@@ -6,6 +6,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from uuid import uuid4
 
 from flask import Flask, Response, render_template, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -16,10 +17,10 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import v03
 import visual
 
-VERSION = '0.5.0'
+VERSION = '0.6.0-rc.1'
 DIST = ROOT / 'frontend' / 'dist'
 app = Flask(__name__)
-app.config.update(MAX_CONTENT_LENGTH=13 * 1024 * 1024, MAX_FORM_MEMORY_SIZE=512 * 1024,
+app.config.update(MAX_CONTENT_LENGTH=13 * 1024 * 1024, MAX_FORM_MEMORY_SIZE=768 * 1024,
                   MAX_FORM_PARTS=3)
 
 DEMO_TEXT = (
@@ -139,7 +140,8 @@ def visual_review(payload, settings, content, filename, key, semantic_options):
                 warnings.append(f'第 {page.number} 页视觉关系未完成：{exc}')
         details['visual_relationships'] = observations
     return report, warnings, [
-        {'page': page.number, 'original_png': base64.b64encode(page.png).decode('ascii'),
+        {'page': page.number, 'width': page.width, 'height': page.height,
+         'original_png': base64.b64encode(page.png).decode('ascii'),
          'marked_png': base64.b64encode(marked).decode('ascii')}
         for page, marked in zip(pages, result['annotated_pages'])
     ]
@@ -201,7 +203,13 @@ def review_request():
             except UnicodeError as exc:
                 raise ValueError('请上传 UTF-8 编码的文字文件。') from exc
             report, warnings, pages = text_review(payload, semantic_options), [], []
-        report.update(workbench_version=VERSION, material_filename=filename or None)
+        report.update(
+            workbench_version=VERSION,
+            report_id='AC-' + uuid4().hex[:16].upper(),
+            material_filename=filename or None,
+            product_facts=payload['product_facts'],
+            evidence=payload['evidence'],
+        )
         report['warnings'] = warnings
         legal_fallback = report.get('semantic_fallback_reason') or report.get('visual_review', {}).get('semantic_fallback_reason')
         if legal_fallback:
