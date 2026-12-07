@@ -240,3 +240,52 @@ class CrossLineAdTests(unittest.TestCase):
         from v03 import run_pipeline
         report = run_pipeline({'text': '本车并非全自动驾驶。\n仅为L2级辅助驾驶。'})
         self.assertFalse(any(f['category'] == 'driving_automation' for f in report['findings']))
+
+
+class MixedPDFOCRTests(unittest.TestCase):
+    def setUp(self):
+        from visual import merge_native_and_ocr
+        self.merge=merge_native_and_ocr
+        self.png=sample_png()
+        self.native=VisualPage(1,self.png,640,320,[
+            {'text':'CLTC续航800公里','rect':[15,20,300,55],'source':'pdf_native'}
+        ],'pdf_text')
+
+    def test_embedded_image_ocr_adds_nonduplicate_line(self):
+        recognized=VisualPage(1,self.png,640,320,[
+            {'text':'真正的全自动驾驶','rect':[25,100,350,140],'source':'qwen_ocr'}
+        ],'qwen_ocr')
+        page=self.merge(self.native,recognized)
+        self.assertEqual(page.origin,'pdf_text_plus_qwen_ocr')
+        self.assertEqual(len(page.lines),2)
+        output=analyze_visual({'material_id':'MIXED'},[page])
+        cats={f['category'] for f in output['report']['findings']}
+        self.assertIn('driving_automation',cats)
+        self.assertIn('range_and_performance',cats)
+        self.assertEqual(output['report']['visual_review']['located_findings'],2)
+
+    def test_same_position_identical_line_not_duplicated(self):
+        recognized=VisualPage(1,self.png,640,320,[
+            {'text':'CLTC 续航 800 公里','rect':[17,21,310,56],'source':'qwen_ocr'}
+        ],'qwen_ocr')
+        page=self.merge(self.native,recognized)
+        self.assertEqual(len(page.lines),1)
+        self.assertEqual(page.lines[0]['source'],'pdf_native')
+
+    def test_conflicting_reading_not_silently_discarded(self):
+        recognized=VisualPage(1,self.png,640,320,[
+            {'text':'CLTC续航900公里','rect':[15,20,300,55],'source':'qwen_ocr'}
+        ],'qwen_ocr')
+        page=self.merge(self.native,recognized)
+        self.assertEqual(len(page.lines),2)
+        self.assertEqual({x['source'] for x in page.lines},{'pdf_native','qwen_ocr'})
+
+    def test_mismatched_page_rejected(self):
+        recognized=VisualPage(2,self.png,640,320,[], 'qwen_ocr')
+        with self.assertRaisesRegex(ValueError,'页码'):
+            self.merge(self.native,recognized)
+
+    def test_unrecognized_origin_cannot_be_merged(self):
+        recognized=VisualPage(1,self.png,640,320,[], 'model_generated')
+        with self.assertRaisesRegex(ValueError,'原始页面'):
+            self.merge(self.native,recognized)
