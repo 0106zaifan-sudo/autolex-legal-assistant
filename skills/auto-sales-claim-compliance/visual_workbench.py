@@ -8,7 +8,7 @@ import os
 import zipfile
 
 from scripts.visual import (
-    MAX_OCR_PAGES, OCR_ENDPOINT, analyze_visual_with_fallback, ocr_page, read_visual, text_and_spans, qwen_visual_relations,
+    MAX_OCR_PAGES, OCR_ENDPOINT, analyze_visual_with_fallback, ocr_page, merge_native_and_ocr, read_visual, text_and_spans, qwen_visual_relations,
 )
 
 
@@ -27,6 +27,7 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
         st.session_state.pop('v04_result', None)
         st.session_state['v04_permission'] = False
         st.session_state['v04_do_ocr'] = False
+        st.session_state['v04_force_full_ocr'] = False
         st.session_state['v04_visual_check'] = False
     try:
         pages = read_visual(content, file.name)
@@ -36,6 +37,9 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
 
     extracted, _ = text_and_spans(pages)
     pending = [p for p in pages if not p.lines]
+    is_pdf = file.name.lower().endswith('.pdf')
+    if is_pdf and any(p.lines for p in pages):
+        st.info('PDF 已提取文字层，但嵌入的海报图片或扫描区域可能仍有漏字。可选择 OCR 补充识别整页图文。')
     st.caption(f'读取 {len(pages)} 页 · 本地已提取 {sum(len(p.lines) for p in pages)} 行 · 需要 OCR 的页面 {len(pending)} 页')
     a, b = st.columns(2)
     with a:
@@ -48,9 +52,14 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
 
     st.subheader('02 · 模型与隐私设置')
     do_ocr = st.checkbox('使用千问 OCR 识别图片/扫描页（可能产生费用）', value=False,
-                         disabled=not pending, key='v04_do_ocr')
-    if do_ocr and len(pending) > MAX_OCR_PAGES:
-        st.error(f'本次最多允许 {MAX_OCR_PAGES} 页 OCR；请拆分 PDF 后再处理。')
+                         disabled=not pending and not is_pdf, key='v04_do_ocr')
+    force_ocr = bool(st.checkbox(
+        '图文 PDF 增强：同时 OCR 有文字层的页面，补充识别嵌入图片内的小字（按整页计费）',
+        value=False, disabled=not is_pdf or not do_ocr, key='v04_force_full_ocr'
+    ) and is_pdf and do_ocr)
+    ocr_targets = pages if force_ocr else pending
+    if do_ocr and len(ocr_targets) > MAX_OCR_PAGES:
+        st.error(f'本次申请 OCR {len(ocr_targets)} 页，最多允许 {MAX_OCR_PAGES} 页；请拆分 PDF 后再处理。')
     visual_check = st.checkbox('额外分析主标题与免责声明的视觉关系（千问视觉模型，按需计费）', value=False, key='v04_visual_check')
     permission = st.checkbox('我确认该材料允许发送至阿里云百炼，且已删除不必要的个人信息和商业秘密',
                              value=False, key='v04_permission')
@@ -60,14 +69,14 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
         st.caption('本地 PDF 数字文字可以完全离线核验。对纯图片如未启用 OCR，无法抽取文字，不会假装成功。')
 
     config_key = hashlib.sha256(json.dumps([digest, material_id, product_model, channel, facts_raw,
-                                          use_ai, model, do_ocr, visual_check], ensure_ascii=False).encode()).hexdigest()
+                                          use_ai, model, do_ocr, force_ocr, visual_check], ensure_ascii=False).encode()).hexdigest()
     if st.button('开始图文合规核验', type='primary', use_container_width=True):
         st.session_state.pop('v04_result', None)
         if (do_ocr or use_ai or visual_check) and (not api_available or not permission):
             st.error('请先配置 DASHSCOPE_API_KEY，并明确勾选云端处理授权；否则请关闭云端模式。')
         elif pending and not do_ocr:
             st.error('文件中存在图片/扫描页，必须明确开启 OCR 才能完成图文核验。')
-        elif len(pending) > MAX_OCR_PAGES:
+        elif do_ocr and len(ocr_targets) > MAX_OCR_PAGES:
             st.error('OCR 页数超过当前上限。')
         else:
             try:
@@ -76,10 +85,11 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
                 if do_ocr:
                     with st.spinner('调用千问 OCR 提取文字及位置…'):
                         for i, page in enumerate(run_pages):
-                            if not page.lines:
-                                run_pages[i] = ocr_page(page, os.getenv('DASHSCOPE_API_KEY', ''),
+                            if not page.lines or force_ocr:
+                                recognized = ocr_page(page, os.getenv('DASHSCOPE_API_KEY', ''),
                                                        model=os.getenv('QWEN_OCR_MODEL', 'qwen3.5-ocr'),
                                                        endpoint=os.getenv('QWEN_OCR_URL') or OCR_ENDPOINT)
+                                run_pages[i] = merge_native_and_ocr(page, recognized) if page.lines else recognized
                 with st.spinner('执行主张筛查与证据比对…'):
                     result = analyze_visual_with_fallback(
                         {'material_id': material_id, 'product_model': product_model,
