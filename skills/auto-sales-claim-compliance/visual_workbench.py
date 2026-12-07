@@ -8,7 +8,7 @@ import os
 import zipfile
 
 from scripts.visual import (
-    MAX_OCR_PAGES, OCR_ENDPOINT, analyze_visual, ocr_page, read_visual, text_and_spans, qwen_visual_relations,
+    MAX_OCR_PAGES, OCR_ENDPOINT, analyze_visual_with_fallback, ocr_page, read_visual, text_and_spans, qwen_visual_relations,
 )
 
 
@@ -81,7 +81,7 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
                                                        model=os.getenv('QWEN_OCR_MODEL', 'qwen3.5-ocr'),
                                                        endpoint=os.getenv('QWEN_OCR_URL') or OCR_ENDPOINT)
                 with st.spinner('执行主张筛查与证据比对…'):
-                    result = analyze_visual(
+                    result = analyze_visual_with_fallback(
                         {'material_id': material_id, 'product_model': product_model,
                          'channel': channel, 'product_facts': facts}, run_pages,
                         use_qwen=use_ai, api_key=os.getenv('DASHSCOPE_API_KEY', '') if use_ai else None,
@@ -107,6 +107,10 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
         return
     result = persisted['data']
     report = result['report']
+    if report['visual_review'].get('semantic_fallback'):
+        st.warning('千问语义审核未完成，已保留 OCR 结果并降级到本地规则。原因：'
+                   + report['visual_review'].get('semantic_fallback_reason', '未知错误')
+                   + '。请检查 qwen-plus 的模型调用权限。')
     st.divider()
     st.subheader('03 · 原图风险标记')
     c1, c2, c3 = st.columns(3)
