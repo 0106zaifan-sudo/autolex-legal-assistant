@@ -306,6 +306,35 @@ def parse_visual_observations(raw: str, page: VisualPage) -> list[dict]:
     return result
 
 
+
+def analyze_visual_with_fallback(payload: dict, pages: list[VisualPage], *, use_qwen: bool = False,
+                                 api_key: str | None = None, model: str = 'qwen-plus',
+                                 endpoint: str | None = None, transport=None) -> dict:
+    """Preserve already-extracted OCR text on optional semantic-provider errors.
+
+    The fallback is prominently reported, never described as AI success, and does
+    not retry the billable model. It does not suppress local validation errors.
+    """
+    try:
+        return analyze_visual(payload, pages, use_qwen=use_qwen, api_key=api_key,
+                              model=model, endpoint=endpoint, transport=transport)
+    except RuntimeError as exc:
+        # Only the optional remote semantic provider may degrade; errors in
+        # local image parsing, evidence checks or other modules must surface.
+        semantic_error = str(exc).startswith((
+            '百炼接口返回 HTTP', '百炼接口连接失败或超时', '百炼返回内容无法按审核主张结构解析'))
+        if not use_qwen or not semantic_error:
+            raise
+        result = analyze_visual(payload, pages, use_qwen=False)
+        report = result['report']
+        report['semantic_mode'] = 'rules_only_after_semantic_provider_failure'
+        report['ai_status'] = 'semantic_provider_failed_rules_fallback'
+        report['visual_review']['semantic_fallback'] = True
+        report['visual_review']['semantic_fallback_reason'] = str(exc)[:240]
+        report['visual_review']['warning'] += ' 千问语义分析失败，结果仅来自本地规则；不得解释为AI语义审核已完成。'
+        return result
+
+
 def qwen_visual_relations(page: VisualPage, api_key: str, *, model: str = 'qwen3-vl-plus',
                          endpoint: str = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                          transport=None) -> list[dict]:
