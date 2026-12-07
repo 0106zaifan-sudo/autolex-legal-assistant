@@ -9,7 +9,7 @@ from unittest.mock import patch
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from visual import (read_visual, text_and_spans, match_findings, annotate_page, analyze_visual,
-                    _parse_ocr, _validate_ocr_endpoint, ocr_page, VisualPage)
+                    _parse_ocr, _validate_ocr_endpoint, ocr_page, VisualPage, analyze_visual_with_fallback)
 from PIL import Image
 import fitz
 
@@ -188,3 +188,32 @@ class VisionRelationTests(unittest.TestCase):
             self.assertTrue(body['messages'][1]['content'][1]['image_url']['url'].startswith('data:image/png;base64,'))
             return FakeResponse(json.dumps(response,ensure_ascii=False).encode())
         self.assertEqual(len(qwen_visual_relations(self.page,'fake',transport=transport)),1)
+
+class SemanticFallbackTests(unittest.TestCase):
+    def setUp(self):
+        self.page=VisualPage(1,sample_png(),640,320,[
+            {'text':'L2辅助驾驶，全自动驾驶', 'rect':[25,70,300,100], 'source':'qwen_ocr'},
+        ],'qwen_ocr')
+
+    def test_semantic_403_preserves_ocr_and_rule_annotations(self):
+        with patch('v03.qwen_extract', side_effect=RuntimeError('百炼接口返回 HTTP 403，模型权限不足')) as remote:
+            result=analyze_visual_with_fallback({'material_id':'T','product_facts':[]},
+                                                [self.page],use_qwen=True,api_key='fake')
+        remote.assert_called_once()
+        r=result['report']
+        self.assertEqual(r['ai_status'],'semantic_provider_failed_rules_fallback')
+        self.assertEqual(r['semantic_mode'],'rules_only_after_semantic_provider_failure')
+        self.assertTrue(r['visual_review']['semantic_fallback'])
+        self.assertGreater(r['finding_count'],0)
+        self.assertGreater(r['visual_review']['located_findings'],0)
+        self.assertTrue(r['human_review_required'])
+        self.assertEqual(len(result['annotated_pages']),1)
+
+    def test_semantic_failure_without_ai_request_still_errors(self):
+        with patch('visual.analyze_visual',side_effect=RuntimeError('意外的本地处理错误')):
+            with self.assertRaisesRegex(RuntimeError, '本地处理错误'):
+                analyze_visual_with_fallback({'material_id':'T'},[self.page],use_qwen=True)
+
+    def test_missing_api_key_remains_explicit_error(self):
+        with self.assertRaisesRegex(ValueError,'DASHSCOPE_API_KEY'):
+            analyze_visual_with_fallback({'material_id':'T'},[self.page],use_qwen=True,api_key='')
