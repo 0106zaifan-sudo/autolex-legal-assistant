@@ -1,0 +1,13 @@
+{
+  "material_id": "DEMO-001",
+  "product_model": "示例电动车 Pro（虚构样本）",
+  "channel": "销售宣传海报",
+  "text": "行业第一！示例电动车 Pro 搭载 L2 辅助驾驶，实现全自动驾驶。CLTC续航800公里，限时价低至19.9万元，终身免费升级！",
+  "evidence": [
+    {
+      "id": "DOC-001",
+      "claim_quote": "CLTC续航800公里",
+      "type": "检测报告（待核实）"
+    }
+  ]
+}
