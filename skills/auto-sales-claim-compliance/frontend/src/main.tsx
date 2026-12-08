@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronRight, FileText, Image, ScanLine, ShieldCheck, Upl
 import { EvidenceEditor, reviewRecords, type FactDraft, type EvidenceDraft } from './evidence';
 import carSketch from './car-sketch.svg';
 import './style.css';
+import './design-glass.css';
 
 const demoText = '真正的全自动驾驶\nCLTC续航800公里\n限时价低至19.9万元，终身免费升级\n本功能仅为 L2 级\n辅助驾驶，驾驶员须随时接管。';
 const demoModel = '示例电动车 Pro';
@@ -161,6 +162,15 @@ function App() {
 
   const materialStem = [...(result?.report.material_id || '')].slice(0, 32).join('').replace(/[^\p{L}\p{N}_-]/gu, '_');
   const exportName = materialStem ? materialStem + '_' + result?.report.report_id : result?.report.report_id;
+  const updatePointerGlow = (event: React.PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const element = (event.target as Element).closest('.panel') as HTMLElement | null;
+    if (!element) return;
+    const bounds = element.getBoundingClientRect();
+    element.style.setProperty('--mx', (event.clientX - bounds.left) + 'px');
+    element.style.setProperty('--my', (event.clientY - bounds.top) + 'px');
+  };
   return <>
     <header className="topbar">
       <div className="top-inner">
@@ -168,7 +178,7 @@ function App() {
         <span className="edition">V0.6 RC</span>
       </div>
     </header>
-    <main id="workspace">
+    <main id="workspace" onPointerMove={updatePointerGlow}>
       <section className="intro">
         <h1>宣传合规核验</h1>
         <img className="car-sketch" src={carSketch} alt="" width={420} height={136}/>
