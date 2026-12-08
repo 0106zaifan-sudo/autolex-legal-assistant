@@ -47,6 +47,14 @@ def check_layout(page):
     assert title and art and title['x'] + title['width'] <= art['x'] + 1
 
 
+def open_evidence(page, quote):
+    card = page.locator('.clear-recommendation').filter(has=page.locator('h4', has_text=quote)).first
+    details = card.locator('details.clear-evidence-details')
+    if not details.evaluate('(node) => node.open'):
+        details.locator('summary').click()
+    return card
+
+
 def review_text(page, output, name):
     page.get_by_role('button', name='载入示例').click()
     review(page)
@@ -69,11 +77,13 @@ def review_text(page, output, name):
     facts.get_by_label('适用车型').fill('测试车型')
     records.get_by_label('适用车型').fill('测试车型')
     review(page)
+    open_evidence(page, 'CLTC续航800公里')
     expect(page.get_by_text('数值冲突 · 待人工复核', exact=True).first).to_be_visible()
     show_records(page)
     facts.get_by_label('数值（公里）').fill('800')
     no_report(page)
     review(page)
+    open_evidence(page, 'CLTC续航800公里')
     expect(page.get_by_text('数值一致 · 证明材料待核验', exact=True).first).to_be_visible()
     show_records(page)
     page.get_by_role('button', name='添加事实').click()
@@ -94,8 +104,8 @@ def review_text(page, output, name):
     second_record.get_by_label('完整主张引文').fill('CLTC续航800公里')
     second_record.get_by_label('材料类型').fill('补充检测报告')
     review(page)
-    page.get_by_text('法规依据、已登记证据与技术明细', exact=True).first.click()
-    expect(page.get_by_text('登记证据：DOC-01、DOC-02（待核验）', exact=False)).to_be_visible()
+    open_evidence(page, 'CLTC续航800公里')
+    expect(page.get_by_text('已登记：DOC-01、DOC-02', exact=False)).to_be_visible()
     show_records(page)
     page.get_by_role('button', name='删除材料 1').click()
     no_report(page)
@@ -118,26 +128,28 @@ def review_visual(page, output, name):
     page.get_by_role('button', name='载入示例').click()
     review(page)
     expect(page.get_by_role('img', name='第 1 页风险标注')).to_be_visible()
-    first = page.get_by_role('button', name='F-001 全自动驾驶 高优先级')
-    second = page.get_by_role('button', name='F-002 CLTC续航800公里 需核验证据')
+    first = page.locator('.clear-recommendation').filter(has=page.locator('h4', has_text='全自动驾驶')).first
+    second = page.locator('.clear-recommendation').filter(has=page.locator('h4', has_text='CLTC续航800公里')).first
     focus = page.locator('.focus-box')
-    expect(first).to_have_attribute('aria-expanded', 'true')
+    expect(page.locator('.clear-recommendation')).to_have_count(4)
+    expect(first.get_by_text('建议这样调整')).to_be_visible()
+    expect(first.get_by_role('button', name='复制 F-001 修改建议')).to_be_visible()
     expect(focus).to_have_count(1)
     first_y = focus.get_attribute('y')
-    second.click()
+    second.get_by_role('link', name='定位原文').click()
     expect(focus).not_to_have_attribute('y', first_y)
+    open_evidence(page, 'CLTC续航800公里')
     expect(page.get_by_text('数值冲突 · 待人工复核', exact=True).first).to_be_visible()
-    page.get_by_role('link', name='查看原图定位').click()
     expect(focus).to_be_in_viewport()
     check_layout(page)
     page.screenshot(path=output / f'{name}-review.png', full_page=True, animations='disabled')
     page.get_by_role('button', name='原图', exact=True).click()
     expect(page.get_by_role('img', name='第 1 页原图')).to_be_visible()
     expect(focus).to_have_count(0)
-    first.click()
+    first.get_by_role('link', name='定位原文').click()
     expect(focus).to_have_count(1)
     choose_menu(page, '风险筛选', '高优先级')
-    expect(page.locator('.finding')).to_have_count(1)
+    expect(page.locator('.clear-recommendation')).to_have_count(1)
     json_name, body = download(page, 'JSON')
     html_name, html = download(page, '审核报告')
     png_name, png = download(page, '下载本页标注')
@@ -162,7 +174,7 @@ def review_uploads(page):
         pdf = doc.tobytes()
     page.get_by_label('上传审核材料').set_input_files({'name':'两页海报.pdf','mimeType':'application/pdf','buffer':pdf})
     review(page)
-    page.get_by_role('button', name='F-002 终身免费 需核验证据').click()
+    page.locator('.clear-recommendation').filter(has=page.locator('h4', has_text='终身免费')).first.get_by_role('link', name='定位原文').click()
     expect(page.get_by_role('button', name='查看页码')).to_contain_text('第 2 页')
     expect(page.get_by_role('img', name='第 2 页风险标注')).to_be_visible()
     expect(page.locator('.focus-box')).to_have_count(1)
