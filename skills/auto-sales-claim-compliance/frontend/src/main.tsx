@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, Copy, FileText, Image, ScanLine, ShieldCheck, Upload, Download, AlertTriangle, LoaderCircle, X } from 'lucide-react';
-import { EvidenceEditor, reviewRecords, type FactDraft, type EvidenceDraft } from './evidence';
 import { SelectMenu } from './SelectMenu';
 import carSketch from './car-sketch.svg';
 import './style.css';
 import './design-glass.css';
 import './design-review.css';
 import './design-clarity.css';
+import './workspace.css';
 
 const demoText = '真正的全自动驾驶\nCLTC续航800公里\n限时价低至19.9万元，终身免费升级\n本功能仅为 L2 级\n辅助驾驶，驾驶员须随时接管。';
 const demoModel = '示例电动车 Pro';
-const demoFacts: FactDraft[] = [{key:'demo-fact', id:'FACT-01', kind:'range_km', value:'750', standard:'CLTC', product_model:demoModel, source_id:'DOC-01'}];
 const riskLabels: Record<string, string> = {high:'高优先级', medium:'需核验证据', needs_review:'待复核'};
 const factLabels: Record<string, string> = {
   numeric_conflict_pending_human_review:'数值冲突 · 待人工复核',
@@ -55,6 +54,24 @@ function download(name: string, data: Blob) {
   window.setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
+function businessAction(finding: Finding) {
+  return finding.requested_evidence.length
+    ? '请提供' + finding.requested_evidence.join('、') + '，核对后确认宣传口径。'
+    : finding.revision_suggestion || '请核对该表述的适用条件并确认宣传口径。';
+}
+
+function businessReport(result: Result) {
+  const escape = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const {findings, report_id, warnings} = result.report;
+  const cards = findings.map(f => `<article><h2>${escape(f.quote)}</h2><b>${escape(riskLabels[f.risk] || f.risk)}</b>
+    <p>${escape(f.reason)}</p><p>处理意见 · ${escape(businessAction(f))}</p></article>`).join('');
+  return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>业务审核意见</title>
+    <style>body{font:17px/1.7 system-ui;max-width:52rem;margin:3rem auto;padding:1rem;color:#24413e}article{border-top:1px solid #ccd8d3}</style>
+    <h1>业务审核意见</h1><p>${escape(report_id)} · 发现 ${findings.length} 项待处理风险</p>
+    ${warnings.map(w => '<p>' + escape(w) + '</p>').join('')}${cards}
+    <footer>审核意见供内部复核，宣传内容应以经确认的产品事实及有效材料为准。</footer></html>`;
+}
+
 function App() {
   const [mode, setMode] = useState<'text' | 'visual'>('text');
   const [text, setText] = useState('');
@@ -62,8 +79,10 @@ function App() {
   const [materialId, setMaterialId] = useState('');
   const [model, setModel] = useState('');
   const [channel, setChannel] = useState(channels[0]);
-  const [facts, setFacts] = useState<FactDraft[]>([]);
-  const [evidence, setEvidence] = useState<EvidenceDraft[]>([]);
+  const [attachments, setAttachments] = useState<File[]>([]);
+  const [legal, setLegal] = useState(false);
+  const [sourceText, setSourceText] = useState('');
+  const proofInput = useRef<HTMLInputElement>(null);
   const [cloudAvailable, setCloudAvailable] = useState(false);
   const [semantic, setSemantic] = useState(false);
   const [ocr, setOcr] = useState(false);
@@ -79,7 +98,6 @@ function App() {
   const [filter, setFilter] = useState('');
   const [copied, setCopied] = useState('');
   const revision = useRef(0);
-  const recordsPanel = useRef<HTMLDetailsElement>(null);
   const upload = useRef<HTMLInputElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
   const findings = result?.report.findings ?? [];
@@ -104,12 +122,16 @@ function App() {
     setError('');
   }
 
-  function changeMode(next: typeof mode) {
-    if (next === mode) return;
+  function selectMaterial(next?: File) {
     invalidateReview();
-    setMode(next);
+    if (!next) return;
+    if (!/\.(txt|md|pdf|png|jpe?g|webp)$/i.test(next.name) || next.size > 12 * 1024 ** 2) {
+      setError('请选择 12 MB 以内的 TXT、MD、PDF、PNG、JPG 或 WebP 文件。');
+      return;
+    }
+    setMode(/\.(txt|md)$/i.test(next.name) ? 'text' : 'visual');
+    setFile(next);
     setFullOcr(false);
-    setFile(undefined);
     setConsent(false);
   }
 
@@ -127,8 +149,7 @@ function App() {
       }
       setMaterialId('DEMO-001');
       setModel(demoModel);
-      setFacts(demoFacts);
-      setEvidence([{key:'demo-evidence', id:'DOC-01', type:'合成续航测试记录', claim_quote:'CLTC续航800公里', product_model:demoModel}]);
+      setAttachments([]);
       setSemantic(false); setOcr(false); setFullOcr(false); setVision(false); setConsent(false);
     } catch (e) { setError(e instanceof Error ? e.message : '演示材料加载失败。'); }
     finally { setLoading(false); }
@@ -140,16 +161,10 @@ function App() {
     const submittedRevision = revision.current;
     setLoading(true);
     try {
-      let records: ReturnType<typeof reviewRecords>;
-      try {
-        records = reviewRecords(facts, evidence);
-      } catch (e) {
-        if (recordsPanel.current) recordsPanel.current.open = true;
-        throw e;
-      }
+      const originalText = mode === 'text' ? (file ? await file.text() : text) : '';
       const body = new FormData();
       body.append('settings', JSON.stringify({
-        material_id:materialId.trim(), product_model:model.trim(), channel, ...records, semantic, ocr:mode === 'visual' && ocr,
+        material_id:materialId.trim(), product_model:model.trim(), channel, semantic, ocr:mode === 'visual' && ocr,
         full_ocr:mode === 'visual' && fullOcr, vision:mode === 'visual' && vision, consent,
       }));
       if (file) body.append('material', file);
@@ -159,9 +174,8 @@ function App() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || '审核失败。');
       if (submittedRevision !== revision.current) return;
-      // Once the review is ready, return visual attention to its findings.
-      // The records remain editable and can be reopened at any time.
-      if (recordsPanel.current) recordsPanel.current.open = false;
+      setSourceText(originalText);
+      setLegal(false);
       setPageIndex(0); setMarked(true); setFilter(''); setSelected(data.report.findings[0]?.id ?? '');
       setResult(data);
     } catch (e) {
@@ -194,7 +208,7 @@ function App() {
     <header className="topbar">
       <div className="top-inner">
         <a href="#workspace" className="brand"><span className="logo"><ShieldCheck size={24}/></span>AutoClaim <strong>Review</strong></a>
-        <span className="edition">AutoClaim · 明晰版</span>
+
       </div>
     </header>
     <main id="workspace" onPointerMove={updatePointerGlow}>
@@ -208,21 +222,24 @@ function App() {
             <div className="panel-head"><div><h2>宣传材料</h2></div>
               <button type="button" className="button text-action" onClick={loadDemo}>载入示例</button>
             </div>
-            <div className="segments" aria-label="材料类型">
-              <button type="button" aria-pressed={mode === 'text'} onClick={() => changeMode('text')}><FileText size={17}/>文字材料</button>
-              <button type="button" aria-pressed={mode === 'visual'} onClick={() => changeMode('visual')}><Image size={17}/>图片 / 图文 PDF</button>
-            </div>
-            {mode === 'text' && <label className="field">宣传文案<textarea rows={7} maxLength={50000} value={text} onChange={e => {setText(e.target.value); setConsent(false);}} placeholder="粘贴宣传文案…" disabled={!!file}/></label>}
-            <input type="file" ref={upload} aria-label="上传审核材料" hidden key={mode}
-              accept={mode === 'text' ? '.txt,.md' : '.png,.jpg,.jpeg,.webp,.pdf'}
-              onChange={e => {setFile(e.target.files?.[0]); setFullOcr(false); setConsent(false); e.target.value = '';}}/>
-            {file ? <div className="file"><FileText size={20}/><span>{file.name}</span><button type="button" className="icon" aria-label="移除文件" onClick={() => {setFile(undefined); setFullOcr(false); setConsent(false); invalidateReview();}}><X size={18}/></button></div>
-              : <button type="button" className={'upload ' + (mode === 'visual' ? 'large' : '')} onClick={() => upload.current?.click()}>
-                <Upload size={mode === 'visual' ? 25 : 17}/><span>选择{mode === 'visual' ? '图片或 PDF' : '文字文件'}</span><small>{mode === 'visual' ? 'PNG / JPG / WebP / PDF' : 'TXT / MD'}</small>
-              </button>}
+            {!file && <label className="field">广告文案<textarea rows={5} maxLength={50000} value={text} onChange={e => {setText(e.target.value); setConsent(false);}} placeholder="在此粘贴待审核的广告原文…"/></label>}
+            <input type="file" ref={upload} aria-label="上传审核材料" hidden accept=".txt,.md,.png,.jpg,.jpeg,.webp,.pdf"
+              onChange={e => {selectMaterial(e.target.files?.[0]); e.target.value = '';}}/>
+            {file && <div className="file"><FileText size={20}/><span>{file.name}</span><button type="button" className="icon" aria-label="移除文件" onClick={() => {invalidateReview(); setFile(undefined); setMode('text'); setConsent(false); setFullOcr(false);}}><X size={18}/></button></div>}
+            <button type="button" className="upload" onDragOver={e => e.preventDefault()}
+              onDrop={e => {e.preventDefault(); if (!loading) selectMaterial(e.dataTransfer.files[0]);}} onClick={() => upload.current?.click()}>
+              <Upload size={20}/><span>{file ? '替换文件' : '选择或拖入广告文件'}</span><small>TXT、MD、图片或 PDF · 12 MB 以内</small>
+            </button>
           </section>
           <section className="panel settings">
-            <h2>审核设置</h2>
+            <div className="panel-head"><h2>产品事实与证明材料</h2><span>选填</span></div>
+            <input hidden multiple type="file" aria-label="选择证明材料" ref={proofInput} onChange={e => {
+              const added = Array.from(e.target.files ?? []); setAttachments(previous => [...previous, ...added]); e.target.value = '';
+            }}/>
+            <button type="button" className="button subtle" onClick={() => proofInput.current?.click()}><Upload size={17}/>选择附件</button>
+            <p className="hint">附件仅暂存在当前页面，供人工对照。当前审核服务尚未接收或提取附件内容。</p>
+            {attachments.map((item,index) => <div className="file" key={index}><span>{item.name} · 仅本地</span><button className="icon" type="button" aria-label={'删除 ' + item.name} onClick={() => {setAttachments(rows => rows.filter((_,i) => i !== index)); invalidateReview();}}><X size={18}/></button></div>)}
+            <details className="settings-block"><summary>审核设置</summary>
             <div className="metadata">
               <label className="field">材料编号<input value={materialId} maxLength={150} onChange={e => setMaterialId(e.target.value)} placeholder="如 AD-001"/></label>
               <label className="field">车型 / 配置<input value={model} maxLength={150} onChange={e => setModel(e.target.value)} placeholder="如 示例车型 Pro"/></label>
@@ -230,20 +247,12 @@ function App() {
                 options={channels.map(c => ({value:c,label:c}))}
                 onChange={value => { setChannel(value); invalidateReview(); }}/>
             </div>
-            <details className="settings-block" ref={recordsPanel}>
-              <summary>产品事实与证明材料 <span className="connection">{facts.length} 项事实 · {evidence.length} 份材料</span></summary>
-              <EvidenceEditor facts={facts} evidence={evidence} model={model.trim()}
-                onFacts={rows => {setFacts(rows); invalidateReview();}}
-                onEvidence={rows => {setEvidence(rows); invalidateReview();}}/>
-            </details>
-            <details className="settings-block" open={showOptions || undefined}>
-              <summary>百炼模型与授权 <span className="connection">{cloudAvailable ? '密钥已配置' : '本地模式'}</span></summary>
               <div className="checks">
-                <label><input type="checkbox" checked={semantic} onChange={e => {setSemantic(e.target.checked); setConsent(false);}}/>千问主张抽取</label>
+                <label><input type="checkbox" disabled={!cloudAvailable} checked={semantic} onChange={e => {setSemantic(e.target.checked); setConsent(false);}}/>千问主张抽取</label>
                 {mode === 'visual' && <>
-                  <label><input type="checkbox" checked={ocr} onChange={e => {setOcr(e.target.checked); setConsent(false);}}/>图片 / 扫描页 OCR</label>
-                  {file?.name.toLowerCase().endsWith('.pdf') && <label><input type="checkbox" checked={fullOcr} onChange={e => {setFullOcr(e.target.checked); setConsent(false);}}/>整份 PDF 补充 OCR（最多 3 页）</label>}
-                  <label><input type="checkbox" checked={vision} onChange={e => {setVision(e.target.checked); setConsent(false);}}/>标题与免责声明视觉关系</label>
+                  <label><input type="checkbox" disabled={!cloudAvailable} checked={ocr} onChange={e => {setOcr(e.target.checked); setConsent(false);}}/>图片 / 扫描页 OCR</label>
+                  {file?.name.toLowerCase().endsWith('.pdf') && <label><input type="checkbox" disabled={!cloudAvailable} checked={fullOcr} onChange={e => {setFullOcr(e.target.checked); setConsent(false);}}/>整份 PDF 补充 OCR（最多 3 页）</label>}
+                  <label><input type="checkbox" disabled={!cloudAvailable} checked={vision} onChange={e => {setVision(e.target.checked); setConsent(false);}}/>标题与免责声明视觉关系</label>
                 </>}
                 {!cloudAvailable && <p className="hint">云端模型未连接</p>}
                 {showOptions && <label className="consent"><input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}/>我授权将本次相关图片或文字发往阿里云百炼，并了解可能计费。</label>}
@@ -251,7 +260,7 @@ function App() {
             </details>
             <button className="button primary" type="submit" disabled={(!file && (mode === 'visual' || !text.trim())) || (showOptions && (!cloudAvailable || !consent))}>
               {loading ? <LoaderCircle size={19} className="spin"/> : <ScanLine size={19}/>}
-              {loading ? '正在处理…' : '开始核验'}
+              {loading ? '正在处理…' : '开始审核'}
             </button>
           </section>
         </fieldset>
@@ -267,14 +276,18 @@ function App() {
             <p>{[result.report.material_id, result.report.material_filename].filter(Boolean).join(' / ') || '本次宣传材料'}</p>
           </div>
           <div className="exports">
-            <button className="button subtle" onClick={() => download(exportName + '_review.html', new Blob([result.readable_report], {type:'text/html;charset=utf-8'}))}><Download size={17}/>审核报告</button>
+            <button className="button subtle" onClick={() => download(exportName + (legal ? '_legal.html' : '_business.html'), new Blob([legal ? result.readable_report : businessReport(result)], {type:'text/html;charset=utf-8'}))}><Download size={17}/>{legal ? '法务 HTML' : '业务 HTML'}</button>
             <button className="button subtle" onClick={() => download(exportName + '_review.json', new Blob([JSON.stringify(result.report, null, 2)], {type:'application/json'}))}><Download size={17}/>JSON</button>
           </div>
         </div>
+        <div className="segments" aria-label="报告视图">
+          <button aria-pressed={!legal} onClick={() => setLegal(false)}>业务审核意见</button>
+          <button aria-pressed={legal} onClick={() => setLegal(true)}>法务详细报告</button>
+        </div>
         <div className="clear-result-summary" role="status">
           <div>
-            <h3>{findings.length ? '发现 ' + findings.length + ' 处可以优化的表达' : '未发现规则覆盖的明显问题'}</h3>
-            <p>{findings.length ? '下方整理了逐条修改建议，可以直接复制或查看依据。' : '可继续核对其他材料或调整审核设置。'}</p>
+            <h3>{findings.length ? '发现 ' + findings.length + ' 项待处理风险' : '未发现规则覆盖的明显问题'}</h3>
+            <p>{findings.length ? '请先处理高优先级问题，再补齐其余主张所需材料。' : '可继续核对其他材料或调整审核设置。'}</p>
           </div>
           {findings.length > 0 && <div className="clear-result-tags">
             <span>{highFindings.length} 处优先处理</span>
@@ -311,7 +324,7 @@ function App() {
             <a className="button subtle preview-download"
               download={exportName + '_p' + page.page + '.png'}
               href={'data:image/png;base64,' + page.marked_png}><Download size={17}/>下载标注图</a>
-            {visual && <details className="audit-trace">
+            {legal && visual && <details className="audit-trace">
               <summary>原文识别记录</summary>
               <p>第 {page.page} 页 · {sourceLabels[visual.page_sources[pageIndex]] || '来源待核对'}</p>
               <ul className="lines">
@@ -322,7 +335,7 @@ function App() {
           </section>}
           <section className="clear-recommendations" aria-label="修改建议">
             <div className="clear-list-heading">
-              <h3>修改建议</h3>
+              <h3>风险与处理意见</h3>
               <SelectMenu label="风险筛选" className="compact-select" value={filter}
                 options={[{value:'',label:'全部等级'},...Object.entries(riskLabels).map(([value,label]) => ({value,label}))]}
                 onChange={value => {setFilter(value);setSelected('');}}/>
@@ -336,14 +349,15 @@ function App() {
                     <div><span className="clear-original-label">原宣传语</span><h4>{f.quote}</h4></div>
                     <span className={'risk ' + f.risk}>{riskLabels[f.risk]}</span>
                   </div>
+                  <p className="risk-reason">{f.reason}</p>
                   <div className="clear-suggestion">
-                    <span className="clear-suggestion-label">建议这样调整</span>
-                    <p>{f.revision_suggestion || '请补充清晰的功能范围、适用条件及对应材料后再确定表述。'}</p>
+                    <span className="clear-suggestion-label">业务处理意见</span>
+                    <p>{businessAction(f)}</p>
                   </div>
                   <div className="clear-card-actions">
                     <button className="clear-action" type="button"
                       aria-label={'复制 ' + f.id + ' 修改建议'}
-                      onClick={() => copySuggestion(f.id,f.revision_suggestion || '请补充清晰的功能范围、适用条件及对应材料后再确定表述。')}>
+                      onClick={() => copySuggestion(f.id,businessAction(f))}>
                       <Copy size={17}/>{copied === f.id ? '已复制' : '复制建议'}
                     </button>
                     {visual?.finding_locations[f.id]?.length ? <a className="clear-action" href="#source-preview"
@@ -362,14 +376,16 @@ function App() {
                             behavior: 'auto', block: 'center', inline: 'nearest'
                           });
                         });
-                      }}>定位原文</a> : null}
-                    <details className="clear-evidence-details">
-                      <summary>查看依据</summary>
+                      }}>定位原文</a> : sourceText && Array.from(sourceText).slice(f.span.start,f.span.end).join('') === f.quote ? <details className="text-location"><summary>定位原文</summary><p>{Array.from(sourceText).slice(Math.max(0,f.span.start-48),f.span.start).join('')}<mark>{f.quote}</mark>{Array.from(sourceText).slice(f.span.end,f.span.end+48).join('')}</p></details> : null}
+                    {legal && <section className="legal-details">
                       <div className="clear-details-content">
                         <div>
-                          <strong>问题说明</strong><p>{f.reason}</p>
+                          <strong>原文位置</strong><p>字符区间 [{f.span.start}, {f.span.end})</p>
+                          {visual?.finding_locations[f.id]?.map((box,i) => <p key={i}>第 {box.page} 页 · 坐标 {box.rect.join('，')}</p>)}
+                          {visual && !visual.finding_locations[f.id]?.length && <p>未取得页面坐标</p>}
                         </div>
                         <div>
+                          <strong>表述调整参考</strong><p>{f.revision_suggestion}</p>
                           <strong>事实与证据</strong>
                           <p>{factLabels[f.fact_check.status] || '数据待核对'}</p>
                           {f.fact_check.claimed_value !== undefined &&
@@ -384,14 +400,14 @@ function App() {
                           <ul className="laws">{f.legal_bases.map(law =>
                             <li key={law.id}><a href={law.url} target="_blank" rel="noreferrer">{law.title} · {law.provision} <ArrowUpRight size={15}/></a></li>)}</ul>
                         </div>
-                        <small>来源：{f.source === 'qwen_candidate' ? '千问候选' : '本地规则'} · 字符 {f.span.start}–{f.span.end}。最终表述仍需以已核实的产品事实为准。</small>
+                        <small>来源：{f.source === 'qwen_candidate' ? '千问候选' : '本地规则'} · 字符 {f.span.start}–{f.span.end}</small>
                       </div>
-                    </details>
+                    </section>}
                   </div>
                 </article>)}
             </div>
             {copied === 'copy-error' && <p className="copy-error" role="alert">浏览器无法复制，请检查剪贴板权限。</p>}
-            {(visual?.reading_conflicts.length || visual?.visual_relationships?.length) ? <details className="clear-extra">
+            {legal && (visual?.reading_conflicts.length || visual?.visual_relationships?.length) ? <details className="clear-extra">
               <summary>文字差异与视觉线索</summary>
               {visual?.reading_conflicts.map((c,i) =>
                 <p key={'conflict'+i}>第 {c.page} 页 · 文字层「{c.native.text}」 / OCR「{c.ocr.text}」</p>)}
