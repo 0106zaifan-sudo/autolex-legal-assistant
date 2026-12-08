@@ -24,7 +24,7 @@ if [[ ! -f frontend/src/design-glass.css ]] || ! grep -q "design-glass.css" fron
   echo "This checkout does not contain the latest AutoClaim visual layer. Run 'git pull --ff-only' from the repo root." >&2
   exit 1
 fi
-if ! grep -q "V0.6 RC" frontend/src/main.tsx; then
+if ! grep -q "V0.6 RC · UI 2" frontend/src/main.tsx; then
   echo "This checkout lacks the AutoClaim V0.6 frontend. Stop to investigate." >&2
   exit 1
 fi
@@ -44,7 +44,7 @@ echo "Node: $(node --version)"
 echo "Building frontend (will STOP if build fails)..."
 npm --prefix frontend ci
 npm --prefix frontend run build
-if ! grep -R -q "V0.6 RC" frontend/dist/assets/; then
+if ! grep -R -q "V0.6 RC · UI 2" frontend/dist/assets/; then
   echo "Build completed but V0.6 version marker was NOT found in dist/assets. Refusing to serve stale frontend." >&2
   exit 1
 fi
@@ -57,7 +57,7 @@ with socket.socket() as sock:
         raise SystemExit(f"Port {port} is occupied. Run this script again with a different port (e.g. 8512).")
 PY
 
-echo "Frontend: V0.6 RC (glass theme)"
+echo "Frontend: V0.6 RC · UI 2 (review-first theme)"
 echo "Server endpoint: http://127.0.0.1:$PORT/api/settings"
 echo "Open NEW port $PORT via Codespaces Ports; keep visibility PRIVATE."
 python -m waitress --listen="0.0.0.0:$PORT" service:app
