@@ -41,9 +41,10 @@ def check_layout(page):
     assert title and art and title['x'] + title['width'] <= art['x'] + 1
 
 
-def review_text(page):
+def review_text(page, output, name):
     page.get_by_role('button', name='载入示例').click()
     review(page)
+    page.screenshot(path=output / f'{name}-text-review.png', full_page=True, animations='disabled')
     page.get_by_label('宣传文案').fill('CLTC续航800公里')
     no_report(page)
     review(page)
@@ -195,7 +196,7 @@ def main():
             expect(page.get_by_role('listbox')).to_be_visible()
             page.keyboard.press('Escape')
             expect(page.get_by_role('listbox')).to_have_count(0)
-            review_text(page)
+            review_text(page, args.output, name)
             review_visual(page, args.output, name)
             review_uploads(page)
             assert not errors, errors
