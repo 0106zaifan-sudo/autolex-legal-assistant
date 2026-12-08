@@ -181,7 +181,7 @@ function App() {
     <header className="topbar">
       <div className="top-inner">
         <a href="#workspace" className="brand"><span className="logo"><ShieldCheck size={24}/></span>AutoClaim <strong>Review</strong></a>
-        <span className="edition">V0.6 RC</span>
+        <span className="edition">V0.6 RC · UI 2</span>
       </div>
     </header>
     <main id="workspace" onPointerMove={updatePointerGlow}>
