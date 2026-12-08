@@ -6,6 +6,7 @@ import { SelectMenu } from './SelectMenu';
 import carSketch from './car-sketch.svg';
 import './style.css';
 import './design-glass.css';
+import './design-review.css';
 
 const demoText = '真正的全自动驾驶\nCLTC续航800公里\n限时价低至19.9万元，终身免费升级\n本功能仅为 L2 级\n辅助驾驶，驾驶员须随时接管。';
 const demoModel = '示例电动车 Pro';
