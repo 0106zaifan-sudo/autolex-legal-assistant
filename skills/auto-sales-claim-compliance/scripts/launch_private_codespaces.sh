@@ -29,13 +29,52 @@ if ! grep -q "V0.6 RC · UI 2" frontend/src/main.tsx; then
   exit 1
 fi
 
-export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
-  # shellcheck disable=SC1091
-  source "$NVM_DIR/nvm.sh"
+# Codespaces may start a fresh non-login shell without Node.js on PATH.
+# Try system/preinstalled nvm locations, then bootstrap a local pinned nvm.
+# This is idempotent and does not modify system packages or the repo branch.
+have_node22() {
+  command -v node >/dev/null 2>&1 &&
+  command -v npm >/dev/null 2>&1 &&
+  [[ "$(node -p 'Number(process.versions.node.split(".")[0])' 2>/dev/null)" -ge 22 ]]
+}
+if ! have_node22; then
+  for location in "${NVM_DIR:-}" "$HOME/.nvm" /usr/local/share/nvm /opt/nvm; do
+    if [[ -n "$location" && -s "$location/nvm.sh" ]]; then
+      export NVM_DIR="$location"
+      # nvm's own shell initialization is not guaranteed to be nounset-safe.
+      set +u
+      # shellcheck disable=SC1090
+      source "$NVM_DIR/nvm.sh"
+      set -u
+      break
+    fi
+  done
 fi
-if ! command -v npm >/dev/null 2>&1; then
-  echo "npm not found. Load Node.js 22 in this Codespace before building." >&2
+if ! have_node22; then
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  if ! command -v nvm >/dev/null 2>&1; then
+    if [[ -e "$NVM_DIR" && ! -f "$NVM_DIR/nvm.sh" ]]; then
+      echo "Node.js is missing, and $NVM_DIR exists without a working nvm.sh. Please check the directory." >&2
+      exit 1
+    fi
+    if [[ ! -d "$NVM_DIR" ]]; then
+      echo "Node.js 22 not found; installing nvm v0.40.3 under $NVM_DIR..."
+      git clone --quiet --depth 1 --branch v0.40.3 https://github.com/nvm-sh/nvm.git "$NVM_DIR"
+    fi
+    set +u
+    # shellcheck disable=SC1090
+    source "$NVM_DIR/nvm.sh"
+    set -u
+  fi
+  echo "Installing / activating Node.js 22 for this Codespace..."
+  set +u
+  nvm install 22
+  nvm use 22
+  nvm alias default 22 >/dev/null
+  set -u
+fi
+if ! have_node22; then
+  echo "Node.js 22 and npm are unavailable. Verify network access to nodejs.org and github.com." >&2
   exit 1
 fi
 
