@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, ChevronRight, FileText, Image, ScanLine, ShieldCheck, Upload, Download, AlertTriangle, LoaderCircle, X } from 'lucide-react';
+import { ArrowUpRight, Copy, FileText, Image, ScanLine, ShieldCheck, Upload, Download, AlertTriangle, LoaderCircle, X } from 'lucide-react';
 import { EvidenceEditor, reviewRecords, type FactDraft, type EvidenceDraft } from './evidence';
 import { SelectMenu } from './SelectMenu';
 import carSketch from './car-sketch.svg';
 import './style.css';
 import './design-glass.css';
 import './design-review.css';
+import './design-clarity.css';
 
 const demoText = '真正的全自动驾驶\nCLTC续航800公里\n限时价低至19.9万元，终身免费升级\n本功能仅为 L2 级\n辅助驾驶，驾驶员须随时接管。';
 const demoModel = '示例电动车 Pro';
@@ -76,6 +77,7 @@ function App() {
   const [marked, setMarked] = useState(true);
   const [selected, setSelected] = useState('');
   const [filter, setFilter] = useState('');
+  const [copied, setCopied] = useState('');
   const revision = useRef(0);
   const recordsPanel = useRef<HTMLDetailsElement>(null);
   const upload = useRef<HTMLInputElement>(null);
@@ -87,8 +89,6 @@ function App() {
   const showOptions = semantic || (mode === 'visual' && (ocr || fullOcr || vision));
   const highFindings = findings.filter(f => f.risk === 'high');
   const conflictCount = findings.filter(f => f.fact_check.status === 'numeric_conflict_pending_human_review').length;
-  const priority = highFindings[0] ?? findings[0];
-  const activeFinding = findings.find(f => f.id === selected) ?? priority;
 
   useEffect(() => {
     fetch('/api/settings').then(r => r.json()).then(s => setCloudAvailable(s.cloud_available)).catch(() => {});
@@ -98,6 +98,7 @@ function App() {
   }, [result]);
 
   function invalidateReview() {
+    setCopied('');
     revision.current += 1;
     setResult(undefined);
     setError('');
@@ -171,6 +172,15 @@ function App() {
 
   const materialStem = [...(result?.report.material_id || '')].slice(0, 32).join('').replace(/[^\p{L}\p{N}_-]/gu, '_');
   const exportName = materialStem ? materialStem + '_' + result?.report.report_id : result?.report.report_id;
+  async function copySuggestion(id: string, suggestion: string) {
+    try {
+      await navigator.clipboard.writeText(suggestion);
+      setCopied(id);
+    } catch {
+      setCopied('copy-error');
+    }
+  }
+
   const updatePointerGlow = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -184,7 +194,7 @@ function App() {
     <header className="topbar">
       <div className="top-inner">
         <a href="#workspace" className="brand"><span className="logo"><ShieldCheck size={24}/></span>AutoClaim <strong>Review</strong></a>
-        <span className="edition">V0.6 RC · UI 2 · 恢复版</span>
+        <span className="edition">AutoClaim · 明晰版</span>
       </div>
     </header>
     <main id="workspace" onPointerMove={updatePointerGlow}>
@@ -248,9 +258,11 @@ function App() {
       </form>
       {error && <div className="notice warning" role="alert"><AlertTriangle size={20}/>{error}</div>}
 
+
       {result && <section id="results" aria-labelledby="results-title">
-        <div className="result-head">
+        <div className="result-head clear-result-head">
           <div>
+            <span className="result-overline">审核完成</span>
             <h2 id="results-title" tabIndex={-1} ref={resultsHeading}>审核结果</h2>
             <p>{[result.report.material_id, result.report.material_filename].filter(Boolean).join(' / ') || '本次宣传材料'}</p>
           </div>
@@ -259,115 +271,127 @@ function App() {
             <button className="button subtle" onClick={() => download(exportName + '_review.json', new Blob([JSON.stringify(result.report, null, 2)], {type:'application/json'}))}><Download size={17}/>JSON</button>
           </div>
         </div>
-
-        <div className={'review-overview' + (highFindings.length ? ' has-critical' : '')}>
-          <div className="review-overview-main">
-            <span className="overview-eyebrow">{highFindings.length ? '本次优先核查' : findings.length ? '建议逐项复核' : '仍需人工检查'}</span>
-            <h3>{priority?.quote || '未发现规则覆盖的待核验主张'}</h3>
-            <p>{priority?.reason || '本次自动初筛未发现明显线索，仍应核对完整广告、证据和适用法规。'}</p>
-            <span className="overview-caution"><ShieldCheck size={16}/> 规则初筛 · 法律结论待人工确认</span>
+        <div className="clear-result-summary" role="status">
+          <div>
+            <h3>{findings.length ? '发现 ' + findings.length + ' 处可以优化的表达' : '未发现规则覆盖的明显问题'}</h3>
+            <p>{findings.length ? '下方整理了逐条修改建议，可以直接复制或查看依据。' : '可继续核对其他材料或调整审核设置。'}</p>
           </div>
-          <div className="overview-metrics" aria-label="审核统计">
-            <div><strong>{findings.length}</strong><span>待核验主张</span></div>
-            <div className={highFindings.length ? 'is-critical' : ''}><strong>{highFindings.length}</strong><span>高优先级</span></div>
-            <div><strong>{conflictCount}</strong><span>事实数值冲突</span></div>
-          </div>
+          {findings.length > 0 && <div className="clear-result-tags">
+            <span>{highFindings.length} 处优先处理</span>
+            {conflictCount > 0 && <span>{conflictCount} 处数值不一致</span>}
+          </div>}
         </div>
         {!!result.report.warnings.length && <details className="review-warnings">
-          <summary><AlertTriangle size={18}/> 查看 {result.report.warnings.length} 项识别与审核提示</summary>
+          <summary><AlertTriangle size={18}/> 查看 {result.report.warnings.length} 项识别提示</summary>
           <ul>{result.report.warnings.map((warning, index) => <li key={index}>{warning}</li>)}</ul>
         </details>}
-
-        <div className={'review-grid ' + (page ? 'with-preview' : 'text-review')}>
-          {page ? <section className="panel preview" id="source-preview" aria-label="原图对照">
+        <div className={'review-grid clear-review-grid ' + (page ? 'with-preview' : 'text-review')}>
+          {page && <section className="panel preview" id="source-preview" aria-label="原图对照">
             <div className="panel-head">
               <h3>原图对照</h3>
               <SelectMenu label="查看页码" className="compact-select" value={String(pageIndex)}
                 options={result.pages.map((p,index) => ({value:String(index),label:'第 ' + p.page + ' 页'}))}
                 onChange={value => setPageIndex(Number(value))}/>
             </div>
-            <div className="segments"><button aria-pressed={marked} onClick={() => setMarked(true)}>风险标注</button><button aria-pressed={!marked} onClick={() => setMarked(false)}>原图</button></div>
+            <div className="segments">
+              <button aria-pressed={marked} onClick={() => setMarked(true)}>风险标注</button>
+              <button aria-pressed={!marked} onClick={() => setMarked(false)}>原图</button>
+            </div>
             <div className="image-stage">
-              <img alt={`第 ${page.page} 页${marked ? '风险标注' : '原图'}`} src={'data:image/png;base64,' + (marked ? page.marked_png : page.original_png)}
+              <img alt={'第 ' + page.page + ' 页' + (marked ? '风险标注' : '原图')}
+                src={'data:image/png;base64,' + (marked ? page.marked_png : page.original_png)}
                 width={page.width} height={page.height}/>
               {marked && selectedBoxes.length > 0 && <svg className="image-focus" aria-hidden="true"
-                viewBox={`0 0 ${page.width} ${page.height}`}>
+                viewBox={'0 0 ' + page.width + ' ' + page.height}>
                 {selectedBoxes.map(({rect:[left, top, right, bottom]}, index) =>
-                  <rect key={index} x={left} y={top} width={right - left} height={bottom - top} rx="3"
-                    className="focus-box" vectorEffect="non-scaling-stroke"/>)}
+                  <rect key={index} x={left} y={top} width={right-left} height={bottom-top}
+                    rx="3" className="focus-box" vectorEffect="non-scaling-stroke"/>)}
               </svg>}
             </div>
-            <a className="button subtle preview-download" download={exportName + `_p${page.page}.png`} href={'data:image/png;base64,' + page.marked_png}><Download size={17}/>下载本页标注</a>
-            {visual && <details className="audit-trace"><summary>识别原文与来源</summary>
-              <p>第 {page.page} 页：{sourceLabels[visual.page_sources[pageIndex]] || '来源待核对'}</p>
-              <ul className="lines">{visual.regions.filter(r => r.page === page.page).map((r, i) => <li key={i}>{r.text}<small>{sourceLabels[r.source] || '来源待核对'}{!r.rect && ' · 未定位'}</small></li>)}</ul>
+            <a className="button subtle preview-download"
+              download={exportName + '_p' + page.page + '.png'}
+              href={'data:image/png;base64,' + page.marked_png}><Download size={17}/>下载标注图</a>
+            {visual && <details className="audit-trace">
+              <summary>原文识别记录</summary>
+              <p>第 {page.page} 页 · {sourceLabels[visual.page_sources[pageIndex]] || '来源待核对'}</p>
+              <ul className="lines">
+                {visual.regions.filter(r => r.page === page.page).map((r,i) =>
+                  <li key={i}>{r.text}<small>{sourceLabels[r.source] || '来源待核对'}{!r.rect && ' · 未定位'}</small></li>)}
+              </ul>
             </details>}
-          </section> : <aside className="review-aside" aria-label="当前复核重点">
-            <div className="review-aside-label">当前关注</div>
-            <h3>{activeFinding?.quote || '逐项核对广告材料'}</h3>
-            <p>{activeFinding?.revision_suggestion || '核查宣传内容、产品事实及证明材料。'}</p>
-            <div className="aside-divider"/>
-            <span>核验要求</span>
-            <strong>原文、事实、证据逐项对应</strong>
-            <small>数据一致不代表证据真实，也不代表广告可以直接发布。</small>
-          </aside>}
-          <section className="panel findings">
-            <div className="panel-head findings-head">
-              <div><h3>逐项复核</h3><p>选择一条主张，查看核验重点及处理建议</p></div>
+          </section>}
+          <section className="clear-recommendations" aria-label="修改建议">
+            <div className="clear-list-heading">
+              <h3>修改建议</h3>
               <SelectMenu label="风险筛选" className="compact-select" value={filter}
-                options={[{value:'',label:'全部等级'}, ...Object.entries(riskLabels).map(([value,label]) => ({value,label}))]}
+                options={[{value:'',label:'全部等级'},...Object.entries(riskLabels).map(([value,label]) => ({value,label}))]}
                 onChange={value => {setFilter(value);setSelected('');}}/>
             </div>
-            {!findings.some(f => !filter || f.risk === filter) && <p className="empty-findings">当前筛选没有待复核主张</p>}
-            <div className="finding-list">{findings.filter(f => !filter || f.risk === filter).map(f =>
-              <article className={'finding' + (selected === f.id ? ' is-selected' : '')} key={f.id}>
-                <button className="finding-toggle" type="button" aria-expanded={selected === f.id} onClick={() => {
-                  const opening = selected !== f.id;
-                  setSelected(opening ? f.id : '');
-                  const box = visual?.finding_locations[f.id]?.[0];
-                  if (opening && box) {
-                    const index = result.pages.findIndex(p => p.page === box.page);
-                    if (index >= 0) setPageIndex(index);
-                    setMarked(true);
-                  }
-                }}>
-                  <div><small>{f.id}</small><strong>{f.quote}</strong></div>
-                  <span className={'risk ' + f.risk}>{riskLabels[f.risk]}</span><ChevronRight size={18} aria-hidden="true"/>
-                </button>
-                {selected === f.id && <div className="finding-body">
-                  <div className="finding-essentials">
-                    <section className="finding-point">
-                      <h4><span className="point-no">01</span> 核验重点</h4>
-                      <p>{f.reason}</p>
-                    </section>
-                    <section className="finding-point action">
-                      <h4><span className="point-no">02</span> 修改建议</h4>
-                      <p>{f.revision_suggestion}</p>
-                    </section>
+            {!findings.some(f => !filter || f.risk === filter) && <p className="empty-findings">当前筛选没有建议</p>}
+            <div className="clear-recommendation-list">
+              {findings.filter(f => !filter || f.risk === filter).map((f,index) =>
+                <article className={'clear-recommendation' + (selected === f.id ? ' is-selected' : '')} key={f.id}>
+                  <div className="clear-source-line">
+                    <span className="clear-number">{String(index + 1).padStart(2,'0')}</span>
+                    <div><span className="clear-original-label">原宣传语</span><h4>{f.quote}</h4></div>
+                    <span className={'risk ' + f.risk}>{riskLabels[f.risk]}</span>
                   </div>
-                  <section className="fact-summary">
-                    <h4>事实与证据 <span className="fact-state">{factLabels[f.fact_check.status] || '需人工核验'}</span></h4>
-                    {f.fact_check.claimed_value !== undefined && <p>宣传数值 <strong>{f.fact_check.claimed_value} {f.fact_check.unit === 'km' ? '公里' : '元'}</strong></p>}
-                    {f.fact_check.comparisons?.map(row => <p key={row.id}>登记事实 {row.value} {f.fact_check.unit === 'km' ? '公里' : '元'}，{factLabels[row.status] || '需人工核验'}</p>)}
-                    <p>{f.requested_evidence.length ? '待补材料：' + f.requested_evidence.join('、') : '证据仍需人工核实'}</p>
-                    {!!visual?.finding_locations[f.id]?.length && <a className="source-jump" href="#source-preview" onClick={() => setMarked(true)}>查看原图定位</a>}
-                  </section>
-                  <details className="audit-trace">
-                    <summary>法规依据、已登记证据与技术明细</summary>
-                    <div className="audit-trace-content">
-                      <p>登记证据：{f.submitted_evidence.length ? f.submitted_evidence.map(e => e.id).join('、') + '（待核验）' : '暂无匹配'}</p>
-                      <p>来源：{f.source === 'qwen_candidate' ? '千问候选' : '本地规则'} · 字符 {f.span.start}–{f.span.end}{visual && (visual.finding_locations[f.id]?.length ? ' · 第 ' + [...new Set(visual.finding_locations[f.id].map(x => x.page))].join('、') + ' 页' : ' · 未定位')}</p>
-                      {f.fact_check.comparisons?.map(row => <p key={row.id}>{row.id}{row.source_id && ' / ' + row.source_id} · {factLabels[row.status] || '需人工核验'}</p>)}
-                      <h5>法源线索（须核对现行效力）</h5>
-                      <ul className="laws">{f.legal_bases.map(law => <li key={law.id}><a href={law.url} target="_blank" rel="noreferrer">{law.title} · {law.provision} <ArrowUpRight size={15}/></a></li>)}</ul>
-                    </div>
-                  </details>
-                </div>}
-              </article>)}</div>
-            {!!visual?.reading_conflicts.length && <details className="audit-trace"><summary>文字层与 OCR 读数冲突</summary>{visual.reading_conflicts.map((c, i) => <p key={i}>第 {c.page} 页 · 文字层「{c.native.text}」 / OCR「{c.ocr.text}」</p>)}</details>}
-            {!!visual?.visual_relationships?.length && <details className="audit-trace"><summary>视觉关系待复核</summary>{visual.visual_relationships.map((c, i) => <p key={i}>第 {c.page} 页 · 「{c.headline}」 / 「{c.disclaimer}」</p>)}</details>}
+                  <div className="clear-suggestion">
+                    <span className="clear-suggestion-label">建议这样调整</span>
+                    <p>{f.revision_suggestion || '请补充清晰的功能范围、适用条件及对应材料后再确定表述。'}</p>
+                  </div>
+                  <div className="clear-card-actions">
+                    <button className="clear-action" type="button"
+                      aria-label={'复制 ' + f.id + ' 修改建议'}
+                      onClick={() => copySuggestion(f.id,f.revision_suggestion || '请补充清晰的功能范围、适用条件及对应材料后再确定表述。')}>
+                      <Copy size={17}/>{copied === f.id ? '已复制' : '复制建议'}
+                    </button>
+                    {visual?.finding_locations[f.id]?.length ? <a className="clear-action" href="#source-preview"
+                      onClick={() => {
+                        const box = visual.finding_locations[f.id][0];
+                        const index = result.pages.findIndex(p => p.page === box.page);
+                        if (index >= 0) setPageIndex(index);
+                        setSelected(f.id);
+                        setMarked(true);
+                      }}>定位原文</a> : null}
+                    <details className="clear-evidence-details">
+                      <summary>查看依据</summary>
+                      <div className="clear-details-content">
+                        <div>
+                          <strong>问题说明</strong><p>{f.reason}</p>
+                        </div>
+                        <div>
+                          <strong>事实与证据</strong>
+                          <p>{factLabels[f.fact_check.status] || '数据待核对'}</p>
+                          {f.fact_check.claimed_value !== undefined &&
+                            <p>宣传数据：{f.fact_check.claimed_value} {f.fact_check.unit === 'km' ? '公里' : '元'}</p>}
+                          {f.fact_check.comparisons?.map(row =>
+                            <p key={row.id}>登记数据：{row.value} {f.fact_check.unit === 'km' ? '公里' : '元'} · {factLabels[row.status] || '待核对'}</p>)}
+                          <p>待补材料：{f.requested_evidence.length ? f.requested_evidence.join('、') : '无额外材料要求'}</p>
+                          <p>已登记：{f.submitted_evidence.length ? f.submitted_evidence.map(e => e.id).join('、') : '暂无匹配'}</p>
+                        </div>
+                        <div>
+                          <strong>法规线索</strong>
+                          <ul className="laws">{f.legal_bases.map(law =>
+                            <li key={law.id}><a href={law.url} target="_blank" rel="noreferrer">{law.title} · {law.provision} <ArrowUpRight size={15}/></a></li>)}</ul>
+                        </div>
+                        <small>来源：{f.source === 'qwen_candidate' ? '千问候选' : '本地规则'} · 字符 {f.span.start}–{f.span.end}。最终表述仍需以已核实的产品事实为准。</small>
+                      </div>
+                    </details>
+                  </div>
+                </article>)}
+            </div>
+            {copied === 'copy-error' && <p className="copy-error" role="alert">浏览器无法复制，请检查剪贴板权限。</p>}
+            {(visual?.reading_conflicts.length || visual?.visual_relationships?.length) ? <details className="clear-extra">
+              <summary>文字差异与视觉线索</summary>
+              {visual?.reading_conflicts.map((c,i) =>
+                <p key={'conflict'+i}>第 {c.page} 页 · 文字层「{c.native.text}」 / OCR「{c.ocr.text}」</p>)}
+              {visual?.visual_relationships?.map((c,i) =>
+                <p key={'visual'+i}>第 {c.page} 页 · 「{c.headline}」 / 「{c.disclaimer}」</p>)}
+            </details> : null}
           </section>
         </div>
+        <p className="clear-review-note">审核建议用于内部修改，具体宣传内容应以经确认的产品事实及有效材料为准。</p>
       </section>}
 
     </main>
