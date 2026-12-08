@@ -1,7 +1,8 @@
 /*
  * AutoClaim Review · glass & paper visual layer.
- * Based on the layout/interaction principles of the owner's PercuFlow UI.
- * Distinct palette: deep ink / cloud white / jade teal / restrained apricot.
+ * Original AutoClaim visual identity: editorial field journal meets quiet software.
+ * Palette from user references: deep graphite, warm cloud white, jade and coral.
+ * Only the interaction restraint/quality is shared with PercuFlow.
  * Do not alter evidence, submission, export or model-review behaviors here.
  */
 :root {
@@ -284,4 +285,47 @@ main { position: relative; padding-bottom: 44px; }
   html { scroll-behavior: auto; }
   .panel,.panel::after,.button,.upload,.primary,.field input,.field textarea,select { transition: none !important; animation: none !important; }
   .panel:hover,.button:hover,.upload:hover { transform: none !important; }
+}
+
+/* Signature composition: one short coral underline and two intentionally different
+   paper washes. The workbench stays text-first and restrained, not a landing page. */
+.intro h1 { position: relative; width: fit-content; padding-bottom: 13px; }
+.intro h1::after {
+  content: '';
+  position: absolute; left: 2px; bottom: 2px;
+  width: clamp(64px, 15vw, 116px); height: 5px; border-radius: 15px;
+  background: linear-gradient(90deg,#c76856 0%,#e6a588 55%,rgba(237,191,149,.07) 100%);
+  transform: rotate(-1deg);
+}
+.material {
+  background: linear-gradient(145deg, rgba(255,254,249,.94), rgba(255,249,240,.69));
+}
+.settings {
+  background: linear-gradient(145deg, rgba(255,255,253,.90), rgba(239,248,244,.75));
+}
+.material::before,.settings::before {
+  content: '';
+  position: absolute;
+  left: 23px; right: 23px; top: 0;
+  height: 3px; border-radius: 999px;
+  opacity: .52;
+  pointer-events: none;
+}
+.material::before { background: linear-gradient(90deg, #d9826d, #f0c59f, transparent 68%); }
+.settings::before { background: linear-gradient(90deg, #518e86, #c0d9ca, transparent 68%); }
+.intake { align-items: start; }
+.material .upload.large { min-height: 193px; }
+.record-editor { gap: 16px; }
+.finding-toggle { transition: background .18s, transform .18s; }
+@media (hover:hover) and (pointer:fine) {
+ .finding-toggle:hover { transform: translateX(2px); }
+}
+@media(max-width:600px) {
+ .intro h1 { padding-bottom: 9px; }
+ .intro h1::after { height: 3px; }
+ .material::before,.settings::before { left: 16px; right: 16px; }
+}
+@media(prefers-reduced-motion:reduce){
+ .finding-toggle { transition: none; }
+ .finding-toggle:hover { transform:none; }
 }
