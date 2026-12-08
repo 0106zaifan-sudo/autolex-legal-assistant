@@ -20,11 +20,11 @@ if [[ "$CURRENT_BRANCH" != "$TARGET_BRANCH" ]]; then
 fi
 
 cd "$SKILL_DIR"
-if [[ ! -f frontend/src/desk.css ]] || ! grep -q "desk.css" frontend/src/main.tsx; then
-  echo "This checkout does not contain the latest AutoClaim visual layer. Run 'git pull --ff-only' from the repo root." >&2
+if [[ ! -f frontend/src/design-glass.css ]] || ! grep -q "design-glass.css" frontend/src/main.tsx; then
+  echo "This checkout does not contain the restored AutoClaim glass design. Run 'git pull --ff-only' from the repo root." >&2
   exit 1
 fi
-if ! grep -q "autoclaim-editor-1" frontend/src/main.tsx; then
+if ! grep -q "V0.6 RC · UI 2 · 恢复版" frontend/src/main.tsx; then
   echo "This checkout lacks the AutoClaim editor frontend. Stop to investigate." >&2
   exit 1
 fi
@@ -83,8 +83,8 @@ echo "Node: $(node --version)"
 echo "Building frontend (will STOP if build fails)..."
 npm --prefix frontend ci
 npm --prefix frontend run build
-if ! grep -R -q "autoclaim-editor-1" frontend/dist/assets/; then
-  echo "Build completed but editor version marker was NOT found in dist/assets. Refusing to serve stale frontend." >&2
+if ! grep -R -q "V0.6 RC · UI 2 · 恢复版" frontend/dist/assets/; then
+  echo "Build completed but restored UI version marker was NOT found in dist/assets. Refusing to serve stale frontend." >&2
   exit 1
 fi
 
@@ -96,7 +96,7 @@ with socket.socket() as sock:
         raise SystemExit(f"Port {port} is occupied. Run this script again with a different port (e.g. 8512).")
 PY
 
-echo "Frontend: autoclaim-editor-1 (editor workspace)"
+echo "Frontend: V0.6 RC · UI 2 · 恢复版 (restored glass layout)"
 echo "Server endpoint: http://127.0.0.1:$PORT/api/settings"
 echo "Open NEW port $PORT via Codespaces Ports; keep visibility PRIVATE."
 python -m waitress --listen="0.0.0.0:$PORT" service:app
