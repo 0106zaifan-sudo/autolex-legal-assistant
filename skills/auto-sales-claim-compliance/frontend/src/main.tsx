@@ -347,12 +347,21 @@ function App() {
                       <Copy size={17}/>{copied === f.id ? '已复制' : '复制建议'}
                     </button>
                     {visual?.finding_locations[f.id]?.length ? <a className="clear-action" href="#source-preview"
-                      onClick={() => {
+                      onClick={event => {
+                        event.preventDefault();
                         const box = visual.finding_locations[f.id][0];
                         const index = result.pages.findIndex(p => p.page === box.page);
                         if (index >= 0) setPageIndex(index);
                         setSelected(f.id);
                         setMarked(true);
+                        // After React paints the newly selected annotation, scroll to
+                        // the REAL measured OCR/PDF rectangle rather than the panel top.
+                        window.requestAnimationFrame(() => {
+                          const target = document.querySelector('#source-preview .focus-box') as SVGRectElement | null;
+                          (target || document.querySelector('#source-preview'))?.scrollIntoView({
+                            behavior: 'auto', block: 'center', inline: 'nearest'
+                          });
+                        });
                       }}>定位原文</a> : null}
                     <details className="clear-evidence-details">
                       <summary>查看依据</summary>
