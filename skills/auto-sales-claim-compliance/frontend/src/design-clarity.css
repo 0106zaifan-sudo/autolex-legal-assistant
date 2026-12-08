@@ -103,7 +103,7 @@ body {
 .clear-review-grid.with-preview { grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:23px; }
 .clear-review-grid.text-review { display:block; }
 .clear-review-grid .preview {
-  position:sticky;top:21px;min-width:0;
+  position:relative;top:auto;align-self:start;min-width:0;
   background: linear-gradient(155deg,rgba(253,254,250,.92),rgba(236,246,239,.80));
 }
 .clear-review-grid .preview:hover { transform:none; }
