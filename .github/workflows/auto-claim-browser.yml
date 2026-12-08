@@ -38,6 +38,11 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: skills/auto-sales-claim-compliance/frontend/package-lock.json
+      - name: Install CJK fonts for accurate Chinese browser screenshots
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk
+          fc-cache -f
       - name: Install local-only dependencies (no provider credentials)
         working-directory: skills/auto-sales-claim-compliance
         run: |
