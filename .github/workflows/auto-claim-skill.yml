@@ -46,6 +46,9 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Check Codespaces launch script syntax
+        working-directory: skills/auto-sales-claim-compliance
+        run: bash -n scripts/launch_private_codespaces.sh
       - name: Check workbench and multimodal modules compile
         working-directory: skills/auto-sales-claim-compliance
         run: python -m py_compile service.py workbench.py visual_workbench.py scripts/visual.py scripts/v03.py
