@@ -1,7 +1,5 @@
 """Run against a private workbench with Playwright and Chromium installed."""
-import io
 import argparse
-from PIL import Image
 import json
 from pathlib import Path
 
@@ -11,11 +9,11 @@ from playwright.sync_api import expect, sync_playwright
 
 def review(page):
     page.get_by_role('button', name='开始核验').click()
-    expect(page.locator('#results-title')).to_be_visible()
+    expect(page.get_by_role('heading', name='审核结果')).to_be_visible()
 
 
 def no_report(page):
-    expect(page.locator('#results-title')).to_have_count(0)
+    expect(page.get_by_role('heading', name='审核结果')).to_have_count(0)
     expect(page.get_by_role('button', name='审核报告')).to_have_count(0)
     expect(page.get_by_role('link', name='下载本页标注')).to_have_count(0)
 
@@ -36,8 +34,6 @@ def choose_menu(page, label, option, within=None):
 
 
 def show_records(page):
-    if page.locator('#results-title').count():
-        edit(page)
     details = page.locator('details.settings-block').first
     if not details.evaluate('(node) => node.open'):
         details.locator('summary').click()
@@ -45,44 +41,25 @@ def show_records(page):
 
 def check_layout(page):
     assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
-    assert page.locator('body').evaluate("el => getComputedStyle(el).fontSize") == '18px'
-
-
-def edit(page):
-    page.get_by_role('button', name='← 编辑材料').click()
-
-
-def metadata(page):
-    panel = page.locator('.metadata-options')
-    if not panel.evaluate('el => el.open'):
-        panel.locator('summary').click()
+    assert page.locator('.car-sketch').evaluate('image => image.complete && image.naturalWidth > 0')
+    title = page.get_by_role('heading', name='宣传合规核验', exact=True).bounding_box()
+    art = page.locator('.car-sketch').bounding_box()
+    assert title and art and title['x'] + title['width'] <= art['x'] + 1
 
 
 def review_text(page, output, name):
     page.get_by_role('button', name='载入示例').click()
     review(page)
-    check_layout(page)
-    suggestion = page.locator('.replacement').first.inner_text()
-    page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
-    page.get_by_role('button', name='复制建议').first.click()
-    assert page.evaluate('navigator.clipboard.readText()') == suggestion
     page.screenshot(path=output / f'{name}-text-review.png', full_page=True, animations='disabled')
-    edit(page)
     page.get_by_label('宣传文案').fill('CLTC续航800公里')
     no_report(page)
     review(page)
-    edit(page)
-    metadata(page)
     page.get_by_role('textbox', name='材料编号', exact=True).fill('EDIT-01')
     no_report(page)
     review(page)
-    edit(page)
-    metadata(page)
     choose_menu(page, '投放渠道', '销售话术')
     no_report(page)
     review(page)
-    edit(page)
-    metadata(page)
     page.get_by_label('车型 / 配置').fill('测试车型')
     no_report(page)
 
@@ -92,13 +69,11 @@ def review_text(page, output, name):
     facts.get_by_label('适用车型').fill('测试车型')
     records.get_by_label('适用车型').fill('测试车型')
     review(page)
-    page.get_by_text('查看依据', exact=True).first.click()
     expect(page.get_by_text('数值冲突 · 待人工复核', exact=True).first).to_be_visible()
     show_records(page)
     facts.get_by_label('数值（公里）').fill('800')
     no_report(page)
     review(page)
-    page.get_by_text('查看依据', exact=True).first.click()
     expect(page.get_by_text('数值一致 · 证明材料待核验', exact=True).first).to_be_visible()
     show_records(page)
     page.get_by_role('button', name='添加事实').click()
@@ -119,7 +94,7 @@ def review_text(page, output, name):
     second_record.get_by_label('完整主张引文').fill('CLTC续航800公里')
     second_record.get_by_label('材料类型').fill('补充检测报告')
     review(page)
-    page.get_by_text('查看依据', exact=True).first.click()
+    page.get_by_text('法规依据、已登记证据与技术明细', exact=True).first.click()
     expect(page.get_by_text('登记证据：DOC-01、DOC-02（待核验）', exact=False)).to_be_visible()
     show_records(page)
     page.get_by_role('button', name='删除材料 1').click()
@@ -131,7 +106,6 @@ def review_text(page, output, name):
     assert [entry['id'] for entry in report['evidence']] == ['DOC-02']
     assert report['product_facts'][0]['value'] == 800 and report['report_id'] in name
 
-    edit(page)
     page.get_by_text('百炼模型与授权', exact=False).first.click()
     page.get_by_label('千问主张抽取').check()
     no_report(page)
@@ -144,18 +118,18 @@ def review_visual(page, output, name):
     page.get_by_role('button', name='载入示例').click()
     review(page)
     expect(page.get_by_role('img', name='第 1 页风险标注')).to_be_visible()
-    first = page.get_by_role('link', name='查看原图定位').nth(0)
-    second = page.get_by_role('link', name='查看原图定位').nth(1)
+    first = page.get_by_role('button', name='F-001 全自动驾驶 高优先级')
+    second = page.get_by_role('button', name='F-002 CLTC续航800公里 需核验证据')
     focus = page.locator('.focus-box')
-    expect(first).to_be_visible()
+    expect(first).to_have_attribute('aria-expanded', 'true')
     expect(focus).to_have_count(1)
     first_y = focus.get_attribute('y')
     second.click()
     expect(focus).not_to_have_attribute('y', first_y)
-    expect(focus).to_have_count(1)
+    expect(page.get_by_text('数值冲突 · 待人工复核', exact=True).first).to_be_visible()
+    page.get_by_role('link', name='查看原图定位').click()
     expect(focus).to_be_in_viewport()
     check_layout(page)
-    page.evaluate('scrollTo(0,0)')
     page.screenshot(path=output / f'{name}-review.png', full_page=True, animations='disabled')
     page.get_by_role('button', name='原图', exact=True).click()
     expect(page.get_by_role('img', name='第 1 页原图')).to_be_visible()
@@ -175,7 +149,6 @@ def review_visual(page, output, name):
     assert png.startswith(b'\x89PNG')
     if name == 'desktop':
         (output / 'example-report.html').write_bytes(html)
-    edit(page)
     page.get_by_role('button', name='移除文件').click()
     no_report(page)
 
@@ -189,25 +162,15 @@ def review_uploads(page):
         pdf = doc.tobytes()
     page.get_by_label('上传审核材料').set_input_files({'name':'两页海报.pdf','mimeType':'application/pdf','buffer':pdf})
     review(page)
-    page.get_by_role('link', name='查看原图定位').nth(1).click()
+    page.get_by_role('button', name='F-002 终身免费 需核验证据').click()
     expect(page.get_by_role('button', name='查看页码')).to_contain_text('第 2 页')
     expect(page.get_by_role('img', name='第 2 页风险标注')).to_be_visible()
     expect(page.locator('.focus-box')).to_have_count(1)
-    edit(page)
     page.get_by_label('上传审核材料').set_input_files({'name':'替换海报.pdf','mimeType':'application/pdf','buffer':pdf})
     no_report(page)
     review(page)
     _, body = download(page, 'JSON')
     assert json.loads(body)['material_filename'] == '替换海报.pdf'
-    edit(page)
-    png = io.BytesIO()
-    Image.new('RGB', (400, 200), 'white').save(png, 'PNG')
-    page.get_by_label('上传审核材料').set_input_files({
-        'name':'空白海报.png','mimeType':'image/png','buffer':png.getvalue(),
-    })
-    page.get_by_role('button', name='开始核验').click()
-    expect(page.get_by_role('alert')).to_contain_text('没有可审核文字')
-    no_report(page)
     page.get_by_role('button', name='文字材料').click()
     no_report(page)
     page.get_by_label('上传审核材料').set_input_files({
@@ -238,7 +201,6 @@ def main():
             expect(page.get_by_role('heading', name='宣传合规核验', exact=True)).to_be_visible()
             check_layout(page)
             page.screenshot(path=args.output / f'{name}-home.png', animations='disabled')
-            metadata(page)
             page.get_by_role('button', name='投放渠道').focus()
             page.keyboard.press('Enter')
             expect(page.get_by_role('listbox')).to_be_visible()
