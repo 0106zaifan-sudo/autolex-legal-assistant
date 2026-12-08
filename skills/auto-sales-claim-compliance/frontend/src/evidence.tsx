@@ -1,4 +1,5 @@
 import { Plus, Trash2 } from 'lucide-react';
+import { SelectMenu } from './SelectMenu';
 
 export type FactDraft = {
   key: string;
@@ -87,9 +88,14 @@ export function EvidenceEditor({facts, evidence, model, onFacts, onEvidence}: Pr
         }><Trash2 size={16}/></button>
         <div className="record-fields">
           <label className="field">事实编号<input value={row.id} maxLength={150} onChange={e => editFact(row.key, {id:e.target.value})}/></label>
-          <label className="field">指标<select value={row.kind} onChange={e => editFact(row.key, {kind:e.target.value as FactDraft['kind']})}><option value="range_km">续航</option><option value="price_yuan">价格</option></select></label>
+          <SelectMenu label="指标" value={row.kind}
+          options={[{value:'range_km',label:'续航'},{value:'price_yuan',label:'价格'}]}
+          onChange={value => editFact(row.key,{kind:value as FactDraft['kind']})}/>
           <label className="field">数值（{row.kind === 'range_km' ? '公里' : '元'}）<input type="number" step="any" value={row.value} onChange={e => editFact(row.key, {value:e.target.value})}/></label>
-          {row.kind === 'range_km' && <label className="field">测试工况<select value={row.standard} onChange={e => editFact(row.key, {standard:e.target.value})}><option value="">未登记</option>{['CLTC', 'WLTC', 'NEDC'].map(item => <option key={item}>{item}</option>)}</select></label>}
+          {row.kind === 'range_km' && <SelectMenu label="测试工况" value={row.standard}
+          options={[{value:'',label:'未登记'}, ...['CLTC','WLTC','NEDC'].map(value => ({value,label:value}))]}
+          onChange={value => editFact(row.key,{standard:value})}/>}
+
           <label className="field">适用车型<input value={row.product_model} maxLength={150} onChange={e => editFact(row.key, {product_model:e.target.value})}/></label>
           <label className="field">来源编号<input value={row.source_id} maxLength={150} placeholder="选填" onChange={e => editFact(row.key, {source_id:e.target.value})}/></label>
         </div>
