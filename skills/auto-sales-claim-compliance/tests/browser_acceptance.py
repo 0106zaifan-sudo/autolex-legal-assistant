@@ -15,7 +15,7 @@ def review(page):
 def no_report(page):
     expect(page.get_by_role('heading', name='审核结果')).to_have_count(0)
     expect(page.get_by_role('button', name='审核报告')).to_have_count(0)
-    expect(page.get_by_role('link', name='下载本页标注')).to_have_count(0)
+    expect(page.get_by_role('link', name='下载标注图')).to_have_count(0)
 
 
 def download(page, label):
@@ -152,7 +152,7 @@ def review_visual(page, output, name):
     expect(page.locator('.clear-recommendation')).to_have_count(1)
     json_name, body = download(page, 'JSON')
     html_name, html = download(page, '审核报告')
-    png_name, png = download(page, '下载本页标注')
+    png_name, png = download(page, '下载标注图')
     report = json.loads(body)
     assert report['finding_count'] == report['visual_review']['located_findings'] == 4
     assert all(report['report_id'] in filename for filename in (json_name, html_name, png_name))
