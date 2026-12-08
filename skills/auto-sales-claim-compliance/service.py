@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import v03
 import visual
 
-VERSION = '0.6.0-rc.1'
+VERSION = '0.6.2-ui.1'
 DIST = ROOT / 'frontend' / 'dist'
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=13 * 1024 * 1024, MAX_FORM_MEMORY_SIZE=768 * 1024,
