@@ -16,7 +16,7 @@ from datetime import date
 from typing import Any
 from urllib.parse import urlsplit
 
-from review import MAX_TEXT_LENGTH, PATTERNS, RISK_ORDER, SOURCES, clause_bounds, driving_negated, review
+from review import REVISION_TEMPLATES, MAX_TEXT_LENGTH, PATTERNS, RISK_ORDER, SOURCES, clause_bounds, driving_negated, review
 
 VERSION = "0.3.0"
 MAX_AI_INPUT = 12000
@@ -25,15 +25,15 @@ MAX_FACTS = 100
 DEFAULT_QWEN_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
 
 CATEGORY = {
-    "driving_automation": {"risk": "high", "refs": ["MIIT-2025", "AD-4", "AD-8"], "evidence": ["功能说明书", "驾驶员责任说明", "准入及功能适用条件"], "suggestion": "改为实际功能名称，明确驾驶员义务及系统适用边界。"},
-    "charging_performance": {"risk": "medium", "refs": ["AD-8", "AD-11", "AUCL-9"], "evidence": ["充电测试报告", "电池版本与SOC区间", "充电桩功率及环境条件"], "suggestion": "补充充电测试条件、车型及电池配置，使用已核实的检测数据。"},
-    "pricing_and_promotion": {"risk": "medium", "refs": ["AD-8", "AD-4"], "evidence": ["有效价格政策", "活动时间和地区", "优惠和支付条件"], "suggestion": "列明售价适用的版本、地区、期限和限制条件。"},
-    "market_ranking": {"risk": "medium", "refs": ["AD-11", "AD-4", "AUCL-9"], "evidence": ["第三方统计报告", "统计区域及时间段", "排名对比范围"], "suggestion": "补充排名来源、统计区间、地域和比较口径，无法证实时删除。"},
-    "comparative_performance": {"risk": "medium", "refs": ["AD-11", "AD-4", "AUCL-9"], "evidence": ["同期同条件对比测试报告", "竞品车型及配置", "测试方法与时间"], "suggestion": "说明比较对象、工况及数据来源；未经核实不使用量化比较。"},
-    "range_and_performance": {"risk": "medium", "refs": ["AD-8", "AD-11", "AUCL-9"], "evidence": ["工况续航测试报告", "电池与车型配置", "检测标准"], "suggestion": "给出车型、配置、测试工况及符合报告的续航数据。"},
-    "service_commitment": {"risk": "medium", "refs": ["AD-8", "AUCL-9"], "evidence": ["用户权益协议", "合同条款", "履行范围与有效期"], "suggestion": "明确权益对象、限制及期限，避免没有依据的永久性承诺。"},
-    "safety_guarantee": {"risk": "high", "refs": ["AD-4", "AD-28", "AUCL-9"], "evidence": ["安全测试报告", "统计基础与适用条件"], "suggestion": "移除无条件安全保证，改为有依据的具体安全性能表述。"},
-    "absolute_term": {"risk": "high", "refs": ["AD-9-3"], "evidence": ["广告完整语境", "适用依据"], "suggestion": "核对适用例外及完整上下文，必要时修改为有依据的具体事实。"},
+    "driving_automation": {"risk": "high", "refs": ["MIIT-2025", "AD-4", "AD-8"], "evidence": ["功能说明书", "驾驶员责任说明", "准入及功能适用条件"]},
+    "charging_performance": {"risk": "medium", "refs": ["AD-8", "AD-11", "AUCL-9"], "evidence": ["充电测试报告", "电池版本与SOC区间", "充电桩功率及环境条件"]},
+    "pricing_and_promotion": {"risk": "medium", "refs": ["AD-8", "AD-4"], "evidence": ["有效价格政策", "活动时间和地区", "优惠和支付条件"]},
+    "market_ranking": {"risk": "medium", "refs": ["AD-11", "AD-4", "AUCL-9"], "evidence": ["第三方统计报告", "统计区域及时间段", "排名对比范围"]},
+    "comparative_performance": {"risk": "medium", "refs": ["AD-11", "AD-4", "AUCL-9"], "evidence": ["同期同条件对比测试报告", "竞品车型及配置", "测试方法与时间"]},
+    "range_and_performance": {"risk": "medium", "refs": ["AD-8", "AD-11", "AUCL-9"], "evidence": ["工况续航测试报告", "电池与车型配置", "检测标准"]},
+    "service_commitment": {"risk": "medium", "refs": ["AD-8", "AUCL-9"], "evidence": ["用户权益协议", "合同条款", "履行范围与有效期"]},
+    "safety_guarantee": {"risk": "high", "refs": ["AD-4", "AD-28", "AUCL-9"], "evidence": ["安全测试报告", "统计基础与适用条件"]},
+    "absolute_term": {"risk": "high", "refs": ["AD-9-3"], "evidence": ["广告完整语境", "适用依据"]},
 }
 
 # High-value blind spots from the V0.2 synthetic regression set. This is NOT
@@ -81,7 +81,7 @@ def _candidate(text: str, start: int, end: int, category: str, provenance: str) 
         "reason": "宣传主张需要对照原文语境、产品事实及证明材料人工复核。",
         "legal_bases": [dict(id=rid, **SOURCES[rid]) for rid in rule["refs"]],
         "submitted_evidence": [], "requested_evidence": rule["evidence"],
-        "revision_suggestion": rule["suggestion"],
+        "revision_suggestion": REVISION_TEMPLATES[category],
     }
 
 
