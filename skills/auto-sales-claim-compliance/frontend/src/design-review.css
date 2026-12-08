@@ -356,3 +356,4 @@ html,body { overflow-x:clip; }
   z-index:90;
 }
 .record:has(.select-popover) {z-index:91;}
+.settings-block:has(.select-popover) {position:relative;z-index:95;}
