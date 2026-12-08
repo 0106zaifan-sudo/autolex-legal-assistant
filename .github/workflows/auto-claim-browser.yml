@@ -17,6 +17,10 @@ on:
       - '.github/workflows/auto-claim-browser.yml'
   workflow_dispatch:
 
+concurrency:
+  group: autoclaim-browser-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -38,7 +42,12 @@ jobs:
         working-directory: skills/auto-sales-claim-compliance
         run: |
           python -m pip install -r requirements-workbench.txt playwright
-          python -m playwright install --with-deps chromium
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "AUTOCLAIM_CHROME=$(command -v google-chrome)" >> "$GITHUB_ENV"
+            echo "Using preinstalled Google Chrome"
+          else
+            python -m playwright install --with-deps chromium
+          fi
       - name: Build the actual React assets
         working-directory: skills/auto-sales-claim-compliance/frontend
         run: |
@@ -61,7 +70,12 @@ jobs:
           PY
       - name: Desktop 1440 and mobile 390 browser acceptance
         working-directory: skills/auto-sales-claim-compliance
-        run: python tests/browser_acceptance.py --url http://127.0.0.1:8502 --output /tmp/autoclaim-browser
+        run: |
+          if [ -n "${AUTOCLAIM_CHROME:-}" ]; then
+            python tests/browser_acceptance.py --url http://127.0.0.1:8502 --output /tmp/autoclaim-browser --chromium "$AUTOCLAIM_CHROME"
+          else
+            python tests/browser_acceptance.py --url http://127.0.0.1:8502 --output /tmp/autoclaim-browser
+          fi
       - name: Preserve screenshots and page evidence if a test fails
         if: always()
         uses: actions/upload-artifact@v4
