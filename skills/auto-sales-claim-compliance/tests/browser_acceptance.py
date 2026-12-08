@@ -58,6 +58,11 @@ def open_evidence(page, quote):
 def review_text(page, output, name):
     page.get_by_role('button', name='载入示例').click()
     review(page)
+    expect(page.get_by_text('建议这样调整').first).to_be_visible()
+    assert page.locator('.review-aside').count() == 0
+    assert page.locator('.review-overview').count() == 0
+    assert page.locator('.clear-recommendation').count() == 4
+    assert float(page.locator('.clear-suggestion p').first.evaluate('(node) => getComputedStyle(node).fontSize.replace("px", "")')) >= 18
     page.screenshot(path=output / f'{name}-text-review.png', full_page=True, animations='disabled')
     page.get_by_label('宣传文案').fill('CLTC续航800公里')
     no_report(page)
