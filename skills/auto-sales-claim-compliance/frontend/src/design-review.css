@@ -344,3 +344,15 @@ html,body { overflow-x:clip; }
 @media(prefers-reduced-motion:reduce){
   .finding,.finding-toggle,.select-trigger,.select-chevron {transition:none;}
 }
+
+
+/* A panel's immediate children are separate z-index:1 contexts in the base
+   theme. Lift the *ancestor* of an open listbox, not only the listbox itself,
+   otherwise the following details summary intercepts option clicks. */
+.panel .metadata:has(.select-popover),
+.panel .panel-head:has(.select-popover),
+.record-fields:has(.select-popover) {
+  position:relative;
+  z-index:90;
+}
+.record:has(.select-popover) {z-index:91;}
