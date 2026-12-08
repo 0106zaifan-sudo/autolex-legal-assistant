@@ -158,6 +158,9 @@ function App() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || '审核失败。');
       if (submittedRevision !== revision.current) return;
+      // Once the review is ready, return visual attention to its findings.
+      // The records remain editable and can be reopened at any time.
+      if (recordsPanel.current) recordsPanel.current.open = false;
       setPageIndex(0); setMarked(true); setFilter(''); setSelected(data.report.findings[0]?.id ?? '');
       setResult(data);
     } catch (e) {
