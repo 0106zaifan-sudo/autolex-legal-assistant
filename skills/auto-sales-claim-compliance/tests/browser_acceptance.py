@@ -25,8 +25,9 @@ def download(page, label):
     return item.suggested_filename, item.path().read_bytes()
 
 
-def choose_menu(page, label, option):
-    page.get_by_role('button', name=label, exact=True).click()
+def choose_menu(page, label, option, within=None):
+    source = within if within is not None else page
+    source.get_by_role('button', name=label, exact=True).click()
     menu = page.get_by_role('listbox')
     expect(menu).to_be_visible()
     menu.get_by_role('option', name=option, exact=True).click()
@@ -73,7 +74,7 @@ def review_text(page):
     review_error = page.get_by_role('button', name='开始核验')
     review_error.click()
     expect(page.get_by_role('alert')).to_contain_text('编号不能重复')
-    choose_menu(page, '指标', '价格')
+    choose_menu(page, '指标', '价格', within=second)
     expect(second.get_by_label('数值（元）')).to_be_visible()
     page.get_by_role('button', name='删除事实 2').click()
     review(page)
