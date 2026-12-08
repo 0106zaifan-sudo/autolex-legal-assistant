@@ -33,6 +33,12 @@ def choose_menu(page, label, option, within=None):
     menu.get_by_role('option', name=option, exact=True).click()
 
 
+def show_records(page):
+    details = page.locator('details.settings-block').first
+    if not details.evaluate('(node) => node.open'):
+        details.locator('summary').click()
+
+
 def check_layout(page):
     assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
     assert page.locator('.car-sketch').evaluate('image => image.complete && image.naturalWidth > 0')
@@ -57,17 +63,19 @@ def review_text(page, output, name):
     page.get_by_label('车型 / 配置').fill('测试车型')
     no_report(page)
 
-    page.get_by_text('产品事实与证明材料', exact=False).first.click()
+    show_records(page)
     facts = page.get_by_role('group', name='事实 1', exact=True)
     records = page.get_by_role('group', name='材料 1', exact=True)
     facts.get_by_label('适用车型').fill('测试车型')
     records.get_by_label('适用车型').fill('测试车型')
     review(page)
     expect(page.get_by_text('数值冲突 · 待人工复核', exact=True).first).to_be_visible()
+    show_records(page)
     facts.get_by_label('数值（公里）').fill('800')
     no_report(page)
     review(page)
     expect(page.get_by_text('数值一致 · 证明材料待核验', exact=True).first).to_be_visible()
+    show_records(page)
     page.get_by_role('button', name='添加事实').click()
     no_report(page)
     second = page.get_by_role('group', name='事实 2', exact=True)
@@ -79,6 +87,7 @@ def review_text(page, output, name):
     expect(second.get_by_label('数值（元）')).to_be_visible()
     page.get_by_role('button', name='删除事实 2').click()
     review(page)
+    show_records(page)
     page.get_by_role('button', name='添加材料').click()
     no_report(page)
     second_record = page.get_by_role('group', name='材料 2', exact=True)
@@ -87,6 +96,7 @@ def review_text(page, output, name):
     review(page)
     page.get_by_text('法规依据、已登记证据与技术明细', exact=True).first.click()
     expect(page.get_by_text('登记证据：DOC-01、DOC-02（待核验）', exact=False)).to_be_visible()
+    show_records(page)
     page.get_by_role('button', name='删除材料 1').click()
     no_report(page)
     review(page)
