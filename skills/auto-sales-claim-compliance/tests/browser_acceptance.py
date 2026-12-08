@@ -143,9 +143,12 @@ def review_visual(page, output, name):
     first_y = focus.get_attribute('y')
     second.get_by_role('link', name='定位原文').click()
     expect(focus).not_to_have_attribute('y', first_y)
+    # On mobile the preview and evidence card are vertically stacked. Assert
+    # the source is visible immediately after "定位原文", BEFORE opening a
+    # different card's details (which naturally scrolls back to the card).
+    expect(focus).to_be_in_viewport()
     open_evidence(page, 'CLTC续航800公里')
     expect(page.get_by_text('数值冲突 · 待人工复核', exact=True).first).to_be_visible()
-    expect(focus).to_be_in_viewport()
     check_layout(page)
     page.screenshot(path=output / f'{name}-review.png', full_page=True, animations='disabled')
     page.get_by_role('button', name='原图', exact=True).click()
