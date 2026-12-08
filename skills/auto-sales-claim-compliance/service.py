@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import sys
@@ -15,13 +16,15 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import v03
+from assessment import SCHEMA_VERSION
+from attachments import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS
 import visual
 
-VERSION = '0.6.2-ui.1'
+VERSION = '0.6.3-review.1'
 DIST = ROOT / 'frontend' / 'dist'
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=13 * 1024 * 1024, MAX_FORM_MEMORY_SIZE=768 * 1024,
-                  MAX_FORM_PARTS=3)
+                  MAX_FORM_PARTS=MAX_ATTACHMENTS + 4)
 
 DEMO_TEXT = (
     '真正的全自动驾驶\nCLTC续航800公里\n'
@@ -60,10 +63,10 @@ def read_settings() -> dict:
     for name in ('semantic', 'ocr', 'full_ocr', 'vision', 'consent'):
         if name in settings and type(settings[name]) is not bool:
             raise ValueError('模型开关必须为布尔值。')
-    for name in ('material_id', 'product_model', 'channel'):
+    for name in ('material_id', 'product_model', 'product_configuration', 'channel'):
         value = settings.get(name, '')
         if not isinstance(value, str) or len(value) > 150:
-            raise ValueError('材料编号、车型和渠道最多 150 字。')
+            raise ValueError('材料编号、车型、配置和渠道最多 150 字。')
     for name in ('product_facts', 'evidence'):
         value = settings.get(name, [])
         if (not isinstance(value, list) or len(value) > 100
@@ -75,20 +78,50 @@ def read_settings() -> dict:
     return settings
 
 
-def text_review(payload, semantic_options):
+def read_attachments() -> list[tuple[str, str, bytes]]:
+    uploads = [(role, upload) for field, role in (
+        ('product_fact_files', 'product_facts'), ('evidence_files', 'evidence'),
+    ) for upload in request.files.getlist(field) if upload.filename]
+    if len(uploads) > MAX_ATTACHMENTS:
+        raise ValueError(f'事实和证明附件合计最多 {MAX_ATTACHMENTS} 份。')
+    files = []
+    for role, upload in uploads:
+        content = upload.read(MAX_ATTACHMENT_BYTES + 1)
+        if len(content) > MAX_ATTACHMENT_BYTES:
+            raise ValueError('每份事实或证明附件须为 1 字节至 4 MiB。')
+        if not content or len(upload.filename) > 255:
+            raise ValueError('事实或证明附件不能为空，文件名最多 255 字。')
+        files.append((role, upload.filename, content))
+    return files
+
+
+def input_snapshot(settings, filename, content, text, attachment_files, semantic_options) -> str:
+    descriptor = {
+        'assessment_version': SCHEMA_VERSION, 'workbench_version': VERSION,
+        'settings': settings, 'material_filename': filename,
+        'material_sha256': hashlib.sha256(content if filename else text.encode('utf-8')).hexdigest(),
+        'attachments': [(role, name, hashlib.sha256(data).hexdigest()) for role, name, data in attachment_files],
+        'semantic_configuration': {key: semantic_options[key] for key in ('use_qwen', 'model', 'endpoint')},
+        'visual_configuration': {key: os.getenv(key) for key in ('QWEN_OCR_MODEL', 'QWEN_OCR_URL', 'QWEN_VISUAL_MODEL')},
+    }
+    canonical = json.dumps(descriptor, ensure_ascii=True, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(canonical.encode('ascii')).hexdigest()
+
+
+def text_review(payload, semantic_options, attachment_files):
     try:
-        return v03.run_pipeline(payload, **semantic_options)
+        return v03.run_pipeline(payload, **semantic_options, attachment_files=attachment_files)
     except RuntimeError as exc:
         if not semantic_options['use_qwen'] or not visual.is_semantic_provider_error(exc):
             raise
-        report = v03.run_pipeline(payload)
+        report = v03.run_pipeline(payload, attachment_files=attachment_files)
         report.update(semantic_mode='rules_only_after_semantic_provider_failure',
                       ai_status='semantic_provider_failed_rules_fallback',
                       semantic_fallback_reason=str(exc))
         return report
 
 
-def visual_review(payload, settings, content, filename, key, semantic_options):
+def visual_review(payload, settings, content, filename, key, semantic_options, attachment_files):
     pages = visual.read_visual(content, filename)
     targets = [i for i, page in enumerate(pages) if settings.get('full_ocr') or
                (settings.get('ocr') and not page.lines)]
@@ -112,10 +145,12 @@ def visual_review(payload, settings, content, filename, key, semantic_options):
         warnings.append('以下页面未提取到文字，未纳入审核：' + '、'.join(map(str, unread)))
     if filename.lower().endswith('.pdf') and any(p.origin == 'pdf_text' for p in pages):
         warnings.append('部分 PDF 页面仅审核了文字层，嵌入图片里的文案可能未识别。')
-    result = visual.analyze_visual_with_fallback(payload, pages, **semantic_options)
+    result = visual.analyze_visual_with_fallback(payload, pages, **semantic_options, attachment_files=attachment_files)
     report = result['report']
     details = report['visual_review']
-    details.update(unread_pages=unread, regions=result['regions'], finding_locations=result['mapped'])
+    claim_locations, _ = visual.match_findings(report['claims'], result['regions'])
+    details.update(unread_pages=unread, regions=result['regions'], finding_locations=result['mapped'],
+                   claim_locations=claim_locations)
     conflicts = []
     for page in pages:
         native = [line for line in page.lines if line['source'] == 'pdf_native']
@@ -159,7 +194,8 @@ def private_headers(response):
 
 @app.get('/api/settings')
 def settings():
-    return {'cloud_available': bool(os.getenv('DASHSCOPE_API_KEY')), 'version': VERSION}
+    return {'cloud_available': bool(os.getenv('DASHSCOPE_API_KEY')), 'version': VERSION,
+            'assessment_version': SCHEMA_VERSION}
 
 
 @app.get('/api/demo.pdf')
@@ -173,6 +209,7 @@ def review_request():
         return {'error': '请求来源无效。'}, 403
     try:
         settings = read_settings()
+        attachment_files = read_attachments()
         key = os.getenv('DASHSCOPE_API_KEY', '')
         if any(settings.get(name) for name in ('semantic', 'ocr', 'full_ocr', 'vision')):
             if not settings.get('consent') or not key:
@@ -182,7 +219,7 @@ def review_request():
             'endpoint': os.getenv('QWEN_API_URL') or v03.DEFAULT_QWEN_URL,
             'model': os.getenv('QWEN_MODEL') or 'qwen-plus',
         }
-        payload = {name: settings.get(name, '') for name in ('material_id', 'product_model', 'channel')}
+        payload = {name: settings.get(name, '') for name in ('material_id', 'product_model', 'product_configuration', 'channel')}
         payload.update({name: settings.get(name, []) for name in ('product_facts', 'evidence')})
         file = request.files.get('material')
         if file:
@@ -193,19 +230,22 @@ def review_request():
         else:
             content, filename = b'', ''
         suffix = Path(filename).suffix.lower()
+        submitted_text = request.form.get('text', '')
+        snapshot = input_snapshot(settings, filename, content, submitted_text, attachment_files, semantic_options)
         if file and suffix not in ('.txt', '.md'):
-            report, warnings, pages = visual_review(payload, settings, content, filename, key, semantic_options)
+            report, warnings, pages = visual_review(payload, settings, content, filename, key, semantic_options, attachment_files)
         else:
             if any(settings.get(name) for name in ('ocr', 'full_ocr', 'vision')):
                 raise ValueError('OCR 和视觉分析仅适用于图片或 PDF。')
             try:
-                payload['text'] = content.decode('utf-8-sig') if file else request.form.get('text', '')
+                payload['text'] = content.decode('utf-8-sig') if file else submitted_text
             except UnicodeError as exc:
                 raise ValueError('请上传 UTF-8 编码的文字文件。') from exc
-            report, warnings, pages = text_review(payload, semantic_options), [], []
+            report, warnings, pages = text_review(payload, semantic_options, attachment_files), [], []
         report.update(
             workbench_version=VERSION,
             report_id='AC-' + uuid4().hex[:16].upper(),
+            input_fingerprint=snapshot,
             material_filename=filename or None,
             product_facts=payload['product_facts'],
             evidence=payload['evidence'],
@@ -213,8 +253,13 @@ def review_request():
         report['warnings'] = warnings
         legal_fallback = report.get('semantic_fallback_reason') or report.get('visual_review', {}).get('semantic_fallback_reason')
         if legal_fallback:
-            warnings.append('千问语义处理失败，已保留本地规则及可用定位。' + legal_fallback)
-        return {'report': report, 'pages': pages, 'readable_report': render_template('report.html', report=report)}
+            warnings.append('千问语义处理未完成，已保留本地规则及可用定位。' + legal_fallback)
+        for document in report['attachments']:
+            warnings.extend(f"{document['filename']}：{warning}" for warning in document['warnings'])
+        detailed = render_template('report.html', report=report, business=False)
+        brief = render_template('report.html', report=report, business=True)
+        return {'report': report, 'pages': pages, 'readable_report': detailed,
+                'reports': {'business_brief': brief, 'legal_detailed': detailed}}
     except (ValueError, RecursionError) as exc:
         return {'error': str(exc)}, 400
 

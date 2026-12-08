@@ -123,7 +123,11 @@ def text_and_spans(pages: list[VisualPage]) -> tuple[str, list[dict]]:
             refs.append({'page': page.number, 'start': offset, 'end': offset + len(s),
                          'text': s, 'rect': line['rect'], 'source': line['source']})
             offset += len(s) + 1
-    return '\n'.join(chunks), refs
+    # The separator is one character on every boundary, preserving existing
+    # offsets while keeping cross-line interpretation within a page.
+    text = ''.join(chunk + ('\f' if refs[i]['page'] != refs[i + 1]['page'] else '\n')
+                   for i, chunk in enumerate(chunks[:-1]))
+    return text + (chunks[-1] if chunks else ''), refs
 
 
 def _validate_ocr_endpoint(endpoint: str) -> None:
@@ -294,7 +298,7 @@ def annotate_page(page: VisualPage, findings: list[dict], mapped: dict[str, list
 
 def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = False,
                    api_key: str | None = None, model: str = 'qwen-plus',
-                   endpoint: str | None = None, transport=None) -> dict:
+                   endpoint: str | None = None, transport=None, attachment_files=None) -> dict:
     """Reuse V0.3 legal rules; no cross-media inference without OCR text anchoring."""
     from v03 import DEFAULT_QWEN_URL, run_pipeline
     text, regions = text_and_spans(pages)
@@ -305,7 +309,8 @@ def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = F
         raise ValueError('图文识别文本超过当前版本可审核上限')
     payload = dict(payload, text=text)
     result = run_pipeline(payload, use_qwen=use_qwen, api_key=api_key,
-                          model=model, endpoint=endpoint or DEFAULT_QWEN_URL, transport=transport)
+                          model=model, endpoint=endpoint or DEFAULT_QWEN_URL, transport=transport,
+                          attachment_files=attachment_files)
     mapped, unmatched = match_findings(result['findings'], regions)
     result['version'] = '0.4.0'
     result['visual_review'] = {
@@ -367,7 +372,7 @@ def is_semantic_provider_error(exc: RuntimeError) -> bool:
 
 def analyze_visual_with_fallback(payload: dict, pages: list[VisualPage], *, use_qwen: bool = False,
                                  api_key: str | None = None, model: str = 'qwen-plus',
-                                 endpoint: str | None = None, transport=None) -> dict:
+                                 endpoint: str | None = None, transport=None, attachment_files=None) -> dict:
     """Preserve already-extracted OCR text on optional semantic-provider errors.
 
     The fallback is prominently reported, never described as AI success, and does
@@ -375,13 +380,14 @@ def analyze_visual_with_fallback(payload: dict, pages: list[VisualPage], *, use_
     """
     try:
         return analyze_visual(payload, pages, use_qwen=use_qwen, api_key=api_key,
-                              model=model, endpoint=endpoint, transport=transport)
+                              model=model, endpoint=endpoint, transport=transport,
+                              attachment_files=attachment_files)
     except RuntimeError as exc:
         # Only the optional remote semantic provider may degrade; errors in
         # local image parsing, evidence checks or other modules must surface.
         if not use_qwen or not is_semantic_provider_error(exc):
             raise
-        result = analyze_visual(payload, pages, use_qwen=False)
+        result = analyze_visual(payload, pages, use_qwen=False, attachment_files=attachment_files)
         report = result['report']
         report['semantic_mode'] = 'rules_only_after_semantic_provider_failure'
         report['ai_status'] = 'semantic_provider_failed_rules_fallback'

@@ -7,6 +7,7 @@ import json
 import os
 import zipfile
 
+from assessment import SCHEMA_VERSION
 from scripts.visual import (
     MAX_OCR_PAGES, OCR_ENDPOINT, analyze_visual_with_fallback, ocr_page, merge_native_and_ocr, read_visual, text_and_spans, qwen_visual_relations,
 )
@@ -18,12 +19,15 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
     file = st.file_uploader('上传 JPEG、PNG、WebP 或 PDF（PDF 最多 6 页，文件 ≤12MB）',
                             type=['png', 'jpg', 'jpeg', 'webp', 'pdf'], key='v04_asset')
     if file is None:
+        st.session_state.pop('v04_result', None)
+        st.session_state.pop('v04_last_file', None)
         st.info('先上传一张海报或图文 PDF；如需 OCR，请在上传后勾选云端图片识别授权。')
         return
     content = file.getvalue()
     digest = hashlib.sha256(content).hexdigest()
-    if st.session_state.get('v04_last_file') != digest:
-        st.session_state['v04_last_file'] = digest
+    file_key = (file.name, digest)
+    if st.session_state.get('v04_last_file') != file_key:
+        st.session_state['v04_last_file'] = file_key
         st.session_state.pop('v04_result', None)
         st.session_state['v04_permission'] = False
         st.session_state['v04_do_ocr'] = False
@@ -69,8 +73,10 @@ def render_visual(st, *, use_ai: bool, model: str, api_available: bool) -> None:
     else:
         st.caption('本地 PDF 数字文字可以完全离线核验。对纯图片如未启用 OCR，无法抽取文字，不会假装成功。')
 
-    config_key = hashlib.sha256(json.dumps([digest, material_id, product_model, channel, facts_raw,
+    config_key = hashlib.sha256(json.dumps([SCHEMA_VERSION, file_key, material_id, product_model, channel, facts_raw,
                                           use_ai, model, do_ocr, force_ocr, visual_check, permission], ensure_ascii=False).encode()).hexdigest()
+    if st.session_state.get('v04_result', {}).get('config_key') != config_key:
+        st.session_state.pop('v04_result', None)
     if st.button('开始图文合规核验', type='primary', use_container_width=True):
         st.session_state.pop('v04_result', None)
         if (ocr_enabled or use_ai or visual_check) and (not api_available or not permission):

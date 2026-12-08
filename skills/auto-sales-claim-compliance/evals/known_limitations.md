@@ -1,4 +1,19 @@
-# V0.2 评测边界、已知漏报与误报
+# 评测边界与已知限制
+
+## 结构化审核 1.0
+
+- 当广告使用隐喻、复杂版面、图像暗示或涉及多个配置与散落脚注时，需要结合完整材料复核。确定性范围覆盖主要汽车销售主张，完整商品事实清单仍依赖人工或经授权的模型候选。
+- 可选附件使用本地文本提取。加密文件、扫描图片、复杂表格及跨页配置关联需要提供可复制内容或人工核对。自动关联侧重同范围数值和登记证据，合同条款、权利义务及真实性由法务判断。
+- 本轮使用合成样例和模拟服务响应。真实百炼响应、真实业务广告的法务准确率、审查耗时和法律库实时效力未验证。
+- 原始 42 条案例仍用于规则与扩展管线回归。新增 24 条在实现前编写的反例和 12 条后续挑战样例，终版结果为对应样例上的分类回归。后续挑战样例首次有 5 条出现偏差，经通用规则修复后转为回归样例。
+
+设计参考
+
+- PercuFlow 的结构化候选、识别版本和可核对原文位置。[PercuFlow 项目交接](https://github.com/0106zaifan-sudo/percuflow/blob/main/docs/PROJECT_HANDOFF.md)
+- Anthropic 公开的 Brand Review 在营销审查中定位具体句子、核对主张证明与必要披露。[Anthropic Brand Review](https://github.com/anthropics/knowledge-work-plugins/blob/main/marketing/skills/brand-review/SKILL.md)
+- LangExtract 使用可验证的精确原文位置和结构化字段。本项目用本地规则和已接入的可选模型实现相应流程。[Google LangExtract](https://github.com/google/langextract)
+
+## 历史 V0.2 记录
 
 ## 基准性质
 

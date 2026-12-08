@@ -72,8 +72,8 @@ RISK_ORDER = {"high": 3, "medium": 2, "needs_review": 1}
 
 
 def clause_bounds(text: str, start: int, end: int) -> tuple[int, int]:
-    left = max((text.rfind(sep, 0, start) for sep in "。！？；;\n"), default=-1) + 1
-    rights = [pos for sep in "。！？；;\n" if (pos := text.find(sep, end)) != -1]
+    left = max((text.rfind(sep, 0, start) for sep in "。！？；;!?\n\f"), default=-1) + 1
+    rights = [pos for sep in "。！？；;!?\n\f" if (pos := text.find(sep, end)) != -1]
     return left, min(rights, default=len(text))
 
 
@@ -90,11 +90,18 @@ def assertion_negated(clause: str, phrase: str, occurrence: int | None = None) -
     i = clause.find(phrase) if occurrence is None else occurrence
     if i < 0:
         return False
-    # A later contrast clause can assert the same phrase as an earlier warning.
-    prefix = re.split(r"[，,]\s*(?:但(?:是)?|却|然而|不过)", clause[:i])[-1]
-    if re.search(r"(?:并非|不是|非|不等于|不属于|不具备|不支持|不可能|无法保证|不承诺|不能实现|不可实现)\s*$", prefix):
+    # Negation must belong to this occurrence. A later assertion has its own scope.
+    prefix = re.split(r"[，,]\s*(?:但(?:是)?|却|然而|不过|相反|而是)", clause[:i])[-1]
+    local = re.split(r"[，,、]", prefix)[-1]
+    if re.search(r"(?:并非|不是|非|不等于|不属于|不具备|不支持|不可能|无法保证|不承诺|"
+                 r"不能(?:实现|保证)?|不可(?:实现)?|不得|禁止|请勿|切勿|勿|不要|不提供|不享受|"
+                 r"不宣传|不宣称|不保证|无法(?:实现|达到)|没有|未提供|未达到|未承诺|绝非)\s*$", local):
         return True
-    if re.search(r"(?:切勿|不得|不要|请勿|不应|避免|不能|不可|不可以|禁止)\s*(?:将|把)?[^。！？；;\n]{0,18}(?:视为|当作|作为|理解为|称为|误认为)\s*$", prefix):
+    if re.search(r"(?:切勿|不得|不要|请勿|勿|不应|避免|不能|不可|不可以|禁止)"
+                 r"[^，,。！？；;\n]{0,22}(?:视为|当作|作为|理解为|称为|误认为|认为|以为|宣称|宣传)"
+                 r"[^，,。！？；;\n]{0,18}$", prefix):
+        return True
+    if re.search(r"(?:禁止|不得|切勿|请勿)(?:宣称|声称|宣传)[^，,。！？；;\n]{0,38}$", prefix):
         return True
     if re.search(r"(?:介绍|科普|讲解|比较|区分|探讨)[^。！？；;\n]{0,25}" + re.escape(phrase) + r"[^。！？；;\n]{0,25}(?:区别|差异|概念)", clause):
         return True
@@ -131,7 +138,8 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
     def add(category: str, match: re.Match[str], risk: str, refs: list[str], reason: str,
             revision: str, documents: list[str]) -> None:
         key = (category, match.start(), match.end())
-        if key in seen:
+        left, right = clause_bounds(text, match.start(), match.end())
+        if key in seen or assertion_negated(text[left:right], match.group(), match.start() - left):
             return
         seen.add(key)
         quote = text[match.start():match.end()]
@@ -162,14 +170,22 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
         clause = text[left:right]
         if driving_negated(clause, match.group(), match.start() - left):
             continue
-        assist = bool(re.search(r"(?:L\s*[012]|辅助驾驶|组合驾驶辅助|驾驶辅助)", clause, re.I))
-        # OCR frequently separates the headline and the small-print qualification
-        # into different lines. Escalate only when the SAME ad explicitly states
-        # it is merely L0-L2 assistance while claiming full autonomy. This is
-        # an audit priority, NOT a finding that the advertisement is illegal.
+        assist = bool(re.search(r"(?:L\s*[012](?![\d.])|辅助驾驶|组合驾驶辅助|驾驶辅助)",
+                                re.split(r"[，,]\s*(?:但是?|却|然而|不过)", clause[:match.end() - left])[-1] +
+                                clause[match.end() - left:], re.I))
+        # A bounded, explicitly scoped disclaimer can qualify a nearby headline.
+        window_left = max(0, match.start() - 100, text.rfind('\f', 0, match.start()) + 1,
+                          text.rfind('\n\n', 0, match.start()) + 1)
+        window_right = min(len(text), match.end() + 100)
+        for separator in ('\f', '\n\n'):
+            pos = text.find(separator, match.end())
+            if pos != -1:
+                window_right = min(window_right, pos)
         cross_line_qualification = bool(
             match.group() in ("全自动驾驶", "完全自动驾驶") and
-            re.search(r"(?:仅为|只有|属于|仅支持|只支持)\s*L\s*[012]\s*(?:级)?\s*(?:组\s*合\s*)?辅\s*助\s*驾\s*驶", text, re.I)
+            re.search(r"(?:本功能|此功能|该功能)?(?:仅为|仅支持|只支持|只有)\s*"
+                      r"L\s*[012]\s*(?:级)?\s*(?:组\s*合\s*)?辅\s*助\s*驾\s*驶",
+                      text[window_left:window_right], re.I)
         )
         risk = "high" if assist or cross_line_qualification else "needs_review"
         add("driving_automation", match, risk, ["MIIT-2025", "AD-4", "AD-8"],
@@ -204,8 +220,6 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             ["服务条款", "OTA功能规划及正式承诺依据", "权益适用范围"])
 
     for match in PATTERNS["safety_guarantee"].finditer(text):
-        if assertion_negated(clause_for(text, match.start(), match.end()), match.group()):
-            continue
         add("safety_guarantee", match, "high", ["AD-4", "AD-28", "AUCL-9"],
             "对车辆安全作绝对性效果保证，存在明显误导风险；不直接作违法认定。",
             REVISION_TEMPLATES["safety_guarantee"],

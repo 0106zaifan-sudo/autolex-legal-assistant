@@ -25,21 +25,27 @@
 {% set fact = {
   'numeric_conflict_pending_human_review':'数值冲突，待人工复核',
   'numeric_match_unverified':'数值一致，证明材料待核验',
+  'numeric_bound_consistent_unverified':'登记数值满足宣传门槛，待核验',
   'test_standard_mismatch_pending_review':'工况不一致或缺失',
   'product_scope_mismatch_pending_review':'车型范围不一致或缺失',
   'no_comparable_fact':'缺少可比产品事实',
-  'human_context_review_required':'需结合证明材料人工复核'
+  'human_context_review_required':'需结合证明材料人工复核',
+  'condition_scope_mismatch_pending_review':'配置、价格口径、SOC 或其他条件不一致或缺失'
 } %}
 {% set mode = {
   'candidate_extraction_only':'本地规则及千问主张候选',
   'semantic_provider_failed_rules_fallback':'千问语义处理失败，已回退至本地规则',
-  'disabled':'本地规则'
+  'disabled':'本地规则',
+  'semantic_input_limit_rules_fallback':'宣传文字超过千问上限，已使用本地规则'
 } %}
+{% set outcome = {'wording_risk':'表述风险', 'fact_conflict':'事实冲突',
+  'evidence_insufficient':'证据不足', 'no_issue_found':'未发现问题'} %}
+{% set units = {'km':'公里', 'CNY':'元', 'min':'分钟', 'level':'级', 'kW':'kW'} %}
 {% set source = {'pdf_native':'PDF 文字层', 'qwen_ocr':'千问 OCR'} %}
 <main>
 <header>
   <p>AutoClaim Review · {{ report.workbench_version }}</p>
-  <h1>汽车销售宣传合规初审报告</h1>
+  <h1>汽车销售宣传合规初审报告 · {{ '业务简版' if business else '法务详细版' }}</h1>
 </header>
 <dl>
   <dt>报告编号</dt><dd>{{ report.report_id }}</dd>
@@ -47,51 +53,79 @@
   <dt>审核来源</dt><dd>{{ report.material_filename or '粘贴文案' }}</dd>
   <dt>车型 / 渠道</dt><dd>{{ report.product_model or '未填写' }} / {{ report.channel or '未填写' }}</dd>
   <dt>审核方式</dt><dd>{{ mode.get(report.ai_status, '待核对') }}</dd>
-  <dt>法源快照</dt><dd>{{ report.legal_snapshot_date }}</dd>
+  {% if not business %}<dt>法源快照</dt><dd>{{ report.legal_snapshot_date }}（现行效力待复核）</dd>
+  <dt>输入指纹</dt><dd>{{ report.input_fingerprint }}</dd>{% endif %}
 </dl>
 {% if report.warnings %}<h2>审核范围说明</h2><ul>{% for warning in report.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>{% endif %}
 <section aria-labelledby="risks">
-  <h2 id="risks">一、风险提示</h2>
-  <p>综合风险提示为<span class="{{ report.overall_risk }}">「{{ risk.get(report.overall_risk, '待复核') }}」</span>。共 {{ report.finding_count }} 项主张待核验。</p>
-  {% for f in report.findings %}
-  <article>
-    <h3>{{ f.id }} · <span class="{{ f.risk }}">{{ risk.get(f.risk, '待复核') }}</span></h3>
-    <blockquote>{{ f.quote }}</blockquote>
+  <h2 id="risks">风险提示</h2>
+  <p>综合风险提示为<span class="{{ report.overall_risk }}">「{{ risk.get(report.overall_risk, '待复核') }}」</span>。
+     共 {{ report.assessment.claim_count }} 项结构化主张。
+     {% for key, count in report.assessment.outcome_counts.items() %}{{ outcome[key] }} {{ count }} 项{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% for c in report.claims if c.issues or not business %}
+  <article data-claim-id="{{ c.id }}" data-outcome="{{ c.outcome }}">
+    <h3>{{ c.id }} · {{ outcome[c.outcome] }}{% if c.issues %} · <span class="{{ c.risk }}">{{ risk[c.risk] }}</span>{% endif %}</h3>
+    <blockquote>{{ c.quote }}</blockquote>
+    {% if not business %}
     <dl>
-      <dt>原文位置</dt><dd>字符 {{ f.span.start }}–{{ f.span.end }}{% if report.visual_review %}{% for location in report.visual_review.finding_locations.get(f.id, [])|unique(attribute='page') %} · 第 {{ location.page }} 页（{{ source.get(location.source, '来源待核对') }}）{% else %} · 未定位{% endfor %}{% endif %}</dd>
-      <dt>核验原因</dt><dd>{{ f.reason }}</dd>
-      <dt>修改方向</dt><dd>{{ f.revision_suggestion }}</dd>
-      <dt>法源线索</dt><dd>{% for law in f.legal_bases %}<a href="{{ law.url }}">{{ law.title }} · {{ law.provision }}</a><br>{% endfor %}</dd>
+      <dt>原文位置</dt><dd>字符 {{ c.span.start }}–{{ c.span.end }}{% if report.visual_review %}{% for location in report.visual_review.claim_locations.get(c.id, [])|unique(attribute='page') %} · 第 {{ location.page }} 页（{{ source.get(location.source, '来源待核对') }}）{% else %} · 未定位{% endfor %}{% endif %}</dd>
+      {% if c.finding_id %}<dt>原审核条目</dt><dd>{{ c.finding_id }}</dd>{% endif %}
+      <dt>提取来源</dt><dd>{{ c.source }}</dd>
+      {% if c.scope and (c.scope.product_model or c.scope.configuration) %}
+      <dt>适用范围</dt><dd>{{ c.scope.product_model or '车型待核对' }}{% if c.scope.configuration %} · {{ c.scope.configuration }}{% endif %}</dd>{% endif %}
+      {% if c.qualifiers %}<dt>关联原文</dt><dd><ul>{% for q in c.qualifiers %}<li>{{ q.quote }} · 字符 {{ q.span.start }}–{{ q.span.end }}</li>{% endfor %}</ul></dd>{% endif %}
+      {% if c.metric.soc_start is not none and c.metric.soc_start is defined %}<dt>充电起点</dt><dd>{{ c.metric.soc_start }}% SOC</dd>{% endif %}
+      {% if c.metric.soc_end is not none and c.metric.soc_end is defined %}<dt>充电终点</dt><dd>{{ c.metric.soc_end }}% SOC</dd>{% endif %}
     </dl>
+    {% endif %}
+    {% for issue in c.issues %}
+    <dl data-issue="{{ issue.type }}">
+      <dt>{{ outcome[issue.type] }}</dt><dd>{{ issue.reason }}</dd>
+      <dt>处理要求</dt><dd>{{ issue.action }}</dd>
+      {% if not business and issue.legal_basis_ids %}
+      <dt>法源线索</dt><dd>{% for law in c.legal_bases if law.id in issue.legal_basis_ids %}<a href="{{ law.url }}">{{ law.title }} · {{ law.provision }}</a>（{{ law.note }}）<br>{% endfor %}</dd>
+      {% endif %}
+    </dl>
+    {% else %}<p>{{ c.reason }}</p>{% endfor %}
+    {% if c.issues and not business %}
+    <dl>
+      <dt>核验原因</dt><dd>{{ c.reason }}</dd>
+      <dt>修改方向</dt><dd>{{ c.revision_suggestion }}</dd>
+      <dt>事实对照</dt><dd>{{ fact.get(c.fact_check.status, '需人工核验') }}
+      {% if c.fact_check.claimed_value is defined %} · 宣传数值 {{ c.fact_check.claimed_value }} {{ units[c.fact_check.unit] }}{% endif %}</dd>
+      <dt>登记证据</dt><dd>{% for e in c.submitted_evidence %}{{ e.id }}{% if e.type and e.type != 'unspecified' %} · {{ e.type }}{% endif %}（待核验）{% if not loop.last %}、{% endif %}{% else %}暂无匹配{% endfor %}</dd>
+      {% if c.fact_check.comparisons %}<dt>事实与附件关系</dt><dd><ul>
+      {% for row in c.evidence_relations if row.basis == 'fact_comparison' %}
+      <li>{{ row.fact_id }}{% if row.source_id %} / {{ row.source_id }}{% endif %}{% if row.filename %} · {{ row.filename }}{% endif %} · {{ row.value }} {{ units[row.unit] }} · {{ fact.get(row.status, '需人工核验') }}
+      {% if row.source_location %}{% set loc = row.source_location %}
+      {% if loc.page %} · 第 {{ loc.page }} 页{% endif %}{% if loc.line %} · 第 {{ loc.line }} 行{% endif %}{% if loc.row %} · 第 {{ loc.row }} 条记录{% endif %}
+      {% if loc.quote %}<blockquote>{{ loc.quote }}</blockquote>{% endif %}{% endif %}</li>{% endfor %}
+      </ul></dd>{% endif %}
+      <dt>待补材料</dt><dd>{{ c.requested_evidence|join('、') }}</dd>
+    </dl>
+    {% endif %}
   </article>
-  {% else %}<p>规则及所选模型未发现可列出的主张。审核人员仍需核对完整材料。</p>{% endfor %}
+  {% else %}<p>在本次审核范围内未发现待列出的问题。请复核完整材料及来源。</p>{% endfor %}
 </section>
+{% if not business %}
 <section aria-labelledby="proof">
-  <h2 id="proof">二、证据状态与待补材料</h2>
-  <p class="muted">本次登记 {{ report.product_facts|length }} 项产品事实、{{ report.evidence|length }} 份证明材料，真实性及适用范围待人工核对。</p>
-  {% for f in report.findings %}
-  <article>
-    <h3>{{ f.id }} · {{ f.quote }}</h3>
-    <dl>
-      <dt>事实对照</dt><dd>{{ fact.get(f.fact_check.status, '需人工核验') }}
-      {% set unit = '公里' if f.fact_check.unit == 'km' else '元' %}
-      {% if f.fact_check.claimed_value is defined %} · 宣传数值 {{ f.fact_check.claimed_value }} {{ unit }}{% endif %}
-      {% if f.fact_check.comparisons %}<ul>{% for row in f.fact_check.comparisons %}<li>{{ row.id }}{% if row.source_id %} / {{ row.source_id }}{% endif %} · {{ row.value }} {{ unit }} · {{ fact.get(row.status, '需人工核验') }}</li>{% endfor %}</ul>{% endif %}</dd>
-      <dt>登记证据</dt><dd>{% for e in f.submitted_evidence %}{{ e.id }}{% if e.type and e.type != 'unspecified' %} · {{ e.type }}{% endif %}（待核验）{% if not loop.last %}、{% endif %}{% else %}暂无匹配{% endfor %}</dd>
-      <dt>待补材料</dt><dd>{{ f.requested_evidence|join('、') }}</dd>
-    </dl>
-  </article>
-  {% else %}<p>请由审核人员确认所需证明材料及适用范围。</p>{% endfor %}
+  <h2 id="proof">证据状态与待补材料</h2>
+  <p class="muted">登记产品事实 {{ report.product_facts|length }} 条，证明登记 {{ report.evidence|length }} 份，附件提取事实 {{ report.extracted_facts|length }} 条。真实性及适用范围待人工核对。</p>
+  {% if report.attachments %}<ul>{% for doc in report.attachments %}
+  <li>{{ doc.id }} · {{ doc.filename }} · 提取 {{ doc.extracted_fact_count }} 条</li>{% endfor %}</ul>{% endif %}
 </section>
 <section aria-labelledby="decision">
-  <h2 id="decision">三、人工核验结论</h2>
-  <p><strong>当前状态：待法务复核。</strong> 以下由审核人员填写。发布决定以正式审批记录为准。</p>
+  <h2 id="decision">人工核验结论</h2>
+  <p><strong>当前状态为待法务复核。</strong> 以下由审核人员填写。发布决定以正式审批记录为准。</p>
   <dl>
     <dt>法源与证据核对</dt><dd class="signature"></dd>
     <dt>核验结论及意见</dt><dd class="signature"></dd>
     <dt>复核人 / 日期</dt><dd class="signature"></dd>
   </dl>
 </section>
+{% else %}
+<p>将修改后的材料和适用的证明提交复核。</p>
+{% endif %}
 </main>
 </body>
 </html>

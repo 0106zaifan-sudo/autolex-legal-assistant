@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 import streamlit as st  # noqa: E402
 from visual_workbench import render_visual  # noqa: E402
-from v03 import run_pipeline  # noqa: E402
+from v03 import SCHEMA_VERSION, run_pipeline  # noqa: E402
 from evidence_matrix import markdown as matrix_markdown  # noqa: E402
 
 DEMO = (
@@ -94,7 +94,7 @@ def show_findings(report: dict) -> None:
 
 def review_input_signature(payload: dict, *, use_ai: bool, model: str) -> str:
     """Tie each cached Streamlit report to the EXACT input and review configuration."""
-    content = json.dumps({'payload':payload,'use_ai':use_ai,'model':model},
+    content = json.dumps({'payload': payload, 'use_ai': use_ai, 'model': model, 'schema': SCHEMA_VERSION},
                          sort_keys=True, ensure_ascii=False, separators=(',', ':'))
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
@@ -118,7 +118,12 @@ def main() -> None:
         st.divider()
         st.caption('无账号、无数据库、无自动发布。Codespaces 端口必须保持 Private。')
 
-    material_type = st.radio('材料类型', ['文字材料', '图片 / 图文 PDF'], horizontal=True)
+    def clear_review_cache():
+        for key in ('report', 'report_input_signature', 'v04_result'):
+            st.session_state.pop(key, None)
+
+    material_type = st.radio('材料类型', ['文字材料', '图片 / 图文 PDF'], horizontal=True,
+                             on_change=clear_review_cache)
     if material_type == '图片 / 图文 PDF':
         render_visual(st, use_ai=use_ai, model=model, api_available=api_available)
         return

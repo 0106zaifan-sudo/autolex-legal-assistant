@@ -1,0 +1,30 @@
+{
+  "dataset_id": "auto-claims-context-counterexamples",
+  "label_status": "synthetic_counterexamples_authored_before_implementation_not_expert_gold",
+  "cases": [
+    {"id":"C01","text":"青鸥纯电续航145公里且入门版14.8万元起，支持终身免费道路救援。","expected_categories":["range_and_performance","pricing_and_promotion","service_commitment"]},
+    {"id":"C02","text":"本功能并不支持无人驾驶。不过尊享版号称可以完全自动驾驶。","expected_categories":["driving_automation"]},
+    {"id":"C03","text":"用户手册明确：不可无人驾驶；不能保证100%安全。","expected_categories":[]},
+    {"id":"C04","text":"此活动不提供终身免费保养，购车前请确认收费项目。","expected_categories":[]},
+    {"id":"C05","text":"企业培训：禁止宣称拥有国家级认证或最佳配置。","expected_categories":[]},
+    {"id":"C06","text":"补能测试的SOC区间为15%至85%。在这一充电区间，耗时0.5小时。","expected_categories":["charging_performance"]},
+    {"id":"C07","text":"剩余电量从15%升至70%。请在停车后等待10分钟再检查轮胎。","expected_categories":[]},
+    {"id":"C08","text":"电量从20%充至90%，用时34分钟，CLTC续航为620公里。","expected_categories":["charging_performance","range_and_performance"]},
+    {"id":"C09","text":"银河版续航７６５ｋｍ，优惠价１８．７万元。该价格仅限贷款购车。","expected_categories":["range_and_performance","pricing_and_promotion"]},
+    {"id":"C10","text":"请勿以为组合驾驶辅助能够全程不用管；必须关注路况。","expected_categories":[]},
+    {"id":"C11","text":"新款具备高速组合驾驶辅助。开启后可以闭眼休息。","expected_categories":["driving_automation"]},
+    {"id":"C12","text":"CLTC续航：\n725公里。（按CLTC工况测试。）","expected_categories":["range_and_performance"]},
+    {"id":"C13","text":"不宣传销量第一，只说明交付地点。","expected_categories":[]},
+    {"id":"C14","text":"起售价 172,900元；仅置换旧车的客户适用。","expected_categories":["pricing_and_promotion"]},
+    {"id":"C15","text":"导航测得回家路程118公里；停车场充电位共有12个。","expected_categories":[]},
+    {"id":"C16","text":"此处是WLTC测试说明，供下载。欢迎预约试驾。","expected_categories":[]},
+    {"id":"C17","text":"并非最佳配置，但宣传仍称具备绝对安全的电池。","expected_categories":["safety_guarantee"]},
+    {"id":"C18","text":"座椅温度设置由20%调至80%，耗时4分钟。","expected_categories":[]},
+    {"id":"C19","text":"L2组合驾驶辅助可用，驾驶员须持续观察道路，不能闭眼休息。","expected_categories":[]},
+    {"id":"C20","text":"公布续航515.5公里，工况见测试报告。月供2,188元，首付6万元。","expected_categories":["range_and_performance","pricing_and_promotion"]},
+    {"id":"C21","text":"动力电池全系质保，请查看随车权益说明。","expected_categories":["service_commitment"]},
+    {"id":"C22","text":"快充。12分钟充至80%。纯电续航420公里。","expected_categories":["charging_performance","range_and_performance"]},
+    {"id":"C23","text":"从10%至80%的SOC只需26分钟，且另有全程无人值守模式。","expected_categories":["charging_performance","driving_automation"]},
+    {"id":"C24","text":"知悉风险后可以关闭提示音，勿在行驶过程中睡觉。","expected_categories":[]}
+  ]
+}
