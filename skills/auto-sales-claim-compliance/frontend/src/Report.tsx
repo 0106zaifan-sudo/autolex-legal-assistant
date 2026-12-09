@@ -21,7 +21,7 @@ type Finding = {
   source: string;
   span: { start: number; end: number };
   reason: string;
-  revision_suggestion: string;
+
   requested_evidence: string[];
   submitted_evidence: { id: string }[];
   fact_check: {
