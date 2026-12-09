@@ -6,7 +6,7 @@ import {
   Menu,
   Plus,
   Paperclip,
-  Settings2,
+  ChevronDown,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -48,8 +48,6 @@ type SavedConversation = {
   active: Case;
   history: HistoryItem[];
   service: number;
-  model: string;
-  configuration: string;
   awaitingMaterial: boolean;
 };
 type Answer = {
@@ -93,19 +91,17 @@ export function Chat() {
   const [historyTrimmed, setHistoryTrimmed] = useState(false);
   const sequence = useRef(0);
   const sending = useRef(false);
-  const [showServices, setShowServices] = useState(true);
   const [draft, setDraft] = useState("");
   const [uploads, setUploads] = useState<Upload[]>([]);
-  const [role, setRole] = useState<Role>("material");
   const [active, setActive] = useState<Case>(emptyCase);
   const [current, setCurrent] = useState("");
   const [opened, setOpened] = useState<Message>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [model, setModel] = useState("");
-  const [configuration, setConfiguration] = useState("");
   const [cloud, setCloud] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const dragDepth = useRef(0);
   const [waitingIndex, setWaitingIndex] = useState(0);
   const panel = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null),
@@ -130,55 +126,62 @@ export function Chat() {
   }, [opened]);
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
-  }, [messages, busy, showServices]);
+  }, [messages, busy]);
   function append(label: string, text: string) {
     setMessages((prev) => [...prev, { label, text }]);
   }
   function selectService(index: number) {
     if (sending.current) return;
     setService(index);
-    setShowServices(false);
-    setMessages((prev) => [
-      ...prev.filter((item) => item.label !== "AutoClaim · 服务指引"),
-      { label: "AutoClaim · 服务指引", text: guides[index] },
-    ]);
-    requestAnimationFrame(() => input.current?.focus());
     setSidebarOpen(false);
+    requestAnimationFrame(() => input.current?.focus());
   }
+
+  // The first file is the advertising material; later files are compared
+  // against the same case. Users never have to classify evidence manually.
   function attach(files: FileList | null) {
-    if (!files) return;
+    if (!files?.length) return;
     const batch = Array.from(files);
-    const main = role === "material";
-    const pattern = main
-      ? /\.(txt|md|pdf|png|jpe?g|webp)$/i
-      : /\.(txt|csv|json|pdf|md)$/i;
-    if (
-      batch.some(
-        (f) =>
-          !f.size ||
-          !pattern.test(f.name) ||
-          f.size > (main ? 12 : 4) * 1024 ** 2,
-      )
-    ) {
-      setError("文件类型或大小不符合要求，请重新选择。");
-      return;
-    }
-    if (main && batch.length !== 1) {
-      setError("每次请选择一份宣传主材料。");
+    const accepted = /\.(?:txt|md|csv|json|pdf|png|jpe?g|webp)$/i;
+    if (batch.some((file) => !file.size || !accepted.test(file.name) || file.size > 12 * 1024 ** 2)) {
+      setError("仅支持 TXT、PDF、图片等常见材料，每份文件不超过 12 MB。");
       return;
     }
     setError("");
     setConsent(false);
-    setUploads((prev) => [
-      ...(main ? prev.filter((u) => u.role !== "material") : prev),
-      ...batch.map((file) => ({ file, role })),
-    ]);
+    setUploads((previous) => {
+      const alreadyMain = !!(active.file || active.text || previous.some((x) => x.role === "material"));
+      const primary = alreadyMain ? -1 : Math.max(0, batch.findIndex((file) =>
+        /宣传|海报|广告|上市|销售话术|文案/.test(file.name)));
+      const additions: Upload[] = batch.map((file, index) => ({
+        file,
+        role: index === primary ? "material" : (
+          /产品|参数|配置|功能|技术|规格|手册|说明书/i.test(file.name)
+            ? "product_fact_files" : "evidence_files"),
+      }));
+      const combined = [...previous, ...additions].filter((entry, index, list) =>
+        list.findIndex((other) => other.file.name === entry.file.name
+          && other.file.size === entry.file.size) === index);
+      if (combined.filter((entry) => entry.role !== "material").length
+          + active.extras.length > 6) {
+        setError("本次最多添加 6 份参考资料。");
+        return previous;
+      }
+      return combined;
+    });
+  }
+
+  function handleDrop(event: React.DragEvent<HTMLFieldSetElement>) {
+    event.preventDefault();
+    dragDepth.current = 0;
+    setDragging(false);
+    if (!busy) attach(event.dataTransfer.files);
   }
   function currentSnapshot(): SavedConversation {
     return {
       id: active.id || crypto.randomUUID(),
       title: messages.find((item) => item.label === "你")?.text.split("\n")[0]?.slice(0, 32) || "未命名审核",
-      messages, active, history, service, model, configuration, awaitingMaterial,
+      messages, active, history, service, awaitingMaterial,
     };
   }
 
@@ -206,9 +209,6 @@ export function Chat() {
     setCaseConsent(false);
     setConsent(false);
     setService(-1);
-    setShowServices(true);
-    setModel("");
-    setConfiguration("");
     input.current?.focus();
     setSidebarOpen(false);
   }
@@ -223,8 +223,6 @@ export function Chat() {
     setHistory(item.history);
     setHistoryTrimmed(false);
     setAwaitingMaterial(item.awaitingMaterial);
-    setModel(item.model);
-    setConfiguration(item.configuration);
     setDraft("");
     setUploads([]);
     setError("");
@@ -232,7 +230,6 @@ export function Chat() {
     setConsent(false);
     setCurrent(item.active.reportId || "");
     setService(item.service);
-    setShowServices(item.service < 0);
     setSidebarOpen(false);
   }
 
@@ -248,7 +245,12 @@ export function Chat() {
       !pasted &&
       !!prompt &&
       !/[？?]|为什么|如何|依据|^(?:请|帮我|审核|核验)/.test(prompt);
-    const supplied = pasted || (continuation ? prompt : "");
+    // Pasted marketing copy can start a review without a command prefix.
+    const plainAd = !active.file && !active.text && !main && !pasted
+      && prompt.length > 55
+      && /续航|售价|万元|L2|驾驶辅助|购车|充电|终身|全国销量|公里|智能驾驶/.test(prompt)
+      && !/^(请问|什么是|为什么|如何|根据|能不能|是否|怎么)/.test(prompt);
+    const supplied = pasted || (continuation || plainAd ? prompt : "");
     if (main && supplied) {
       setError("请在正文和文件中选择一份广告主材料。");
       return;
@@ -272,14 +274,23 @@ export function Chat() {
     }
     const command = pasted
       ? prompt.slice(0, prompt.length - pasted.length).replace(/[：:\s]+$/, "")
-      : continuation
+      : continuation || plainAd
         ? "请审核"
-        : prompt;
+        : prompt || ((next.file || next.text)
+          ? (next.token ? "根据补充材料重新核验" : "请审核")
+          : "");
     if ([...command].length > 4000) {
       setError("问题最多 4,000 字。粘贴长广告时请以“请审核：”开头。");
       return;
     }
-    const contextGranted = chatAvailable && caseConsent && !!next.token;
+    // Report context is sent to the model only after an explicit action.
+    const reportQuestion = !!next.token && /报告|依据|为什么|哪条|主张|结论|解释/.test(command);
+    const contextGranted = chatAvailable && !!next.token
+      && (caseConsent || (reportQuestion && window.confirm("将本次报告摘要发送给云端模型用于回答，是否继续？")));
+    if (cloud && next.file && /\.(?:png|jpe?g|webp)$/i.test(next.file.name)
+        && !consent && !window.confirm("识别图片需要云端处理，是否授权上传本次材料？")) return;
+    const allowImageOcr = consent || (cloud && !!next.file && /\.(?:png|jpe?g|webp)$/i.test(next.file.name));
+
     const prior = replacing || (next.id && !contextGranted) ? [] : history;
     const metadata = {
       message: command,
@@ -294,11 +305,11 @@ export function Chat() {
     body.set(
       "settings",
       JSON.stringify({
-        product_model: model,
-        product_configuration: configuration,
-        semantic: consent,
-        ocr: consent && !!next.file && !/\.(txt|md)$/i.test(next.file.name),
-        consent,
+        product_model: "",
+        product_configuration: "",
+        semantic: allowImageOcr,
+        ocr: allowImageOcr && !!next.file && !/\.(txt|md)$/i.test(next.file.name),
+        consent: allowImageOcr,
       }),
     );
     if (next.file) body.set("material", next.file);
@@ -307,7 +318,7 @@ export function Chat() {
     const turn = ++sequence.current;
     sending.current = true;
     setBusy(true);
-      setWaitingIndex(0);
+    setWaitingIndex(0);
     setError("");
     try {
       const response = await fetch("/api/chat", {
@@ -344,7 +355,7 @@ export function Chat() {
       setDraft("");
       setUploads([]);
       setAwaitingMaterial(
-        data.type === "clarification" && /请提交当前广告/.test(data.reply),
+        data.type === "clarification" && /请提交当前广告|请提交宣传材料/.test(data.reply),
       );
       if (replacing || next.id !== active.id) {
         setCurrent("");
@@ -437,99 +448,115 @@ export function Chat() {
     <>
       <header className="topbar">
         <div className="top-inner">
-          <button className="mobile-menu" type="button" aria-label="打开工作台" onClick={() => setSidebarOpen(true)}><Menu size={22}/></button>
+          <button className="mobile-menu" type="button" aria-label="打开侧边栏"
+            onClick={() => setSidebarOpen(true)}><Menu size={22}/></button>
           <a href="#workspace" className="brand">
-            <span className="logo">
-              <ShieldCheck size={24} />
-            </span>
+            <span className="logo"><ShieldCheck size={24}/></span>
             AutoClaim <strong>Review</strong>
           </a>
-          <button type="button" className="top-service" onClick={() => setShowServices(true)}>切换服务</button>
         </div>
       </header>
       <main id="workspace" className="chat-shell">
-        <aside className={"workspace-sidebar" + (sidebarOpen ? " is-open" : "")} aria-label="工作台导航">
-          <div className="sidebar-head"><strong>工作台</strong><button type="button" aria-label="关闭工作台" onClick={() => setSidebarOpen(false)}><X size={18}/></button></div>
-          <button type="button" className="new-chat" onClick={newCase}><Plus size={18}/>新对话</button>
-          <div className="sidebar-section"><span>服务</span>{services.map((name, index) => <button key={name} type="button" className={service === index ? "selected" : ""} onClick={() => selectService(index)}>{name}</button>)}</div>
-          <div className="sidebar-section history-list"><span>近期会话</span>{saved.length ? saved.map((item) => <button key={item.id} type="button" onClick={() => restoreConversation(item)}>{item.title}</button>) : <small>本次浏览器会话内显示</small>}</div>
-          <details className="sidebar-settings"><summary><Settings2 size={16}/>设置</summary><p>车型与配置只在需要时填写，材料和会话不会自动共享。</p></details>
+        <aside className={"workspace-sidebar" + (sidebarOpen ? " is-open" : "")}
+          aria-label="工作台导航">
+          <div className="sidebar-head">
+            <strong>AutoClaim</strong>
+            <button type="button" aria-label="关闭侧边栏"
+              onClick={() => setSidebarOpen(false)}><X size={18}/></button>
+          </div>
+          <button type="button" className="new-chat" onClick={newCase}>
+            <Plus size={18}/>新对话
+          </button>
+          <div className="sidebar-section history-list">
+            <span>近期对话</span>
+            {saved.map((item) => (
+              <button key={item.id} type="button" onClick={() => restoreConversation(item)}
+                title={item.title}>{item.title}</button>
+            ))}
+          </div>
+          <div className="sidebar-bottom">
+            <label htmlFor="service-choice">模式</label>
+            <div className="mode-picker">
+              <select id="service-choice" aria-label="工作模式"
+                value={service} onChange={(event) => selectService(Number(event.target.value))}>
+                <option value={-1}>自动识别</option>
+                {services.map((name, index) => (
+                  <option key={name} value={index}>{name}</option>
+                ))}
+              </select>
+              <ChevronDown size={16} aria-hidden="true"/>
+            </div>
+          </div>
         </aside>
-        {sidebarOpen && <button className="sidebar-scrim" aria-label="关闭导航" onClick={() => setSidebarOpen(false)}/>}
+        {sidebarOpen && <button className="sidebar-scrim" type="button"
+          aria-label="关闭导航" onClick={() => setSidebarOpen(false)}/>}
         <div className="chat-scroll">
           <div className="chat-column">
             {messages.map((m, i) => (
-              <article
-                key={i}
-                className={"turn " + (m.label === "你" ? "mine" : "")}
-              >
-                <small>{m.label}</small>
+              <article key={i} className={"turn " + (m.label === "你" ? "mine" : "")}>
                 <p>{m.answer ? m.answer.analysis : m.text}</p>
-                {m.answer && (
-                  <>
-                    {m.answer.question && <p className="chat-followup">{m.answer.question}</p>}
-                    {m.answer.sources.length > 0 && (
-                      <details className="chat-sources">
-                        <summary>查看法规依据（{m.answer.sources.length}）</summary>
-                        <ul>
-                          {m.answer.sources.map((law) => (
-                            <li key={law.id}>
-                              <a href={law.url} target="_blank" rel="noreferrer">
-                                {law.title} · {law.provision}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                        <p>{m.answer.legal_boundary}</p>
-                      </details>
-                    )}
-                  </>
-                )}
+                {m.answer && <>
+                  {m.answer.question && <p className="chat-followup">{m.answer.question}</p>}
+                  {m.answer.sources.length > 0 && (
+                    <details className="chat-sources">
+                      <summary>查看法规依据（{m.answer.sources.length}）</summary>
+                      <ul>{m.answer.sources.map((law) => (
+                        <li key={law.id}><a href={law.url} target="_blank"
+                          rel="noreferrer">{law.title} · {law.provision}</a></li>
+                      ))}</ul>
+                    </details>
+                  )}
+                </>}
                 {m.result && (
-                  <button className="report-card" onClick={() => setOpened(m)}>
-                    <FileText />
-                    <span>
-                      <strong>宣传合规审核报告</strong>
-                      <small>{m.result.report.report_id === current ? "查看审核意见" : "查看历史意见"}</small>
-                    </span>
-                    <ArrowUpRight />
+                  <button type="button" className="report-card" onClick={() => setOpened(m)}>
+                    <FileText size={21}/>
+                    <strong>宣传合规审核报告</strong>
+                    <ArrowUpRight size={19}/>
                   </button>
                 )}
               </article>
             ))}
-            {showServices && (
-              <section className="service-message" aria-label="选择服务">
-                <h1>你想处理什么？</h1>
-                <div className="service-options">
-                  {services.map((name, index) => (
-                    <button
-                      type="button"
-                      key={name}
-                      onClick={() => selectService(index)}
-                      disabled={busy}
-                    >
-                      <span>{name}</span>
-                      <ArrowUpRight size={18} aria-hidden="true" />
-                    </button>
-                  ))}
-                </div>
+            {messages.length === 0 && (
+              <section className="empty-state">
+                <h1>AutoClaim Review</h1>
+                <p>上传汽车宣传材料，或直接输入需要审查的内容。</p>
               </section>
             )}
             {busy && <p role="status" className="waiting-copy">{waitingCopy[waitingIndex]}…</p>}
-            <div ref={end} />
+            <div ref={end}/>
           </div>
         </div>
-        <fieldset
-          className="composer"
+        <fieldset className={"composer" + (dragging ? " drag-active" : "")}
           disabled={busy}
-          onDrop={(e) => {
-            e.preventDefault();
-            if (!busy) attach(e.dataTransfer.files);
+          onDragEnter={(event) => {
+            event.preventDefault(); dragDepth.current++; setDragging(true);
           }}
-          onDragOver={(e) => e.preventDefault()}
+          onDragLeave={(event) => {
+            event.preventDefault(); dragDepth.current--;
+            if (dragDepth.current <= 0) { dragDepth.current = 0; setDragging(false); }
+          }}
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={handleDrop}
         >
+          {dragging && <div className="drop-indicator" role="status">松开即可添加文件</div>}
           {error && <p role="alert">{error}</p>}
-          {uploads.length > 0 && <div className="attachment-cards" aria-label="已添加材料">{uploads.map((u, i) => <div className="attachment-card" key={i}><FileText size={16}/><span><strong>{u.file.name}</strong><small>{u.role === "material" ? "宣传主材料" : u.role === "product_fact_files" ? "产品资料" : "证明材料"}</small></span><button type="button" aria-label={`删除 ${u.file.name}`} onClick={() => setUploads((prev) => prev.filter((_, j) => j !== i))}><X size={15}/></button></div>)}</div>}
+          {(active.file || active.text) && uploads.length > 0 && (
+            <div className="active-material">当前材料：{active.file?.name || "已提交的宣传文案"}</div>
+          )}
+          {uploads.length > 0 && (
+            <div className="attachment-cards" aria-label="已添加材料">
+              {uploads.map((u, i) => (
+                <div className="attachment-card" key={i}>
+                  <FileText size={16}/>
+                  <span><strong>{u.file.name}</strong><small>{u.role === "material" ? "宣传材料" : "参考资料"}</small></span>
+                  <button type="button" aria-label={`删除 ${u.file.name}`}
+                    onClick={() => setUploads((prev) => prev.filter((_, j) => j !== i))}>
+                    <X size={16}/>
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
           <textarea
             ref={input}
             aria-label="对话输入"
@@ -548,72 +575,22 @@ export function Chat() {
               }
             }}
           />
-          <div className="composer-consents">
-            {active.token && chatAvailable && /报告|依据|为什么|哪条|主张|结论/.test(draft) && (
-              <label className="context-consent">
-                <input
-                  type="checkbox"
-                  checked={caseConsent}
-                  onChange={(e) => setCaseConsent(e.target.checked)}
-                />
-                使用当前报告回答
-              </label>
-            )}
-            {cloud && uploads.some((item) => item.role === "material" && !/\.(txt|md)$/i.test(item.file.name)) && (
-              <label className="cloud-review-consent">
-                <input
-                  type="checkbox"
-                  checked={consent}
-                  onChange={(e) => setConsent(e.target.checked)}
-                />
-                允许云端识别本次材料
-              </label>
-            )}
-          </div>
-          {active.id && <button type="button" className="start-case" onClick={newCase}>开启新案件或独立咨询</button>}
           <div className="composer-tools">
-            <button type="button" className="upload-main" onClick={() => { setRole("material"); picker.current?.click(); }}><Paperclip size={18}/>上传宣传材料</button>
-            <button type="button" className="upload-secondary" onClick={() => { setRole("product_fact_files"); picker.current?.click(); }}>添加产品资料</button>
-            <button type="button" className="upload-secondary" onClick={() => { setRole("evidence_files"); picker.current?.click(); }}>添加证明材料</button>
-            <input
-              hidden
-              ref={picker}
-              aria-label="上传文件"
-              type="file"
-              multiple={role !== "material"}
-              onChange={(e) => {
-                attach(e.target.files);
-                e.target.value = "";
+            <button type="button" className="upload-icon" aria-label="上传文件"
+              title="上传文件" onClick={() => picker.current?.click()}>
+              <Paperclip size={21}/>
+            </button>
+            <input hidden ref={picker} type="file" multiple
+              aria-label="文件选择"
+              accept=".txt,.md,.csv,.json,.pdf,.png,.jpg,.jpeg,.webp"
+              onChange={(event) => {
+                attach(event.target.files);
+                event.target.value = "";
               }}
             />
-            <details>
-              <summary><Settings2 size={16}/>高级设置</summary>
-              <div>
-                {historyTrimmed && <p>较早的对话已自动精简</p>}
-                <p>法律咨询将本轮问题及相关历史发送至百炼；当前报告和附件仅在你另行授权时传输。</p>
-                <label>
-                  车型
-                  <input
-                    value={model}
-                    onChange={(e) => setModel(e.target.value)}
-                  />
-                </label>
-                <label>
-                  配置
-                  <input
-                    value={configuration}
-                    onChange={(e) => setConfiguration(e.target.value)}
-                  />
-                </label>
-              </div>
-            </details>
-            <button
-              className="send"
-              aria-label="发送"
-              disabled={!draft.trim() && !uploads.length}
-              onClick={send}
-            >
-              <ArrowUp />
+            <button type="button" className="send" aria-label="发送"
+              disabled={!draft.trim() && !uploads.length} onClick={send}>
+              <ArrowUp size={20}/>
             </button>
           </div>
         </fieldset>
