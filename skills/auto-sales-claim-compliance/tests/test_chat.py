@@ -63,6 +63,19 @@ class ChatApiTests(unittest.TestCase):
             'content': json.dumps(output, ensure_ascii=False),
         }}]}, ensure_ascii=False).encode())
 
+    def test_existing_dashscope_secret_uses_persistent_qwen35_default(self):
+        from chat_model import configuration
+        with patch.dict(os.environ, {'DASHSCOPE_API_KEY': 'test-private-provider-key',
+                                     'AUTOCLAIM_CHAT_MODEL': ''}):
+            config = configuration()
+            self.assertIsNotNone(config)
+            self.assertEqual(config.model, 'qwen3.5-plus')
+            self.assertTrue(self.client.get('/api/chat/settings').json['legal_chat_configured'])
+        with patch.dict(os.environ, {'DASHSCOPE_API_KEY': '',
+                                     'AUTOCLAIM_CHAT_MODEL': ''}):
+            self.assertIsNone(configuration())
+            self.assertFalse(self.client.get('/api/chat/settings').json['legal_chat_configured'])
+
     def test_capabilities_metadata_and_headers(self):
         caps = self.client.get('/api/chat/settings')
         self.assertEqual(caps.headers['Cache-Control'], 'no-store')
