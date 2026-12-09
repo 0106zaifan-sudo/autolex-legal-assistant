@@ -228,7 +228,7 @@ def run_review(settings, material, attachment_files):
     semantic_options = {
         'use_qwen': settings.get('semantic', False), 'api_key': key,
         'endpoint': os.getenv('QWEN_API_URL') or v03.DEFAULT_QWEN_URL,
-        'model': os.getenv('QWEN_MODEL') or 'qwen-plus',
+        'model': os.getenv('QWEN_MODEL') or 'qwen3.5-plus',
     }
     payload = {name: settings.get(name, '') for name in ('material_id', 'product_model', 'product_configuration', 'channel')}
     payload.update({name: settings.get(name, []) for name in ('product_facts', 'evidence')})
