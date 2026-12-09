@@ -46,7 +46,7 @@ curl -fsS http://127.0.0.1:8502/api/review \
 
 ## 读取结果
 
-响应保留 `report`、`pages`、`readable_report`。新增 `reports.business_brief`、`reports.legal_detailed`，均为独立 HTML。原 `readable_report` 是同一份法务详细版。报告、JSON 和原图页来自同一响应，报告编号为 `report.report_id`。
+响应保留 `report`、`pages` 和 `readable_report`。对用户只提供一份《宣传合规审核报告》，逐项展示原文、风险理由与法源链接。`reports.legal_detailed` 和 `reports.business_brief` 为历史客户端兼容字段，**返回同一份 HTML**，不得再作为两份不同报告使用。`readable_report` 与二者一致。JSON、图片定位和 HTML 对应同一 `report_id`。
 
 | 字段 | 格式 |
 | --- | --- |
