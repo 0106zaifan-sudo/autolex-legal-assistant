@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - feature/auto-sales-claim-compliance-skill-v01
+      - feature/autoclaim-chat-frontend-20261209
+      - feature/autoclaim-chat-integration-*
+      - feature/autoclaim-chat-integrated-20261209
     paths:
       - 'skills/auto-sales-claim-compliance/frontend/**'
       - 'skills/auto-sales-claim-compliance/tests/browser_acceptance.py'
@@ -73,7 +76,7 @@ jobs:
           assert data['cloud_available'] is False
           assert data['version'].startswith('0.6.')
           PY
-      - name: Desktop 1440 and mobile 390 browser acceptance
+      - name: Chat and report acceptance at 1440, 1366 and 390 pixels
         working-directory: skills/auto-sales-claim-compliance
         run: |
           if [ -n "${AUTOCLAIM_CHROME:-}" ]; then

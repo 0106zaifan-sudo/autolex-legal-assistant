@@ -5,6 +5,7 @@ on:
     branches:
       - feature/auto-sales-claim-compliance-skill-v01
       - feature/autoclaim-chat-backend-20261209
+      - feature/autoclaim-chat-integrated-20261209
     paths:
       - 'skills/auto-sales-claim-compliance/**'
       - '.github/workflows/auto-claim-skill.yml'
