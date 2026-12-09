@@ -405,3 +405,31 @@ button:disabled {
 @media (prefers-reduced-motion: reduce) {
   .service-options button { transition: none; }
 }
+
+/* Quiet conversation surface. Secondary legal context is opt-in rather than repeated. */
+.turn > small { display: none; }
+.report-card small { display: none; }
+.report-card strong { font-size: 17px; }
+.chat-sources { margin-top: 14px; }
+.chat-sources > summary {
+  font-size: 15px;
+  color: #356d60;
+  font-weight: 620;
+  width: fit-content;
+  cursor: pointer;
+}
+.chat-sources ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+.chat-sources a { color: #2b7567; font-size: 16px; }
+.chat-sources p { font-size: 15px; line-height: 1.55; color: #697c74; }
+.chat-followup { border-left: 3px solid #7da995; padding-left: 14px; }
+.composer-consents:empty { display: none; margin: 0; }
+.composer-consents label { font-size: 15px; line-height: 1.4; }
+.composer details > div p {
+  margin: 4px 0 12px;
+  line-height: 1.55;
+  color: #526a60;
+  font-size: 15px;
+}
