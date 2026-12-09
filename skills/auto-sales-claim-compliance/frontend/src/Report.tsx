@@ -186,7 +186,12 @@ export function Report({
       <header className="decision-header">
         <div>
           <h2 id="results-title" tabIndex={-1} ref={heading}>宣传合规审核报告</h2>
-          <p className="decision-source">{sourceName}{!current && " · 历史报告"}</p>
+          {(sourceName !== "本次宣传材料" || !current) && (
+            <p className="decision-source">
+              {sourceName !== "本次宣传材料" ? sourceName : "历史报告"}
+              {sourceName !== "本次宣传材料" && !current ? " · 历史报告" : ""}
+            </p>
+          )}
         </div>
         {current && (
           <div className="decision-exports">
