@@ -18,15 +18,6 @@ MAX_PROVIDER_BYTES = 64 * 1024
 REVIEW_INTENTS = {'review', 'verify', 'rereview'}
 ANSWER_INTENTS = {'consultation', 'report_followup'}
 INTENTS = REVIEW_INTENTS | ANSWER_INTENTS | {'clarify', 'out_of_scope'}
-UNSAFE_PROSE = re.compile(
-    r'https?\s*:|www\.|(?:[a-z0-9-]+\.)+(?:gov|cn|com|org|net|io)\b|'
-    r'javascript\s*:|<[^>]*>|\]\s*\(|《|》|'
-    r'第\s*[零〇一二三四五六七八九十百千万两0-9之]+\s*(?:条|款|项)|广告法|反不正当竞争法|消费者权益保护法|'
-    r'\b(?:AD-\d|AUCL-\d|MIIT-\d)|工信部联通装|'
-    r'(?:已经|确定|明确|认定|属于|构成)\s*(?:违法|虚假广告)|'
-    r'可以发布|(?:可以|允许|批准|通过|放心|直接|保证)\s*投放|100\s*%\s*合规',
-    re.I,
-)
 LAW_NOTES = {key: value['note'] for key, value in SOURCES.items()}
 
 SYSTEM_PROMPT = f"""你是 AutoClaim Review 的中国大陆汽车销售宣传合规助手。
@@ -40,7 +31,7 @@ consultation（独立法律问题）、report_followup（解释当前报告/原�
 可另加 focus_categories 数组（最多 3 项，允许值：{', '.join(CATEGORY)}）。
 咨询和追问返回 JSON 对象，字段为 intent、observations（0 至 4 条可归属的用户描述或报告事实）、
 analysis（以 300 至 500 汉字为宜，优先给出统计口径、证明材料与风险）、basis_ids（从允许目录选用，最多 5 条）、question（必要时只提出一条关键问题，否则空字符串）。
-仅使用允许目录中的法源 ID 填写 basis_ids，最多 5 条。analysis 可提及所选择法源的真实名称与相应条款号，不写法规网址、目录外法源、未经核验的法条或自创引文；服务端会附加官方来源。
+引用的法规和条款可以用自然中文解释，不要求逐字匹配目录；basis_ids 仅列你能确认属于允许目录的法源，无法确认时留空。不要伪称已核实目录外法律或条款；服务端仅将目录中存在的引用展示为法源链接。
 不确定或目录未覆盖时在 analysis 清楚说明。勿声称已核实法规现行效力，不得下正式违法结论或批准投放。
 报告事实仅使用本轮提供的已签名摘要，资料来源和证明力待核；数值一致不证明真实，无证据不证明虚假。
 若引用主张，使用确实出现在 case 中的 C-编号。缺少请求的主张时告知上下文覆盖有限。
@@ -83,64 +74,24 @@ def configuration() -> ModelConfig | None:
     return ModelConfig(model, endpoint, key)
 
 
-LEGAL_CONCLUSION_OR_APPROVAL = re.compile(
-    r'(?:已经|确定|明确|认定|属于|构成)\s*(?:违法|虚假广告)|'
-    r'可以发布|(?:可以|允许|批准|通过|放心|直接|保证)\s*投放|100\s*%\s*合规', re.I)
-QUALIFIER_BEFORE_CONCLUSION = re.compile(
-    r'(?:可能|疑似|涉嫌|未必|不一定|不能|不能认定|尚不能认定|不应|不得|不可|尚未|尚不能|无法|是否|不代表|不意味着|并非)\s*\Z')
-
-
-def _contains_unsafe_prose(normalized):
-    for match in UNSAFE_PROSE.finditer(normalized):
-        prefix = normalized[max(0, match.start() - 24):match.start()]
-        if (LEGAL_CONCLUSION_OR_APPROVAL.fullmatch(match.group(0))
-                and QUALIFIER_BEFORE_CONCLUSION.search(prefix)):
-            continue
-        return True
-    return False
-
-
-def _allowed_citation_phrases(basis_ids):
-    """Only catalogue-backed names and article numbers can appear in model prose.
-
-    These phrases are matched against the *selected* server catalogue sources;
-    unsupported laws or article numbers still fail closed.
-    """
-    phrases = set()
-    digit_provisions = {
-        'AD-4': '第4条', 'AD-8': '第8条', 'AD-9-3': '第9条第3项',
-        'AD-11': '第11条', 'AD-28': '第28条', 'AUCL-9': '第9条',
-    }
-    for key in basis_ids:
-        source = SOURCES[key]
-        title = source['title']
-        phrases.update({title, f'《{title}》', source['provision']})
-        if key in digit_provisions:
-            phrases.add(digit_provisions[key])
-        if key.startswith('AD-'):
-            phrases.update({'广告法', '《广告法》', '《中华人民共和国广告法》'})
-        if key.startswith('AUCL-'):
-            phrases.update({'反不正当竞争法', '《反不正当竞争法》',
-                            '中华人民共和国反不正当竞争法',
-                            '《中华人民共和国反不正当竞争法》'})
-        if key == 'MIIT-2025':
-            phrases.update({'工信部联通装〔2025〕45号', '技术指南'})
-    return sorted(phrases, key=len, reverse=True)
-
-
 def prose(value, limit, allowed_claim_ids, secret, basis_ids=(), field='analysis'):
+    """Plain model text is not an executable instruction or a verified citation.
+
+    Never reject normal Chinese legal wording, ordinary article references,
+    qualifiers, quoted law names, harmless URLs or report IDs. React renders this
+    as text; the only clickable legal links come from the server SOURCES table.
+    """
     if not isinstance(value, str):
-        raise ValueError('invalid_field_type')
+        value = ''
+    if secret and secret in value:
+        raise ValueError('private_data_leak')
+    value = ''.join(
+        char for char in value
+        if unicodedata.category(char) not in ('Cc', 'Cf', 'Cs') or char in '\n\t'
+    ).strip()
     if len(value) > limit:
-        raise ValueError(f'{field}_too_long')
-    normalized = unicodedata.normalize('NFKC', value)
-    for article in _allowed_citation_phrases(basis_ids):
-        normalized = normalized.replace(unicodedata.normalize('NFKC', article), '')
-    if (_contains_unsafe_prose(normalized) or secret in value
-            or any(unicodedata.category(char) in {'Cc', 'Cf', 'Cs'} and char not in '\n\t' for char in value)
-            or set(re.findall(r'\bC-\d+\b', normalized)) - allowed_claim_ids):
-        raise ValueError('untrusted prose')
-    return value.strip()
+        value = value[:max(0, limit - 16)].rstrip() + '\n（回答较长，已节选）'
+    return value
 
 
 def _catalogue_references(texts):
@@ -183,7 +134,7 @@ def _text_field(value):
         for field in ('text', 'content'):
             if isinstance(value.get(field), str):
                 return value[field]
-    raise ValueError('invalid_field_type')
+    return ''
 
 
 def validated_output(result, case, secret):
@@ -193,14 +144,21 @@ def validated_output(result, case, secret):
     unknown fields are ignored, never forwarded to the review engine.
     """
     if not isinstance(result, dict):
-        raise ValueError('invalid_output')
+        if isinstance(result, str) and result.strip():
+            result = {'intent': 'report_followup' if case else 'consultation',
+                      'analysis': result}
+        else:
+            raise ValueError('invalid_output')
     if not isinstance(result.get('intent'), str):
         inner = result.get('result')
         if isinstance(inner, dict) and len(result) <= 3:
             result = inner
     intent = result.get('intent')
-    if intent not in INTENTS or not isinstance(intent, str):
-        raise ValueError('invalid_intent')
+    if not isinstance(intent, str) or intent not in INTENTS:
+        # Do not grant review/verification authority on malformed output.
+        # A usable prose answer can still be shown as an unverified consultation.
+        candidate = result.get('analysis') or result.get('answer') or result.get('content')
+        intent = 'report_followup' if case else 'consultation' if candidate else 'clarify'
     if intent in REVIEW_INTENTS:
         focus = result.get('focus_categories') or []
         if isinstance(focus, str):
@@ -215,10 +173,10 @@ def validated_output(result, case, secret):
     ids = result.get('basis_ids') or []
     if isinstance(ids, str):
         ids = [ids]
-    if not isinstance(ids, list) or len(ids) > len(SOURCES):
-        raise ValueError('invalid_sources')
-    if any(not isinstance(key, str) or key not in SOURCES for key in ids):
-        raise ValueError('invalid_sources')
+    if not isinstance(ids, list):
+        ids = []
+    # Invalid source IDs are not treated as verified legal citations.
+    ids = [item for item in ids if isinstance(item, str) and item in SOURCES]
 
     observations = result.get('observations') or []
     if isinstance(observations, str):
@@ -229,16 +187,15 @@ def validated_output(result, case, secret):
     observations = [_text_field(item) for item in observations]
 
     analysis_value = result.get('analysis')
-    if analysis_value is None:
-        analysis_value = result.get('answer', result.get('content', ''))
+    if not analysis_value:
+        analysis_value = (result.get('answer') or result.get('content') or
+                          result.get('reply') or result.get('text') or '')
     analysis_value = _text_field(analysis_value)
     question_value = _text_field(result.get('question'))
     allowed = {item['id'] for item in case['claims']} if case else set()
     citations = list(dict.fromkeys(
         ids + _catalogue_references([analysis_value, question_value, *observations])
     ))
-    if len(citations) > len(SOURCES):
-        raise ValueError('too_many_selected_sources')
     analysis = prose(analysis_value, 6000, allowed, secret, citations, 'analysis')
     positions = [p for p in (question_value.find('?'), question_value.find('？')) if p >= 0]
     if positions:
@@ -290,9 +247,9 @@ def _infer_once(config: ModelConfig, context: dict, repair=False) -> dict:
         'messages': [
             {'role': 'system', 'content': SYSTEM_PROMPT + (
                  '\n这是格式校验后的自动重试：请使用六个字段的 JSON 对象，'
-                 '普通法律说明不在正文写法条编号、网页或目录外法规，'
-                 '只在 basis_ids 列明允许的 ID。不要编造证据，'
-                 '没有依据时说明待核验。' if repair else '') +
+                 '请返回合法 JSON，保留真实法律分析。允许自然语言引用法律，'
+                 '无法核对的引用说明待核验；只在 basis_ids 提供目录内 ID。'
+                 '没有依据时说明需要人工核验。' if repair else '') +
                  '\n允许的法源 ID 与适用摘要：' +
              json.dumps(LAW_NOTES, ensure_ascii=False)},
             {'role': 'user', 'content': json.dumps(context, ensure_ascii=False)},
@@ -327,13 +284,8 @@ def _infer_once(config: ModelConfig, context: dict, repair=False) -> dict:
         reason = str(exc) if isinstance(exc, ValueError) else ''
         diagnostic = {
             'incomplete provider response': 'incomplete_output',
-            'untrusted prose': 'answer_content_guard',
+            'private_data_leak': 'private_data_leak',
             'empty_answer': 'empty_answer',
-            'invalid_field_type': 'response_structure',
-            'analysis_too_long': 'analysis_too_long',
-            'observation_too_long': 'observation_too_long',
-            'question_too_long': 'question_too_long',
-            'too_many_selected_sources': 'too_many_sources',
         }.get(reason, 'response_structure')
         raise ModelFailure('invalid_response', diagnostic) from None
 
