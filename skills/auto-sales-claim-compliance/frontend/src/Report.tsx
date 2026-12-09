@@ -5,7 +5,7 @@ type Line = { text: string; rect: number[] | null; source: string };
 type Finding = {
   finding_id: string | null;
   outcome: string;
-  issues: { reason: string; action: string }[];
+  issues: { type: string; reason: string; action: string }[];
   evidence_relations: {
     source_id: string;
     fact_id?: string;
@@ -83,19 +83,6 @@ function download(name: string, data: Blob) {
   window.setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-const outcomes: Record<string, string> = {
-  fact_conflict: "事实冲突",
-  wording_risk: "表述风险",
-  evidence_insufficient: "证据不足",
-  no_issue_found: "未发现问题",
-};
-const parseStatus: Record<string, string> = {
-  extracted: "已提取",
-  partial: "部分提取",
-  no_facts_extracted: "未提取到可比事实",
-  no_text: "未读到文字",
-  unreadable: "解析失败",
-};
 type Parsed = {
   id: string;
   filename: string;
