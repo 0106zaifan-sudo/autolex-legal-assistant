@@ -17,7 +17,7 @@ from assessment import SCHEMA_VERSION, assess, check_facts, make_claims, validat
 from attachments import ingest_attachments
 from claim_context import (ASSIST, CHARGE_POWER, IMPLICIT_DRIVING, PRICE_PREFIX, PRICE_SUFFIX, RANGE_VALUE, SCOPE_LABEL,
                            charging_spans, details, nearby_text, normalize, product_scope)
-from review import (REVISION_TEMPLATES, PATTERNS, RISK_ORDER, SOURCES, assertion_negated,
+from review import (PATTERNS, RISK_ORDER, SOURCES, assertion_negated,
                     clause_bounds, review)
 
 VERSION = "0.3.0"
@@ -88,7 +88,7 @@ def _candidate(text: str, start: int, end: int, category: str, provenance: str) 
         "reason": "宣传主张需要对照原文语境、产品事实及证明材料人工复核。",
         "legal_bases": [dict(id=rid, **SOURCES[rid]) for rid in rule["refs"]],
         "submitted_evidence": [], "requested_evidence": rule["evidence"],
-        "revision_suggestion": REVISION_TEMPLATES[category],
+        "revision_suggestion": "",  # legacy field; do not compose substitute ad text
     }
 
 
@@ -301,7 +301,7 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
                                  else 'pending_factual_and_legal_verification')
         if finding['metric'].get('kind') == 'charge_power_kw':
             finding['reason'] = '充电功率需要核对电池版本、充电设施、环境温度及峰值或持续功率的统计口径。'
-            finding['revision_suggestion'] = '【车型及电池版本】在【温度及充电设施条件】下实测【峰值或持续功率】为【数值】kW。'
+            finding['revision_suggestion'] = ''
             finding['requested_evidence'] = ['功率测试报告或功率曲线', '适用电池版本、设备和环境条件']
         if finding['category'] == 'range_and_performance' and finding['metric'].get('standard'):
             finding['reason'] = '已定位续航测试工况，仍须核对检测报告及适用车型配置。'
