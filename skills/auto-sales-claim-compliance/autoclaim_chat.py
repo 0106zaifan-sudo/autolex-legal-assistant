@@ -305,7 +305,7 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
         for item in report['claims']
     )
     if urgent_wording:
-        reply = f'审核完成，{urgent_wording} 处表述需要优先修改。点击报告查看修改建议。'
+        reply = f'审核完成，{urgent_wording} 处高风险表述需优先处理。点击报告查看审核意见。'
     else:
         reply = '审核完成，未发现高优先级的表述修改项。'
     if counts['fact_conflict']:
