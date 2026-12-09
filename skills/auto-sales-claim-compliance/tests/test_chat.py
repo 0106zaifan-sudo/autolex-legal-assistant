@@ -200,8 +200,10 @@ class ChatApiTests(unittest.TestCase):
         """No raw model text, credentials, or input are exposed by the failure."""
         with patch.dict(os.environ, self.configured | {'AUTOCLAIM_CHAT_MODEL': 'qwen3.5-plus'}):
             with patch('chat_model.request.build_opener') as opener:
-                opener.return_value.open.return_value = self.provider_response(
-                    self.completion(), finish='length')
+                opener.return_value.open.side_effect = [
+                    self.provider_response(self.completion(), finish='length'),
+                    self.provider_response(self.completion(), finish='length'),
+                ]
                 answer = self.send(
                     '汽车广告“全国销量第一”需要什么证据？',
                     service_hint='consultation',
@@ -252,11 +254,114 @@ class ChatApiTests(unittest.TestCase):
         )
         self.assertGreater(len(payload['analysis']), 6000)
         with patch('chat_model.request.build_opener') as opener:
-            opener.return_value.open.return_value = self.provider_response(payload)
+            opener.return_value.open.side_effect = [
+                self.provider_response(payload), self.provider_response(payload)]
             with self.assertRaises(ModelFailure) as caught:
                 infer(config, {'message': '需要哪些统计材料？', 'history': []})
         self.assertEqual(str(caught.exception), 'invalid_response')
         self.assertEqual(caught.exception.diagnostic, 'analysis_too_long')
+
+    def test_format_variants_normalized_without_loosening_legal_sources(self):
+        """Representative benign provider drift should not block an entire answer."""
+        from chat_model import ModelConfig, infer
+        cfg = ModelConfig('qwen3.5-plus',
+                          'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                          'test-private-provider-key')
+        variants = [
+            {'intent': 'consultation',
+             'analysis': ['需要核对年度统计口径。', '还须保留报告原件。'],
+             'basis_ids': 'AD-11', 'observations': '用户询问排名真实性。',
+             'question': ['具体统计机构是谁？', '有报告吗？'], 'extra_unused': 3},
+            {'result': {'intent': 'consultation',
+                        'answer': {'text': '需要对照具体车型和销售统计范围。'},
+                        'basis_ids': ['AD-4']}, 'metadata': 'ignored'},
+            {'intent': 'consultation', 'analysis': '应核对统计口径和原始记录。',
+             'observations': [{'text': '用户询问年份范围。'}],
+             'basis_ids': ['AD-11'], 'confidence': 0.92},
+        ]
+        with patch('chat_model.request.build_opener') as opener:
+            for candidate in variants:
+                with self.subTest(candidate=candidate):
+                    opener.return_value.open.reset_mock()
+                    opener.return_value.open.return_value = self.provider_response(candidate)
+                    result = infer(cfg, {'message': '销量第一可否宣传？', 'history': []})
+                    self.assertEqual(result['intent'], 'consultation')
+                    self.assertTrue(result['analysis'])
+                    self.assertTrue(set(result['basis_ids']) <= set(SOURCES))
+                    opener.return_value.open.assert_called_once()
+
+    def test_many_user_wordings_use_the_same_safe_consultation_adapter(self):
+        """The interface must not rely on the one exact sentence from a screenshot."""
+        questions = [
+            '全国销量第一的证据从哪儿找？', '能宣传我们是同级销量第一吗？',
+            '如何证明某款新能源SUV卖得最多？', '广告引用销量榜应该标注什么？',
+            '行业排名用内部数据有风险吗？', '2026年度销量领先能否发布？',
+            '厂家提供排行榜就够了吗？', '广告中的数据来源要写清楚吗？',
+            '排名的统计地区变了该怎么办？', '能否把半年数据说成全年第一？',
+            '这个宣传语会不会误导消费者？', '我需要哪些销售统计原始资料？',
+            '能否只写年度领先不写第一？', '如何核查同级车型的比较范围？',
+            '其他品牌销量没有统计进去是否有问题？', '有没有能直接批准投放的说法？',
+            '宣传续航800公里需要说明工况吗？', '充电五分钟增加200公里如何证明？',
+            'L2辅助驾驶宣传能说自动驾驶吗？', '终身免费充电的限制要写出来吗？',
+        ]
+        from chat_model import ModelConfig, infer
+        cfg = ModelConfig('qwen3.5-plus',
+                          'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                          'test-private-provider-key')
+        with patch('chat_model.request.build_opener') as opener:
+            for question in questions:
+                with self.subTest(question=question):
+                    opener.return_value.open.return_value = self.provider_response(
+                        self.completion(analysis='请核对适用范围、测试标准和完整原始资料。'))
+                    answer = infer(cfg, {'message': question, 'history': []})
+                    self.assertEqual(answer['intent'], 'consultation')
+                    self.assertIn('原始资料', answer['analysis'])
+
+    def test_invalid_structure_retried_only_once_and_never_echoed_into_prompt(self):
+        from chat_model import ModelConfig, infer
+        cfg = ModelConfig('qwen3.5-plus',
+                          'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                          'test-private-provider-key')
+        good = self.completion(analysis='需要审查统计期间、车型和数据来源。')
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.side_effect = [
+                self.provider_response({'intent': 'unrecognized',
+                                        'payload': 'https://untrusted.example/unsafe'}),
+                self.provider_response(good)]
+            answer = infer(cfg, {'message': '汽车排名证据有哪些？', 'history': []})
+            self.assertEqual(answer['intent'], 'consultation')
+            self.assertEqual(opener.return_value.open.call_count, 2)
+            req = opener.return_value.open.call_args_list[-1].args[0]
+            second = json.loads(req.data)
+            self.assertNotIn('untrusted.example', req.data.decode())
+            self.assertIn('自动重试', second['messages'][0]['content'])
+            self.assertEqual(second['model'], 'qwen3.5-plus')
+
+    def test_model_safety_failure_never_turns_into_unverified_legal_answer(self):
+        from chat_model import ModelConfig, ModelFailure, infer
+        cfg = ModelConfig('qwen3.5-plus',
+                          'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                          'test-private-provider-key')
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.side_effect = [
+                self.provider_response(self.completion(
+                    analysis='依据《虚构汽车广告法》第九十九条，可以保证合法。')),
+                self.provider_response(self.completion(
+                    analysis='依据《虚构汽车广告法》第九十九条，可以保证合法。'))]
+            with self.assertRaises(ModelFailure):
+                infer(cfg, {'message': '请批准我的广告', 'history': []})
+            self.assertEqual(opener.return_value.open.call_count, 2)
+
+    def test_review_focus_from_structured_output_is_whitelisted(self):
+        from chat_model import validated_output
+        result = validated_output(
+            {'intent': 'review', 'focus_categories': [
+                'market_ranking', 'made_up', 'pricing_and_promotion',
+                'market_ranking', {'bad': True}],
+             'analysis': '不可信附加字段不参与执行', 'execute': 'delete all'},
+            None, 'test-private-provider-key')
+        self.assertEqual(result, {'intent': 'review',
+                                  'focus_categories': ['market_ranking', 'pricing_and_promotion']})
 
     def test_capabilities_metadata_and_headers(self):
         caps = self.client.get('/api/chat/settings')
@@ -518,7 +623,9 @@ class ChatApiTests(unittest.TestCase):
         with patch.dict(os.environ, self.configured), patch('chat_model.request.build_opener') as opener:
             for expected, effect in cases:
                 with self.subTest(expected=expected, effect=type(effect)):
-                    opener.return_value.open.side_effect = [effect]
+                    opener.return_value.open.side_effect = (
+                        [io.BytesIO(effect.getvalue()), io.BytesIO(effect.getvalue())]
+                        if isinstance(effect, io.BytesIO) else [effect])
                     result = self.send('促销价需要什么证明？', consent={'chat': True})
                     self.assertEqual(result.status_code, 200)
                     self.assertEqual(result.json['type'], 'unavailable')
