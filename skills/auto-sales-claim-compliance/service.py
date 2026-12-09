@@ -259,10 +259,12 @@ def run_review(settings, material, attachment_files):
         warnings.append('千问语义处理未完成，已保留本地规则及可用定位。' + legal_fallback)
     for document in report['attachments']:
         warnings.extend(f"{document['filename']}：{warning}" for warning in document['warnings'])
-    detailed = render_template('report.html', report=report, business=False)
-    brief = render_template('report.html', report=report, business=True)
+    # Single lawyer-facing report. Retain the older HTML keys as API aliases
+    # for existing consumers, never produce two different reports.
+    detailed = render_template('report.html', report=report,
+                               source_text=payload.get('text', ''))
     return {'report': report, 'pages': pages, 'readable_report': detailed,
-            'reports': {'business_brief': brief, 'legal_detailed': detailed}}
+            'reports': {'business_brief': detailed, 'legal_detailed': detailed}}
 
 
 @app.post('/api/review')
