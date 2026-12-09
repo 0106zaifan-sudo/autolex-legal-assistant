@@ -518,7 +518,7 @@ export function Chat() {
             ))}
             {messages.length === 0 && (
               <section className="empty-state">
-                <h1>AutoClaim Review</h1>
+                <h1>需要审查什么内容？</h1>
                 <p>上传汽车宣传材料，或直接输入需要审查的内容。</p>
               </section>
             )}
