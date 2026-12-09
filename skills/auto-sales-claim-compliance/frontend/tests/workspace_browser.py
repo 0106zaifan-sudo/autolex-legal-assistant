@@ -1,130 +1,222 @@
-"""Run with the Flask workbench on AUTOCLAIM_URL and a local Chromium executable."""
+"""Browser acceptance against a real, local-only AutoClaim service."""
+import argparse
+import base64
 import io
 import json
 import os
+import subprocess
+import sys
+import time
 from pathlib import Path
 from urllib.request import urlopen
 
 from PIL import Image
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect, sync_playwright
 
-url = os.getenv("AUTOCLAIM_URL", "http://127.0.0.1:5176")
-out = Path(os.environ["AUTOCLAIM_SCREENSHOTS"])
-out.mkdir(parents=True, exist_ok=True)
-pdf = urlopen(url + "/api/demo.pdf").read()
-png = io.BytesIO()
-Image.new("RGB", (200, 120), "white").save(png, format="PNG")
-with sync_playwright() as driver:
-    browser = driver.chromium.launch(executable_path=os.getenv("CHROMIUM", "/usr/bin/chromium"), args=["--no-sandbox"])
-    for width in [1440, 1366, 390]:
-        page = browser.new_page(viewport={"width": width, "height": 844 if width == 390 else 900})
-        errors = []
-        page.on("pageerror", lambda error: errors.append(str(error)))
-        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" and "400" not in msg.text else None)
-        page.goto(url)
-        start = page.get_by_role("button", name="开始审核")
-        expect(start).to_be_disabled()
-        page.screenshot(path=out / f"intake-{width}.png")
-        page.get_by_label("广告文案").fill("真正的全自动驾驶")
-        start.click()
-        expect(page.locator(".clear-source-line h4").first).to_be_visible()
-        page.get_by_label("广告文案").fill("该车支持L2组合驾驶辅助，驾驶员须观察道路并随时接管。")
-        start.click()
-        expect(page.get_by_text("未发现规则覆盖的明显问题")).to_be_visible()
-        expect(page.locator(".clear-recommendation")).to_have_count(0)
-        page.get_by_role("button",name="法务详细报告").click()
-        expect(page.locator(".clear-recommendation")).to_have_count(1)
-        page.get_by_label("广告文案").fill("车型：星海\n配置：远行版\nCLTC续航650公里。")
-        spec = page.get_by_label("选择产品资料")
-        def attachment(model, config, standard):
-            return {"name":"配置表.txt","mimeType":"text/plain","buffer":f"车型：{model}\n配置：{config}\n测试工况：{standard}\n续航里程：620公里".encode()}
-        spec.set_input_files(attachment("星海","远行版","CLTC"))
-        for model, config, standard, conflicts in [
-            ("星海","远行版","CLTC",1), ("星海","远行版","WLTC",0),
-            ("星海","基础版","CLTC",0), ("其他车型","远行版","CLTC",0)]:
-            page.get_by_label("替换 配置表.txt").set_input_files(attachment(model,config,standard))
-            expect(page.locator("#results")).to_have_count(0)
-            with page.expect_response(lambda r: r.url.endswith("/api/review")) as reply:
-                start.click()
-            report = reply.value.json()["report"]
-            assert report["assessment"]["outcome_counts"]["fact_conflict"] == conflicts
-            assert report["extracted_facts"][0]["value"] == 620
-            assert report["claims"][0]["evidence_relations"][0]["filename"] == "配置表.txt"
-            if conflicts:
-                page.get_by_role("button",name="法务详细报告").click()
-                expect(page.locator(".legal-details").get_by_text("配置表.txt",exact=False).first).to_be_visible()
-                page.locator(".clear-recommendation").first.scroll_into_view_if_needed()
-                page.screenshot(path=out / f"conflict-{width}.png")
-        page.get_by_role("button",name="删除 配置表.txt").click()
-        expect(page.locator("#results")).to_have_count(0)
-        page.get_by_label("广告文案").fill("真正的全自动驾驶")
-        proof = page.get_by_label("选择证明材料", exact=True)
-        proof.set_input_files({"name":"续航记录.pdf","mimeType":"application/pdf","buffer":pdf})
-        expect(page.get_by_text("待提交",exact=False).first).to_be_visible()
-        start.focus()
-        with page.expect_response(lambda r: r.url.endswith("/api/review")) as reply:
-            page.keyboard.press("Enter")
-        snapshot = reply.value.json()
-        assert snapshot["report"]["attachments"][0]["role"] == "evidence"
-        expect(page.get_by_role("heading", name="审核结果")).to_be_visible()
-        findings = page.locator(".clear-source-line h4")
-        quotes = findings.all_text_contents()
-        assert quotes
-        page.context.grant_permissions(["clipboard-read","clipboard-write"])
-        page.get_by_role("button", name="复制 C-001 修改建议").click()
-        assert page.evaluate("navigator.clipboard.readText()") == page.locator(".clear-suggestion p").first.inner_text()
-        risk_filter = page.get_by_role("button", name="风险筛选")
-        risk_filter.focus()
-        page.keyboard.press("ArrowDown")
-        page.keyboard.press("Enter")
-        expect(page.get_by_text("当前筛选没有建议")).to_be_visible()
-        risk_filter.focus()
-        page.keyboard.press("Home")
-        page.keyboard.press("Enter")
-        page.get_by_text("定位原文",exact=True).first.click()
-        expect(page.locator("mark").first).to_have_text(quotes[0])
-        for legal in [False, True]:
-            if legal:
-                page.get_by_role("button",name="法务详细报告").click()
-                expect(page.get_by_text("法规线索").first).to_be_visible()
-                assert quotes == findings.all_text_contents()
-            with page.expect_download() as capture:
-                page.get_by_role("button",name=("法务" if legal else "业务")+" HTML").click()
-            html = Path(capture.value.path()).read_text()
-            assert html == snapshot["reports"]["legal_detailed" if legal else "business_brief"]
-            assert snapshot["report"]["report_id"] in html
-        with page.expect_download() as capture:
-            page.get_by_role("button",name="JSON",exact=True).click()
-        report = json.loads(Path(capture.value.path()).read_text())
-        assert [f["quote"] for f in report["claims"]] == quotes
-        assert report == snapshot["report"]
-        page.locator(".clear-recommendation").first.evaluate("el => el.scrollIntoView({block:'start'})")
-        page.screenshot(path=out / f"legal-{width}.png")
-        page.get_by_label("广告文案").fill("更新后的广告文案")
-        expect(page.locator("#results")).to_have_count(0)
-        page.get_by_role("button", name="删除 续航记录.pdf").click()
-        expect(page.locator("#results")).to_have_count(0)
-        material = page.get_by_label("上传审核材料")
-        material.set_input_files({"name":"ad.txt","mimeType":"text/plain","buffer":"真正的全自动驾驶".encode()})
-        start.click()
-        expect(findings.first).to_be_visible()
-        material.set_input_files({"name":"poster.png","mimeType":"image/png","buffer":png.getvalue()})
-        expect(page.locator("#results")).to_have_count(0)
-        start.click()
-        expect(page.get_by_role("alert")).to_be_visible()
-        data = page.evaluate_handle("""bytes => {const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(bytes)],'ad.pdf',{type:'application/pdf'}));return dt}""", list(pdf))
-        page.locator("button.upload").dispatch_event("drop", {"dataTransfer":data})
-        start.click()
-        expect(page.locator(".preview img")).to_be_visible()
-        page.get_by_text("定位原文",exact=True).first.click()
-        expect(page.locator(".focus-box").first).to_be_in_viewport()
-        with page.expect_download() as capture:
-            page.get_by_text("下载标注图").click()
-        assert Path(capture.value.path()).read_bytes().startswith(b"\x89PNG")
-        page.locator(".clear-list-heading").evaluate("el => el.scrollIntoView({block:'start'})")
-        page.screenshot(path=out / f"review-{width}.png")
-        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        assert not errors, errors
-        page.close()
-        print(f"{width}px passed",flush=True)
-    browser.close()
+
+def run(page, url, width, out):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(url)
+    dialog = page.locator(".welcome")
+    expect(dialog).to_be_visible()
+    assert dialog.get_by_role("radio").count() == 3
+    screen = lambda name: page.screenshot(path=out / f"{width}-{name}.png")
+    screen("welcome")
+    page.get_by_role("button", name="跳过").click()
+    page.get_by_role("button", name="选择服务").click()
+    page.get_by_label("宣传材料合规审核", exact=True).check()
+    page.get_by_role("button", name="进入对话").click()
+    prompt = page.get_by_label("对话输入")
+    picker = page.get_by_label("上传文件")
+    def send(text):
+        prompt.fill(text)
+        page.get_by_role("button", name="发送", exact=True).click()
+    def chat(text):
+        with page.expect_response(lambda r:r.url.endswith("/api/chat")) as event:
+            send(text)
+        assert event.value.ok, event.value.text()
+        return event.value.json()
+    def review(text):
+        response = chat(text)
+        assert response["type"] == "review", response
+        expect(page.locator(".report-card").last).to_contain_text(response["review"]["report"]["report_id"])
+        return response
+    def upload(name, data, role="material", mime="text/plain"):
+        page.get_by_label("附件用途").select_option(role)
+        picker.set_input_files({"name":name,"mimeType":mime,"buffer":data})
+    def open_report():
+        page.locator(".report-card").last.click()
+        expect(page.get_by_role("dialog", name="专业报告")).to_be_visible()
+    def close_report():
+        page.get_by_role("button",name="返回对话").click()
+    def download(label):
+        with page.expect_download() as event:
+            page.get_by_text(label,exact=True).click()
+        return Path(event.value.path()).read_bytes()
+
+    upload("ad.txt","真正的全自动驾驶".encode())
+    received = chat("")
+    assert received["type"] == "clarification" and received["received"]["material"]
+    expect(page.locator(".turn").last).to_contain_text("已收到材料")
+    expect(page.locator(".report-card")).to_have_count(0)
+    first_turn = review("请审核")
+    assert first_turn["case_id"] == received["case_id"] and first_turn["report_token"]
+    snapshot = first_turn["review"]
+    assert snapshot["report"]["material_filename"] == "ad.txt"
+    open_report()
+    page.get_by_text("定位原文",exact=True).first.click()
+    expect(page.locator("mark")).to_have_text(snapshot["report"]["claims"][0]["quote"])
+    page.context.grant_permissions(["clipboard-read","clipboard-write"])
+    page.get_by_role("button",name="复制 C-001 修改建议").click()
+    assert page.evaluate("navigator.clipboard.readText()") == page.locator(".clear-suggestion p").first.inner_text()
+    for label, key in [("业务","business_brief"),("法务","legal_detailed")]:
+        if label == "法务":
+            page.get_by_text("法务详细报告",exact=True).click()
+            expect(page.get_by_text("法规线索").first).to_be_visible()
+        assert download(label+" HTML").decode() == snapshot["reports"][key]
+    assert json.loads(download("JSON")) == snapshot["report"]
+    close_report()
+    for model, config, standard, conflict in [
+        ("星海","远行版","CLTC",1), ("星海","远行版","WLTC",0),
+        ("星海","基础版","CLTC",0), ("其他车型","远行版","CLTC",0)
+    ]:
+        upload("配置表.txt",f"车型：{model}\n配置：{config}\n测试工况：{standard}\n续航里程：620公里".encode(),"product_fact_files")
+        turn=review("请审核：车型：星海\n配置：远行版\nCLTC续航650公里。")
+        assert turn["case_id"] != first_turn["case_id"] and turn["report_card"]["supersedes_report_id"] is None
+        report=turn["review"]["report"]
+        assert report["assessment"]["outcome_counts"]["fact_conflict"] == conflict
+        assert report["extracted_facts"][0]["value"] == 620
+        assert report["claims"][0]["evidence_relations"][0]["filename"] == "配置表.txt"
+    upload("证明.txt","测试记录".encode(),"evidence_files")
+    revision=review("根据新增材料重新核验")
+    updated=revision["review"]["report"]
+    assert revision["case_id"] == turn["case_id"]
+    assert revision["report_card"]["supersedes_report_id"] == report["report_id"]
+    assert revision["report_token"] != turn["report_token"]
+    assert {a["filename"] for a in updated["attachments"]} == {"配置表.txt", "证明.txt"}
+    assert updated["report_id"] != report["report_id"]
+    assert any(a["role"]=="evidence" for a in updated["attachments"])
+    page.locator(".report-card").first.click()
+    expect(page.locator(".result-overline")).to_have_text("历史结果")
+    expect(page.get_by_role("button",name="JSON",exact=True)).to_have_count(0)
+    close_report()
+    clean=review("请审核：该车支持L2组合驾驶辅助，驾驶员须观察道路并随时接管。")["review"]
+    assert not clean["report"]["attachments"]
+    open_report()
+    expect(page.locator(".clear-recommendation")).to_have_count(0)
+    page.get_by_text("法务详细报告",exact=True).click()
+    expect(page.locator(".clear-recommendation")).to_have_count(1)
+    close_report()
+    png=io.BytesIO()
+    Image.new("RGB",(200,120),"white").save(png,format="PNG")
+    upload("poster.png",png.getvalue(),mime="image/png")
+    send("请审核")
+    expect(page.get_by_role("alert")).to_be_visible()
+    pdf=urlopen(url+"/api/demo.pdf").read()
+    data=page.evaluate_handle("""bytes => {const dt=new DataTransfer();dt.items.add(new File([new Uint8Array(bytes)],'ad.pdf',{type:'application/pdf'}));return dt}""",list(pdf))
+    page.locator(".composer").dispatch_event("drop",{"dataTransfer":data})
+    pdf_report=review("请审核")["review"]
+    screen("chat")
+    open_report()
+    page.get_by_text("定位原文",exact=True).first.click()
+    expect(page.locator(".focus-box").first).to_be_in_viewport()
+    assert download("下载标注图") == base64.b64decode(pdf_report["pages"][0]["marked_png"])
+    assert pdf_report["report"]["visual_review"]["located_findings"]>0
+    page.locator(".report-panel").evaluate("e=>e.scrollTop=0")
+    screen("report")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert page.locator(".report-panel").evaluate("e=>e.scrollWidth<=e.clientWidth+1"), page.locator(".report-panel").evaluate("e=>[...e.querySelectorAll('*')].filter(n=>n.getBoundingClientRect().right>innerWidth).slice(0,12).map(n=>[n.className,Math.round(n.getBoundingClientRect().width)])")
+    close_report()
+    send("为什么需要驾驶员接管？")
+    expect(page.locator(".turn").last).to_contain_text("自由法律咨询暂不可用")
+    forged = page.request.post(url+"/api/chat", headers={"X-AutoClaim-Chat":"1"}, data={
+        "message":"解释一下报告", "case_id":revision["case_id"], "report_token":first_turn["report_token"]})
+    assert forged.status == 409 and forged.json()["error"]["code"] == "case_mismatch"
+    page.reload()
+    expect(dialog).to_be_hidden()
+    expect(page.locator(".turn")).to_have_count(0)
+    assert not errors,errors
+
+
+def run_model(page, url, width, out):
+    page.goto(url)
+    page.get_by_role("button", name="跳过").click()
+    expect(page.get_by_label("对话输入")).to_be_focused()
+    chat_consent = page.get_by_label("授权本轮问题及可用咨询历史发送至百炼", exact=True)
+    case_consent = page.get_by_label("授权发送当前报告摘要", exact=False)
+    def chat(text, *, consent=False, context=False):
+        if consent:
+            details = page.locator(".composer details")
+            if not details.evaluate("e=>e.open"):
+                details.locator("summary").click()
+            chat_consent.check()
+            if context:
+                case_consent.check()
+            details.locator("summary").click()
+        page.get_by_label("对话输入").fill(text)
+        with page.expect_response(lambda r:r.url.endswith("/api/chat")) as event:
+            page.get_by_label("对话输入").press("Enter")
+        assert event.value.ok, event.value.text()
+        data = event.value.json()
+        expect(page.locator(".turn").last).to_contain_text(
+            data["answer"]["analysis"] if data["type"]=="answer" else data["reply"])
+        return data
+
+    query = "汽车广告写全国销量第一需要什么依据？"
+    assert chat(query)["model_status"] == "consent_required"
+    first=chat(query,consent=True)
+    assert first["source"]=="cloud_model" and first["answer"]["sources"][0]["id"]=="AD-11"
+    assert "上一轮" in chat("那只写去年可以吗？",consent=True)["answer"]["analysis"]
+    initial=chat("请审核：真正的全自动驾驶")
+    assert initial["type"]=="review"
+    assert chat("请解释当前报告",consent=True)["model_status"]=="case_consent_required"
+    answer=chat("请解释当前报告",consent=True,context=True)
+    assert answer["answer"]["report_id"]==initial["report_card"]["report_id"]
+    expect(page.locator(".turn").last.get_by_role("link")).to_be_visible()
+    page.screenshot(path=out / f"{width}-mock-provider.png")
+    page.get_by_role("button",name="开启新案件或独立咨询").click()
+    expect(page.get_by_label("对话输入")).to_be_focused()
+    clean=chat(query,consent=True)
+    assert clean["case_id"] is None and clean["answer"]["report_id"] is None
+    assert "上一轮" not in clean["answer"]["analysis"]
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--url",default="http://127.0.0.1:8502")
+    parser.add_argument("--output",type=Path,default=Path("/tmp/autoclaim-browser"))
+    parser.add_argument("--chromium",default=os.getenv("AUTOCLAIM_CHROME"))
+    args=parser.parse_args()
+    args.output.mkdir(parents=True,exist_ok=True)
+    from socket import socket
+    with socket() as sock:
+        sock.bind(("127.0.0.1",0))
+        port=sock.getsockname()[1]
+    fixture_url=f"http://127.0.0.1:{port}"
+    fixture=Path(__file__).with_name("mock_provider_service.py")
+    with subprocess.Popen([sys.executable,str(fixture),str(port)]) as mock_service:
+        try:
+            for _ in range(50):
+                try:
+                    with urlopen(fixture_url+"/api/chat/settings",timeout=1) as response:
+                        assert json.load(response)["legal_chat_configured"]
+                    break
+                except OSError:
+                    time.sleep(.1)
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch(executable_path=args.chromium,args=["--no-sandbox"])
+                for width in (1440,1366,390):
+                    viewport={"width":width,"height":844 if width==390 else 900}
+                    with browser.new_context(viewport=viewport) as context:
+                        run(context.new_page(),args.url,width,args.output)
+                    with browser.new_context(viewport=viewport) as context:
+                        run_model(context.new_page(),fixture_url,width,args.output)
+                    print(f"{width}px passed (offline + mock provider)",flush=True)
+                browser.close()
+        finally:
+            mock_service.terminate()
+
+
+if __name__=="__main__":
+    main()

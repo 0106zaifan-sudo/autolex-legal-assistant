@@ -7,14 +7,16 @@ import json
 import os
 import sys
 from pathlib import Path
+from secrets import token_bytes
 from uuid import uuid4
 
 from flask import Flask, Response, render_template, request, send_from_directory
-from werkzeug.exceptions import RequestEntityTooLarge
+from werkzeug.exceptions import BadRequest, RequestEntityTooLarge
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import autoclaim_chat as chat
 import v03
 from assessment import SCHEMA_VERSION
 from attachments import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS
@@ -25,6 +27,10 @@ DIST = ROOT / 'frontend' / 'dist'
 app = Flask(__name__)
 app.config.update(MAX_CONTENT_LENGTH=13 * 1024 * 1024, MAX_FORM_MEMORY_SIZE=768 * 1024,
                   MAX_FORM_PARTS=MAX_ATTACHMENTS + 4)
+context_secret = os.getenv('AUTOCLAIM_CHAT_CONTEXT_SECRET', '').encode('utf-8')
+if context_secret and len(context_secret) < 32:
+    raise ValueError('AUTOCLAIM_CHAT_CONTEXT_SECRET must be at least 32 bytes')
+app.config['CHAT_CONTEXT_KEY'] = context_secret or token_bytes(32)
 
 DEMO_TEXT = (
     '真正的全自动驾驶\nCLTC续航800公里\n'
@@ -203,69 +209,112 @@ def demo():
     return Response(demo_pdf(), mimetype='application/pdf')
 
 
+def read_material():
+    file = request.files.get('material')
+    if not file:
+        return '', b'', request.form.get('text', '')
+    content = file.read(visual.MAX_FILE_BYTES + 1)
+    if len(content) > visual.MAX_FILE_BYTES:
+        raise ValueError('上传文件最大 12 MB。')
+    return file.filename, content, request.form.get('text', '')
+
+
+def run_review(settings, material, attachment_files):
+    """Shared review operation for both HTTP entry points."""
+    key = os.getenv('DASHSCOPE_API_KEY', '')
+    if any(settings.get(name) for name in ('semantic', 'ocr', 'full_ocr', 'vision')):
+        if not settings.get('consent') or not key:
+            raise ValueError('云端审核需要服务端百炼密钥与本次材料的明确授权。')
+    semantic_options = {
+        'use_qwen': settings.get('semantic', False), 'api_key': key,
+        'endpoint': os.getenv('QWEN_API_URL') or v03.DEFAULT_QWEN_URL,
+        'model': os.getenv('QWEN_MODEL') or 'qwen-plus',
+    }
+    payload = {name: settings.get(name, '') for name in ('material_id', 'product_model', 'product_configuration', 'channel')}
+    payload.update({name: settings.get(name, []) for name in ('product_facts', 'evidence')})
+    filename, content, submitted_text = material
+    suffix = Path(filename).suffix.lower()
+    snapshot = input_snapshot(settings, filename, content, submitted_text, attachment_files, semantic_options)
+    if filename and suffix not in ('.txt', '.md'):
+        report, warnings, pages = visual_review(payload, settings, content, filename, key, semantic_options, attachment_files)
+    else:
+        if any(settings.get(name) for name in ('ocr', 'full_ocr', 'vision')):
+            raise ValueError('OCR 和视觉分析仅适用于图片或 PDF。')
+        try:
+            payload['text'] = content.decode('utf-8-sig') if filename else submitted_text
+        except UnicodeError as exc:
+            raise ValueError('请上传 UTF-8 编码的文字文件。') from exc
+        report, warnings, pages = text_review(payload, semantic_options, attachment_files), [], []
+    report.update(
+        workbench_version=VERSION,
+        report_id='AC-' + uuid4().hex[:16].upper(),
+        input_fingerprint=snapshot,
+        material_filename=filename or None,
+        product_facts=payload['product_facts'],
+        evidence=payload['evidence'],
+    )
+    report['warnings'] = warnings
+    legal_fallback = report.get('semantic_fallback_reason') or report.get('visual_review', {}).get('semantic_fallback_reason')
+    if legal_fallback:
+        warnings.append('千问语义处理未完成，已保留本地规则及可用定位。' + legal_fallback)
+    for document in report['attachments']:
+        warnings.extend(f"{document['filename']}：{warning}" for warning in document['warnings'])
+    detailed = render_template('report.html', report=report, business=False)
+    brief = render_template('report.html', report=report, business=True)
+    return {'report': report, 'pages': pages, 'readable_report': detailed,
+            'reports': {'business_brief': brief, 'legal_detailed': detailed}}
+
+
 @app.post('/api/review')
 def review_request():
     if request.headers.get('X-AutoClaim-Review') != '1':
         return {'error': '请求来源无效。'}, 403
     try:
         settings = read_settings()
-        attachment_files = read_attachments()
-        key = os.getenv('DASHSCOPE_API_KEY', '')
-        if any(settings.get(name) for name in ('semantic', 'ocr', 'full_ocr', 'vision')):
-            if not settings.get('consent') or not key:
-                raise ValueError('云端审核需要服务端百炼密钥与本次材料的明确授权。')
-        semantic_options = {
-            'use_qwen': settings.get('semantic', False), 'api_key': key,
-            'endpoint': os.getenv('QWEN_API_URL') or v03.DEFAULT_QWEN_URL,
-            'model': os.getenv('QWEN_MODEL') or 'qwen-plus',
-        }
-        payload = {name: settings.get(name, '') for name in ('material_id', 'product_model', 'product_configuration', 'channel')}
-        payload.update({name: settings.get(name, []) for name in ('product_facts', 'evidence')})
-        file = request.files.get('material')
-        if file:
-            content = file.read(visual.MAX_FILE_BYTES + 1)
-            filename = file.filename or ''
-            if len(content) > visual.MAX_FILE_BYTES:
-                raise ValueError('上传文件最大 12 MB。')
-        else:
-            content, filename = b'', ''
-        suffix = Path(filename).suffix.lower()
-        submitted_text = request.form.get('text', '')
-        snapshot = input_snapshot(settings, filename, content, submitted_text, attachment_files, semantic_options)
-        if file and suffix not in ('.txt', '.md'):
-            report, warnings, pages = visual_review(payload, settings, content, filename, key, semantic_options, attachment_files)
-        else:
-            if any(settings.get(name) for name in ('ocr', 'full_ocr', 'vision')):
-                raise ValueError('OCR 和视觉分析仅适用于图片或 PDF。')
-            try:
-                payload['text'] = content.decode('utf-8-sig') if file else submitted_text
-            except UnicodeError as exc:
-                raise ValueError('请上传 UTF-8 编码的文字文件。') from exc
-            report, warnings, pages = text_review(payload, semantic_options, attachment_files), [], []
-        report.update(
-            workbench_version=VERSION,
-            report_id='AC-' + uuid4().hex[:16].upper(),
-            input_fingerprint=snapshot,
-            material_filename=filename or None,
-            product_facts=payload['product_facts'],
-            evidence=payload['evidence'],
-        )
-        report['warnings'] = warnings
-        legal_fallback = report.get('semantic_fallback_reason') or report.get('visual_review', {}).get('semantic_fallback_reason')
-        if legal_fallback:
-            warnings.append('千问语义处理未完成，已保留本地规则及可用定位。' + legal_fallback)
-        for document in report['attachments']:
-            warnings.extend(f"{document['filename']}：{warning}" for warning in document['warnings'])
-        detailed = render_template('report.html', report=report, business=False)
-        brief = render_template('report.html', report=report, business=True)
-        return {'report': report, 'pages': pages, 'readable_report': detailed,
-                'reports': {'business_brief': brief, 'legal_detailed': detailed}}
+        attachments = read_attachments()
+        return run_review(settings, read_material(), attachments)
     except (ValueError, RecursionError) as exc:
         return {'error': str(exc)}, 400
 
 
+@app.get('/api/chat/settings')
+def chat_settings():
+    return chat.capabilities()
+
+
+@app.post('/api/chat')
+def chat_request():
+    if request.headers.get('X-AutoClaim-Chat') != '1':
+        return chat.error_response('invalid_request_source', '请求来源无效。', 403)
+    try:
+        settings, material, attachments = {}, ('', b'', ''), []
+        if request.is_json:
+            request.max_content_length = chat.MAX_METADATA_BYTES
+            turn = chat.parse_turn(request.get_data())
+        elif request.mimetype == 'multipart/form-data':
+            if (set(request.form) - {'chat', 'text', 'settings'}
+                    or set(request.files) - {'material', 'product_fact_files', 'evidence_files'}
+                    or any(len(request.form.getlist(field)) != 1 for field in request.form)
+                    or len(request.files.getlist('material')) > 1):
+                raise chat.InputError('invalid_request', '表单含未知字段、重复值或多份广告主材料。')
+            turn = chat.parse_turn(request.form.get('chat', '').encode('utf-8'))
+            try:
+                settings, material, attachments = read_settings(), read_material(), read_attachments()
+            except ValueError as exc:
+                raise chat.InputError('invalid_review_input', str(exc)) from None
+        else:
+            return chat.error_response('unsupported_media_type', '请提交 JSON 或 multipart/form-data。', 415)
+        return chat.handle(turn, settings, material, attachments, app.config['CHAT_CONTEXT_KEY'], run_review)
+    except chat.InputError as exc:
+        return chat.error_response(exc.code, exc.message, exc.status)
+    except (BadRequest, RecursionError, UnicodeError):
+        return chat.error_response('invalid_request', '请求格式无效。', 400)
+
+
 @app.errorhandler(RequestEntityTooLarge)
 def too_large(_error):
+    if request.endpoint == 'chat_request':
+        return chat.error_response('request_too_large', '请求超过聊天或工作台上传限制。', 413)
     return {'error': '请求超过工作台上传限制。'}, 413
 
 
