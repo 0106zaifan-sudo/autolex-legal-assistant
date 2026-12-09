@@ -18,15 +18,17 @@ def run(page, url, width, out):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
-    dialog = page.locator(".welcome")
-    expect(dialog).to_be_visible()
-    assert dialog.get_by_role("radio").count() == 3
+    service_card = page.locator(".service-message")
+    expect(service_card).to_be_visible()
+    expect(page.locator(".welcome")).to_have_count(0)
+    assert service_card.get_by_role("button").count() == 3
+    assert "compliance-landscape.svg" in page.locator(".chat-shell").evaluate(
+        "e => getComputedStyle(e, '::before').backgroundImage")
     screen = lambda name: page.screenshot(path=out / f"{width}-{name}.png")
     screen("welcome")
-    page.get_by_role("button", name="跳过").click()
-    page.get_by_role("button", name="选择服务").click()
-    page.get_by_label("宣传材料合规审核", exact=True).check()
-    page.get_by_role("button", name="进入对话").click()
+    service_card.get_by_role("button", name="宣传材料合规审核").click()
+    expect(service_card).to_have_count(0)
+    expect(page.locator(".turn").last).to_contain_text("请发来宣传原文")
     prompt = page.get_by_label("对话输入")
     picker = page.get_by_label("上传文件")
     def send(text):
@@ -134,29 +136,28 @@ def run(page, url, width, out):
         "message":"解释一下报告", "case_id":revision["case_id"], "report_token":first_turn["report_token"]})
     assert forged.status == 409 and forged.json()["error"]["code"] == "case_mismatch"
     page.reload()
-    expect(dialog).to_be_hidden()
+    expect(page.locator(".service-message")).to_be_visible()
+    expect(page.locator(".welcome")).to_have_count(0)
     expect(page.locator(".turn")).to_have_count(0)
     assert not errors,errors
 
 
 def run_model(page, url, width, out):
     page.goto(url)
-    page.get_by_role("button", name="跳过").click()
-    expect(page.get_by_label("对话输入")).to_be_focused()
-    chat_consent = page.get_by_label("授权本轮问题及可用咨询历史发送至百炼", exact=True)
-    case_consent = page.get_by_label("授权发送当前报告摘要", exact=False)
-    def chat(text, *, consent=False, context=False):
-        if consent:
-            details = page.locator(".composer details")
-            if not details.evaluate("e=>e.open"):
-                details.locator("summary").click()
-            chat_consent.check()
-            if context:
-                case_consent.check()
-            details.locator("summary").click()
-        page.get_by_label("对话输入").fill(text)
+    picker = page.locator(".service-message")
+    expect(picker).to_be_visible()
+    picker.get_by_role("button",name="汽车宣传法律问题咨询").click()
+    prompt = page.get_by_label("对话输入")
+    expect(prompt).to_be_focused()
+    assert page.locator(".composer .chat-disclosure").is_visible()
+    assert page.get_by_label("授权本轮问题及可用咨询历史发送至百炼").count() == 0
+    case_consent = page.get_by_label("本轮允许发送当前报告摘要，用于报告追问")
+    def chat(text, *, context=False):
+        if context:
+            case_consent.check()
+        prompt.fill(text)
         with page.expect_response(lambda r:r.url.endswith("/api/chat")) as event:
-            page.get_by_label("对话输入").press("Enter")
+            prompt.press("Enter")
         assert event.value.ok, event.value.text()
         data = event.value.json()
         expect(page.locator(".turn").last).to_contain_text(
@@ -164,20 +165,25 @@ def run_model(page, url, width, out):
         return data
 
     query = "汽车广告写全国销量第一需要什么依据？"
-    assert chat(query)["model_status"] == "consent_required"
-    first=chat(query,consent=True)
+    first=chat(query)
     assert first["source"]=="cloud_model" and first["answer"]["sources"][0]["id"]=="AD-11"
-    assert "上一轮" in chat("那只写去年可以吗？",consent=True)["answer"]["analysis"]
+    assert "上一轮" in chat("那只写去年可以吗？")["answer"]["analysis"]
     initial=chat("请审核：真正的全自动驾驶")
     assert initial["type"]=="review"
-    assert chat("请解释当前报告",consent=True)["model_status"]=="case_consent_required"
-    answer=chat("请解释当前报告",consent=True,context=True)
+    assert chat("请解释当前报告")["model_status"]=="case_consent_required"
+    answer=chat("请解释当前报告",context=True)
     assert answer["answer"]["report_id"]==initial["report_card"]["report_id"]
     expect(page.locator(".turn").last.get_by_role("link")).to_be_visible()
     page.screenshot(path=out / f"{width}-mock-provider.png")
+    page.get_by_role("button",name="选择服务").click()
+    expect(page.locator(".service-message")).to_be_visible()
+    page.locator(".service-message").get_by_role("button",name="产品事实与证据核验").click()
+    expect(page.locator(".service-message")).to_have_count(0)
     page.get_by_role("button",name="开启新案件或独立咨询").click()
-    expect(page.get_by_label("对话输入")).to_be_focused()
-    clean=chat(query,consent=True)
+    expect(page.locator(".service-message")).to_be_visible()
+    page.locator(".service-message").get_by_role("button",name="汽车宣传法律问题咨询").click()
+    expect(prompt).to_be_focused()
+    clean=chat(query)
     assert clean["case_id"] is None and clean["answer"]["report_id"] is None
     assert "上一轮" not in clean["answer"]["analysis"]
 
