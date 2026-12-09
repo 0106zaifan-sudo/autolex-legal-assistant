@@ -4,107 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="report-id" content="{{ report.report_id }}">
-<title>{{ '业务审核意见' if business else '法务审查报告' }}</title>
+<title>宣传合规审核报告</title>
 <style>
 :root{font:17px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#24433e;background:#f7f9f6}
 *{box-sizing:border-box}
 body{margin:0}
 main{width:min(100% - 36px,990px);margin:44px auto 65px;background:white;border:1px solid #dbe7df;border-radius:20px;padding:clamp(24px,5vw,62px)}
 h1{font-size:clamp(29px,4vw,39px);letter-spacing:-.04em;margin:0 0 8px}
-h2{font-size:23px;margin:34px 0 15px}
-h3{font-size:21px;line-height:1.5;margin:0}
+h2{font-size:21px;line-height:1.5;margin:0}
 header{padding-bottom:20px;border-bottom:1px solid #d9e6de}
 header p{color:#658074;margin:0}
-.summary{font-size:25px;font-weight:730;letter-spacing:-.03em;margin:25px 0}
+.summary{font-size:24px;font-weight:730;letter-spacing:-.03em;margin:25px 0}
 article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15px 0;break-inside:avoid}
-article header{padding:0;border:0;display:flex;align-items:start;gap:14px}
-.index{font-weight:760;color:#53836e;font-size:19px}
-.body{flex:1;min-width:0}
-.label{display:block;font-weight:720;color:#43806e;margin-top:17px;font-size:15px}
-.action{padding:16px 18px;background:#ebf4ed;color:#28594b;border-radius:11px;margin:7px 0 0;font-size:19px}
-.reason{font-size:17px;color:#4a625a;margin:13px 0}
-.legal-links{padding-left:18px;margin:7px 0 0}
-.legal-links a{color:#2c7565}
-.evidence{margin:12px 0 0;padding:12px;background:#f5f8f5;border-radius:10px}
+.issue-head{display:flex;align-items:start;gap:15px}
+.index{font-weight:760;color:#53836e;font-size:18px}
+.issue-title{flex:1;min-width:0;overflow-wrap:anywhere}
+.flag{font-size:15px;color:#895d39;white-space:nowrap}
+.flag.high{color:#a3483c}
+.field{font-size:15px;font-weight:750;color:#437e70;margin:17px 0 6px}
+.excerpt{margin:0;background:#f1f6f2;padding:14px 17px;border-radius:10px;color:#334f45;overflow-wrap:anywhere}
+.excerpt mark{background:#dbeab3;padding:0 2px}
+.risk{margin:0;font-size:18px;line-height:1.75;color:#38564c}
+.laws{display:flex;flex-wrap:wrap;gap:7px 16px;margin:0}
+.laws a{color:#2c7565}
+.evidence{margin:15px 0 0;padding:12px;background:#f5f8f5;border-radius:10px}
+.evidence summary{cursor:pointer;color:#346e61}
 .empty{padding:25px;background:#f5f8f3;border-radius:12px;font-size:19px}
-footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
-.review-line{margin:14px 0 30px;border-bottom:1px solid #b6c7bd;min-height:26px}
-@media(max-width:620px){main{margin:0;width:100%;border-radius:0;border:0;padding:22px 16px}article{padding:17px 15px}}
+@media(max-width:620px){main{margin:0;width:100%;border-radius:0;border:0;padding:22px 16px}article{padding:17px 15px}.issue-head{flex-wrap:wrap;gap:9px}}
 @media print{body,:root{background:white}main{border:0;margin:0;width:100%;padding:0}article{break-inside:avoid}}
 </style>
 </head>
 <body>
-{% set urgent=[] %}
-{% set legal_matters=[] %}
+{% set high=[] %}
+{% set conflicts=[] %}
+{% set other=[] %}
 {% for c in report.claims %}
-  {% set word = c.issues | selectattr('type','equalto','wording_risk') | list %}
-  {% set conflict = c.issues | selectattr('type','equalto','fact_conflict') | list %}
-  {% if word or conflict %}{% set _ = legal_matters.append(c) %}{% endif %}
-  {% if word and c.risk == 'high' %}{% set _ = urgent.append(c) %}{% endif %}
+  {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
+  {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
+  {% if wording and c.risk=='high' %}
+    {% set _=high.append(c) %}
+  {% elif conflict %}
+    {% set _=conflicts.append(c) %}
+  {% elif wording %}
+    {% set _=other.append(c) %}
+  {% endif %}
 {% endfor %}
+{% set matters=high+conflicts+other %}
 <main>
 <header>
-  <h1>{{ '业务审核意见' if business else '法务审查报告' }}</h1>
-  <p>{{ report.material_filename or '汽车宣传文案' }}</p>
+  <h1>宣传合规审核报告</h1>
+  <p>{{ report.material_filename or '本次宣传材料' }}</p>
 </header>
-{% if business %}
-  <p class="summary">{{ urgent|length }} 处高风险表述需处理</p>
-  {% for c in urgent %}
-    {% set word = c.issues | selectattr('type','equalto','wording_risk') | list %}
-    <article data-claim-id="{{ c.id }}">
-      <header><span class="index">{{ '%02d'|format(loop.index) }}</span><h3 class="body">{{ c.quote }}</h3></header>
-      <p class="reason">{{ word[0].reason }}</p>
-      <span class="label">处理意见</span>
-      <p class="action">{{ word[0].action }}</p>
-    </article>
-  {% else %}
-    <p class="empty">未识别到需要优先处理的高风险表述。</p>
-  {% endfor %}
-{% else %}
-  <p class="summary">{{ legal_matters|length }} 处需要法律复核</p>
-  {% for c in legal_matters %}
-    <article data-claim-id="{{ c.id }}">
-      <header><span class="index">{{ '%02d'|format(loop.index) }}</span><h3 class="body">{{ c.quote }}</h3></header>
-      {% for issue in c.issues if issue.type in ['wording_risk','fact_conflict'] %}
-        <p class="reason">{{ issue.reason }}</p>
-        {% if issue.type == 'wording_risk' %}
-          <span class="label">处理要求</span>
-          <p class="action">{{ issue.action }}</p>
-        {% else %}
-          <span class="label">事实冲突 · 需要核对</span>
-          <p class="action">{{ issue.action }}</p>
-        {% endif %}
+<p class="summary">{% if matters %}{{ matters|length }} 处风险需要审查{% else %}未识别到明确的表述风险或事实冲突{% endif %}</p>
+{% for c in matters %}
+  {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
+  {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
+  <article data-claim-id="{{ c.id }}">
+    <div class="issue-head">
+      <span class="index">{{ '%02d'|format(loop.index) }}</span>
+      <h2 class="issue-title">{{ c.quote }}</h2>
+      <span class="flag {{ 'high' if wording and c.risk=='high' else '' }}">{{ '高风险' if wording and c.risk=='high' else '事实差异' if conflict else '表述风险' }}</span>
+    </div>
+    <p class="field">对应原文</p>
+    {% if source_text and c.span.start >= 0 and source_text[c.span.start:c.span.end] == c.quote %}
+      {% set source_start = 0 if c.span.start < 42 else c.span.start-42 %}
+      {% set source_end = c.span.end+42 %}
+      <p class="excerpt">{{ '…' if source_start > 0 else '' }}{{ source_text[source_start:c.span.start] }}<mark>{{ c.quote }}</mark>{{ source_text[c.span.end:source_end] }}{{ '…' if source_end < source_text|length else '' }}</p>
+    {% else %}
+      <p class="excerpt"><mark>{{ c.quote }}</mark></p>
+    {% endif %}
+    <p class="field">法律风险</p>
+    <p class="risk">{{ wording[0].reason if wording else conflict[0].reason if conflict else c.reason }}</p>
+    {% if c.legal_bases %}
+      <p class="field">相关依据</p>
+      <div class="laws">
+      {% for law in c.legal_bases %}
+        <a href="{{ law.url }}" rel="noreferrer">{{ law.title }} · {{ law.provision }}</a>
       {% endfor %}
-      {% if c.evidence_relations %}
-      <div class="evidence">
-        <strong>关联资料</strong>
-        <ul>
-        {% for row in c.evidence_relations %}
-          <li>{{ row.filename or '关联材料' }}
-          {% if row.value is defined %}：{{ row.value }} {{ row.unit or '' }}{% endif %}
-          {% if row.source_location and row.source_location.page %} · 第 {{ row.source_location.page }} 页{% endif %}
-          </li>
-        {% endfor %}
-        </ul>
       </div>
-      {% endif %}
-      {% if c.legal_bases %}
-        <span class="label">法律依据</span>
-        <ul class="legal-links">
-          {% for law in c.legal_bases %}
-          <li><a href="{{ law.url }}">{{ law.title }} · {{ law.provision }}</a></li>
-          {% endfor %}
-        </ul>
-      {% endif %}
-    </article>
-  {% else %}<p class="empty">没有识别到需要单独列出的表述风险或事实冲突。</p>{% endfor %}
-  <footer>
-    <h2>法务复核意见</h2>
-    <div class="review-line"></div>
-    <div class="review-line"></div>
-    <p>复核人：________________　日期：________________</p>
-  </footer>
-{% endif %}
+    {% endif %}
+    {% if conflict and c.evidence_relations %}
+      <details class="evidence">
+        <summary>查看事实对照</summary>
+        {% for item in c.evidence_relations %}
+          <p>{{ item.filename or '关联材料' }}{% if item.value is defined %} · {{ item.value }} {{ item.unit or '' }}{% endif %}</p>
+        {% endfor %}
+      </details>
+    {% endif %}
+  </article>
+{% else %}
+  <p class="empty">本次没有需要单独列出的表述风险或事实冲突。</p>
+{% endfor %}
 </main>
 </body>
 </html>
