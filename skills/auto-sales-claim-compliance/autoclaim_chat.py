@@ -178,7 +178,9 @@ def response(turn, kind, intent, source, reply, model_status='not_used', **detai
 
 def unavailable(turn, code, intent=None, diagnostic=None):
     details = {'diagnostic': diagnostic} if code == 'invalid_response' and diagnostic in (
-        'incomplete_output', 'answer_content_guard', 'answer_validation', 'response_structure') else {}
+        'incomplete_output', 'answer_content_guard', 'answer_validation', 'response_structure',
+        'analysis_too_long', 'question_too_long', 'observation_too_long',
+        'empty_answer', 'too_many_sources') else {}
     return response(turn, 'unavailable', intent, 'system',
                     '自由法律咨询暂不可用。' + MODEL_MESSAGES[code] + '仍可明确要求执行离线规则审核。',
                     code, **details)
