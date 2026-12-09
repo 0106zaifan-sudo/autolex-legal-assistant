@@ -14,6 +14,7 @@ from copy import deepcopy
 from urllib.parse import urlsplit
 
 from assessment import SCHEMA_VERSION, assess, check_facts, make_claims, validate_facts
+from reference_review import cross_reference, attach_reference_checks
 from attachments import ingest_attachments
 from claim_context import (ASSIST, CHARGE_POWER, IMPLICIT_DRIVING, PRICE_PREFIX, PRICE_SUFFIX, RANGE_VALUE, SCOPE_LABEL,
                            charging_spans, details, nearby_text, normalize, product_scope)
@@ -312,6 +313,8 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
     check_facts(findings, payload, attachments['extracted_facts'])
     for finding in findings:
         assess(finding, payload, attachments)
+    references = cross_reference(findings, text, attachment_files or [], attachments)
+    reference_checks = attach_reference_checks(findings, references)
     claims, assessment = make_claims(text, findings)
     highest = max((f['risk'] for f in findings), key=RISK_ORDER.__getitem__, default='no_rule_hit')
     recommendations = {'high':'hold_for_legal_review', 'medium':'collect_product_evidence_and_review',
@@ -321,5 +324,6 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
                   semantic_mode=semantic_mode, ai_status=ai_status,
                   citations_currently_verified=False, product_facts_verified=False,
                   human_review_required=True, assessment_version=SCHEMA_VERSION,
-                  claims=claims, assessment=assessment, **attachments, **fallback)
+                  claims=claims, assessment=assessment,
+                  reference_checks=reference_checks, **attachments, **fallback)
     return report
