@@ -68,6 +68,11 @@ def run(page, url, width, out):
     snapshot = first_turn["review"]
     assert snapshot["report"]["material_filename"] == "ad.txt"
     open_report()
+    expect(page.get_by_role("tab",name="业务修改建议")).to_have_attribute("aria-selected","true")
+    expect(page.locator(".decision-item")).to_have_count(1)
+    visible_report = page.locator(".report-panel").inner_text()
+    assert "证据不足" not in visible_report
+    assert "C-001" not in visible_report
     page.get_by_text("定位原文",exact=True).first.click()
     expect(page.locator("mark")).to_have_text(snapshot["report"]["claims"][0]["quote"])
     page.context.grant_permissions(["clipboard-read","clipboard-write"])
