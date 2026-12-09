@@ -40,11 +40,11 @@ consultation（独立法律问题）、report_followup（解释当前报告/原�
 可另加 focus_categories 数组（最多 3 项，允许值：{', '.join(CATEGORY)}）。
 咨询和追问返回 JSON 对象，字段为 intent、observations（0 至 4 条可归属的用户描述或报告事实）、
 analysis（简明初步分析）、basis_ids（从允许目录选用，最多 5 条）、question（必要时只提出一条关键问题，否则空字符串）。
-prose 内不写法规名称、法规链接、条款号、法源 ID 或引文，法规则由服务端用 basis_ids 附加。
+仅使用允许目录中的法源 ID 填写 basis_ids，最多 5 条。analysis 可提及所选择法源的真实名称与相应条款号，不写法规网址、目录外法源、未经核验的法条或自创引文；服务端会附加官方来源。
 不确定或目录未覆盖时在 analysis 清楚说明。勿声称已核实法规现行效力，不得下正式违法结论或批准投放。
 报告事实仅使用本轮提供的已签名摘要，资料来源和证明力待核；数值一致不证明真实，无证据不证明虚假。
 若引用主张，使用确实出现在 case 中的 C-编号。缺少请求的主张时告知上下文覆盖有限。
-clarify、out_of_scope 只返回 intent。仅输出 JSON 对象，不使用 Markdown。"""
+所有意图均返回同一 JSON 结构：intent、analysis、observations、basis_ids、question、focus_categories 六个字段。review/verify/rereview 时除 intent 与 focus_categories 外字段必须为空字符串或空数组；clarify/out_of_scope 时除 intent 外全部为空。consultation/report_followup 时 focus_categories 为 []。仅输出 JSON 对象，不使用 Markdown。"""
 
 
 @dataclass(frozen=True)
@@ -79,10 +79,39 @@ def configuration() -> ModelConfig | None:
     return ModelConfig(model, endpoint, key)
 
 
-def prose(value, limit, allowed_claim_ids, secret):
+def _allowed_citation_phrases(basis_ids):
+    """Only catalogue-backed names and article numbers can appear in model prose.
+
+    These phrases are matched against the *selected* server catalogue sources;
+    unsupported laws or article numbers still fail closed.
+    """
+    phrases = set()
+    digit_provisions = {
+        'AD-4': '第4条', 'AD-8': '第8条', 'AD-9-3': '第9条第3项',
+        'AD-11': '第11条', 'AD-28': '第28条', 'AUCL-9': '第9条',
+    }
+    for key in basis_ids:
+        source = SOURCES[key]
+        title = source['title']
+        phrases.update({title, f'《{title}》', source['provision']})
+        if key in digit_provisions:
+            phrases.add(digit_provisions[key])
+        if key.startswith('AD-'):
+            phrases.update({'广告法', '《广告法》', '《中华人民共和国广告法》'})
+        if key.startswith('AUCL-'):
+            phrases.update({'反不正当竞争法', '《反不正当竞争法》',
+                            '《中华人民共和国反不正当竞争法》'})
+        if key == 'MIIT-2025':
+            phrases.update({'工信部联通装〔2025〕45号', '技术指南'})
+    return sorted(phrases, key=len, reverse=True)
+
+
+def prose(value, limit, allowed_claim_ids, secret, basis_ids=()):
     if not isinstance(value, str) or len(value) > limit:
         raise ValueError('invalid prose')
     normalized = unicodedata.normalize('NFKC', value)
+    for article in _allowed_citation_phrases(basis_ids):
+        normalized = normalized.replace(unicodedata.normalize('NFKC', article), '')
     if (UNSAFE_PROSE.search(normalized) or secret in value
             or any(unicodedata.category(char) in {'Cc', 'Cf', 'Cs'} and char not in '\n\t' for char in value)
             or set(re.findall(r'\bC-\d+\b', normalized)) - allowed_claim_ids):
@@ -98,38 +127,79 @@ def validated_output(result, case, secret):
         raise ValueError('invalid intent')
     if intent in REVIEW_INTENTS:
         focus = result.get('focus_categories', [])
-        if (set(result) - {'intent', 'focus_categories'} or not isinstance(focus, list) or len(focus) > 3
+        if (set(result) - {'intent', 'focus_categories', 'analysis', 'observations',
+                           'basis_ids', 'question'}
+                or any(result.get(key) not in (None, '', []) for key in
+                       ('analysis', 'observations', 'basis_ids', 'question'))
+                or not isinstance(focus, list) or len(focus) > 3
                 or any(not isinstance(category, str) or category not in CATEGORY for category in focus)):
             raise ValueError('invalid review focus')
         return {'intent': intent, 'focus_categories': list(dict.fromkeys(focus))}
     if intent not in ANSWER_INTENTS:
-        if set(result) != {'intent'}:
+        if (set(result) - {'intent', 'focus_categories', 'analysis', 'observations',
+                           'basis_ids', 'question'}
+                or any(result.get(key) not in (None, '', []) for key in
+                       ('focus_categories', 'analysis', 'observations', 'basis_ids', 'question'))):
             raise ValueError('unexpected fields')
-        return result
-    if set(result) != {'intent', 'analysis', 'observations', 'basis_ids', 'question'}:
+        return {'intent': intent}
+    if set(result) - {'intent', 'analysis', 'observations', 'basis_ids',
+                      'question', 'focus_categories'}:
         raise ValueError('invalid answer fields')
-    ids, observations = result['basis_ids'], result['observations']
+    if result.get('focus_categories') not in (None, []):
+        raise ValueError('unexpected answer focus')
+    ids = result.get('basis_ids', [])
+    observations = result.get('observations', [])
     if (not isinstance(ids, list) or len(ids) > 5
             or any(not isinstance(key, str) or key not in SOURCES for key in ids)
             or not isinstance(observations, list) or len(observations) > 4):
         raise ValueError('invalid sources or observations')
     allowed = {item['id'] for item in case['claims']} if case else set()
-    analysis = prose(result['analysis'], 1800, allowed, secret)
-    question = prose(result['question'], 220, allowed, secret)
+    # Qwen JSON Object mode guarantees valid JSON, not the presence of optional keys.
+    citations = list(dict.fromkeys(ids))
+    analysis = prose(result.get('analysis'), 1800, allowed, secret, citations)
+    question = prose(result.get('question', ''), 220, allowed, secret, citations)
     if not (analysis or question) or len(re.findall('[?？]', question)) > 1:
         raise ValueError('invalid answer')
     return {
         'intent': intent, 'analysis': analysis, 'question': question,
-        'observations': [prose(item, 280, allowed, secret) for item in observations],
-        'basis_ids': list(dict.fromkeys(ids)),
+        'observations': [prose(item, 280, allowed, secret, citations) for item in observations],
+        'basis_ids': citations,
+    }
+
+
+def structured_response_format(model):
+    """Qwen3.5-Plus can enforce the output shape; provider output remains untrusted."""
+    if not model.startswith('qwen3.5-plus'):
+        return {'type': 'json_object'}
+    return {
+        'type': 'json_schema',
+        'json_schema': {
+            'name': 'autoclaim_chat_v1', 'strict': True,
+            'schema': {
+                'type': 'object',
+                'properties': {
+                    'intent': {'type': 'string', 'enum': sorted(INTENTS)},
+                    'analysis': {'type': 'string'},
+                    'observations': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 4},
+                    'basis_ids': {'type': 'array', 'items': {'type': 'string',
+                                                           'enum': sorted(SOURCES)}, 'maxItems': 5},
+                    'question': {'type': 'string'},
+                    'focus_categories': {'type': 'array', 'items': {'type': 'string',
+                                                                     'enum': sorted(CATEGORY)}, 'maxItems': 3},
+                },
+                'required': ['intent', 'analysis', 'observations', 'basis_ids',
+                             'question', 'focus_categories'],
+                'additionalProperties': False,
+            },
+        },
     }
 
 
 def infer(config: ModelConfig, context: dict) -> dict:
     body = json.dumps({
-        'model': config.model, 'temperature': 0, 'max_tokens': 1100,
+        'model': config.model, 'temperature': 0, 'max_tokens': 1600,
         **({'enable_thinking': False} if config.model.startswith('qwen3.5-plus') else {}),
-        'response_format': {'type': 'json_object'},
+        'response_format': structured_response_format(config.model),
         'messages': [
             {'role': 'system', 'content': SYSTEM_PROMPT + '\n允许的法源 ID 与适用摘要：' +
              json.dumps(LAW_NOTES, ensure_ascii=False)},
