@@ -104,9 +104,10 @@ function hasIssue(item: Finding, type: string) {
   return item.issues?.some((issue) => issue.type === type) ?? false;
 }
 function issueReason(item: Finding) {
-  return item.issues.find((issue) => issue.type === "wording_risk")?.reason
-    || item.issues.find((issue) => issue.type === "fact_conflict")?.reason
-    || item.reason || "";
+  const reasons = item.issues.filter((issue) =>
+    issue.type === "wording_risk" || issue.type === "fact_conflict")
+    .map((issue) => issue.reason).filter(Boolean);
+  return [...new Set(reasons)].join(" ") || item.reason || "";
 }
 function priority(item: Finding) {
   if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
