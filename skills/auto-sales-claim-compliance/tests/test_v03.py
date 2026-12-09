@@ -120,6 +120,16 @@ class V03Tests(unittest.TestCase):
         self.assertEqual(called[0][0], DEFAULT_QWEN_URL)
         self.assertTrue(called[0][1].endswith('unit-test-secret'))
 
+    def test_qwen35_semantic_json_mode_disables_thinking(self):
+        observed = []
+        def fake(req, timeout):
+            observed.append(json.loads(req.data))
+            return FakeResponse(json.dumps({'choices': [{'message': {'content': '{"claims":[]}'}}]}).encode())
+        qwen_extract('销售广告样例。', api_key='unit-test-secret', model='qwen3.5-plus', transport=fake)
+        self.assertEqual(observed[0]['model'], 'qwen3.5-plus')
+        self.assertIs(observed[0]['enable_thinking'], False)
+        self.assertEqual(observed[0]['response_format'], {'type': 'json_object'})
+
     def test_bad_endpoint_rejected_before_request(self):
         with self.assertRaises(ValueError):
             qwen_extract('销售文案', api_key='x', endpoint='http://localhost:8000/chat/completions')
