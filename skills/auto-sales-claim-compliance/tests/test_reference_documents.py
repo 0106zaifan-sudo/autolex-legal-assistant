@@ -116,6 +116,19 @@ class CrossDocumentPdfTests(unittest.TestCase):
         self.assertNotIn("修改建议", whole.json["readable_report"])
         self.assertNotIn("不直接作违法认定", whole.json["readable_report"])
 
+    def test_native_pdf_line_split_preserves_the_original_range_evidence(self):
+        split_product = [line for line in PRODUCT if "CLTC 纯电续航 620" not in line]
+        split_product[3:3] = ["CLTC 纯电续航", "620 公里"]
+        reply = self.review([("02_排版拆行参数.pdf", split_product)])
+        self.assertEqual(reply.status_code, 200, reply.get_data(as_text=True)[:250])
+        facts = reply.json["report"]["extracted_facts"]
+        extracted = [f for f in facts if f["kind"] == "range_km" and f["value"] == 620]
+        self.assertTrue(extracted, facts)
+        self.assertIn("CLTC", extracted[0]["standard"])
+        self.assertIn("620", extracted[0]["source_location"]["quote"])
+        self.assertTrue(any(c["category"] == "range_and_performance"
+                            for c in reply.json["report"]["reference_checks"]))
+
     def test_cross_model_numbers_do_not_create_false_conflicts(self):
         different = [line.replace("澄岳 S7", "澄岳 S8") for line in PRODUCT]
         reply = self.review([("different_car.pdf", different)])
