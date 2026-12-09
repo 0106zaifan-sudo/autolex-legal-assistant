@@ -5,5 +5,6 @@ import "./design-review.css";
 import "./design-clarity.css";
 import "./workspace.css";
 import "./chat.css";
+import "./report-minimal.css";
 import { Chat } from "./Chat";
 createRoot(document.getElementById("root")!).render(<Chat />);
