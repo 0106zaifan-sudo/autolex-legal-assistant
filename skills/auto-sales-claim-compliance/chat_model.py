@@ -127,9 +127,9 @@ def _text_field(value):
         return ''
     if isinstance(value, str):
         return value
-    if (isinstance(value, list) and len(value) <= 8
-            and all(isinstance(part, str) for part in value)):
-        return '\n'.join(value)
+    if (isinstance(value, list)
+            and all(isinstance(part, str) for part in value[:12])):
+        return '\n'.join(value[:12])
     if isinstance(value, dict):
         for field in ('text', 'content'):
             if isinstance(value.get(field), str):
@@ -158,7 +158,7 @@ def validated_output(result, case, secret):
         # Do not grant review/verification authority on malformed output.
         # A usable prose answer can still be shown as an unverified consultation.
         candidate = result.get('analysis') or result.get('answer') or result.get('content')
-        intent = 'report_followup' if case else 'consultation' if candidate else 'clarify'
+        intent = ('report_followup' if case else 'consultation') if candidate else 'clarify'
     if intent in REVIEW_INTENTS:
         focus = result.get('focus_categories') or []
         if isinstance(focus, str):
@@ -278,7 +278,49 @@ def _infer_once(config: ModelConfig, context: dict, repair=False) -> dict:
         choice = json.loads(raw)['choices'][0]
         if choice.get('finish_reason') != 'stop':
             raise ValueError('incomplete provider response')
-        result = json.loads(choice['message']['content'])
+        content = choice['message'].get('content')
+        if isinstance(content, list):
+            content = '\n'.join(
+                part.get('text', '') for part in content if isinstance(part, dict)
+                and isinstance(part.get('text'), str)
+            )
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError('empty_answer')
+        text = content.strip()
+        if text.startswith('```'):
+            text = re.sub(r'^\`\`\`(?:json)?\s*|\s*\`\`\`
+    except (AttributeError, KeyError, IndexError, TypeError, ValueError, RecursionError) as exc:
+        reason = str(exc) if isinstance(exc, ValueError) else ''
+        diagnostic = {
+            'incomplete provider response': 'incomplete_output',
+            'private_data_leak': 'private_data_leak',
+            'empty_answer': 'empty_answer',
+        }.get(reason, 'response_structure')
+        raise ModelFailure('invalid_response', diagnostic) from None
+
+
+def infer(config: ModelConfig, context: dict) -> dict:
+    """One normal call; at most one corrective call for invalid model content.
+
+    Never retry permission, provider, network or timeout errors; do not send
+    invalid model text back to the model or disclose user/secret data in errors.
+    """
+    try:
+        return _infer_once(config, context)
+    except ModelFailure as exc:
+        if str(exc) != 'invalid_response':
+            raise
+    return _infer_once(config, context, repair=True)
+, '', text).strip()
+        try:
+            result = json.loads(text)
+        except json.JSONDecodeError:
+            # Natural-language answer is usable consultation prose. Incomplete
+            # JSON is not; retry it once instead of showing broken syntax.
+            if text.startswith(('{', '[')):
+                raise ValueError('invalid_output') from None
+            result = {'intent': 'report_followup' if context.get('case') else 'consultation',
+                      'analysis': text, 'observations': [], 'basis_ids': []}
         return validated_output(result, context.get('case'), config.key)
     except (AttributeError, KeyError, IndexError, TypeError, ValueError, RecursionError) as exc:
         reason = str(exc) if isinstance(exc, ValueError) else ''
