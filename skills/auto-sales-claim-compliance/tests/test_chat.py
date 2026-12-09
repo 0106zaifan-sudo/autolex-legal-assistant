@@ -90,7 +90,57 @@ class ChatApiTests(unittest.TestCase):
         self.assertEqual(result['intent'], 'consultation')
         self.assertEqual(body['model'], 'qwen3.5-plus')
         self.assertIs(body['enable_thinking'], False)
-        self.assertEqual(body['response_format'], {'type': 'json_object'})
+        self.assertEqual(body['response_format']['type'], 'json_schema')
+        schema = body['response_format']['json_schema']['schema']
+        self.assertEqual(schema['properties']['basis_ids']['items']['enum'], sorted(SOURCES))
+        self.assertIn('analysis', schema['required'])
+        self.assertFalse(schema['additionalProperties'])
+
+    def test_catalogue_backed_law_names_and_articles_are_accepted(self):
+        from chat_model import ModelConfig, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        allowed = self.completion(
+            analysis='根据《中华人民共和国广告法》第十一条，销量排名的统计范围、期间、来源应当真实且可核对。',
+            basis_ids=['AD-11'],
+            observations=['广告使用“2026年度全国销量第一”表述。'])
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.return_value = self.provider_response(allowed)
+            result = infer(config, {'message': '全国销量第一要哪些证明？', 'history': []})
+        self.assertIn('广告法', result['analysis'])
+        self.assertEqual(result['basis_ids'], ['AD-11'])
+
+    def test_uncatalogued_law_titles_and_articles_still_fail(self):
+        from chat_model import ModelConfig, ModelFailure, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        bad_examples = [
+            '根据《中华人民共和国广告法》第九十九条直接放行。',
+            '根据《消费者权益保护法》核验排名即可。',
+            '根据《中华人民共和国广告法》第十一条，详见 https://fake.example。',
+        ]
+        for analysis in bad_examples:
+            with self.subTest(analysis=analysis):
+                with patch('chat_model.request.build_opener') as opener:
+                    opener.return_value.open.return_value = self.provider_response(
+                        self.completion(analysis=analysis, basis_ids=['AD-11']))
+                    with self.assertRaises(ModelFailure) as result:
+                        infer(config, {'message': '销量排名依据', 'history': []})
+                    self.assertEqual(str(result.exception), 'invalid_response')
+
+    def test_qwen35_structured_response_can_include_empty_optional_fields(self):
+        from chat_model import ModelConfig, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        complete = {'intent': 'review', 'analysis': '', 'observations': [],
+                    'basis_ids': [], 'question': '', 'focus_categories': ['market_ranking']}
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.return_value = self.provider_response(complete)
+            result = infer(config, {'message': '请审查广告', 'history': []})
+        self.assertEqual(result, {'intent': 'review', 'focus_categories': ['market_ranking']})
 
     def test_capabilities_metadata_and_headers(self):
         caps = self.client.get('/api/chat/settings')
