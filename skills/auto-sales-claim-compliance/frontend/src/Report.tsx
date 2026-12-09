@@ -107,7 +107,9 @@ function issueReason(item: Finding) {
   const reasons = item.issues.filter((issue) =>
     issue.type === "wording_risk" || issue.type === "fact_conflict")
     .map((issue) => issue.reason).filter(Boolean);
-  return [...new Set(reasons)].join(" ") || item.reason || "";
+  return ([...new Set(reasons)].join(" ") || item.reason || "")
+    .replace(/；?不直接作违法认定[。；]?/g, "。")
+    .replace(/。。/g, "。");
 }
 function priority(item: Finding) {
   if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
@@ -131,9 +133,6 @@ export function Report({
     hasIssue(item, "wording_risk") || hasIssue(item, "fact_conflict")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
-  const highCount = findings.filter((item) =>
-    hasIssue(item, "wording_risk") && item.risk === "high").length;
-  const conflictCount = findings.filter((item) => hasIssue(item, "fact_conflict")).length;
   const visual = result.report.visual_review;
   const page = result.pages[pageIndex];
   const sourceName = result.report.material_filename || "本次宣传材料";
@@ -208,15 +207,12 @@ export function Report({
       <div className="decision-hero">
         <strong>{findings.length ? findings.length + " 处风险需要审查"
           : "未识别到明确的表述风险或事实冲突"}</strong>
-        {highCount > 0 && <span>{highCount} 处高风险表述</span>}
-        {conflictCount > 0 && <span>{conflictCount} 处事实差异待核实</span>}
       </div>
 
       <div className={"decision-layout " + (page ? "has-preview" : "")}>
         <section className="decision-list" aria-label="逐项审核结果">
           {findings.map((item, index) => {
             const conflicting = hasIssue(item, "fact_conflict");
-            const serious = hasIssue(item, "wording_risk") && item.risk === "high";
             const evidence = item.evidence_relations || [];
             return (
               <article className="decision-item" key={item.id}>
@@ -227,9 +223,6 @@ export function Report({
                   <div className="decision-item-content">
                     <div className="decision-heading">
                       <h3>{item.quote}</h3>
-                      <span className={"decision-kind" + (serious ? " is-high" : "")}>
-                        {serious ? "高风险" : conflicting ? "事实差异" : "表述风险"}
-                      </span>
                     </div>
                     <strong className="decision-field">对应原文</strong>
                     {originalExcerpt(item)}
