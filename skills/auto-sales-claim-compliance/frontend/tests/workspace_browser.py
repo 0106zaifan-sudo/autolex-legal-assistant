@@ -200,9 +200,10 @@ def run_model(page, url, width, out):
     assert page.get_by_label("授权本轮问题及可用咨询历史发送至百炼").count() == 0
     case_consent = page.get_by_label("使用当前报告回答")
     def chat(text, *, context=False):
-        if context:
-            case_consent.check()
         prompt.fill(text)
+        if context:
+            expect(case_consent).to_be_visible()
+            case_consent.check()
         with page.expect_response(lambda r:r.url.endswith("/api/chat")) as event:
             prompt.press("Enter")
         assert event.value.ok, event.value.text()
@@ -223,7 +224,7 @@ def run_model(page, url, width, out):
     page.locator(".turn").last.locator(".chat-sources summary").click()
     expect(page.locator(".turn").last.get_by_role("link")).to_be_visible()
     page.screenshot(path=out / f"{width}-mock-provider.png")
-    page.get_by_role("button",name="选择服务").click()
+    page.get_by_role("button",name="切换服务").click()
     expect(page.locator(".service-message")).to_be_visible()
     page.locator(".service-message").get_by_role("button",name="产品事实与证据核验").click()
     expect(page.locator(".service-message")).to_have_count(0)
