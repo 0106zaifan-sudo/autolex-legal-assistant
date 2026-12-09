@@ -39,7 +39,7 @@ consultation（独立法律问题）、report_followup（解释当前报告/原�
 你既不能执行审核，也不能生成审核或报告结果。前三种执行任务只返回 intent，若用户指定审查重点，
 可另加 focus_categories 数组（最多 3 项，允许值：{', '.join(CATEGORY)}）。
 咨询和追问返回 JSON 对象，字段为 intent、observations（0 至 4 条可归属的用户描述或报告事实）、
-analysis（简明初步分析）、basis_ids（从允许目录选用，最多 5 条）、question（必要时只提出一条关键问题，否则空字符串）。
+analysis（以 300 至 500 汉字为宜，优先给出统计口径、证明材料与风险）、basis_ids（从允许目录选用，最多 5 条）、question（必要时只提出一条关键问题，否则空字符串）。
 仅使用允许目录中的法源 ID 填写 basis_ids，最多 5 条。analysis 可提及所选择法源的真实名称与相应条款号，不写法规网址、目录外法源、未经核验的法条或自创引文；服务端会附加官方来源。
 不确定或目录未覆盖时在 analysis 清楚说明。勿声称已核实法规现行效力，不得下正式违法结论或批准投放。
 报告事实仅使用本轮提供的已签名摘要，资料来源和证明力待核；数值一致不证明真实，无证据不证明虚假。
@@ -55,7 +55,11 @@ class ModelConfig:
 
 
 class ModelFailure(Exception):
-    """A provider failure with a fixed, safe public code."""
+    """Safe provider code, optionally with a content-free diagnostic category."""
+
+    def __init__(self, code, diagnostic=None):
+        super().__init__(code)
+        self.diagnostic = diagnostic
 
 
 class NoRedirect(request.HTTPRedirectHandler):
@@ -83,7 +87,7 @@ LEGAL_CONCLUSION_OR_APPROVAL = re.compile(
     r'(?:已经|确定|明确|认定|属于|构成)\s*(?:违法|虚假广告)|'
     r'可以发布|(?:可以|允许|批准|通过|放心|直接|保证)\s*投放|100\s*%\s*合规', re.I)
 QUALIFIER_BEFORE_CONCLUSION = re.compile(
-    r'(?:可能|疑似|未必|不能|不应|不得|不可|尚未|尚不能|无法|是否|不代表|不意味着|并非)\s*\Z')
+    r'(?:可能|疑似|涉嫌|未必|不一定|不能|不能认定|尚不能认定|不应|不得|不可|尚未|尚不能|无法|是否|不代表|不意味着|并非)\s*\Z')
 
 
 def _contains_unsafe_prose(normalized):
@@ -117,6 +121,7 @@ def _allowed_citation_phrases(basis_ids):
             phrases.update({'广告法', '《广告法》', '《中华人民共和国广告法》'})
         if key.startswith('AUCL-'):
             phrases.update({'反不正当竞争法', '《反不正当竞争法》',
+                            '中华人民共和国反不正当竞争法',
                             '《中华人民共和国反不正当竞争法》'})
         if key == 'MIIT-2025':
             phrases.update({'工信部联通装〔2025〕45号', '技术指南'})
@@ -134,6 +139,33 @@ def prose(value, limit, allowed_claim_ids, secret, basis_ids=()):
             or set(re.findall(r'\bC-\d+\b', normalized)) - allowed_claim_ids):
         raise ValueError('untrusted prose')
     return value.strip()
+
+
+def _catalogue_references(texts):
+    """Infer only verifiable catalogue articles that appear in an AI answer.
+
+    The model's basis_ids can be incomplete. We augment them from the already
+    curated catalogue rather than rejecting a correct legal explanation.
+    Unknown article numbers and uncatalogued law titles still fail prose checks.
+    """
+    raw = '\n'.join(part for part in texts if isinstance(part, str))
+    result = []
+    if '广告法' in raw:
+        for key, pattern in (
+            ('AD-4', r'第(?:四|4)条'),
+            ('AD-8', r'第(?:八|8)条'),
+            ('AD-9-3', r'第(?:九|9)条(?:第(?:三|3)项|第三项)'),
+            ('AD-11', r'第(?:十一|11)条'),
+            ('AD-28', r'第(?:二十八|28)条'),
+        ):
+            if re.search(pattern, raw):
+                result.append(key)
+    if ('反不正当竞争法' in raw
+            and re.search(r'第(?:九|9)条', raw)):
+        result.append('AUCL-9')
+    if re.search(r'工信部联通装[〔\\[(]2025[〕\\])]45号', raw):
+        result.append('MIIT-2025')
+    return result
 
 
 def validated_output(result, case, secret):
@@ -172,8 +204,15 @@ def validated_output(result, case, secret):
         raise ValueError('invalid sources or observations')
     allowed = {item['id'] for item in case['claims']} if case else set()
     # Qwen JSON Object mode guarantees valid JSON, not the presence of optional keys.
-    citations = list(dict.fromkeys(ids))
-    analysis = prose(result.get('analysis'), 1800, allowed, secret, citations)
+    citations = list(dict.fromkeys(
+        ids + _catalogue_references([
+            result.get('analysis', ''), result.get('question', ''),
+            *[item for item in observations if isinstance(item, str)],
+        ])
+    ))
+    if len(citations) > 5:
+        raise ValueError('too many selected sources')
+    analysis = prose(result.get('analysis'), 2200, allowed, secret, citations)
     question = prose(result.get('question', ''), 220, allowed, secret, citations)
     if not (analysis or question) or len(re.findall('[?？]', question)) > 1:
         raise ValueError('invalid answer')
@@ -214,7 +253,7 @@ def structured_response_format(model):
 
 def infer(config: ModelConfig, context: dict) -> dict:
     body = json.dumps({
-        'model': config.model, 'temperature': 0, 'max_tokens': 1600,
+        'model': config.model, 'temperature': 0, 'max_tokens': 2300,
         **({'enable_thinking': False} if config.model.startswith('qwen3.5-plus') else {}),
         'response_format': structured_response_format(config.model),
         'messages': [
@@ -248,5 +287,13 @@ def infer(config: ModelConfig, context: dict) -> dict:
             raise ValueError('incomplete provider response')
         result = json.loads(choice['message']['content'])
         return validated_output(result, context.get('case'), config.key)
-    except (AttributeError, KeyError, IndexError, TypeError, ValueError, RecursionError):
-        raise ModelFailure('invalid_response') from None
+    except (AttributeError, KeyError, IndexError, TypeError, ValueError, RecursionError) as exc:
+        reason = str(exc) if isinstance(exc, ValueError) else ''
+        diagnostic = {
+            'incomplete provider response': 'incomplete_output',
+            'untrusted prose': 'answer_content_guard',
+            'invalid answer': 'answer_validation',
+            'invalid prose': 'answer_validation',
+            'too many selected sources': 'answer_validation',
+        }.get(reason, 'response_structure')
+        raise ModelFailure('invalid_response', diagnostic) from None
