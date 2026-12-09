@@ -105,7 +105,7 @@ function hasIssue(item: Finding, type: string) {
 }
 function issueReason(item: Finding) {
   const reasons = item.issues.filter((issue) =>
-    issue.type === "wording_risk" || issue.type === "fact_conflict")
+    issue.type === "wording_risk" || issue.type === "fact_conflict" || issue.type === "reference_discrepancy")
     .map((issue) => issue.reason).filter(Boolean);
   return ([...new Set(reasons)].join(" ") || item.reason || "")
     .replace(/；?不直接作违法认定[。；]?/g, "。")
@@ -114,7 +114,8 @@ function issueReason(item: Finding) {
 function priority(item: Finding) {
   if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
   if (hasIssue(item, "fact_conflict")) return 1;
-  return 2;
+  if (hasIssue(item, "reference_discrepancy")) return 2;
+  return 3;
 }
 
 export function Report({
@@ -130,7 +131,8 @@ export function Report({
   const heading = useRef<HTMLHeadingElement>(null);
   const claims = result.report.claims || [];
   const findings = claims.filter((item) =>
-    hasIssue(item, "wording_risk") || hasIssue(item, "fact_conflict")
+    hasIssue(item, "wording_risk") || hasIssue(item, "fact_conflict") ||
+    hasIssue(item, "reference_discrepancy")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
   const visual = result.report.visual_review;
@@ -217,7 +219,8 @@ export function Report({
       <div className={"decision-layout " + (page ? "has-preview" : "")}>
         <section className="decision-list" aria-label="逐项审核结果">
           {findings.map((item, index) => {
-            const conflicting = hasIssue(item, "fact_conflict");
+            const conflicting = hasIssue(item, "fact_conflict") ||
+              hasIssue(item, "reference_discrepancy");
             const evidence = item.evidence_relations || [];
             return (
               <article className="decision-item" key={item.id}>
@@ -253,6 +256,10 @@ export function Report({
                           return (
                             <p key={i}>
                               {relation.filename || "关联材料"}
+                              {relation.source_location?.page
+                                ? " · 第" + relation.source_location.page + "页" : ""}
+                              {relation.reference_excerpt
+                                ? " · “" + relation.reference_excerpt + "”" : ""}
                               {fact?.standard ? " · " + fact.standard : ""}
                               {relation.value !== undefined
                                 ? " · " + relation.value + " " + (relation.unit || "") : ""}
