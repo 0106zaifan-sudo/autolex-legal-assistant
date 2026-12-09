@@ -64,7 +64,7 @@ class NoRedirect(request.HTTPRedirectHandler):
 
 
 def configuration() -> ModelConfig | None:
-    model = os.getenv('AUTOCLAIM_CHAT_MODEL', '').strip()
+    model = (os.getenv('AUTOCLAIM_CHAT_MODEL') or 'qwen3.5-plus').strip()
     key = os.getenv('DASHSCOPE_API_KEY', '').strip()
     endpoint = os.getenv('AUTOCLAIM_CHAT_URL') or DEFAULT_QWEN_URL
     if not key or not re.fullmatch(r'[A-Za-z0-9_.:-]{2,90}', model):
