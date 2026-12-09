@@ -48,8 +48,8 @@ footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
   <p>{{ report.material_filename or '汽车宣传文案' }}</p>
 </header>
 {% if business %}
-  <p class="summary">{{ urgent[:6]|length }} 处需要优先修改</p>
-  {% for c in urgent[:6] %}
+  <p class="summary">{{ urgent|length }} 处需要优先修改</p>
+  {% for c in urgent %}
     {% set word = c.issues | selectattr('type','equalto','wording_risk') | list %}
     <article data-claim-id="{{ c.id }}">
       <header><span class="index">{{ '%02d'|format(loop.index) }}</span><h3 class="body">{{ c.quote }}</h3></header>
@@ -59,7 +59,6 @@ footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
   {% else %}
     <p class="empty">没有识别到需要优先修改的高风险措辞。</p>
   {% endfor %}
-  {% if urgent|length > 6 %}<p>其余高优先级条目请在工作台查看。</p>{% endif %}
 {% else %}
   <p class="summary">{{ legal_matters|length }} 处需要法律复核</p>
   {% for c in legal_matters %}
