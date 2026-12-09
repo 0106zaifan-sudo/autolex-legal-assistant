@@ -307,6 +307,11 @@ export function Chat() {
                 incomplete_output: "模型回复未完成",
                 answer_content_guard: "法规引用或回答安全校验未通过",
                 answer_validation: "模型回答字段不符合要求",
+                analysis_too_long: "法律分析超出长度限制",
+                question_too_long: "追问内容超出长度限制",
+                observation_too_long: "事实观察内容超出长度限制",
+                empty_answer: "模型未给出有效法律分析",
+                too_many_sources: "引用的法源数量超出目录范围",
                 response_structure: "模型返回格式不符合要求",
               }[data.diagnostic] ?? "模型输出需要进一步校验")
             : ""),
