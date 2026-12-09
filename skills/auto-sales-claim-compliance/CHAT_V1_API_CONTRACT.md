@@ -78,7 +78,7 @@ HTTP 200 的公共字段为 `api_version`、`case_id`（无案件为 `null`）�
 | `unavailable` | `system` | 显示诚实降级文案，可继续输入明确审核指令离线运行。 |
 | `out_of_scope` | `system` | 显示适用领域，留在当前会话。 |
 
-`model_status` 为 `not_used`、`used`、`not_configured`、`consent_required`、`case_consent_required`、`timeout`、`access_denied`、`provider_error` 或 `invalid_response`。云端模型仅负责意图判断时，审核响应中的来源仍是 `review_skill`。审核 Skill 自身的模型和降级状态查看 `review.report.ai_status` 及 `warnings`。模型故障不生成替代咨询答案。`401/403`、超时、无效响应分别触发相应状态，服务端不传回原始供应商响应。单次聊天模型调用的网络超时为 15 秒，无自动重试。
+`model_status` 为 `not_used`、`used`、`not_configured`、`consent_required`、`case_consent_required`、`timeout`、`access_denied`、`provider_error` 或 `invalid_response`。云端模型仅负责意图判断时，审核响应中的来源仍是 `review_skill`。审核 Skill 自身的模型和降级状态查看 `review.report.ai_status` 及 `warnings`。模型没有可使用内容时不生成伪造的咨询答案。普通法律名称、法条措辞、未收录引用和报告编号不再因为格式差异而触发整条拒绝；引用的法源链接仍仅由服务端静态目录提供，正文中的目录外引用需人工核实。`401/403`、超时、无效响应分别触发相应状态，服务端不传回原始供应商响应。单次模型请求网络超时为 15 秒。仅在返回无效或不完整内容时最多做一次格式重试；不重试授权失败、网络错误或供应商异常。重试可能产生额外模型费用。自然语言回答与常见 JSON 字段形状差异会先规范化处理，长回答仅做有界节选，不因法律术语直接丢弃。
 
 以下是一条独立咨询的响应示例。
 
@@ -90,7 +90,7 @@ HTTP 200 的公共字段为 `api_version`、`case_id`（无案件为 `null`）�
   "intent": "consultation",
   "source": "cloud_model",
   "model_status": "used",
-  "reply": "需要核对排名来源、统计期间及范围。\n所列依据来自静态法源目录，现行效力未实时核验。以上为中国大陆汽车宣传合规的初步分析。正式使用前须核对法源现行效力、事实和适用范围，并由专业人员复核。",
+  "reply": "需要核对排名来源、统计期间及范围。\n下方法源链接仅来自静态目录，现行效力未实时核验；模型正文中的法律解释不代表核验结论，其他法律、条号或网址仍需人工核实。以上为中国大陆汽车宣传合规的初步分析。正式使用前须核对法源现行效力、事实和适用范围，并由专业人员复核。",
   "answer": {
     "observations": ["提问涉及去年的汽车销量排名。"],
     "analysis": "需要核对排名来源、统计期间及范围。",
@@ -106,7 +106,7 @@ HTTP 200 的公共字段为 `api_version`、`case_id`（无案件为 `null`）�
         "current_effect_verified": false
       }
     ],
-    "legal_boundary": "所列依据来自静态法源目录，现行效力未实时核验。以上为中国大陆汽车宣传合规的初步分析。正式使用前须核对法源现行效力、事实和适用范围，并由专业人员复核。",
+    "legal_boundary": "下方法源链接仅来自静态目录，现行效力未实时核验；模型正文中的法律解释不代表核验结论，其他法律、条号或网址仍需人工核实。以上为中国大陆汽车宣传合规的初步分析。正式使用前须核对法源现行效力、事实和适用范围，并由专业人员复核。",
     "report_id": null
   }
 }
