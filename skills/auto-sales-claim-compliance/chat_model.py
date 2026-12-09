@@ -128,6 +128,7 @@ def validated_output(result, case, secret):
 def infer(config: ModelConfig, context: dict) -> dict:
     body = json.dumps({
         'model': config.model, 'temperature': 0, 'max_tokens': 1100,
+        **({'enable_thinking': False} if config.model.startswith('qwen3.5-plus') else {}),
         'response_format': {'type': 'json_object'},
         'messages': [
             {'role': 'system', 'content': SYSTEM_PROMPT + '\n允许的法源 ID 与适用摘要：' +
