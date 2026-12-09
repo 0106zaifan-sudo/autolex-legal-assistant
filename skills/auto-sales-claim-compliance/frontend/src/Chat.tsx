@@ -388,29 +388,22 @@ export function Chat() {
                 <p>{m.answer ? m.answer.analysis : m.text}</p>
                 {m.answer && (
                   <>
-                    {m.answer.observations.length > 0 && (
-                      <ul>
-                        {m.answer.observations.map((item, i) => (
-                          <li key={i}>{item}</li>
-                        ))}
-                      </ul>
-                    )}
-                    {m.answer.question && <p>{m.answer.question}</p>}
-                    {m.answer.report_id && (
-                      <small>关联报告 {m.answer.report_id}</small>
-                    )}
+                    {m.answer.question && <p className="chat-followup">{m.answer.question}</p>}
                     {m.answer.sources.length > 0 && (
-                      <ul>
-                        {m.answer.sources.map((law) => (
-                          <li key={law.id}>
-                            <a href={law.url} target="_blank" rel="noreferrer">
-                              {law.title} · {law.provision}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
+                      <details className="chat-sources">
+                        <summary>查看法规依据（{m.answer.sources.length}）</summary>
+                        <ul>
+                          {m.answer.sources.map((law) => (
+                            <li key={law.id}>
+                              <a href={law.url} target="_blank" rel="noreferrer">
+                                {law.title} · {law.provision}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                        <p>{m.answer.legal_boundary}</p>
+                      </details>
                     )}
-                    <small>{m.answer.legal_boundary}</small>
                   </>
                 )}
                 {m.result && (
@@ -418,12 +411,7 @@ export function Chat() {
                     <FileText />
                     <span>
                       <strong>宣传合规审核报告</strong>
-                      <small>
-                        {m.result.report.report_id === current
-                          ? "当前报告"
-                          : "历史结果"}{" "}
-                        · {m.result.report.report_id}
-                      </small>
+                      <small>{m.result.report.report_id === current ? "查看审核意见" : "查看历史意见"}</small>
                     </span>
                     <ArrowUpRight />
                   </button>
@@ -432,9 +420,7 @@ export function Chat() {
             ))}
             {showServices && (
               <section className="service-message" aria-label="选择服务">
-                <span className="service-kicker">AutoClaim Review · 服务指引</span>
-                <h1>你好，今天需要处理什么？</h1>
-                <p>选择一项服务即可开始，也可以直接在下方提问。</p>
+                <h1>你想处理什么？</h1>
                 <div className="service-options">
                   {services.map((name, index) => (
                     <button
@@ -493,11 +479,6 @@ export function Chat() {
             }}
           />
           <div className="composer-consents">
-            <p className="chat-disclosure">
-              {chatAvailable
-                ? "法律咨询由百炼处理。点击发送即授权本轮问题及保留的咨询历史发送至云端。"
-                : "云端咨询暂不可用；仍可使用本地规则审核。"}
-            </p>
             {active.token && chatAvailable && (
               <label className="context-consent">
                 <input
@@ -505,7 +486,7 @@ export function Chat() {
                   checked={caseConsent}
                   onChange={(e) => setCaseConsent(e.target.checked)}
                 />
-                本轮允许发送当前报告摘要，用于报告追问
+                使用当前报告回答
               </label>
             )}
             {cloud && (uploads.length > 0 || !!active.file || !!active.text || service === 0 || service === 1) && (
@@ -515,7 +496,7 @@ export function Chat() {
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
                 />
-                本轮允许云端识别宣传材料（可能上传广告图片和文字）
+                允许云端识别本次材料
               </label>
             )}
           </div>
@@ -554,9 +535,8 @@ export function Chat() {
             <details>
               <summary>设置</summary>
               <div>
-                {historyTrimmed && (
-                  <small>部分较早或过长的咨询内容已超出模型上下文范围。</small>
-                )}
+                {historyTrimmed && <p>较早的对话已自动精简</p>}
+                <p>法律咨询将本轮问题及相关历史发送至百炼；当前报告和附件仅在你另行授权时传输。</p>
                 <label>
                   车型
                   <input
