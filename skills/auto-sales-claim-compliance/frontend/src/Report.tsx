@@ -1,5 +1,5 @@
 import {useState, useRef, useEffect} from "react";
-import {Copy, Download} from "lucide-react";
+import {Download} from "lucide-react";
 type Box = { page: number; rect: number[]; source: string };
 type Line = { text: string; rect: number[] | null; source: string };
 type Finding = {
@@ -103,11 +103,11 @@ type Fact = {
 function hasIssue(item: Finding, type: string) {
   return item.issues?.some((issue) => issue.type === type) ?? false;
 }
-function changeText(item: Finding) {
-  const revision = item.revision_suggestion?.trim();
-  if (revision) return revision;
+function reviewAction(item: Finding) {
+  // Business and legal teams receive review instructions, never replacement ad copy.
   return item.issues.find((issue) => issue.type === "wording_risk")?.action
-    || item.issues[0]?.action || "调整宣传表述。";
+    || item.issues.find((issue) => issue.type === "fact_conflict")?.action
+    || "提交法务复核。";
 }
 function reasonText(item: Finding) {
   return item.issues.find((issue) => issue.type === "wording_risk")?.reason
@@ -131,7 +131,6 @@ export function Report({
   const [pageIndex, setPageIndex] = useState(0);
   const [marked, setMarked] = useState(true);
   const [selected, setSelected] = useState("");
-  const [copied, setCopied] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
   const claims = result.report.claims || [];
   const wording = claims.filter((c) => hasIssue(c, "wording_risk"));
@@ -150,14 +149,6 @@ export function Report({
     heading.current?.focus();
   }, []);
 
-  async function copySuggestion(item: Finding) {
-    try {
-      await navigator.clipboard.writeText(changeText(item));
-      setCopied(item.id);
-    } catch {
-      setCopied("error");
-    }
-  }
   function locate(item: Finding) {
     const box = visual?.claim_locations?.[item.id]?.[0];
     if (!box) return;
@@ -193,11 +184,11 @@ export function Report({
                 </span>
               )}
             </div>
-            {detail && <p className="decision-why">{reasonText(item)}</p>}
+            <p className="decision-why">{reasonText(item)}</p>
             {hasWord && (
               <div className="decision-change">
-                <strong>修改建议</strong>
-                <p>{changeText(item)}</p>
+                <strong>处理意见</strong>
+                <p>{reviewAction(item)}</p>
               </div>
             )}
             {hasConflict && !hasWord && (
@@ -236,13 +227,6 @@ export function Report({
               </>
             )}
             <div className="decision-actions">
-              {hasWord && (
-                <button type="button"
-                  aria-label={"复制第 " + (index + 1) + " 条修改建议"}
-                  onClick={() => void copySuggestion(item)}>
-                  <Copy size={16}/>{copied === item.id ? "已复制" : "复制修改建议"}
-                </button>
-              )}
               {visual?.claim_locations?.[item.id]?.length ? (
                 <button type="button" onClick={() => locate(item)}>定位原文</button>
               ) : sourceText && Array.from(sourceText)
@@ -268,7 +252,7 @@ export function Report({
       <header className="decision-header">
         <div>
           <h2 id="results-title" tabIndex={-1} ref={heading}>
-            {legal ? "法务审查" : "修改清单"}
+            {legal ? "法务审查" : "业务审核意见"}
           </h2>
           <p className="decision-source">{sourceName}{!current && " · 历史报告"}</p>
         </div>
@@ -278,7 +262,7 @@ export function Report({
               exportName + (legal ? "_legal.html" : "_business.html"),
               new Blob([legal ? result.reports.legal_detailed : result.reports.business_brief],
                 {type: "text/html;charset=utf-8"}))}>
-              <Download size={17}/>导出{legal ? "法务报告" : "修改意见"}
+              <Download size={17}/>导出{legal ? "法务报告" : "业务审核意见"}
             </button>
             <button type="button" onClick={() => download(
               exportName + "_review.json",
@@ -291,7 +275,7 @@ export function Report({
       </header>
       <div className="decision-tabs" role="tablist" aria-label="报告视图">
         <button type="button" role="tab" aria-selected={!legal} onClick={() => setLegal(false)}>
-          业务修改建议
+          业务审核意见
         </button>
         <button type="button" role="tab" aria-selected={legal} onClick={() => setLegal(true)}>
           法务审查依据
@@ -300,18 +284,18 @@ export function Report({
       <div className="decision-hero">
         <strong>{legal
           ? (legalFindings.length ? legalFindings.length + " 处需要法律复核" : "暂无需列出的实质风险")
-          : (urgent.length ? urgent.length + " 处优先修改" : "没有识别到高优先级表述风险")}
+          : (urgent.length ? urgent.length + " 处高风险表述需处理" : "没有识别到高优先级表述风险")}
         </strong>
         {legal && factConflicts.length > 0 && (
           <span>{factConflicts.length} 处事实冲突需要核对</span>
         )}
       </div>
       <div className={"decision-layout " + (page ? "has-preview" : "")}>
-        <section className="decision-list" aria-label={legal ? "法务审查依据" : "优先修改建议"}>
+        <section className="decision-list" aria-label={legal ? "法务审查依据" : "业务审核意见"}>
           {shown.map((item, index) => renderFinding(item, index, legal))}
           {!legal && secondary.length > 0 && (
             <details className="decision-secondary">
-              <summary>其他可优化表述（{secondary.length}）</summary>
+              <summary>其他表述风险（{secondary.length}）</summary>
               <div className="decision-secondary-items">
                 {secondary.map((item, index) =>
                   renderFinding(item, index + urgent.length, false))}
@@ -321,7 +305,7 @@ export function Report({
           {!shown.length && (!secondary.length || legal) && (
             <p className="decision-empty">
               {legal ? "本次没有识别到需要单独列出的表述风险或事实冲突。"
-                : "当前没有必须优先修改的高风险措辞。"}
+                : "当前未发现需要优先处理的高风险表述。"}
             </p>
           )}
         </section>
@@ -362,7 +346,6 @@ export function Report({
           </aside>
         )}
       </div>
-      {copied === "error" && <p role="alert">复制失败，请检查剪贴板权限。</p>}
     </section>
   );
 }
