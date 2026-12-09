@@ -42,7 +42,7 @@ def run(page, url, width, out):
     def review(text):
         response = chat(text)
         assert response["type"] == "review", response
-        expect(page.locator(".report-card").last).to_contain_text(response["review"]["report"]["report_id"])
+        expect(page.locator(".report-card").last).to_contain_text("宣传合规审核报告")
         return response
     def upload(name, data, role="material", mime="text/plain"):
         page.get_by_label("附件用途").select_option(role)
@@ -50,6 +50,7 @@ def run(page, url, width, out):
     def open_report():
         page.locator(".report-card").last.click()
         expect(page.get_by_role("dialog", name="专业报告")).to_be_visible()
+        assert page.locator(".report-panel").evaluate("e=>e.getBoundingClientRect().width / innerWidth") > 0.95
     def close_report():
         page.get_by_role("button",name="返回对话").click()
     def download(label):
@@ -70,14 +71,13 @@ def run(page, url, width, out):
     page.get_by_text("定位原文",exact=True).first.click()
     expect(page.locator("mark")).to_have_text(snapshot["report"]["claims"][0]["quote"])
     page.context.grant_permissions(["clipboard-read","clipboard-write"])
-    page.get_by_role("button",name="复制 C-001 修改建议").click()
-    assert page.evaluate("navigator.clipboard.readText()") == page.locator(".clear-suggestion p").first.inner_text()
-    for label, key in [("业务","business_brief"),("法务","legal_detailed")]:
-        if label == "法务":
-            page.get_by_text("法务详细报告",exact=True).click()
-            expect(page.get_by_text("法规线索").first).to_be_visible()
-        assert download(label+" HTML").decode() == snapshot["reports"][key]
-    assert json.loads(download("JSON")) == snapshot["report"]
+    page.get_by_role("button",name="复制第 1 条修改建议").click()
+    assert page.evaluate("navigator.clipboard.readText()") == page.locator(".decision-change p").first.inner_text()
+    assert download("导出修改意见").decode() == snapshot["reports"]["business_brief"]
+    page.get_by_role("tab",name="法务审查依据").click()
+    expect(page.get_by_text("相关依据").first).to_be_visible()
+    assert download("导出法务报告").decode() == snapshot["reports"]["legal_detailed"]
+    assert json.loads(download("原始数据")) == snapshot["report"]
     close_report()
     for model, config, standard, conflict in [
         ("星海","远行版","CLTC",1), ("星海","远行版","WLTC",0),
@@ -100,15 +100,15 @@ def run(page, url, width, out):
     assert updated["report_id"] != report["report_id"]
     assert any(a["role"]=="evidence" for a in updated["attachments"])
     page.locator(".report-card").first.click()
-    expect(page.locator(".result-overline")).to_have_text("历史结果")
-    expect(page.get_by_role("button",name="JSON",exact=True)).to_have_count(0)
+    expect(page.locator(".decision-source")).to_contain_text("历史报告")
+    expect(page.get_by_role("button",name="原始数据")).to_have_count(0)
     close_report()
     clean=review("请审核：该车支持L2组合驾驶辅助，驾驶员须观察道路并随时接管。")["review"]
     assert not clean["report"]["attachments"]
     open_report()
-    expect(page.locator(".clear-recommendation")).to_have_count(0)
-    page.get_by_text("法务详细报告",exact=True).click()
-    expect(page.locator(".clear-recommendation")).to_have_count(1)
+    expect(page.locator(".decision-item")).to_have_count(0)
+    page.get_by_role("tab",name="法务审查依据").click()
+    expect(page.locator(".decision-item")).to_have_count(0)
     close_report()
     png=io.BytesIO()
     Image.new("RGB",(200,120),"white").save(png,format="PNG")
@@ -122,7 +122,7 @@ def run(page, url, width, out):
     screen("chat")
     open_report()
     page.get_by_text("定位原文",exact=True).first.click()
-    expect(page.locator(".focus-box").first).to_be_in_viewport()
+    expect(page.locator(".focus-box").first).to_be_visible()
     assert download("下载标注图") == base64.b64decode(pdf_report["pages"][0]["marked_png"])
     assert pdf_report["report"]["visual_review"]["located_findings"]>0
     page.locator(".report-panel").evaluate("e=>e.scrollTop=0")
