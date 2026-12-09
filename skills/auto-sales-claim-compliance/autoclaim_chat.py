@@ -309,8 +309,9 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
 def answer_reply(turn, result, case):
     laws = [{'id': key, **SOURCES[key], 'snapshot_date': LEGAL_SNAPSHOT, 'current_effect_verified': False}
             for key in result['basis_ids']]
-    basis_notice = ('所列依据来自静态法源目录，现行效力未实时核验。' if laws
-                    else '本轮未匹配到可列明的法源，具体依据仍需核对。')
+    basis_notice = ('下方法源链接仅来自静态目录，不能证明模型正文中每条法律解释准确或现行有效；'
+                    '正文如提及其他法律、条号或网址，请到官方来源单独核实。' if laws
+                    else '本轮未匹配到目录内法源；正文提及的法律及条款均需人工核实。')
     answer = {'observations': result['observations'], 'analysis': result['analysis'],
               'question': result['question'], 'sources': laws, 'legal_boundary': basis_notice + LEGAL_BOUNDARY,
               'report_id': case['report_id'] if case else None}
