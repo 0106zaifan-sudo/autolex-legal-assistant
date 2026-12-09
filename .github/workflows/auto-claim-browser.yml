@@ -75,7 +75,7 @@ jobs:
           assert data['cloud_available'] is False
           assert data['version'].startswith('0.6.')
           PY
-      - name: Desktop 1440 and mobile 390 browser acceptance
+      - name: Chat and report acceptance at 1440, 1366 and 390 pixels
         working-directory: skills/auto-sales-claim-compliance
         run: |
           if [ -n "${AUTOCLAIM_CHROME:-}" ]; then

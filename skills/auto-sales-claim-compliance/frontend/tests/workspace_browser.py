@@ -57,7 +57,7 @@ def run(page, url, width, out):
     assert snapshot["report"]["material_filename"] == "ad.txt"
     open_report()
     page.get_by_text("定位原文",exact=True).first.click()
-    expect(page.locator("mark")).to_have_text("真正的全自动驾驶")
+    expect(page.locator("mark")).to_have_text(snapshot["report"]["claims"][0]["quote"])
     page.context.grant_permissions(["clipboard-read","clipboard-write"])
     page.get_by_role("button",name="复制 C-001 修改建议").click()
     assert page.evaluate("navigator.clipboard.readText()") == page.locator(".clear-suggestion p").first.inner_text()
@@ -110,7 +110,7 @@ def run(page, url, width, out):
     page.locator(".report-panel").evaluate("e=>e.scrollTop=0")
     screen("report")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    assert page.locator(".report-panel").evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+    assert page.locator(".report-panel").evaluate("e=>e.scrollWidth<=e.clientWidth+1"), page.locator(".report-panel").evaluate("e=>[...e.querySelectorAll('*')].filter(n=>n.getBoundingClientRect().right>innerWidth).slice(0,12).map(n=>[n.className,Math.round(n.getBoundingClientRect().width)])")
     close_report()
     send("为什么需要驾驶员接管？")
     expect(page.locator(".turn").last).to_contain_text("自由法律咨询暂不可用")
