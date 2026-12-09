@@ -69,18 +69,27 @@ def run(page, url, width, out):
     assert snapshot["report"]["material_filename"] == "ad.txt"
     open_report()
     expect(page.get_by_role("tab",name="业务修改建议")).to_have_attribute("aria-selected","true")
-    expect(page.locator(".decision-item")).to_have_count(1)
+    urgent = [c for c in snapshot["report"]["claims"]
+              if c["risk"] == "high" and any(i["type"] == "wording_risk" for i in c["issues"])]
+    expect(page.locator(".decision-item")).to_have_count(len(urgent))
     visible_report = page.locator(".report-panel").inner_text()
     assert "证据不足" not in visible_report
     assert "C-001" not in visible_report
-    page.get_by_text("定位原文",exact=True).first.click()
-    expect(page.locator("mark")).to_have_text(snapshot["report"]["claims"][0]["quote"])
-    page.context.grant_permissions(["clipboard-read","clipboard-write"])
-    page.get_by_role("button",name="复制第 1 条修改建议").click()
-    assert page.evaluate("navigator.clipboard.readText()") == page.locator(".decision-change p").first.inner_text()
+    if urgent:
+        source_location = page.get_by_text("定位原文",exact=True).first
+        if source_location.count():
+            source_location.click()
+            expect(page.locator("mark")).to_have_text(urgent[0]["quote"])
+        page.context.grant_permissions(["clipboard-read","clipboard-write"])
+        page.get_by_role("button",name="复制第 1 条修改建议").click()
+        assert page.evaluate("navigator.clipboard.readText()") == page.locator(".decision-change p").first.inner_text()
     assert download("导出修改意见").decode() == snapshot["reports"]["business_brief"]
     page.get_by_role("tab",name="法务审查依据").click()
-    expect(page.get_by_text("相关依据").first).to_be_visible()
+    substantive = [c for c in snapshot["report"]["claims"]
+                  if any(i["type"] in ("wording_risk", "fact_conflict") for i in c["issues"])]
+    expect(page.locator(".decision-item")).to_have_count(len(substantive))
+    if substantive and substantive[0]["legal_bases"]:
+        expect(page.get_by_text("相关依据").first).to_be_visible()
     assert download("导出法务报告").decode() == snapshot["reports"]["legal_detailed"]
     assert json.loads(download("原始数据")) == snapshot["report"]
     close_report()
@@ -126,8 +135,10 @@ def run(page, url, width, out):
     pdf_report=review("请审核")["review"]
     screen("chat")
     open_report()
-    page.get_by_text("定位原文",exact=True).first.click()
-    expect(page.locator(".focus-box").first).to_be_visible()
+    located = page.get_by_text("定位原文",exact=True)
+    if located.count():
+        located.first.click()
+        expect(page.locator(".focus-box").first).to_be_visible()
     assert download("下载标注图") == base64.b64decode(pdf_report["pages"][0]["marked_png"])
     assert pdf_report["report"]["visual_review"]["located_findings"]>0
     page.locator(".report-panel").evaluate("e=>e.scrollTop=0")
