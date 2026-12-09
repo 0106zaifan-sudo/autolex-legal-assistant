@@ -119,7 +119,7 @@ def run(page, url, width, out):
     expect(page.locator(".turn").last).to_contain_text("审核完成")
     # A fresh session must never inherit the last report.
     create_new_chat()
-    page.get_by_role("button",name="宣传材料合规审核").first.click()
+    page.locator(".service-message").get_by_role("button", name="宣传材料合规审核").click()
     expect(page.locator(".report-card")).to_have_count(0)
     # A real, high-priority wording issue must be prominent by default.
     priority = review("请审核：本车绝对安全，零事故保障！")["review"]
