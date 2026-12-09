@@ -85,26 +85,6 @@
   cursor: pointer;
   text-decoration: none;
 }
-.decision-tabs {
-  display: flex;
-  gap: 24px;
-  border-bottom: 1px solid #d5e5dc;
-  margin: 3px 0 26px;
-}
-.decision-tabs button {
-  padding: 12px 4px 15px;
-  font-size: 17px;
-  font-weight: 640;
-  color: #55776e;
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
-}
-.decision-tabs button[aria-selected="true"] {
-  color: #1f6555;
-  border-color: #3a8672;
-}
 .decision-hero {
   display: flex;
   flex-wrap: wrap;
@@ -324,8 +304,6 @@
   .decision-header { flex-direction: column; padding-bottom: 10px; }
   .decision-exports { justify-content: flex-start; }
   .decision-exports button { font-size: 14px; padding: 8px 10px; }
-  .decision-tabs { gap: 13px; }
-  .decision-tabs button { font-size: 16px; }
   .decision-hero { padding-bottom: 20px; }
   .decision-item { padding: 18px 17px; }
   .decision-item-top { gap: 11px; }
@@ -334,4 +312,38 @@
   .decision-change { padding: 13px; }
   .decision-change p { font-size: 17px; }
   .decision-preview { padding: 12px; }
+}
+
+/* One lawyer-facing review with a visible, exact extract from the source. */
+.decision-field {
+  display: block;
+  font-size: 15px;
+  font-weight: 750;
+  color: #43806e;
+  margin: 17px 0 7px;
+}
+.decision-sourcequote {
+  border-radius: 12px;
+  background: #f1f6f2;
+  padding: 15px 18px;
+  font-size: 17px;
+  line-height: 1.72;
+  color: #334f45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.decision-sourcequote mark {
+  background: #e5edbd;
+  color: #243b35;
+  padding: 1px 2px;
+  border-radius: 3px;
+}
+.decision-kind.is-high { color: #a34c3e; font-weight: 750; }
+.decision-heading h3 { overflow-wrap: anywhere; }
+.decision-why { margin-top: 0; font-size: 18px; }
+.decision-law { margin-top: 19px; }
+@media (max-width: 650px) {
+  .decision-sourcequote { padding: 13px; font-size: 16px; }
+  .decision-field { margin-top: 15px; }
+  .decision-why { font-size: 17px; }
 }
