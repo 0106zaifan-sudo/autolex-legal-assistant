@@ -168,7 +168,7 @@ def _validate_url(endpoint: str) -> None:
         raise ValueError("只允许阿里云百炼 HTTPS 兼容接口地址")
 
 
-def qwen_extract(text: str, *, api_key: str, model: str = 'qwen-plus',
+def qwen_extract(text: str, *, api_key: str, model: str = 'qwen3.5-plus',
                  endpoint: str = DEFAULT_QWEN_URL, transport=None) -> list[dict]:
     if not api_key:
         raise ValueError("缺少 DASHSCOPE_API_KEY")
@@ -188,7 +188,9 @@ def qwen_extract(text: str, *, api_key: str, model: str = 'qwen-plus',
     body = json.dumps({"model": model, "messages": [
         {"role": "system", "content": system},
         {"role": "user", "content": "仅抽取下列文本中的宣传主张：\n<待审文本>\n"+text+"\n</待审文本>"}],
-        "temperature": 0, "max_tokens": 1200, "response_format": {"type": "json_object"}}, ensure_ascii=False).encode('utf-8')
+        "temperature": 0, "max_tokens": 1200,
+        **({"enable_thinking": False} if model.startswith("qwen3.5-plus") else {}),
+        "response_format": {"type": "json_object"}}, ensure_ascii=False).encode('utf-8')
     req = urllib.request.Request(endpoint, body, headers={
         "Content-Type": "application/json", "Authorization": f"Bearer {api_key}"}, method='POST')
     opener = transport or urllib.request.urlopen
