@@ -165,8 +165,11 @@ def suite(page, url, width, out):
     buffer = io.BytesIO()
     Image.new("RGB", (200, 120), "white").save(buffer, format="PNG")
     upload("poster.png", buffer.getvalue(), "image/png")
-    response = send("请审核")
-    assert response["type"] in ("review", "clarification", "unavailable") or response.get("error")
+    prompt.fill("请审核")
+    with page.expect_response(lambda r: r.url.endswith("/api/chat")) as event:
+        page.get_by_role("button", name="发送", exact=True).click()
+    assert event.value.status >= 400
+    expect(page.get_by_role("alert")).to_be_visible()
     assert not errors, errors
     page.reload()
     expect(page.locator(".empty-state")).to_be_visible()
