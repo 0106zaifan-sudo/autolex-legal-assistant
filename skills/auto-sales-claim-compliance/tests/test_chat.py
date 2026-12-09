@@ -211,6 +211,53 @@ class ChatApiTests(unittest.TestCase):
         self.assertNotIn(self.configured['DASHSCOPE_API_KEY'], json.dumps(answer.json))
         self.assertNotIn('全国销量第一', answer.json['reply'])
 
+    def test_long_legal_answer_with_all_curated_sources_is_accepted(self):
+        """The first manual test must not fail solely due to answer length or source count."""
+        analysis = (
+            '依据《中华人民共和国广告法》第四条、第八条、第十一条、'
+            '第九条第三项和第二十八条，《中华人民共和国反不正当竞争法（2025年修订）》'
+            '第九条及工信部联通装〔2025〕45号技术指南，'
+            '应结合销售范围、统计时间、车型范围和原始记录审查。'
+            + ('需要明确比较对象、样本和第三方统计方法，并保存可复核的资料。' * 120)
+        )
+        self.assertGreater(len(analysis), 2200)
+        self.assertLess(len(analysis), 6000)
+        payload = self.completion(
+            analysis=analysis,
+            observations=['用户提到2026年度全国销量第一。' * 32],
+            basis_ids=['AD-4', 'AD-8', 'AD-9-3', 'AD-11', 'AUCL-9'],
+            question='请提供统计机构名称？是否有完整年度报告？',
+        )
+        from chat_model import ModelConfig, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.return_value = self.provider_response(payload)
+            result = infer(config, {'message': '年度全国销量第一需要哪些证明？', 'history': []})
+        self.assertEqual(result['analysis'], analysis)
+        self.assertEqual(result['question'], '请提供统计机构名称？')
+        self.assertEqual(len(result['basis_ids']), len(SOURCES))
+        self.assertTrue(set(result['basis_ids']) <= set(SOURCES))
+        self.assertEqual(len(result['observations'][0]), len(payload['observations'][0]))
+
+    def test_oversized_answer_returns_safe_specific_diagnostic(self):
+        from chat_model import ModelConfig, ModelFailure, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        payload = self.completion(
+            analysis='需要核验数据来源和统计口径。' * 500,
+            basis_ids=['AD-11'],
+        )
+        self.assertGreater(len(payload['analysis']), 6000)
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.return_value = self.provider_response(payload)
+            with self.assertRaises(ModelFailure) as caught:
+                infer(config, {'message': '需要哪些统计材料？', 'history': []})
+        self.assertEqual(str(caught.exception), 'invalid_response')
+        self.assertEqual(caught.exception.diagnostic, 'analysis_too_long')
+
     def test_capabilities_metadata_and_headers(self):
         caps = self.client.get('/api/chat/settings')
         self.assertEqual(caps.headers['Cache-Control'], 'no-store')
