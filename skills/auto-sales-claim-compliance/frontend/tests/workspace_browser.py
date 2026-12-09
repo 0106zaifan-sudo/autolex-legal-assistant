@@ -178,7 +178,7 @@ def run_model(page, url, width, out):
     expect(prompt).to_be_focused()
     assert page.locator(".composer .chat-disclosure").count() == 0  # no noisy repeated fine print
     assert page.get_by_label("授权本轮问题及可用咨询历史发送至百炼").count() == 0
-    case_consent = page.get_by_label("本轮允许发送当前报告摘要，用于报告追问")
+    case_consent = page.get_by_label("使用当前报告回答")
     def chat(text, *, context=False):
         if context:
             case_consent.check()
