@@ -285,6 +285,8 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
         priority, action = 'high', '优先暂停这部分宣传并提交法务复核。'
     elif counts['fact_conflict']:
         priority, action = 'fact_conflict', '优先核对同范围冲突数据、原始证明与适用条件。'
+    elif counts.get('reference_discrepancy'):
+        priority, action = 'reference_discrepancy', '请核对宣传与附件的适用配置、承诺范围和其他限定条件。'
     elif risk_count:
         priority, action = 'needs_review', '补齐对应证据和适用条件，并复核表述。'
     else:
@@ -320,7 +322,9 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
     else:
         reply = '审核完成，未发现高优先级的表述修改项。'
     if counts['fact_conflict']:
-        reply += f' 另有 {counts["fact_conflict"]} 处数值差异可在法务视图核对。'
+        reply += f' 另有 {counts["fact_conflict"]} 处同范围数值差异需核对。'
+    if counts.get('reference_discrepancy'):
+        reply += f' 另外发现 {counts["reference_discrepancy"]} 处与补充材料相关的适用条件或表述差异，详见报告。'
     return response(turn, 'review', intent, 'review_skill', reply, model_status,
                     review=review_payload, report_card=card, report_token=token)
 
