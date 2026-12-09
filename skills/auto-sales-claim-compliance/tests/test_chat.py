@@ -111,6 +111,24 @@ class ChatApiTests(unittest.TestCase):
         self.assertIn('广告法', result['analysis'])
         self.assertEqual(result['basis_ids'], ['AD-11'])
 
+    def test_cautious_legal_risk_language_is_not_rejected(self):
+        from chat_model import ModelConfig, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        examples = [
+            '这项宣传可能构成虚假广告，仍需核实统计口径。',
+            '缺少来源时尚不能认定违法，需要补充证据。',
+            '未经事实核验不可直接投放。',
+        ]
+        with patch('chat_model.request.build_opener') as opener:
+            for analysis in examples:
+                with self.subTest(analysis=analysis):
+                    opener.return_value.open.return_value = self.provider_response(
+                        self.completion(analysis=analysis, basis_ids=['AD-11']))
+                    result = infer(config, {'message': '广告排名核实', 'history': []})
+                    self.assertEqual(result['analysis'], analysis)
+
     def test_uncatalogued_law_titles_and_articles_still_fail(self):
         from chat_model import ModelConfig, ModelFailure, infer
         config = ModelConfig('qwen3.5-plus',
