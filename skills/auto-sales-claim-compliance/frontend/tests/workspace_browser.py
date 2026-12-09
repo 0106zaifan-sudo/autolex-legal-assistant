@@ -54,6 +54,16 @@ def run(page, url, width, out):
             page.get_by_role("button", name=button_name).click()
         chooser.value.set_files({"name":name,"mimeType":mime,"buffer":data})
         expect(page.get_by_label("已添加材料")).to_contain_text(name)
+    def open_sidebar():
+        if width < 700:
+            page.get_by_role("button", name="打开工作台").click()
+            expect(page.locator(".workspace-sidebar")).to_have_class("workspace-sidebar is-open")
+    def create_new_chat():
+        open_sidebar()
+        page.get_by_role("button", name="新对话", exact=True).click()
+    def restore_first_chat():
+        open_sidebar()
+        page.locator(".history-list button").first.click()
     def open_report():
         page.locator(".report-card").last.click()
         expect(page.get_by_role("dialog", name="审核报告")).to_be_visible()
@@ -99,7 +109,7 @@ def run(page, url, width, out):
     close_report()
     # New conversation must clear the previous case and restore without
     # sharing credentials, material selection or report authorization.
-    page.get_by_role("button",name="新对话",exact=True).click()
+    create_new_chat()
     expect(page.locator(".report-card")).to_have_count(0)
     expect(page.locator(".turn")).to_have_count(0)
     expect(page.locator(".service-message")).to_be_visible()
@@ -109,7 +119,7 @@ def run(page, url, width, out):
     expect(page.get_by_label("已添加材料")).to_have_count(0)
     expect(page.locator(".turn").last).to_contain_text("审核完成")
     # A fresh session must never inherit the last report.
-    page.get_by_role("button",name="新对话",exact=True).click()
+    create_new_chat()
     page.get_by_role("button",name="宣传材料合规审核").first.click()
     expect(page.locator(".report-card")).to_have_count(0)
     # A real, high-priority wording issue must be prominent by default.
