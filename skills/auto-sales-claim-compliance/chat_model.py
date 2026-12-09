@@ -128,9 +128,11 @@ def _allowed_citation_phrases(basis_ids):
     return sorted(phrases, key=len, reverse=True)
 
 
-def prose(value, limit, allowed_claim_ids, secret, basis_ids=()):
-    if not isinstance(value, str) or len(value) > limit:
-        raise ValueError('invalid prose')
+def prose(value, limit, allowed_claim_ids, secret, basis_ids=(), field='analysis'):
+    if not isinstance(value, str):
+        raise ValueError('invalid_field_type')
+    if len(value) > limit:
+        raise ValueError(f'{field}_too_long')
     normalized = unicodedata.normalize('NFKC', value)
     for article in _allowed_citation_phrases(basis_ids):
         normalized = normalized.replace(unicodedata.normalize('NFKC', article), '')
@@ -210,15 +212,28 @@ def validated_output(result, case, secret):
             *[item for item in observations if isinstance(item, str)],
         ])
     ))
-    if len(citations) > 5:
-        raise ValueError('too many selected sources')
-    analysis = prose(result.get('analysis'), 2200, allowed, secret, citations)
-    question = prose(result.get('question', ''), 220, allowed, secret, citations)
-    if not (analysis or question) or len(re.findall('[?？]', question)) > 1:
-        raise ValueError('invalid answer')
+    # Every key is already constrained to the curated SOURCES catalogue.
+    # Artificially limiting the combined IDs to five discarded valid answers:
+    # the model may return up to five IDs and the server may infer more citations.
+    if len(citations) > len(SOURCES):
+        raise ValueError('too_many_selected_sources')
+    analysis = prose(result.get('analysis'), 6000, allowed, secret, citations, 'analysis')
+    # An optional follow-up may inadvertently contain multiple questions.
+    # Keep the first complete question rather than rejecting the entire legal answer.
+    raw_question = result.get('question', '')
+    if isinstance(raw_question, str):
+        positions = [idx for idx in (raw_question.find('？'), raw_question.find('?')) if idx >= 0]
+        if positions:
+            raw_question = raw_question[:min(positions) + 1]
+    question = prose(raw_question, 500, allowed, secret, citations, 'question')
+    if not (analysis or question):
+        raise ValueError('empty_answer')
     return {
         'intent': intent, 'analysis': analysis, 'question': question,
-        'observations': [prose(item, 280, allowed, secret, citations) for item in observations],
+        'observations': [
+            prose(item, 1000, allowed, secret, citations, 'observation')
+            for item in observations
+        ],
         'basis_ids': citations,
     }
 
@@ -292,8 +307,11 @@ def infer(config: ModelConfig, context: dict) -> dict:
         diagnostic = {
             'incomplete provider response': 'incomplete_output',
             'untrusted prose': 'answer_content_guard',
-            'invalid answer': 'answer_validation',
-            'invalid prose': 'answer_validation',
-            'too many selected sources': 'answer_validation',
+            'empty_answer': 'empty_answer',
+            'invalid_field_type': 'response_structure',
+            'analysis_too_long': 'analysis_too_long',
+            'observation_too_long': 'observation_too_long',
+            'question_too_long': 'question_too_long',
+            'too_many_selected_sources': 'too_many_sources',
         }.get(reason, 'response_structure')
         raise ModelFailure('invalid_response', diagnostic) from None
