@@ -74,7 +74,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       <p class="excerpt"><mark>{{ c.quote }}</mark></p>
     {% endif %}
     <p class="field">法律风险</p>
-    <p class="risk">{{ wording[0].reason if wording else conflict[0].reason if conflict else c.reason }}</p>
+    <p class="risk">{{ wording[0].reason if wording else conflict[0].reason if conflict else c.reason }}{% if wording and conflict %} {{ conflict[0].reason }}{% endif %}</p>
     {% if c.legal_bases %}
       <p class="field">相关依据</p>
       <div class="laws">
