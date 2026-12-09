@@ -178,7 +178,10 @@ class SupportingMaterialsTests(unittest.TestCase):
         self.assertEqual(detailed, data['readable_report'])
         for html in (brief, detailed):
             self.assertIn(report['report_id'], html)  # hidden metadata for cross-file traceability
-        self.assertIn('业务修改建议', brief)
+        self.assertIn('业务审核意见', brief)
+        self.assertIn('处理意见', brief)
+        self.assertNotIn('修改建议', brief)
+        self.assertNotIn('【车型', brief)
         self.assertNotIn('C-001', brief)  # internal identifiers are not printed
         self.assertNotIn('证据不足', brief)
         self.assertNotIn('处理要求', brief)
