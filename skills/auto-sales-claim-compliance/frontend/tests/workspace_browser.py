@@ -49,7 +49,7 @@ def run(page, url, width, out):
         picker.set_input_files({"name":name,"mimeType":mime,"buffer":data})
     def open_report():
         page.locator(".report-card").last.click()
-        expect(page.get_by_role("dialog", name="专业报告")).to_be_visible()
+        expect(page.get_by_role("dialog", name="审核报告")).to_be_visible()
         assert page.locator(".report-panel").evaluate("e=>e.getBoundingClientRect().width / innerWidth") > 0.95
     def close_report():
         page.get_by_role("button",name="返回对话").click()
@@ -68,28 +68,26 @@ def run(page, url, width, out):
     snapshot = first_turn["review"]
     assert snapshot["report"]["material_filename"] == "ad.txt"
     open_report()
-    expect(page.get_by_role("tab",name="业务审核意见")).to_have_attribute("aria-selected","true")
-    urgent = [c for c in snapshot["report"]["claims"]
-              if c["risk"] == "high" and any(i["type"] == "wording_risk" for i in c["issues"])]
-    expect(page.locator(".decision-item")).to_have_count(len(urgent))
+    substantive = [c for c in snapshot["report"]["claims"]
+                   if any(i["type"] in ("wording_risk", "fact_conflict") for i in c["issues"])]
+    expect(page.get_by_role("heading", name="宣传合规审核报告")).to_be_visible()
+    expect(page.get_by_role("tab")).to_have_count(0)
+    expect(page.locator(".decision-item")).to_have_count(len(substantive))
     visible_report = page.locator(".report-panel").inner_text()
     assert "修改建议" not in visible_report
+    assert "业务审核意见" not in visible_report
+    assert "法务审查依据" not in visible_report
     assert "证据不足" not in visible_report
     assert "C-001" not in visible_report
-    if urgent:
-        source_location = page.get_by_text("定位原文",exact=True).first
-        if source_location.count():
-            source_location.click()
-            expect(page.locator("mark")).to_have_text(urgent[0]["quote"])
-        expect(page.locator(".decision-change strong").first).to_have_text("处理意见")
-    assert download("导出业务审核意见").decode() == snapshot["reports"]["business_brief"]
-    page.get_by_role("tab",name="法务审查依据").click()
-    substantive = [c for c in snapshot["report"]["claims"]
-                  if any(i["type"] in ("wording_risk", "fact_conflict") for i in c["issues"])]
-    expect(page.locator(".decision-item")).to_have_count(len(substantive))
-    if substantive and substantive[0]["legal_bases"]:
-        expect(page.get_by_text("相关依据").first).to_be_visible()
-    assert download("导出法务报告").decode() == snapshot["reports"]["legal_detailed"]
+    if substantive:
+        expect(page.get_by_text("对应原文").first).to_be_visible()
+        expect(page.get_by_text("法律风险").first).to_be_visible()
+        expect(page.locator(".decision-sourcequote mark").first).to_have_text(
+            substantive[0]["quote"])
+        if substantive[0]["legal_bases"]:
+            expect(page.get_by_text("相关依据").first).to_be_visible()
+    assert snapshot["reports"]["business_brief"] == snapshot["reports"]["legal_detailed"]
+    assert download("导出审核报告").decode() == snapshot["reports"]["legal_detailed"]
     assert json.loads(download("原始数据")) == snapshot["report"]
     close_report()
     # A real, high-priority wording issue must be prominent by default.
@@ -131,8 +129,6 @@ def run(page, url, width, out):
     assert not clean["report"]["attachments"]
     open_report()
     expect(page.locator(".decision-item")).to_have_count(0)
-    page.get_by_role("tab",name="法务审查依据").click()
-    expect(page.locator(".decision-item")).to_have_count(0)
     close_report()
     png=io.BytesIO()
     Image.new("RGB",(200,120),"white").save(png,format="PNG")
@@ -145,7 +141,7 @@ def run(page, url, width, out):
     pdf_report=review("请审核")["review"]
     screen("chat")
     open_report()
-    located = page.get_by_text("定位原文",exact=True)
+    located = page.get_by_text("定位原图",exact=True)
     if located.count():
         located.first.click()
         expect(page.locator(".focus-box").first).to_be_visible()
