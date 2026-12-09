@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/auto-sales-claim-compliance-skill-v01
+      - feature/autoclaim-chat-backend-20261209
     paths:
       - 'skills/auto-sales-claim-compliance/**'
       - '.github/workflows/auto-claim-skill.yml'
@@ -51,7 +52,7 @@ jobs:
         run: bash -n scripts/launch_private_codespaces.sh
       - name: Check workbench and multimodal modules compile
         working-directory: skills/auto-sales-claim-compliance
-        run: python -m py_compile service.py workbench.py visual_workbench.py scripts/visual.py scripts/v03.py
+        run: python -m py_compile service.py autoclaim_chat.py chat_model.py workbench.py visual_workbench.py scripts/visual.py scripts/v03.py
       - name: Produce claim evidence matrix
         working-directory: skills/auto-sales-claim-compliance
         run: python scripts/evidence_matrix.py -i examples/sample_input.json -o synthetic-evidence-matrix.md
