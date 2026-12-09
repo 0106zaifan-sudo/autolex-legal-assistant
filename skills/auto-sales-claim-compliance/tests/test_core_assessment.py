@@ -182,7 +182,7 @@ class SupportingMaterialsTests(unittest.TestCase):
         self.assertIn('宣传合规审核报告', detailed)
         self.assertIn('对应原文', detailed)
         self.assertIn('法律风险', detailed)
-        self.assertIn('事实差异', detailed)
+        self.assertIn('查看事实对照', detailed)
         self.assertIn('中华人民共和国广告法', detailed)
         self.assertNotIn('业务审核意见', detailed)
         self.assertNotIn('修改建议', detailed)
