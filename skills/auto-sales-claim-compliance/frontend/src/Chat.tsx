@@ -8,7 +8,6 @@ import {
   X,
 } from "lucide-react";
 import { Report, type Result } from "./Report";
-import carSketch from "./car-sketch.svg";
 
 const services = [
   "宣传材料合规审核",
@@ -60,20 +59,18 @@ type Turn = {
 const hints = ["review", "verify", "consultation"];
 const inline =
   /^(?:(?:请|麻烦)\s*)?(?:帮我\s*)?(?:审核|审查|核验|复核)(?:以下|这段|这份)?(?:汽车)?(?:广告|宣传文案|文案|材料)?\s*[：:]\s*(\S[\s\S]*)$/;
-const welcomeKey = "autoclaim.welcomeSeen";
 
 export function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [service, setService] = useState(-1);
   const [awaitingMaterial, setAwaitingMaterial] = useState(false);
   const [chatAvailable, setChatAvailable] = useState(false);
-  const [chatConsent, setChatConsent] = useState(false);
   const [caseConsent, setCaseConsent] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [historyTrimmed, setHistoryTrimmed] = useState(false);
   const sequence = useRef(0);
   const sending = useRef(false);
-  const [choice, setChoice] = useState(-1);
+  const [showServices, setShowServices] = useState(true);
   const [draft, setDraft] = useState("");
   const [uploads, setUploads] = useState<Upload[]>([]);
   const [role, setRole] = useState<Role>("material");
@@ -86,17 +83,11 @@ export function Chat() {
   const [configuration, setConfiguration] = useState("");
   const [cloud, setCloud] = useState(false);
   const [consent, setConsent] = useState(false);
-  const welcome = useRef<HTMLDialogElement>(null),
-    panel = useRef<HTMLDialogElement>(null);
+  const panel = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null),
     picker = useRef<HTMLInputElement>(null),
     end = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(welcomeKey)) welcome.current?.showModal();
-    } catch {
-      welcome.current?.showModal();
-    }
     fetch("/api/chat/settings")
       .then((r) => r.json())
       .then((s) => {
@@ -110,16 +101,20 @@ export function Chat() {
   }, [opened]);
   useEffect(() => {
     end.current?.scrollIntoView({ block: "nearest" });
-  }, [messages, busy]);
+  }, [messages, busy, showServices]);
   function append(label: string, text: string) {
     setMessages((prev) => [...prev, { label, text }]);
   }
-  function closeWelcome() {
-    welcome.current?.close();
-    try {
-      localStorage.setItem(welcomeKey, "1");
-    } catch {}
-    input.current?.focus();
+  function selectService(index: number) {
+    if (sending.current) return;
+    setService(index);
+    setShowServices(false);
+    setMessages((prev) => [
+      ...prev,
+      { label: "你", text: services[index] },
+      { label: "AutoClaim · 服务指引", text: guides[index] },
+    ]);
+    requestAnimationFrame(() => input.current?.focus());
   }
   function attach(files: FileList | null) {
     if (!files) return;
@@ -160,9 +155,10 @@ export function Chat() {
     setDraft("");
     setError("");
     setAwaitingMaterial(false);
-    setChatConsent(false);
     setCaseConsent(false);
     setConsent(false);
+    setService(-1);
+    setShowServices(true);
     setModel("");
     setConfiguration("");
     input.current?.focus();
@@ -211,15 +207,15 @@ export function Chat() {
       setError("问题最多 4,000 字。粘贴长广告时请以“请审核：”开头。");
       return;
     }
-    const contextGranted = chatConsent && caseConsent && !!next.token;
+    const contextGranted = chatAvailable && caseConsent && !!next.token;
     const prior = replacing || (next.id && !contextGranted) ? [] : history;
     const metadata = {
       message: command,
-      history: chatConsent ? prior : [],
+      history: chatAvailable ? prior : [],
       service_hint: hints[service],
       case_id: next.id,
       report_token: next.token,
-      consent: { chat: chatConsent, case_context: contextGranted },
+      consent: { chat: chatAvailable, case_context: contextGranted },
     };
     const body = new FormData();
     body.set("chat", JSON.stringify(metadata));
@@ -308,7 +304,7 @@ export function Chat() {
       // Keep only answered turns with the same authorization scope and report version.
       if (
         data.answer &&
-        chatConsent &&
+        chatAvailable &&
         (!next.id || (contextGranted && data.answer.report_id))
       ) {
         const pair: HistoryItem[] = [
@@ -343,7 +339,6 @@ export function Chat() {
       sending.current = false;
       setBusy(false);
       setConsent(false);
-      setChatConsent(false);
       setCaseConsent(false);
     }
   }
@@ -357,12 +352,7 @@ export function Chat() {
             </span>
             AutoClaim <strong>Review</strong>
           </a>
-          <button
-            onClick={() => {
-              setChoice(service);
-              welcome.current?.showModal();
-            }}
-          >
+          <button type="button" onClick={() => setShowServices(true)}>
             选择服务
           </button>
         </div>
@@ -370,13 +360,6 @@ export function Chat() {
       <main id="workspace" className="chat-shell">
         <div className="chat-scroll">
           <div className="chat-column">
-            {!messages.length && (
-              <section className="chat-intro">
-                <img src={carSketch} alt="" />
-                <h1>汽车宣传合规助手</h1>
-                <p>发来一句宣传语、一张海报，或直接提问。</p>
-              </section>
-            )}
             {messages.map((m, i) => (
               <article
                 key={i}
@@ -428,6 +411,26 @@ export function Chat() {
                 )}
               </article>
             ))}
+            {showServices && (
+              <section className="service-message" aria-label="选择服务">
+                <span className="service-kicker">AutoClaim Review · 服务指引</span>
+                <h1>你好，今天需要处理什么？</h1>
+                <p>选择一项服务即可开始，也可以直接在下方提问。</p>
+                <div className="service-options">
+                  {services.map((name, index) => (
+                    <button
+                      type="button"
+                      key={name}
+                      onClick={() => selectService(index)}
+                      disabled={busy}
+                    >
+                      <span>{name}</span>
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
             {busy && <p role="status">正在处理本轮请求…</p>}
             <div ref={end} />
           </div>
@@ -470,8 +473,35 @@ export function Chat() {
               }
             }}
           />
+          <div className="composer-consents">
+            <p className="chat-disclosure">
+              {chatAvailable
+                ? "法律咨询由百炼处理。点击发送即授权本轮问题及保留的咨询历史发送至云端。"
+                : "云端咨询暂不可用；仍可使用本地规则审核。"}
+            </p>
+            {active.token && chatAvailable && (
+              <label className="context-consent">
+                <input
+                  type="checkbox"
+                  checked={caseConsent}
+                  onChange={(e) => setCaseConsent(e.target.checked)}
+                />
+                本轮允许发送当前报告摘要，用于报告追问
+              </label>
+            )}
+            {cloud && (uploads.length > 0 || !!active.file || !!active.text || service === 0 || service === 1) && (
+              <label className="cloud-review-consent">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                />
+                本轮允许云端识别宣传材料（可能上传广告图片和文字）
+              </label>
+            )}
+          </div>
           {active.id && (
-            <button type="button" onClick={newCase}>
+            <button type="button" className="start-case" onClick={newCase}>
               开启新案件或独立咨询
             </button>
           )}
@@ -505,30 +535,6 @@ export function Chat() {
             <details>
               <summary>设置</summary>
               <div>
-                <label>
-                  <input
-                    type="checkbox"
-                    disabled={!chatAvailable}
-                    checked={chatConsent}
-                    onChange={(e) => {
-                      setChatConsent(e.target.checked);
-                      if (!e.target.checked) setCaseConsent(false);
-                    }}
-                  />
-                  授权本轮问题及可用咨询历史发送至百炼
-                  {!chatAvailable && "（咨询模型未连接）"}
-                </label>
-                {active.token && (
-                  <label>
-                    <input
-                      type="checkbox"
-                      disabled={!chatConsent}
-                      checked={caseConsent}
-                      onChange={(e) => setCaseConsent(e.target.checked)}
-                    />
-                    授权发送当前报告摘要（可能包含主张与证据数值）
-                  </label>
-                )}
                 {historyTrimmed && (
                   <small>部分较早或过长的咨询内容已超出模型上下文范围。</small>
                 )}
@@ -546,15 +552,6 @@ export function Chat() {
                     onChange={(e) => setConfiguration(e.target.value)}
                   />
                 </label>
-                <label>
-                  <input
-                    type="checkbox"
-                    disabled={!cloud}
-                    checked={consent}
-                    onChange={(e) => setConsent(e.target.checked)}
-                  />
-                  授权本次广告主材料使用百炼提取或 OCR{!cloud && "（未连接）"}
-                </label>
               </div>
             </details>
             <button
@@ -568,49 +565,6 @@ export function Chat() {
           </div>
         </fieldset>
       </main>
-      <dialog
-        ref={welcome}
-        aria-label="选择服务"
-        className="welcome"
-        onCancel={closeWelcome}
-      >
-        <button
-          className="dismiss"
-          aria-label="关闭欢迎引导"
-          onClick={closeWelcome}
-        >
-          <X />
-        </button>
-        <img src={carSketch} alt="" />
-        <h2>欢迎使用 AutoClaim Review</h2>
-        <p>您希望我协助什么？</p>
-        <fieldset>
-          {services.map((s, i) => (
-            <label key={s}>
-              <input
-                type="radio"
-                name="service"
-                checked={choice === i}
-                onChange={() => setChoice(i)}
-              />
-              {s}
-            </label>
-          ))}
-        </fieldset>
-        <footer>
-          <button onClick={closeWelcome}>跳过</button>
-          <button
-            disabled={choice < 0}
-            onClick={() => {
-              setService(choice);
-              append("服务指引", guides[choice]);
-              closeWelcome();
-            }}
-          >
-            进入对话
-          </button>
-        </footer>
-      </dialog>
       <dialog
         ref={panel}
         className="report-panel"
