@@ -56,7 +56,7 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(report['material_filename'], filename)
             self.assertEqual(report['material_id'], material)
             self.assertEqual(report['evidence'], records)
-            for expected in (report['report_id'], filename, '法务审查报告', '法务复核意见'):
+            for expected in (report['report_id'], filename, '宣传合规审核报告'):
                 self.assertIn(expected, html)
             self.assertNotIn('证据不足', html)
             self.assertNotIn('材料编号', html)
