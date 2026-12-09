@@ -108,9 +108,12 @@ class Turn:
 
 
 def capabilities():
+    chat_config = chat_model.configuration()
     return {
         'api_version': VERSION, 'assessment_version': SCHEMA_VERSION,
-        'review_available': True, 'legal_chat_configured': chat_model.configuration() is not None,
+        'review_available': True, 'legal_chat_configured': chat_config is not None,
+        'chat_model_name': chat_config.model if chat_config else None,
+        'semantic_review_model_name': os.getenv('QWEN_MODEL') or 'qwen3.5-plus',
         'cloud_review_available': bool(os.getenv('DASHSCOPE_API_KEY')),
         'limits': {
             'metadata_bytes': MAX_METADATA_BYTES, 'message_chars': MAX_MESSAGE_CHARS,
