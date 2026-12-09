@@ -135,7 +135,7 @@ export function Report({
   const heading = useRef<HTMLHeadingElement>(null);
   const claims = result.report.claims || [];
   const wording = claims.filter((c) => hasIssue(c, "wording_risk"));
-  const urgent = wording.filter((c) => c.risk === "high").slice(0, 6);
+  const urgent = wording.filter((c) => c.risk === "high");
   const secondary = wording.filter((c) => !urgent.includes(c));
   const legalFindings = claims.filter((c) =>
     hasIssue(c, "wording_risk") || hasIssue(c, "fact_conflict"));
