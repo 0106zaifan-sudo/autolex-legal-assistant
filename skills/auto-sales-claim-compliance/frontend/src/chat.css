@@ -276,7 +276,7 @@ button:disabled {
   inset: 0;
   z-index: -1;
   background: url("./compliance-landscape.svg") center center / cover no-repeat;
-  opacity: .19;
+  opacity: .085;
 }
 .chat-scroll, .composer {
   position: relative;
@@ -391,7 +391,7 @@ button:disabled {
 @media (max-width: 700px) {
   .chat-shell#workspace::before {
     background-position: 64% center;
-    opacity: .12;
+    opacity: .06;
   }
   .chat-column { padding-top: 8px; }
   .service-message { margin: 16px auto 22px; padding: 18px; }
