@@ -294,7 +294,7 @@ def _infer_once(config: ModelConfig, context: dict, repair=False) -> dict:
         except json.JSONDecodeError:
             # A free-text reply is suitable for consultation, but incomplete
             # JSON is never displayed; retry parsing errors just once.
-            if text.startswith(('{', '[')):
+            if text.startswith(('{', '[', '<')):
                 raise ValueError('invalid_output') from None
             result = {'intent': 'report_followup' if context.get('case') else 'consultation',
                       'analysis': text, 'observations': [], 'basis_ids': []}
