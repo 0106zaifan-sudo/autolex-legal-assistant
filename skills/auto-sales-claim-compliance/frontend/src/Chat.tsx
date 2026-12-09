@@ -51,6 +51,7 @@ type Turn = {
   type: string;
   reply: string;
   model_status: string;
+  diagnostic?: string;
   review?: Result;
   answer?: Answer;
   report_token?: string;
@@ -299,7 +300,20 @@ export function Chat() {
             : "流程提示";
       setMessages((prev) => [
         ...prev,
-        { label, text: data.reply, result, original, answer: data.answer },
+        {
+          label,
+          text: data.reply + (data.type === "unavailable" && data.diagnostic
+            ? "\n诊断：" + ({
+                incomplete_output: "模型回复未完成",
+                answer_content_guard: "法规引用或回答安全校验未通过",
+                answer_validation: "模型回答字段不符合要求",
+                response_structure: "模型返回格式不符合要求",
+              }[data.diagnostic] ?? "模型输出需要进一步校验")
+            : ""),
+          result,
+          original,
+          answer: data.answer,
+        },
       ]);
       // Keep only answered turns with the same authorization scope and report version.
       if (
