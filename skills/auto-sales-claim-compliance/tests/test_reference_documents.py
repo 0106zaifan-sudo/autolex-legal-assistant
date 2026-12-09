@@ -1,0 +1,139 @@
+"""Regression of realistic Chinese automotive marketing and supporting PDFs.
+
+Generated in-memory with readable native PDF text. No external services required.
+"""
+import io
+import json
+import sys
+import unittest
+from pathlib import Path
+
+import pymupdf
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import service
+
+HEADER = {"X-AutoClaim-Client": "1"}
+
+
+def pdf(lines):
+    with pymupdf.open() as document:
+        page = document.new_page(width=700, height=950)
+        for i, line in enumerate(lines):
+            page.insert_text((42, 70 + i * 38), line, fontname="china-s", fontsize=12)
+        return document.tobytes()
+
+
+AD = [
+    "澄岳 S7",
+    "驾驭未来，全球最先进的 L2 智能驾驶系统",
+    "高速全程无需驾驶员接管",
+    "2026 年度全国销量第一",
+    "CLTC 纯电续航 800 公里",
+    "充电 5 分钟，续航增加 200 公里",
+    "现在购车仅需 19.9 万元",
+    "所有用户尊享终身免费充电",
+    "绝对安全，零事故保障",
+]
+PRODUCT = [
+    "澄岳 S7 产品技术参数",
+    "适用车型：澄岳 S7 远行版",
+    "配置：82 kWh 电池组 / 后驱单电机",
+    "CLTC 纯电续航 620 公里",
+    "WLTC 纯电续航 510 公里",
+    "智能驾驶功能 L2 组合驾驶辅助",
+    "驾驶员责任 持续关注道路，必要时及时接管",
+]
+DRIVER = [
+    "澄岳 S7 组合驾驶辅助说明",
+    "系统等级 L2 级组合驾驶辅助",
+    "功能说明 提供车道居中辅助和自适应巡航辅助",
+    "系统运行期间驾驶员仍承担动态驾驶任务，应持续观察路况并准备接管。",
+]
+PROMOTION = [
+    "澄岳 S7 购车活动细则",
+    "19.9 万元为特定金融方案下的优惠起售价。",
+    "申请 19.9 万元活动价须选择指定金融分期方案。",
+    "活动价不可与门店其他现金优惠叠加。",
+    "免费充电权益：首任非营运车主，限每年 1,200 度。",
+    "权益期限：自首次交付之日起 5 年。",
+]
+
+
+class CrossDocumentPdfTests(unittest.TestCase):
+    def setUp(self):
+        self.client = service.app.test_client()
+
+    def review(self, materials=(), primary=AD):
+        return self.client.post(
+            "/api/review", headers=HEADER,
+            data={
+                "material": (io.BytesIO(pdf(primary)), "01_上市宣传.pdf"),
+                "settings": json.dumps({}, ensure_ascii=False),
+                "product_fact_files": [
+                    (io.BytesIO(pdf(lines)), filename)
+                    for filename, lines in materials
+                ],
+            },
+        )
+
+    def test_four_realistic_documents_expose_grounded_differences(self):
+        solo = self.review()
+        self.assertEqual(solo.status_code, 200, solo.get_data(as_text=True)[:400])
+        alone = solo.json["report"]
+        self.assertFalse(alone["reference_checks"])
+
+        whole = self.review([
+            ("02_产品技术参数.pdf", PRODUCT),
+            ("04_辅助驾驶功能说明.pdf", DRIVER),
+            ("03_购车活动细则.pdf", PROMOTION),
+        ])
+        self.assertEqual(whole.status_code, 200, whole.get_data(as_text=True)[:600])
+        report = whole.json["report"]
+        self.assertEqual(len(report["attachments"]), 3)
+        self.assertTrue(all(doc["status"] != "unreadable" for doc in report["attachments"]))
+        self.assertTrue(any(f["kind"] == "range_km" and f["value"] == 620
+                            and f.get("standard") == "CLTC"
+                            for f in report["extracted_facts"]), report["extracted_facts"])
+        checks = report["reference_checks"]
+        kinds = {check["category"] for check in checks}
+        self.assertTrue({"range_and_performance", "driving_automation",
+                         "pricing_and_promotion", "service_commitment"} <= kinds, checks)
+        self.assertGreaterEqual(len(checks), 4)
+        self.assertGreater(len(checks), len(alone["reference_checks"]))
+        self.assertEqual(report["assessment"]["outcome_counts"]["reference_discrepancy"] >= 1, True)
+        for check in checks:
+            self.assertIn("第1页", check["reason"])
+            self.assertTrue(check["reference"]["quote"])
+            self.assertIn(check["reference"]["filename"], check["reason"])
+        self.assertIn("金融", whole.json["readable_report"])
+        self.assertIn("权益期限", whole.json["readable_report"])
+        self.assertIn("驾驶员", whole.json["readable_report"])
+        self.assertIn("620", whole.json["readable_report"])
+        self.assertNotIn("修改建议", whole.json["readable_report"])
+        self.assertNotIn("不直接作违法认定", whole.json["readable_report"])
+
+    def test_cross_model_numbers_do_not_create_false_conflicts(self):
+        different = [line.replace("澄岳 S7", "澄岳 S8") for line in PRODUCT]
+        reply = self.review([("different_car.pdf", different)])
+        self.assertEqual(reply.status_code, 200)
+        report = reply.json["report"]
+        self.assertFalse(report["reference_checks"])
+        self.assertEqual(report["assessment"]["outcome_counts"]["fact_conflict"], 0)
+
+    def test_financing_terms_already_in_ad_are_not_flagged_again(self):
+        lines = [
+            "澄岳 S7",
+            "仅限选择指定金融分期方案，购车仅需 19.9 万元。",
+        ]
+        reply = self.review([("activity.pdf", PROMOTION)], primary=lines)
+        self.assertEqual(reply.status_code, 200)
+        self.assertFalse(any(c["category"] == "pricing_and_promotion"
+                             for c in reply.json["report"]["reference_checks"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
