@@ -39,9 +39,10 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 {% for c in report.claims %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
+  {% set discrepancy=c.issues | selectattr('type','equalto','reference_discrepancy') | list %}
   {% if wording and c.risk=='high' %}
     {% set _=high.append(c) %}
-  {% elif conflict %}
+  {% elif conflict or discrepancy %}
     {% set _=conflicts.append(c) %}
   {% elif wording %}
     {% set _=other.append(c) %}
@@ -57,6 +58,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 {% for c in matters %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
+  {% set discrepancy=c.issues | selectattr('type','equalto','reference_discrepancy') | list %}
   <article data-claim-id="{{ c.id }}">
     <div class="issue-head">
       <span class="index">{{ '%02d'|format(loop.index) }}</span>
@@ -72,7 +74,12 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       <p class="excerpt"><mark>{{ c.quote }}</mark></p>
     {% endif %}
     <p class="field">法律风险</p>
-    <p class="risk">{{ (wording[0].reason if wording else conflict[0].reason if conflict else c.reason)|replace('；不直接作违法认定。','。')|replace('不直接作违法认定。','') }}{% if wording and conflict %} {{ conflict[0].reason }}{% endif %}</p>
+    <p class="risk">{{ (wording[0].reason if wording else conflict[0].reason if conflict else discrepancy[0].reason if discrepancy else c.reason)|replace('；不直接作违法认定。','。')|replace('不直接作违法认定。','') }}{% if wording and conflict %} {{ conflict[0].reason }}{% endif %}</p>
+    {% for issue in discrepancy %}
+      {% if not loop.first or wording or conflict %}
+        <p class="risk">{{ issue.reason }}</p>
+      {% endif %}
+    {% endfor %}
     {% if c.legal_bases %}
       <p class="field">相关依据</p>
       <div class="laws">
@@ -81,11 +88,11 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       {% endfor %}
       </div>
     {% endif %}
-    {% if conflict and c.evidence_relations %}
+    {% if (conflict or discrepancy) and c.evidence_relations %}
       <details class="evidence">
         <summary>查看事实对照</summary>
         {% for item in c.evidence_relations %}
-          <p>{{ item.filename or '关联材料' }}{% if item.value is defined %} · {{ item.value }} {{ item.unit or '' }}{% endif %}</p>
+          <p>{{ item.filename or '关联材料' }}{% if item.source_location and item.source_location.page %} · 第{{ item.source_location.page }}页{% endif %}{% if item.reference_excerpt %} · “{{ item.reference_excerpt }}”{% endif %}{% if item.value is defined %} · {{ item.value }} {{ item.unit or '' }}{% endif %}</p>
         {% endfor %}
       </details>
     {% endif %}
