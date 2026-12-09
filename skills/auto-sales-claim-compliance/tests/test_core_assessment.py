@@ -177,11 +177,15 @@ class SupportingMaterialsTests(unittest.TestCase):
         detailed = data['reports']['legal_detailed']
         self.assertEqual(detailed, data['readable_report'])
         for html in (brief, detailed):
-            for expected in (report['report_id'], 'C-001', '事实冲突', '处理要求', 'WLTC续航640公里'):
-                self.assertIn(expected, html)
-        self.assertNotIn('中华人民共和国广告法', brief)
+            self.assertIn(report['report_id'], html)  # hidden metadata for cross-file traceability
+        self.assertIn('业务修改建议', brief)
+        self.assertNotIn('C-001', brief)  # internal identifiers are not printed
+        self.assertNotIn('证据不足', brief)
+        self.assertNotIn('处理要求', brief)
+        self.assertIn('法务审查报告', detailed)
+        self.assertIn('事实冲突', detailed)
+        self.assertIn('C-001', detailed)  # machine-readable data attribute only
         self.assertIn('中华人民共和国广告法', detailed)
-        self.assertIn('&lt;lot&gt;.md', detailed)
         self.assertNotIn('<lot>', detailed)
 
     def test_mixed_and_scanned_pdf_remain_visible(self):
@@ -199,7 +203,8 @@ class SupportingMaterialsTests(unittest.TestCase):
         self.assertEqual([a['status'] for a in report['attachments']], ['partial', 'no_text'])
         self.assertEqual(report['attachments'][0]['unread_pages'], [2])
         self.assertEqual(report['extracted_facts'][0]['source_location']['page'], 1)
-        self.assertIn('OCR', response.json['reports']['business_brief'])
+        self.assertNotIn('审核范围说明', response.json['reports']['business_brief'])
+        self.assertTrue(response.json['report']['attachments'])
 
     def test_bad_documents_and_wrong_scope_do_not_block_review_or_prove_claim(self):
         files = [(io.BytesIO(b'{not valid JSON}'), 'invalid.json'),
@@ -253,7 +258,8 @@ class SupportingMaterialsTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         model.assert_not_called()
         self.assertEqual(response.json['report']['ai_status'], 'semantic_input_limit_rules_fallback')
-        self.assertIn('12000', response.json['reports']['business_brief'])
+        self.assertNotIn('12000', response.json['reports']['business_brief'])
+        self.assertTrue(response.json['report']['warnings'])
 
     def test_visual_advertisement_and_evidence_upload_combine(self):
         response = self.post(settings={'product_model': '示例电动车 Pro'},
