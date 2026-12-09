@@ -111,8 +111,7 @@ export function Chat() {
     setService(index);
     setShowServices(false);
     setMessages((prev) => [
-      ...prev,
-      { label: "你", text: services[index] },
+      ...prev.filter((item) => item.label !== "AutoClaim · 服务指引"),
       { label: "AutoClaim · 服务指引", text: guides[index] },
     ]);
     requestAnimationFrame(() => input.current?.focus());
