@@ -15,18 +15,6 @@ VERSION = "0.2.0"
 LEGAL_SNAPSHOT = "2026-12-07"
 MAX_TEXT_LENGTH = 50000
 
-REVISION_TEMPLATES = {
-    "absolute_term": "【车型配置】的【产品指标】为【已核实数值及单位】。",
-    "market_ranking": "据【来源】统计，【车型】在【时间、地区和比较范围】按【指标】排名【名次】。",
-    "driving_automation": "【车型】提供【获准功能名称】，适用于【使用条件】。驾驶员须【驾驶职责】。",
-    "range_and_performance": "【车型配置】在【测试工况】下的续航里程为【已核实里程】公里。",
-    "pricing_and_promotion": "【车型】在【地区】的活动价格为【已确认金额】，适用期限为【日期】，享受该价格须满足【条件】。",
-    "service_commitment": "【适用用户】可在【期限】内享受【服务内容】，费用及适用条件为【正式权益条款】。",
-    "safety_guarantee": "【车型】在【测试条件】下的【安全指标】为【已核实结果】。",
-    "charging_performance": "【车型及电池版本】在【温度及充电设施条件】下，从【起始 SOC】充至【结束 SOC】需【实测时间】。",
-    "comparative_performance": "根据【对比报告】，【车型配置】与【对比车型配置】在【同一测试条件】下的【指标】分别为【数值】和【数值】。",
-}
-
 SOURCES = {
     "AD-4": {"title": "中华人民共和国广告法", "provision": "第四条",
              "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
@@ -136,7 +124,7 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
     seen: set[tuple[str, int, int]] = set()
 
     def add(category: str, match: re.Match[str], risk: str, refs: list[str], reason: str,
-            revision: str, documents: list[str]) -> None:
+            documents: list[str]) -> None:
         key = (category, match.start(), match.end())
         left, right = clause_bounds(text, match.start(), match.end())
         if key in seen or assertion_negated(text[left:right], match.group(), match.start() - left):
@@ -150,20 +138,20 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             "reason": reason, "legal_bases": [dict(id=r, **SOURCES[r]) for r in refs],
             "submitted_evidence": evidence_links(evidence, quote),
             "requested_evidence": documents,
-            "revision_suggestion": revision,
+            "revision_suggestion": "",  # deprecated compatibility field; no replacement advertising copy
         })
 
     for match in PATTERNS["restricted_superlative"].finditer(text):
         add("absolute_term", match, "high", ["AD-9-3"],
             "出现广告法列举的绝对化用语；需结合完整语境和适用例外人工核验。",
-            REVISION_TEMPLATES["absolute_term"], ["完整宣传版面", "比较口径与技术证据"])
+            ["完整宣传版面", "比较口径与技术证据"])
 
     for match in PATTERNS["ranking_claim"].finditer(text):
         if match.group() == "行业第一" and text[match.end():].startswith("梯队"):
             continue
         add("market_ranking", match, "medium", ["AD-4", "AD-11", "AUCL-9"],
             "排名类主张需要注明对象、地区、时间、统计口径及可靠来源。",
-            REVISION_TEMPLATES["market_ranking"], ["排名报告及发布机构", "数据范围与时间"])
+            ["排名报告及发布机构", "数据范围与时间"])
 
     for match in PATTERNS["driving_overclaim"].finditer(text):
         left, right = clause_bounds(text, match.start(), match.end())
@@ -194,7 +182,6 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
              "在辅助驾驶上下文中出现可能被理解为自动驾驶的表述。"
              if assist else
              "涉及自动驾驶能力主张，需先核对真实自动化等级、获批功能与适用场景；不能凭关键词认定不合规。"),
-            REVISION_TEMPLATES["driving_automation"],
             ["产品准入资料", "用户手册相关章节", "功能测试报告", "实际功能命名"])
 
     for match in PATTERNS["range_claim"].finditer(text):
@@ -202,7 +189,6 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
         contains_conditions = bool(re.search(r"CLTC|WLTC|NEDC|工况|测试条件|测试标准", clause, re.I))
         add("range_and_performance", match, "medium", ["AD-8", "AD-11", "AUCL-9"],
             "续航数值须匹配具体车型配置及测试结果。" + ("仍须核对测试报告与适用配置。" if contains_conditions else "当前表述未见清楚的测试工况信息。"),
-            REVISION_TEMPLATES["range_and_performance"],
             ["适用车型配置", "检测报告", "测试标准及工况"])
 
     for match in PATTERNS["price_claim"].finditer(text):
@@ -210,19 +196,16 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
         has_terms = bool(re.search(r"截止|截至|有效期|适用|条件|具体以|详见|限时|起售|起价", clause))
         add("pricing_and_promotion", match, "medium", ["AD-8", "AD-4"],
             "价格/优惠口径应核对车型、地区、有效期和附加条件。" + ("已有部分限定语，仍需核对真实优惠规则。" if has_terms else "未识别到完整的适用限制。"),
-            REVISION_TEMPLATES["pricing_and_promotion"],
             ["有效价格表", "活动规则", "适用车型/地区与活动日期"])
 
     for match in PATTERNS["commitment_claim"].finditer(text):
         add("service_commitment", match, "medium", ["AD-8", "AD-4", "AUCL-9"],
             "终身/永久/免费/保证升级承诺应核对合同权益、适用范围和履行能力。",
-            REVISION_TEMPLATES["service_commitment"],
             ["服务条款", "OTA功能规划及正式承诺依据", "权益适用范围"])
 
     for match in PATTERNS["safety_guarantee"].finditer(text):
         add("safety_guarantee", match, "high", ["AD-4", "AD-28", "AUCL-9"],
             "对车辆安全作绝对性效果保证，存在明显误导风险；不直接作违法认定。",
-            REVISION_TEMPLATES["safety_guarantee"],
             ["产品安全测试及统计数据", "主张适用范围"])
 
     for match in PATTERNS["charging_claim"].finditer(text):
@@ -230,7 +213,6 @@ def review(payload: dict[str, Any]) -> dict[str, Any]:
             continue
         add("charging_performance", match, "medium", ["AD-8", "AD-11", "AUCL-9"],
             "补能效率主张需要核对电池容量、SOC区间、温度及充电设施条件，文案不得省略关键限定。",
-            REVISION_TEMPLATES["charging_performance"],
             ["适用车型及电池配置", "充电测试报告", "SOC范围及充电桩条件"])
 
     findings.sort(key=lambda f: (f["span"]["start"], f["span"]["end"], f["category"]))
