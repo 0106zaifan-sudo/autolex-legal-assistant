@@ -3,128 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>汽车销售宣传合规初审报告 · {{ report.report_id }}</title>
+<meta name="report-id" content="{{ report.report_id }}">
+<title>{{ '业务修改建议' if business else '法务审查报告' }}</title>
 <style>
-  body{font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif;color:#152942;background:#f1f4f8;margin:0;overflow-wrap:anywhere}
-  main{max-width:820px;margin:28px auto;padding:32px 42px;background:#fff}
-  header{border-bottom:2px solid #183554;padding-bottom:12px}
-  header p{margin:0;color:#435771;font-size:13px}
-  h1{font-size:29px;margin:4px 0 0} h2{font-size:20px;margin:22px 0 8px} h3{font-size:17px;margin:0 0 8px}
-  dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:12px 0}
-  dt{font-weight:700} dd{margin:0}
-  article{border:1px solid #d7e2ee;margin:12px 0;padding:13px 15px}
-  blockquote{margin:0;padding:8px 12px;border-left:3px solid #8da8c4;background:#f4f7fa;white-space:pre-wrap}
-  ul{padding-left:22px} a{color:#245988}
-  .high{color:#9e2838}.muted{color:#435771}.signature{border-bottom:1px solid #7b8ea2;min-height:1.5em}
-  @media(max-width:600px){main{margin:0;padding:18px}h1{font-size:24px}dl{gap:3px 9px}}
-  @media print{body{background:white}main{max-width:none;margin:0;padding:0}h2,h3{break-after:avoid}a{color:inherit}}
+:root{font:17px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#24433e;background:#f7f9f6}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(100% - 36px,990px);margin:44px auto 65px;background:white;border:1px solid #dbe7df;border-radius:20px;padding:clamp(24px,5vw,62px)}
+h1{font-size:clamp(29px,4vw,39px);letter-spacing:-.04em;margin:0 0 8px}
+h2{font-size:23px;margin:34px 0 15px}
+h3{font-size:21px;line-height:1.5;margin:0}
+header{padding-bottom:20px;border-bottom:1px solid #d9e6de}
+header p{color:#658074;margin:0}
+.summary{font-size:25px;font-weight:730;letter-spacing:-.03em;margin:25px 0}
+article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15px 0;break-inside:avoid}
+article header{padding:0;border:0;display:flex;align-items:start;gap:14px}
+.index{font-weight:760;color:#53836e;font-size:19px}
+.body{flex:1;min-width:0}
+.label{display:block;font-weight:720;color:#43806e;margin-top:17px;font-size:15px}
+.action{padding:16px 18px;background:#ebf4ed;color:#28594b;border-radius:11px;margin:7px 0 0;font-size:19px}
+.reason{font-size:17px;color:#4a625a;margin:13px 0}
+.legal-links{padding-left:18px;margin:7px 0 0}
+.legal-links a{color:#2c7565}
+.evidence{margin:12px 0 0;padding:12px;background:#f5f8f5;border-radius:10px}
+.empty{padding:25px;background:#f5f8f3;border-radius:12px;font-size:19px}
+footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
+.review-line{margin:14px 0 30px;border-bottom:1px solid #b6c7bd;min-height:26px}
+@media(max-width:620px){main{margin:0;width:100%;border-radius:0;border:0;padding:22px 16px}article{padding:17px 15px}}
+@media print{body,:root{background:white}main{border:0;margin:0;width:100%;padding:0}article{break-inside:avoid}}
 </style>
 </head>
 <body>
-{% set risk = {'high':'高优先级', 'medium':'需核验证据', 'needs_review':'待复核', 'no_rule_hit':'规则未命中'} %}
-{% set fact = {
-  'numeric_conflict_pending_human_review':'数值冲突，待人工复核',
-  'numeric_match_unverified':'数值一致，证明材料待核验',
-  'numeric_bound_consistent_unverified':'登记数值满足宣传门槛，待核验',
-  'test_standard_mismatch_pending_review':'工况不一致或缺失',
-  'product_scope_mismatch_pending_review':'车型范围不一致或缺失',
-  'no_comparable_fact':'缺少可比产品事实',
-  'human_context_review_required':'需结合证明材料人工复核',
-  'condition_scope_mismatch_pending_review':'配置、价格口径、SOC 或其他条件不一致或缺失'
-} %}
-{% set mode = {
-  'candidate_extraction_only':'本地规则及千问主张候选',
-  'semantic_provider_failed_rules_fallback':'千问语义处理失败，已回退至本地规则',
-  'disabled':'本地规则',
-  'semantic_input_limit_rules_fallback':'宣传文字超过千问上限，已使用本地规则'
-} %}
-{% set outcome = {'wording_risk':'表述风险', 'fact_conflict':'事实冲突',
-  'evidence_insufficient':'证据不足', 'no_issue_found':'未发现问题'} %}
-{% set units = {'km':'公里', 'CNY':'元', 'min':'分钟', 'level':'级', 'kW':'kW'} %}
-{% set source = {'pdf_native':'PDF 文字层', 'qwen_ocr':'千问 OCR'} %}
+{% set urgent=[] %}
+{% set legal_matters=[] %}
+{% for c in report.claims %}
+  {% set word = c.issues | selectattr('type','equalto','wording_risk') | list %}
+  {% set conflict = c.issues | selectattr('type','equalto','fact_conflict') | list %}
+  {% if word or conflict %}{% set _ = legal_matters.append(c) %}{% endif %}
+  {% if word and c.risk == 'high' %}{% set _ = urgent.append(c) %}{% endif %}
+{% endfor %}
 <main>
 <header>
-  <p>AutoClaim Review · {{ report.workbench_version }}</p>
-  <h1>汽车销售宣传合规初审报告 · {{ '业务简版' if business else '法务详细版' }}</h1>
+  <h1>{{ '业务修改建议' if business else '法务审查报告' }}</h1>
+  <p>{{ report.material_filename or '汽车宣传文案' }}</p>
 </header>
-<dl>
-  <dt>报告编号</dt><dd>{{ report.report_id }}</dd>
-  <dt>材料编号</dt><dd>{{ report.material_id or '未填写' }}</dd>
-  <dt>审核来源</dt><dd>{{ report.material_filename or '粘贴文案' }}</dd>
-  <dt>车型 / 渠道</dt><dd>{{ report.product_model or '未填写' }} / {{ report.channel or '未填写' }}</dd>
-  <dt>审核方式</dt><dd>{{ mode.get(report.ai_status, '待核对') }}</dd>
-  {% if not business %}<dt>法源快照</dt><dd>{{ report.legal_snapshot_date }}（现行效力待复核）</dd>
-  <dt>输入指纹</dt><dd>{{ report.input_fingerprint }}</dd>{% endif %}
-</dl>
-{% if report.warnings %}<h2>审核范围说明</h2><ul>{% for warning in report.warnings %}<li>{{ warning }}</li>{% endfor %}</ul>{% endif %}
-<section aria-labelledby="risks">
-  <h2 id="risks">风险提示</h2>
-  <p>综合风险提示为<span class="{{ report.overall_risk }}">「{{ risk.get(report.overall_risk, '待复核') }}」</span>。
-     共 {{ report.assessment.claim_count }} 项结构化主张。
-     {% for key, count in report.assessment.outcome_counts.items() %}{{ outcome[key] }} {{ count }} 项{% if not loop.last %} · {% endif %}{% endfor %}</p>
-  {% for c in report.claims if c.issues or not business %}
-  <article data-claim-id="{{ c.id }}" data-outcome="{{ c.outcome }}">
-    <h3>{{ c.id }} · {{ outcome[c.outcome] }}{% if c.issues %} · <span class="{{ c.risk }}">{{ risk[c.risk] }}</span>{% endif %}</h3>
-    <blockquote>{{ c.quote }}</blockquote>
-    {% if not business %}
-    <dl>
-      <dt>原文位置</dt><dd>字符 {{ c.span.start }}–{{ c.span.end }}{% if report.visual_review %}{% for location in report.visual_review.claim_locations.get(c.id, [])|unique(attribute='page') %} · 第 {{ location.page }} 页（{{ source.get(location.source, '来源待核对') }}）{% else %} · 未定位{% endfor %}{% endif %}</dd>
-      {% if c.finding_id %}<dt>原审核条目</dt><dd>{{ c.finding_id }}</dd>{% endif %}
-      <dt>提取来源</dt><dd>{{ c.source }}</dd>
-      {% if c.scope and (c.scope.product_model or c.scope.configuration) %}
-      <dt>适用范围</dt><dd>{{ c.scope.product_model or '车型待核对' }}{% if c.scope.configuration %} · {{ c.scope.configuration }}{% endif %}</dd>{% endif %}
-      {% if c.qualifiers %}<dt>关联原文</dt><dd><ul>{% for q in c.qualifiers %}<li>{{ q.quote }} · 字符 {{ q.span.start }}–{{ q.span.end }}</li>{% endfor %}</ul></dd>{% endif %}
-      {% if c.metric.soc_start is not none and c.metric.soc_start is defined %}<dt>充电起点</dt><dd>{{ c.metric.soc_start }}% SOC</dd>{% endif %}
-      {% if c.metric.soc_end is not none and c.metric.soc_end is defined %}<dt>充电终点</dt><dd>{{ c.metric.soc_end }}% SOC</dd>{% endif %}
-    </dl>
-    {% endif %}
-    {% for issue in c.issues %}
-    <dl data-issue="{{ issue.type }}">
-      <dt>{{ outcome[issue.type] }}</dt><dd>{{ issue.reason }}</dd>
-      <dt>处理要求</dt><dd>{{ issue.action }}</dd>
-      {% if not business and issue.legal_basis_ids %}
-      <dt>法源线索</dt><dd>{% for law in c.legal_bases if law.id in issue.legal_basis_ids %}<a href="{{ law.url }}">{{ law.title }} · {{ law.provision }}</a>（{{ law.note }}）<br>{% endfor %}</dd>
-      {% endif %}
-    </dl>
-    {% else %}<p>{{ c.reason }}</p>{% endfor %}
-    {% if c.issues and not business %}
-    <dl>
-      <dt>核验原因</dt><dd>{{ c.reason }}</dd>
-      <dt>修改方向</dt><dd>{{ c.revision_suggestion }}</dd>
-      <dt>事实对照</dt><dd>{{ fact.get(c.fact_check.status, '需人工核验') }}
-      {% if c.fact_check.claimed_value is defined %} · 宣传数值 {{ c.fact_check.claimed_value }} {{ units[c.fact_check.unit] }}{% endif %}</dd>
-      <dt>登记证据</dt><dd>{% for e in c.submitted_evidence %}{{ e.id }}{% if e.type and e.type != 'unspecified' %} · {{ e.type }}{% endif %}（待核验）{% if not loop.last %}、{% endif %}{% else %}暂无匹配{% endfor %}</dd>
-      {% if c.fact_check.comparisons %}<dt>事实与附件关系</dt><dd><ul>
-      {% for row in c.evidence_relations if row.basis == 'fact_comparison' %}
-      <li>{{ row.fact_id }}{% if row.source_id %} / {{ row.source_id }}{% endif %}{% if row.filename %} · {{ row.filename }}{% endif %} · {{ row.value }} {{ units[row.unit] }} · {{ fact.get(row.status, '需人工核验') }}
-      {% if row.source_location %}{% set loc = row.source_location %}
-      {% if loc.page %} · 第 {{ loc.page }} 页{% endif %}{% if loc.line %} · 第 {{ loc.line }} 行{% endif %}{% if loc.row %} · 第 {{ loc.row }} 条记录{% endif %}
-      {% if loc.quote %}<blockquote>{{ loc.quote }}</blockquote>{% endif %}{% endif %}</li>{% endfor %}
-      </ul></dd>{% endif %}
-      <dt>待补材料</dt><dd>{{ c.requested_evidence|join('、') }}</dd>
-    </dl>
-    {% endif %}
-  </article>
-  {% else %}<p>在本次审核范围内未发现待列出的问题。请复核完整材料及来源。</p>{% endfor %}
-</section>
-{% if not business %}
-<section aria-labelledby="proof">
-  <h2 id="proof">证据状态与待补材料</h2>
-  <p class="muted">登记产品事实 {{ report.product_facts|length }} 条，证明登记 {{ report.evidence|length }} 份，附件提取事实 {{ report.extracted_facts|length }} 条。真实性及适用范围待人工核对。</p>
-  {% if report.attachments %}<ul>{% for doc in report.attachments %}
-  <li>{{ doc.id }} · {{ doc.filename }} · 提取 {{ doc.extracted_fact_count }} 条</li>{% endfor %}</ul>{% endif %}
-</section>
-<section aria-labelledby="decision">
-  <h2 id="decision">人工核验结论</h2>
-  <p><strong>当前状态为待法务复核。</strong> 以下由审核人员填写。发布决定以正式审批记录为准。</p>
-  <dl>
-    <dt>法源与证据核对</dt><dd class="signature"></dd>
-    <dt>核验结论及意见</dt><dd class="signature"></dd>
-    <dt>复核人 / 日期</dt><dd class="signature"></dd>
-  </dl>
-</section>
+{% if business %}
+  <p class="summary">{{ urgent[:6]|length }} 处需要优先修改</p>
+  {% for c in urgent[:6] %}
+    {% set word = c.issues | selectattr('type','equalto','wording_risk') | list %}
+    <article data-claim-id="{{ c.id }}">
+      <header><span class="index">{{ '%02d'|format(loop.index) }}</span><h3 class="body">{{ c.quote }}</h3></header>
+      <span class="label">修改建议</span>
+      <p class="action">{{ c.revision_suggestion or word[0].action }}</p>
+    </article>
+  {% else %}
+    <p class="empty">没有识别到需要优先修改的高风险措辞。</p>
+  {% endfor %}
+  {% if urgent|length > 6 %}<p>其余高优先级条目请在工作台查看。</p>{% endif %}
 {% else %}
-<p>将修改后的材料和适用的证明提交复核。</p>
+  <p class="summary">{{ legal_matters|length }} 处需要法律复核</p>
+  {% for c in legal_matters %}
+    <article data-claim-id="{{ c.id }}">
+      <header><span class="index">{{ '%02d'|format(loop.index) }}</span><h3 class="body">{{ c.quote }}</h3></header>
+      {% for issue in c.issues if issue.type in ['wording_risk','fact_conflict'] %}
+        <p class="reason">{{ issue.reason }}</p>
+        {% if issue.type == 'wording_risk' %}
+          <span class="label">修改方向</span>
+          <p class="action">{{ c.revision_suggestion or issue.action }}</p>
+        {% else %}
+          <span class="label">事实对照</span>
+          <p class="action">{{ issue.action }}</p>
+        {% endif %}
+      {% endfor %}
+      {% if c.evidence_relations %}
+      <div class="evidence">
+        <strong>关联资料</strong>
+        <ul>
+        {% for row in c.evidence_relations %}
+          <li>{{ row.filename or '关联材料' }}
+          {% if row.value is defined %}：{{ row.value }} {{ row.unit or '' }}{% endif %}
+          {% if row.source_location and row.source_location.page %} · 第 {{ row.source_location.page }} 页{% endif %}
+          </li>
+        {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if c.legal_bases %}
+        <span class="label">法律依据</span>
+        <ul class="legal-links">
+          {% for law in c.legal_bases %}
+          <li><a href="{{ law.url }}">{{ law.title }} · {{ law.provision }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </article>
+  {% else %}<p class="empty">没有识别到需要单独列出的表述风险或事实冲突。</p>{% endfor %}
+  <footer>
+    <h2>法务复核意见</h2>
+    <div class="review-line"></div>
+    <div class="review-line"></div>
+    <p>复核人：________________　日期：________________</p>
+  </footer>
 {% endif %}
 </main>
 </body>
