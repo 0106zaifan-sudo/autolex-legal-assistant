@@ -24,22 +24,32 @@ def main():
         print('ERROR: private Codespace is missing a usable DashScope chat configuration.')
         return 2
     print(f'Configured chat model: {cfg.model}')
-    question = '汽车广告宣称全国销量第一，应核对哪些统计资料和法律风险？'
+    # Exactly the previously failing browser prompt, using its multipart API shape.
+    question = '汽车广告宣称“2026年度全国销量第一”，需要提供哪些统计资料和证明？应当注意哪些法律风险？'
+    turn = {
+        'message': question,
+        'history': [], 'service_hint': 'consultation',
+        'case_id': None, 'report_token': None,
+        'consent': {'chat': True, 'case_context': False},
+    }
+    settings = {
+        'product_model': '', 'product_configuration': '',
+        'semantic': False, 'ocr': False, 'consent': False,
+    }
     with app.test_client() as client:
         response = client.post(
             '/api/chat',
             headers={'X-AutoClaim-Chat': '1'},
-            json={
-                'message': question,
-                'service_hint': 'consultation',
-                'consent': {'chat': True, 'case_context': False},
-            },
+            data={'chat': json.dumps(turn, ensure_ascii=False),
+                  'settings': json.dumps(settings, ensure_ascii=False)},
+            content_type='multipart/form-data',
         )
     result = response.get_json(silent=True) or {}
     report = {
         'http_status': response.status_code,
         'type': result.get('type'),
         'model_status': result.get('model_status'),
+        'diagnostic': result.get('diagnostic'),
         'source': result.get('source'),
         'has_analysis': bool((result.get('answer') or {}).get('analysis')),
         'law_source_count': len((result.get('answer') or {}).get('sources') or []),
