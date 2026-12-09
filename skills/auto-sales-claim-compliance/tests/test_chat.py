@@ -317,6 +317,19 @@ class ChatApiTests(unittest.TestCase):
                     self.assertEqual(answer['intent'], 'consultation')
                     self.assertIn('原始资料', answer['analysis'])
 
+    def test_natural_review_wordings_are_classified_without_fixed_prefix(self):
+        from autoclaim_chat import NATURAL_REVIEW
+        requests = [
+            '请审核以下汽车宣传文案', '帮我看看这段有没有风险', '这个广告能不能发',
+            '麻烦检查海报是否合规', '请帮忙评估这份材料', '把关一下这句宣传',
+            '这段文案需要初审', '请排查附件里的宣传风险', '能否复核当前广告',
+            '请判断这份海报有没有法律风险', '帮我审一下新上传的材料',
+            '这个宣传语是否适合发布', '请看看附件中的汽车广告', '我想做一次合规审核',
+            '请检查这段广告文案的风险', '帮忙扫描宣传材料', '请评估这句能不能发',
+            '这份广告麻烦复核', '请排查这段是否合规', '帮我看看这个宣传有没有问题',
+        ]
+        self.assertTrue(all(NATURAL_REVIEW.search(request) for request in requests))
+
 
     def test_empty_answer_retried_only_once_and_never_echoed_into_prompt(self):
         from chat_model import ModelConfig, infer

@@ -1,5 +1,5 @@
 body {
-  background: #f7f8f4;
+  background: radial-gradient(circle at 12% 20%, #f2e7d8aa 0 15%, transparent 38%), radial-gradient(circle at 90% 75%, #dce9e0aa 0 18%, transparent 40%), #fbfaf5;
   color: #244b4d;
   margin: 0;
 }
@@ -16,6 +16,7 @@ body {
   cursor: pointer;
   font: inherit;
 }
+.topbar .top-inner > button { color: #f4fbf4; }
 .chat-shell#workspace {
   max-width: none;
   width: 100%;
@@ -24,7 +25,23 @@ body {
   display: flex;
   flex-direction: column;
   margin: 0 auto;
+  position: relative;
+  padding-left: 292px;
 }
+.mobile-menu { display:none; }
+.workspace-sidebar { position:absolute; left:16px; top:0; bottom:16px; width:252px; padding:18px 14px; border:1px solid #d8d9ca; border-radius:18px; background:#fffdf8dd; box-shadow:0 12px 35px #47635c16; z-index:4; }
+.sidebar-head { display:flex; align-items:center; justify-content:space-between; color:#244b4d; font-size:19px; padding:0 5px 13px; }
+.sidebar-head button { border:0; background:transparent; color:#55706b; }
+.new-chat { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; padding:10px; border:1px solid #8eb7aa; border-radius:11px; background:#e6f0e8; color:#244b4d; font-weight:700; }
+.sidebar-section { display:grid; gap:4px; margin-top:20px; }
+.sidebar-section > span { padding:0 6px 5px; color:#71807a; font-size:12px; font-weight:700; letter-spacing:.08em; }
+.sidebar-section button { padding:9px 10px; border:0; border-radius:9px; background:transparent; text-align:left; color:#365654; font-size:14px; }
+.sidebar-section button:hover,.sidebar-section button.selected { background:#e8f0ea; color:#174c4a; }
+.history-list small { padding:6px; color:#87918b; }
+.sidebar-settings { margin:22px 5px 0; border-top:1px solid #e2e1d4; padding-top:12px; color:#526761; font-size:13px; }
+.sidebar-settings summary { display:flex; align-items:center; gap:6px; font-weight:700; }
+.sidebar-settings p { line-height:1.6; }
+.sidebar-scrim { display:none; }
 .chat-scroll {
   flex: 1;
   overflow: auto;
@@ -34,6 +51,17 @@ body {
   width: min(100%, 780px);
   margin: auto;
 }
+.attachment-cards { display:flex; flex-wrap:wrap; gap:7px; padding:3px 0 8px; }
+.attachment-card { display:flex; align-items:center; gap:7px; max-width:100%; padding:7px 8px; border:1px solid #c8d8ca; border-radius:10px; background:#f4f8f1; color:#31534e; }
+.attachment-card span { display:grid; min-width:0; }
+.attachment-card strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+.attachment-card small { color:#788781; font-size:11px; }
+.attachment-card button { padding:2px; border:0; background:transparent; color:#6b7872; }
+.upload-main,.upload-secondary { display:inline-flex; align-items:center; gap:6px; border:1px solid #8eb7aa !important; border-radius:9px; padding:8px 10px !important; }
+.upload-main { background:#e6f0e8 !important; font-weight:700; }
+.upload-secondary { color:#55706b !important; font-size:13px !important; }
+.waiting-copy { color:#49746c; font-size:14px; }
+.chat-shell::before { content:""; position:fixed; right:2vw; top:13vh; width:180px; height:160px; opacity:.18; pointer-events:none; background:linear-gradient(145deg, transparent 35%, #b9cbbd 36% 40%, transparent 41%), linear-gradient(28deg, transparent 45%, #d7bda6 46% 50%, transparent 51%); transform:rotate(-8deg); filter:blur(.2px); }
 .chat-intro {
   text-align: center;
   margin: clamp(32px, 9vh, 100px) auto;
@@ -152,6 +180,18 @@ body {
 button:disabled {
   opacity: 0.48;
 }
+
+@media (max-width: 800px) {
+  .chat-shell#workspace { padding-left:16px; }
+  .workspace-sidebar { left:0; top:-10px; bottom:0; width:min(300px,88vw); transform:translateX(-105%); transition:transform .18s ease; }
+  .workspace-sidebar.is-open { transform:translateX(0); }
+  .sidebar-scrim { display:block; position:fixed; inset:0; border:0; background:#173d3a45; z-index:3; }
+  .mobile-menu { display:inline-flex; border:0; background:transparent; color:white; padding:5px; }
+  .top-inner { gap:5px; }
+  .top-inner .brand { margin-right:auto; }
+  .top-service { font-size:13px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .workspace-sidebar { transition:none; } }
 .welcome,
 .report-panel {
   color: #244b4d;

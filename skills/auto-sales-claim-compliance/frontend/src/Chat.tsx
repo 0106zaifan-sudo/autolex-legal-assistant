@@ -3,7 +3,10 @@ import {
   ArrowUp,
   ArrowUpRight,
   FileText,
+  Menu,
+  Plus,
   Paperclip,
+  Settings2,
   ShieldCheck,
   X,
 } from "lucide-react";
@@ -38,6 +41,12 @@ type Message = {
 };
 const emptyCase = (): Case => ({ text: "", extras: [] });
 type HistoryItem = { role: "user" | "assistant"; content: string };
+type SavedConversation = {
+  id: string;
+  title: string;
+  messages: Message[];
+  active: Case;
+};
 type Answer = {
   observations: string[];
   analysis: string;
@@ -60,9 +69,17 @@ type Turn = {
 const hints = ["review", "verify", "consultation"];
 const inline =
   /^(?:(?:请|麻烦)\s*)?(?:帮我\s*)?(?:审核|审查|核验|复核)(?:以下|这段|这份)?(?:汽车)?(?:广告|宣传文案|文案|材料)?\s*[：:]\s*(\S[\s\S]*)$/;
+const waitingCopy = [
+  "正在核对驾驶辅助的表述边界",
+  "正在匹配原文与法条",
+  "正在比对续航和适用工况",
+  "法务雷达正在扫描夸张措辞",
+];
 
 export function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
+  const [saved, setSaved] = useState<SavedConversation[]>([]);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [service, setService] = useState(-1);
   const [awaitingMaterial, setAwaitingMaterial] = useState(false);
   const [chatAvailable, setChatAvailable] = useState(false);
@@ -84,6 +101,7 @@ export function Chat() {
   const [configuration, setConfiguration] = useState("");
   const [cloud, setCloud] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [waitingIndex, setWaitingIndex] = useState(0);
   const panel = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null),
     picker = useRef<HTMLInputElement>(null),
@@ -97,6 +115,11 @@ export function Chat() {
       })
       .catch(() => {});
   }, []);
+  useEffect(() => {
+    if (!busy) return;
+    const timer = window.setInterval(() => setWaitingIndex((value) => (value + 1) % waitingCopy.length), 2600);
+    return () => window.clearInterval(timer);
+  }, [busy]);
   useEffect(() => {
     if (opened) panel.current?.showModal();
   }, [opened]);
@@ -115,6 +138,7 @@ export function Chat() {
       { label: "AutoClaim · 服务指引", text: guides[index] },
     ]);
     requestAnimationFrame(() => input.current?.focus());
+    setSidebarOpen(false);
   }
   function attach(files: FileList | null) {
     if (!files) return;
@@ -146,6 +170,9 @@ export function Chat() {
     ]);
   }
   function newCase() {
+    if (active.id || messages.length) {
+      setSaved((items) => [{ id: active.id || crypto.randomUUID(), title: messages.find((item) => item.label === "你")?.text.split("\n")[0]?.slice(0, 32) || "未命名审核", messages, active }, ...items.filter((item) => item.id !== active.id)].slice(0, 12));
+    }
     sequence.current++;
     setActive(emptyCase());
     setCurrent("");
@@ -162,6 +189,16 @@ export function Chat() {
     setModel("");
     setConfiguration("");
     input.current?.focus();
+    setSidebarOpen(false);
+  }
+
+  function restoreConversation(item: SavedConversation) {
+    setMessages(item.messages);
+    setActive(item.active);
+    setCurrent(item.active.reportId || "");
+    setService(0);
+    setShowServices(false);
+    setSidebarOpen(false);
   }
 
   async function send() {
@@ -235,6 +272,7 @@ export function Chat() {
     const turn = ++sequence.current;
     sending.current = true;
     setBusy(true);
+      setWaitingIndex(0);
     setError("");
     try {
       const response = await fetch("/api/chat", {
@@ -364,18 +402,25 @@ export function Chat() {
     <>
       <header className="topbar">
         <div className="top-inner">
+          <button className="mobile-menu" type="button" aria-label="打开工作台" onClick={() => setSidebarOpen(true)}><Menu size={22}/></button>
           <a href="#workspace" className="brand">
             <span className="logo">
               <ShieldCheck size={24} />
             </span>
             AutoClaim <strong>Review</strong>
           </a>
-          <button type="button" onClick={() => setShowServices(true)}>
-            选择服务
-          </button>
+          <button type="button" className="top-service" onClick={() => setShowServices(true)}>切换服务</button>
         </div>
       </header>
       <main id="workspace" className="chat-shell">
+        <aside className={"workspace-sidebar" + (sidebarOpen ? " is-open" : "")} aria-label="工作台导航">
+          <div className="sidebar-head"><strong>工作台</strong><button type="button" aria-label="关闭工作台" onClick={() => setSidebarOpen(false)}><X size={18}/></button></div>
+          <button type="button" className="new-chat" onClick={newCase}><Plus size={18}/>新对话</button>
+          <div className="sidebar-section"><span>服务</span>{services.map((name, index) => <button key={name} type="button" className={service === index ? "selected" : ""} onClick={() => selectService(index)}>{name}</button>)}</div>
+          <div className="sidebar-section history-list"><span>近期会话</span>{saved.length ? saved.map((item) => <button key={item.id} type="button" onClick={() => restoreConversation(item)}>{item.title}</button>) : <small>本次浏览器会话内显示</small>}</div>
+          <details className="sidebar-settings"><summary><Settings2 size={16}/>设置</summary><p>车型与配置只在需要时填写，材料和会话不会自动共享。</p></details>
+        </aside>
+        {sidebarOpen && <button className="sidebar-scrim" aria-label="关闭导航" onClick={() => setSidebarOpen(false)}/>}
         <div className="chat-scroll">
           <div className="chat-column">
             {messages.map((m, i) => (
@@ -435,7 +480,7 @@ export function Chat() {
                 </div>
               </section>
             )}
-            {busy && <p role="status">正在处理本轮请求…</p>}
+            {busy && <p role="status" className="waiting-copy">{waitingCopy[waitingIndex]}…</p>}
             <div ref={end} />
           </div>
         </div>
@@ -449,16 +494,7 @@ export function Chat() {
           onDragOver={(e) => e.preventDefault()}
         >
           {error && <p role="alert">{error}</p>}
-          {uploads.map((u, i) => (
-            <button
-              key={i}
-              onClick={() =>
-                setUploads((prev) => prev.filter((_, j) => j !== i))
-              }
-            >
-              {u.file.name} ×
-            </button>
-          ))}
+          {uploads.length > 0 && <div className="attachment-cards" aria-label="已添加材料">{uploads.map((u, i) => <div className="attachment-card" key={i}><FileText size={16}/><span><strong>{u.file.name}</strong><small>{u.role === "material" ? "宣传主材料" : u.role === "product_fact_files" ? "产品资料" : "证明材料"}</small></span><button type="button" aria-label={`删除 ${u.file.name}`} onClick={() => setUploads((prev) => prev.filter((_, j) => j !== i))}><X size={15}/></button></div>)}</div>}
           <textarea
             ref={input}
             aria-label="对话输入"
@@ -478,7 +514,7 @@ export function Chat() {
             }}
           />
           <div className="composer-consents">
-            {active.token && chatAvailable && (
+            {active.token && chatAvailable && /报告|依据|为什么|哪条|主张|结论/.test(draft) && (
               <label className="context-consent">
                 <input
                   type="checkbox"
@@ -488,7 +524,7 @@ export function Chat() {
                 使用当前报告回答
               </label>
             )}
-            {cloud && (uploads.length > 0 || !!active.file || !!active.text || service === 0 || service === 1) && (
+            {cloud && uploads.some((item) => item.role === "material" && !/\.(txt|md)$/i.test(item.file.name)) && (
               <label className="cloud-review-consent">
                 <input
                   type="checkbox"
@@ -499,21 +535,11 @@ export function Chat() {
               </label>
             )}
           </div>
-          {active.id && (
-            <button type="button" className="start-case" onClick={newCase}>
-              开启新案件或独立咨询
-            </button>
-          )}
+          {active.id && <button type="button" className="start-case" onClick={newCase}>开启新案件或独立咨询</button>}
           <div className="composer-tools">
-            <select
-              aria-label="附件用途"
-              value={role}
-              onChange={(e) => setRole(e.target.value as Role)}
-            >
-              <option value="material">宣传主材料</option>
-              <option value="product_fact_files">产品资料</option>
-              <option value="evidence_files">证明材料</option>
-            </select>
+            <button type="button" className="upload-main" onClick={() => { setRole("material"); picker.current?.click(); }}><Paperclip size={18}/>上传宣传材料</button>
+            <button type="button" className="upload-secondary" onClick={() => { setRole("product_fact_files"); picker.current?.click(); }}>添加产品资料</button>
+            <button type="button" className="upload-secondary" onClick={() => { setRole("evidence_files"); picker.current?.click(); }}>添加证明材料</button>
             <input
               hidden
               ref={picker}
@@ -525,14 +551,8 @@ export function Chat() {
                 e.target.value = "";
               }}
             />
-            <button
-              aria-label="添加附件"
-              onClick={() => picker.current?.click()}
-            >
-              <Paperclip size={20} />
-            </button>
             <details>
-              <summary>设置</summary>
+              <summary><Settings2 size={16}/>高级设置</summary>
               <div>
                 {historyTrimmed && <p>较早的对话已自动精简</p>}
                 <p>法律咨询将本轮问题及相关历史发送至百炼；当前报告和附件仅在你另行授权时传输。</p>

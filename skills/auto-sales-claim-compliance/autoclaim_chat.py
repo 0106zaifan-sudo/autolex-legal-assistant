@@ -32,6 +32,17 @@ INLINE = re.compile(
     r'(?:审核|审查|核验|复核)(?:以下|这段|这份)?(?:汽车)?(?:广告|宣传文案|文案|材料)?'
     r'\s*[：:]\s*(?P<text>\S[\s\S]*)$', re.I,
 )
+# Natural language review requests commonly omit a colon or use conversational
+# wording.  Keep this deliberately narrow so ordinary legal questions still go
+# through the consultation path.
+NATURAL_REVIEW = re.compile(
+    r'(?=[\s\S]{0,80}(?:广告|宣传|文案|海报|材料|附件|这段|这句|风险|合规|能不能发|能否发布))'
+    r'(?=[\s\S]{0,80}(?:审核|审查|初审|复核|核验|检查|看看|评估|判断|把关|扫描|排查|审一下|发布|能不能发))',
+    re.I | re.S,
+)
+NATURAL_VERIFY = re.compile(
+    r'(?:核对|对照|比对|核验).{0,30}(?:产品|事实|证据|证明|数据|续航|价格|配置)', re.I | re.S
+)
 COURTESY = r'(?:(?:请你|请|麻烦|我想|我需要|我希望|能否|能不能|可以|能|帮我|帮忙)\s*)*'
 SUBJECT = r'(?:一下|一遍)?(?:这份|这段|这个|该|当前|上述|附件(?:里|中的)?|刚(?:刚)?上传的|以下)?'
 OBJECT = r'(?:广告(?:文案|材料)?|宣传(?:文案|材料)?|文案|海报|材料|附件|文件)?'
@@ -362,6 +373,14 @@ def handle(turn, settings, material, files, key, review):
         if topics:
             return review_reply(turn, 'review', settings, material, files, previous, serializer, review,
                                 'not_used', topics[:3])
+    # A supplied main material is a strong signal. Accept conversational
+    # requests such as “帮我看看这段有没有风险” without requiring a fixed
+    # prefix, while leaving pure legal questions to the model consultation
+    # route. Repeated submissions with an existing report remain re-reviews.
+    if has_material and NATURAL_VERIFY.search(message):
+        return review_reply(turn, 'verify', settings, material, files, previous, serializer, review, 'not_used')
+    if has_material and NATURAL_REVIEW.search(message):
+        return review_reply(turn, 'rereview' if previous else 'review', settings, material, files, previous, serializer, review, 'not_used')
     for intent, pattern in DIRECT_REQUESTS.items():
         if pattern.fullmatch(message):
             return review_reply(turn, intent, settings, material, files, previous, serializer, review, 'not_used')
