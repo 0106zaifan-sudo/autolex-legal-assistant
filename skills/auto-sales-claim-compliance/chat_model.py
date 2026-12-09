@@ -83,7 +83,20 @@ LEGAL_CONCLUSION_OR_APPROVAL = re.compile(
     r'(?:已经|确定|明确|认定|属于|构成)\s*(?:违法|虚假广告)|'
     r'可以发布|(?:可以|允许|批准|通过|放心|直接|保证)\s*投放|100\s*%\s*合规', re.I)
 QUALIFIER_BEFORE_CONCLUSION = re.compile(
-    r'(?:可能|疑似|未必|不能|不应|不得|不可|尚未|尚不能|无法|是否|不代表|不意味着|并非)\s*
+    r'(?:可能|疑似|未必|不能|不应|不得|不可|尚未|尚不能|无法|是否|不代表|不意味着|并非)\s*\Z')
+
+
+def _contains_unsafe_prose(normalized):
+    for match in UNSAFE_PROSE.finditer(normalized):
+        prefix = normalized[max(0, match.start() - 24):match.start()]
+        if (LEGAL_CONCLUSION_OR_APPROVAL.fullmatch(match.group(0))
+                and QUALIFIER_BEFORE_CONCLUSION.search(prefix)):
+            continue
+        return True
+    return False
+
+
+def _allowed_citation_phrases(basis_ids):
     """Only catalogue-backed names and article numbers can appear in model prose.
 
     These phrases are matched against the *selected* server catalogue sources;
