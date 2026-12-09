@@ -160,6 +160,57 @@ class ChatApiTests(unittest.TestCase):
             result = infer(config, {'message': '请审查广告', 'history': []})
         self.assertEqual(result, {'intent': 'review', 'focus_categories': ['market_ranking']})
 
+    def test_exact_failing_browser_prompt_with_catalogue_mismatch(self):
+        """Browser sends multipart data and selected service, unlike the old JSON smoke."""
+        completion = self.completion(
+            analysis=('依据《中华人民共和国广告法》第四条、第八条和第十一条，以及'
+                      '《中华人民共和国反不正当竞争法》第九条，应核查全国销量排名的'
+                      '统计机构、年度、地区、车辆类别、统计指标和原始记录。'
+                      '如果数据依据不足，可能构成虚假广告或引人误解的宣传。'),
+            basis_ids=['AD-11'],
+            observations=['2026年度全国销量第一需要核对比较口径。'])
+        turn = {
+            'message': '汽车广告宣称“2026年度全国销量第一”，需要提供哪些统计资料和证明？应当注意哪些法律风险？',
+            'history': [], 'service_hint': 'consultation',
+            'case_id': None, 'report_token': None,
+            'consent': {'chat': True, 'case_context': False},
+        }
+        settings = {'product_model': '', 'product_configuration': '',
+                    'semantic': False, 'ocr': False, 'consent': False}
+        with patch.dict(os.environ, self.configured | {'AUTOCLAIM_CHAT_MODEL': 'qwen3.5-plus'}):
+            with patch('chat_model.request.build_opener') as opener:
+                opener.return_value.open.return_value = self.provider_response(completion)
+                answer = self.client.post(
+                    '/api/chat',
+                    headers=self.headers,
+                    data={'chat': json.dumps(turn, ensure_ascii=False),
+                          'settings': json.dumps(settings)},
+                    content_type='multipart/form-data',
+                )
+        self.assertEqual(answer.status_code, 200, answer.json)
+        self.assertEqual(answer.json['type'], 'answer', answer.json)
+        self.assertEqual(answer.json['model_status'], 'used')
+        self.assertEqual(answer.json['source'], 'cloud_model')
+        self.assertEqual(
+            {entry['id'] for entry in answer.json['answer']['sources']},
+            {'AD-4', 'AD-8', 'AD-11', 'AUCL-9'})
+        self.assertNotIn('diagnostic', answer.json)
+
+    def test_safe_diagnostic_for_model_output_truncation(self):
+        """No raw model text, credentials, or input are exposed by the failure."""
+        with patch.dict(os.environ, self.configured | {'AUTOCLAIM_CHAT_MODEL': 'qwen3.5-plus'}):
+            with patch('chat_model.request.build_opener') as opener:
+                opener.return_value.open.return_value = self.provider_response(
+                    self.completion(), finish='length')
+                answer = self.send(
+                    '汽车广告“全国销量第一”需要什么证据？',
+                    service_hint='consultation',
+                    consent={'chat': True, 'case_context': False})
+        self.assertEqual(answer.json['model_status'], 'invalid_response')
+        self.assertEqual(answer.json['diagnostic'], 'incomplete_output')
+        self.assertNotIn(self.configured['DASHSCOPE_API_KEY'], json.dumps(answer.json))
+        self.assertNotIn('全国销量第一', answer.json['reply'])
+
     def test_capabilities_metadata_and_headers(self):
         caps = self.client.get('/api/chat/settings')
         self.assertEqual(caps.headers['Cache-Control'], 'no-store')
