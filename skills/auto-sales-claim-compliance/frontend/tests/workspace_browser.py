@@ -93,6 +93,17 @@ def run(page, url, width, out):
     assert download("导出法务报告").decode() == snapshot["reports"]["legal_detailed"]
     assert json.loads(download("原始数据")) == snapshot["report"]
     close_report()
+    # A real, high-priority wording issue must be prominent by default.
+    priority = review("请审核：本车绝对安全，零事故保障！")["review"]
+    high_wording = [c for c in priority["report"]["claims"]
+                    if c["risk"] == "high"
+                    and any(i["type"] == "wording_risk" for i in c["issues"])]
+    assert high_wording, priority["report"]["claims"]
+    open_report()
+    expect(page.locator(".decision-item")).to_have_count(len(high_wording))
+    assert "证据不足" not in page.locator(".report-panel").inner_text()
+    assert "C-001" not in page.locator(".report-panel").inner_text()
+    close_report()
     for model, config, standard, conflict in [
         ("星海","远行版","CLTC",1), ("星海","远行版","WLTC",0),
         ("星海","基础版","CLTC",0), ("其他车型","远行版","CLTC",0)
