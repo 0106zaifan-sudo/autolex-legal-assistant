@@ -142,8 +142,10 @@ class ChatApiTests(unittest.TestCase):
         for analysis in bad_examples:
             with self.subTest(analysis=analysis):
                 with patch('chat_model.request.build_opener') as opener:
-                    opener.return_value.open.return_value = self.provider_response(
-                        self.completion(analysis=analysis, basis_ids=['AD-11']))
+                    opener.return_value.open.side_effect = [
+                        self.provider_response(self.completion(analysis=analysis, basis_ids=['AD-11'])),
+                        self.provider_response(self.completion(analysis=analysis, basis_ids=['AD-11'])),
+                    ]
                     with self.assertRaises(ModelFailure) as result:
                         infer(config, {'message': '销量排名依据', 'history': []})
                     self.assertEqual(str(result.exception), 'invalid_response')
