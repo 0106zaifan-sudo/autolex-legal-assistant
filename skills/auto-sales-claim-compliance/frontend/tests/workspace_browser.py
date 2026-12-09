@@ -22,7 +22,7 @@ def run(page, url, width, out):
     expect(service_card).to_be_visible()
     expect(page.locator(".welcome")).to_have_count(0)
     assert service_card.get_by_role("button").count() == 3
-    assert "compliance-landscape.svg" in page.locator(".chat-shell").evaluate(
+    assert "compliance-landscape-" in page.locator(".chat-shell").evaluate(
         "e => getComputedStyle(e, '::before').backgroundImage")
     screen = lambda name: page.screenshot(path=out / f"{width}-{name}.png")
     screen("welcome")
