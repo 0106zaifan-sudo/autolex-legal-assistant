@@ -76,6 +76,21 @@ class ChatApiTests(unittest.TestCase):
             self.assertIsNone(configuration())
             self.assertFalse(self.client.get('/api/chat/settings').json['legal_chat_configured'])
 
+    def test_qwen35_chat_json_mode_disables_thinking(self):
+        from chat_model import ModelConfig, infer
+        config = ModelConfig('qwen3.5-plus',
+                             'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                             'test-private-provider-key')
+        context = {'message': '汽车宣传价格需要证明吗？', 'history': [], 'case': None}
+        with patch('chat_model.request.build_opener') as opener:
+            opener.return_value.open.return_value = self.provider_response(self.completion())
+            result = infer(config, context)
+            body = json.loads(opener.return_value.open.call_args.args[0].data)
+        self.assertEqual(result['intent'], 'consultation')
+        self.assertEqual(body['model'], 'qwen3.5-plus')
+        self.assertIs(body['enable_thinking'], False)
+        self.assertEqual(body['response_format'], {'type': 'json_object'})
+
     def test_capabilities_metadata_and_headers(self):
         caps = self.client.get('/api/chat/settings')
         self.assertEqual(caps.headers['Cache-Control'], 'no-store')
