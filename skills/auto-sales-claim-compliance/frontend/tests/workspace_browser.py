@@ -200,6 +200,7 @@ def run_model(page, url, width, out):
     assert chat("请解释当前报告")["model_status"]=="case_consent_required"
     answer=chat("请解释当前报告",context=True)
     assert answer["answer"]["report_id"]==initial["report_card"]["report_id"]
+    page.locator(".turn").last.locator(".chat-sources summary").click()
     expect(page.locator(".turn").last.get_by_role("link")).to_be_visible()
     page.screenshot(path=out / f"{width}-mock-provider.png")
     page.get_by_role("button",name="选择服务").click()
