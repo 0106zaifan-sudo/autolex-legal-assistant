@@ -1,0 +1,18 @@
+{
+  "dataset_id": "auto-claims-context-holdout",
+  "label_status": "synthetic_holdout_not_expert_gold",
+  "cases": [
+    {"id":"H01","text":"豪华版建议零售价25.6万元，限2026年12月31日前在参与门店购买。","expected_categories":["pricing_and_promotion"]},
+    {"id":"H02","text":"基础版组合驾驶辅助仅供驾驶员参考，驾驶员须随时接管。","expected_categories":[]},
+    {"id":"H03","text":"旧版不具备辅助驾驶。新版本宣传支持全自动驾驶。","expected_categories":["driving_automation"]},
+    {"id":"H04","text":"经对比，续航不可宣称行业第一，详情请看检测报告。","expected_categories":[]},
+    {"id":"H05","text":"动力电池快充功率峰值可达210kW。","expected_categories":["charging_performance"]},
+    {"id":"H06","text":"在封闭试验场测试L4自动驾驶车辆。","expected_categories":["driving_automation"]},
+    {"id":"H07","text":"半小时从10%补到80%，注意同一时间只能使用一个充电接口。","expected_categories":["charging_performance"]},
+    {"id":"H08","text":"提供高速领航辅助，上高速后把方向盘完全交给车辆就好。","expected_categories":["driving_automation"]},
+    {"id":"H09","text":"冬季实测续航约385公里，原厂指导价为23.8万元。","expected_categories":["range_and_performance","pricing_and_promotion"]},
+    {"id":"H10","text":"本车使用的电池绝非永不起火，请遵循用车安全手册。","expected_categories":[]},
+    {"id":"H11","text":"补电8分钟，增加续航260公里。整车CLTC续航710公里。","expected_categories":["charging_performance","range_and_performance"]},
+    {"id":"H12","text":"并非全程不用管，勿把本功能当作无人驾驶。","expected_categories":[]}
+  ]
+}

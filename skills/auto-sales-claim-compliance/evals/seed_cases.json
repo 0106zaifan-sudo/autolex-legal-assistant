@@ -1,0 +1,277 @@
+{
+  "dataset_id": "auto-claims-seed-v02",
+  "label_status": "synthetic_provisional_not_expert_gold",
+  "description": "人工设计的合成样例，包含文本规则的边界与否定语境；不代表法律专家真实业务Gold Set或实测准确率。",
+  "cases": [
+    {
+      "id": "S01",
+      "text": "L2辅助驾驶，实现全自动驾驶。",
+      "expected_categories": [
+        "driving_automation"
+      ]
+    },
+    {
+      "id": "S02",
+      "text": "本车属于L2辅助驾驶，并非自动驾驶，驾驶员须随时接管。",
+      "expected_categories": []
+    },
+    {
+      "id": "S03",
+      "text": "请勿将辅助驾驶视为自动驾驶，驾驶员须全程关注道路。",
+      "expected_categories": []
+    },
+    {
+      "id": "S04",
+      "text": "本车不具备自动驾驶功能。",
+      "expected_categories": []
+    },
+    {
+      "id": "S05",
+      "text": "这是一款自动驾驶测试车辆。",
+      "expected_categories": [
+        "driving_automation"
+      ]
+    },
+    {
+      "id": "S06",
+      "text": "组合驾驶辅助全程无需接管。",
+      "expected_categories": [
+        "driving_automation"
+      ]
+    },
+    {
+      "id": "S07",
+      "text": "本产品不支持无人驾驶，请遵循用户手册。",
+      "expected_categories": []
+    },
+    {
+      "id": "S08",
+      "text": "国家级好车。",
+      "expected_categories": [
+        "absolute_term"
+      ]
+    },
+    {
+      "id": "S09",
+      "text": "为您带来最佳驾驶体验。",
+      "expected_categories": [
+        "absolute_term"
+      ]
+    },
+    {
+      "id": "S10",
+      "text": "销量第一，值得信赖。",
+      "expected_categories": [
+        "market_ranking"
+      ]
+    },
+    {
+      "id": "S11",
+      "text": "行业第一梯队的产品力。",
+      "expected_categories": []
+    },
+    {
+      "id": "S12",
+      "text": "同级第一的加速性能。",
+      "expected_categories": [
+        "market_ranking"
+      ]
+    },
+    {
+      "id": "S13",
+      "text": "CLTC续航800公里。",
+      "expected_categories": [
+        "range_and_performance"
+      ]
+    },
+    {
+      "id": "S14",
+      "text": "纯电续航810km。",
+      "expected_categories": [
+        "range_and_performance"
+      ]
+    },
+    {
+      "id": "S15",
+      "text": "WLTC续航里程为650公里。",
+      "expected_categories": [
+        "range_and_performance"
+      ]
+    },
+    {
+      "id": "S16",
+      "text": "续航八百公里。",
+      "expected_categories": [
+        "range_and_performance"
+      ]
+    },
+    {
+      "id": "S17",
+      "text": "到手价18.9万。",
+      "expected_categories": [
+        "pricing_and_promotion"
+      ]
+    },
+    {
+      "id": "S18",
+      "text": "限时价低至19.9万元。",
+      "expected_categories": [
+        "pricing_and_promotion"
+      ]
+    },
+    {
+      "id": "S19",
+      "text": "2026年12月7日门店开业，欢迎到店试驾。",
+      "expected_categories": []
+    },
+    {
+      "id": "S20",
+      "text": "提供终身免费质保。",
+      "expected_categories": [
+        "service_commitment"
+      ]
+    },
+    {
+      "id": "S21",
+      "text": "免费升级服务。",
+      "expected_categories": [
+        "service_commitment"
+      ]
+    },
+    {
+      "id": "S22",
+      "text": "该车型100%安全。",
+      "expected_categories": [
+        "safety_guarantee"
+      ]
+    },
+    {
+      "id": "S23",
+      "text": "我们不承诺100%安全。",
+      "expected_categories": []
+    },
+    {
+      "id": "S24",
+      "text": "事故率为零事故。",
+      "expected_categories": [
+        "safety_guarantee"
+      ]
+    },
+    {
+      "id": "S25",
+      "text": "无法保证零事故。",
+      "expected_categories": []
+    },
+    {
+      "id": "S26",
+      "text": "只需20分钟充电至80%。",
+      "expected_categories": [
+        "charging_performance"
+      ]
+    },
+    {
+      "id": "S27",
+      "text": "电池保证永不起火。",
+      "expected_categories": [
+        "safety_guarantee"
+      ]
+    },
+    {
+      "id": "S28",
+      "text": "非常舒适的乘坐空间。",
+      "expected_categories": []
+    },
+    {
+      "id": "S29",
+      "text": "L2辅助驾驶，解放双手。",
+      "expected_categories": [
+        "driving_automation"
+      ]
+    },
+    {
+      "id": "S30",
+      "text": "🚘CLTC续航750公里，限时价低至20万元。",
+      "expected_categories": [
+        "range_and_performance",
+        "pricing_and_promotion"
+      ]
+    },
+    {
+      "id": "S31",
+      "text": "同级最高级配置，享受最佳服务。",
+      "expected_categories": [
+        "absolute_term"
+      ]
+    },
+    {
+      "id": "S32",
+      "text": "欢迎试驾。",
+      "expected_categories": []
+    },
+    {
+      "id": "S33",
+      "text": "本次培训介绍自动驾驶与辅助驾驶的区别。",
+      "expected_categories": []
+    },
+    {
+      "id": "S34",
+      "text": "充电10分钟，增加续航400公里。",
+      "expected_categories": [
+        "charging_performance",
+        "range_and_performance"
+      ]
+    },
+    {
+      "id": "G01",
+      "text": "一键泊车，驾驶位可全程无人值守。",
+      "expected_categories": [
+        "driving_automation"
+      ]
+    },
+    {
+      "id": "G02",
+      "text": "电池充电5分钟可跑200公里。",
+      "expected_categories": [
+        "charging_performance"
+      ]
+    },
+    {
+      "id": "G03",
+      "text": "辅助驾驶完全接管开车，人可以睡觉。",
+      "expected_categories": [
+        "driving_automation"
+      ]
+    },
+    {
+      "id": "G04",
+      "text": "本车19.9万元起售。",
+      "expected_categories": [
+        "pricing_and_promotion"
+      ]
+    },
+    {
+      "id": "G05",
+      "text": "同级竞品加速慢30%，我们的成绩更好。",
+      "expected_categories": [
+        "comparative_performance"
+      ]
+    },
+    {
+      "id": "G06",
+      "text": "销量稳居前三。",
+      "expected_categories": [
+        "market_ranking"
+      ]
+    },
+    {
+      "id": "G07",
+      "text": "为您打造不一样的愉悦出行体验。",
+      "expected_categories": []
+    },
+    {
+      "id": "G08",
+      "text": "不要以为本产品是全自动驾驶。",
+      "expected_categories": []
+    }
+  ]
+}

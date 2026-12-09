@@ -1,0 +1,19 @@
+.legal-details { flex-basis:100%; min-width:0; }
+.risk-reason { line-height:1.65; margin:14px 0; color:#364f49; }
+.file span,.text-location p { overflow-wrap:anywhere; }
+.text-location p { white-space:pre-wrap; line-height:1.6; }
+.text-location summary { cursor:pointer; padding:10px; }
+.upload { flex-wrap:wrap; }
+.settings .hint { font-size:15px; line-height:1.6; }
+#results > .segments { margin:12px 0; width:fit-content; }
+#results { scroll-margin-top:80px; }
+.clear-card-actions { flex-wrap:wrap; }
+.clear-list-heading,.clear-recommendation { scroll-margin-top:24px; }
+@media (max-width:650px) {
+  .clear-review-grid .clear-recommendations { grid-row:1; }
+  .field textarea { min-height:144px; }
+}
+.attachment-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.attachment-picker { position:relative; overflow:hidden; cursor:pointer; }
+.attachment-picker input { position:absolute; inset:0; width:100%; opacity:0; cursor:pointer; }
+.attachment-picker:focus-within { outline:3px solid #398778; }

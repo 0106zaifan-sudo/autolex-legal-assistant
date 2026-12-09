@@ -1,0 +1,328 @@
+import {useState, useRef, useEffect} from "react";
+import {Download} from "lucide-react";
+type Box = { page: number; rect: number[]; source: string };
+type Line = { text: string; rect: number[] | null; source: string };
+type Finding = {
+  finding_id: string | null;
+  outcome: string;
+  issues: { type: string; reason: string; action: string }[];
+  evidence_relations: {
+    source_id: string;
+    fact_id?: string;
+    filename?: string;
+    status: string;
+    value?: number;
+    unit?: string;
+    source_location?: { page?: number; line?: number; row?: number };
+  }[];
+  id: string;
+  quote: string;
+  risk: string;
+  source: string;
+  span: { start: number; end: number };
+  reason: string;
+
+  requested_evidence: string[];
+  submitted_evidence: { id: string }[];
+  fact_check: {
+    status: string;
+    claimed_value?: number;
+    unit?: "km" | "CNY";
+    comparisons?: {
+      id: string;
+      status: string;
+      value: number;
+      source_id?: string;
+    }[];
+  };
+  legal_bases: { id: string; title: string; provision: string; url: string }[];
+};
+type Visual = {
+  page_sources: string[];
+  claim_locations: Record<string, Box[]>;
+  unlocated_findings: string[];
+  located_findings: number;
+  regions: (Line & { page: number })[];
+  reading_conflicts: { page: number; native: Line; ocr: Line }[];
+  visual_relationships?: {
+    page: number;
+    headline: string;
+    disclaimer: string;
+  }[];
+};
+export type Result = {
+  report: {
+    report_id: string;
+    material_id: string;
+    material_filename: string | null;
+    ai_status: string;
+    claims: Finding[];
+    assessment: { claim_count: number; outcome_counts: Record<string, number> };
+    attachments: Parsed[];
+    extracted_facts: Fact[];
+    warnings: string[];
+    visual_review?: Visual;
+  };
+  pages: {
+    page: number;
+    width: number;
+    height: number;
+    original_png: string;
+    marked_png: string;
+  }[];
+  reports: { legal_detailed: string; business_brief: string };
+};
+
+function download(name: string, data: Blob) {
+  const url = URL.createObjectURL(data);
+  const link = Object.assign(document.createElement("a"), {
+    href: url,
+    download: name,
+  });
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+type Parsed = {
+  id: string;
+  filename: string;
+  role: string;
+  status: string;
+  extracted_fact_count: number;
+};
+type Fact = {
+  id: string;
+  source_id: string;
+  kind: string;
+  value: number;
+  product_model?: string;
+  configuration?: string;
+  standard?: string;
+};
+
+function hasIssue(item: Finding, type: string) {
+  return item.issues?.some((issue) => issue.type === type) ?? false;
+}
+function issueReason(item: Finding) {
+  const reasons = item.issues.filter((issue) =>
+    issue.type === "wording_risk" || issue.type === "fact_conflict")
+    .map((issue) => issue.reason).filter(Boolean);
+  return [...new Set(reasons)].join(" ") || item.reason || "";
+}
+function priority(item: Finding) {
+  if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
+  if (hasIssue(item, "fact_conflict")) return 1;
+  return 2;
+}
+
+export function Report({
+  result, sourceText, current,
+}: {
+  result: Result;
+  sourceText: string;
+  current: boolean;
+}) {
+  const [pageIndex, setPageIndex] = useState(0);
+  const [marked, setMarked] = useState(true);
+  const [selected, setSelected] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  const claims = result.report.claims || [];
+  const findings = claims.filter((item) =>
+    hasIssue(item, "wording_risk") || hasIssue(item, "fact_conflict")
+  ).sort((a, b) => priority(a) - priority(b)
+    || a.span.start - b.span.start);
+  const highCount = findings.filter((item) =>
+    hasIssue(item, "wording_risk") && item.risk === "high").length;
+  const conflictCount = findings.filter((item) => hasIssue(item, "fact_conflict")).length;
+  const visual = result.report.visual_review;
+  const page = result.pages[pageIndex];
+  const sourceName = result.report.material_filename || "本次宣传材料";
+  const exportName = result.report.report_id;
+
+  useEffect(() => {
+    heading.current?.focus();
+  }, []);
+
+  function locate(item: Finding) {
+    const box = visual?.claim_locations?.[item.id]?.[0];
+    if (!box) return;
+    const index = result.pages.findIndex((entry) => entry.page === box.page);
+    if (index < 0) return;
+    setPageIndex(index);
+    setMarked(true);
+    setSelected(item.id);
+    requestAnimationFrame(() =>
+      document.getElementById("source-preview")?.scrollIntoView({
+        behavior: "smooth", block: "nearest",
+      }));
+  }
+  const selectedBoxes = page
+    ? visual?.claim_locations?.[selected]?.filter((box) => box.page === page.page) || []
+    : [];
+
+  function originalExcerpt(item: Finding) {
+    const chars = Array.from(sourceText);
+    const start = item.span?.start ?? -1;
+    const end = item.span?.end ?? -1;
+    // Preserve exact source offsets. Never reconstruct a quote that cannot
+    // be verified against the submitted material.
+    if (start < 0 || end < start || chars.slice(start, end).join("") !== item.quote) {
+      return <p className="decision-sourcequote"><mark>{item.quote}</mark></p>;
+    }
+    const from = Math.max(0, start - 42);
+    const to = Math.min(chars.length, end + 42);
+    return (
+      <p className="decision-sourcequote">
+        {from > 0 ? "…" : ""}
+        {chars.slice(from, start).join("")}
+        <mark>{item.quote}</mark>
+        {chars.slice(end, to).join("")}
+        {to < chars.length ? "…" : ""}
+      </p>
+    );
+  }
+
+  return (
+    <section id="results" className="decision-report" aria-labelledby="results-title">
+      <header className="decision-header">
+        <div>
+          <h2 id="results-title" tabIndex={-1} ref={heading}>宣传合规审核报告</h2>
+          <p className="decision-source">{sourceName}{!current && " · 历史报告"}</p>
+        </div>
+        {current && (
+          <div className="decision-exports">
+            <button type="button" onClick={() => download(
+              exportName + "_review.html",
+              new Blob([result.reports.legal_detailed], {type: "text/html;charset=utf-8"}))}>
+              <Download size={17}/>导出审核报告
+            </button>
+            <button type="button" onClick={() => download(
+              exportName + "_review.json",
+              new Blob([JSON.stringify(result.report, null, 2)], {type: "application/json"}))}>
+              <Download size={17}/>原始数据
+            </button>
+          </div>
+        )}
+      </header>
+
+      <div className="decision-hero">
+        <strong>{findings.length ? findings.length + " 处风险需要审查"
+          : "未识别到明确的表述风险或事实冲突"}</strong>
+        {highCount > 0 && <span>{highCount} 处高风险表述</span>}
+        {conflictCount > 0 && <span>{conflictCount} 处事实差异待核实</span>}
+      </div>
+
+      <div className={"decision-layout " + (page ? "has-preview" : "")}>
+        <section className="decision-list" aria-label="逐项审核结果">
+          {findings.map((item, index) => {
+            const conflicting = hasIssue(item, "fact_conflict");
+            const serious = hasIssue(item, "wording_risk") && item.risk === "high";
+            const evidence = item.evidence_relations || [];
+            return (
+              <article className="decision-item" key={item.id}>
+                <div className="decision-item-top">
+                  <span className="decision-ordinal">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="decision-item-content">
+                    <div className="decision-heading">
+                      <h3>{item.quote}</h3>
+                      <span className={"decision-kind" + (serious ? " is-high" : "")}>
+                        {serious ? "高风险" : conflicting ? "事实差异" : "表述风险"}
+                      </span>
+                    </div>
+                    <strong className="decision-field">对应原文</strong>
+                    {originalExcerpt(item)}
+                    <strong className="decision-field">法律风险</strong>
+                    <p className="decision-why">{issueReason(item)}</p>
+                    {item.legal_bases?.length > 0 && (
+                      <div className="decision-law">
+                        <strong>相关依据</strong>
+                        {item.legal_bases.map((law) => (
+                          <a key={law.id} href={law.url}
+                            target="_blank" rel="noreferrer">
+                            {law.title} · {law.provision}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                    {conflicting && evidence.length > 0 && (
+                      <details className="decision-evidence">
+                        <summary>查看事实对照</summary>
+                        {evidence.map((relation, i) => {
+                          const fact = result.report.extracted_facts.find(
+                            (entry) => entry.id === relation.fact_id);
+                          return (
+                            <p key={i}>
+                              {relation.filename || "关联材料"}
+                              {fact?.standard ? " · " + fact.standard : ""}
+                              {relation.value !== undefined
+                                ? " · " + relation.value + " " + (relation.unit || "") : ""}
+                            </p>
+                          );
+                        })}
+                      </details>
+                    )}
+                    {visual?.claim_locations?.[item.id]?.length ? (
+                      <div className="decision-actions">
+                        <button type="button" onClick={() => locate(item)}>定位原图</button>
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+          {!findings.length && (
+            <p className="decision-empty">
+              本次未识别到需要单独列示的表述风险或事实冲突。
+            </p>
+          )}
+        </section>
+        {page && (
+          <aside className="decision-preview" id="source-preview">
+            <div className="decision-preview-bar">
+              <h3>原始材料</h3>
+              <select
+                aria-label="查看页码"
+                value={pageIndex}
+                onChange={(e) => setPageIndex(Number(e.target.value))}>
+                {result.pages.map((entry, index) => (
+                  <option key={entry.page} value={index}>第 {entry.page} 页</option>
+                ))}
+              </select>
+              <button type="button" onClick={() => setMarked((old) => !old)}>
+                {marked ? "看原图" : "看标注"}
+              </button>
+            </div>
+            <div className="decision-image">
+              <img
+                alt={"第 " + page.page + " 页"}
+                width={page.width}
+                height={page.height}
+                src={"data:image/png;base64," +
+                  (marked ? page.marked_png : page.original_png)}
+              />
+              {marked && selectedBoxes.length > 0 && (
+                <svg className="image-focus" aria-hidden="true"
+                  viewBox={"0 0 " + page.width + " " + page.height}>
+                  {selectedBoxes.map(({rect: [left, top, right, bottom]}, index) => (
+                    <rect key={index} x={left} y={top} width={right - left}
+                      height={bottom - top} className="focus-box" rx={3}/>
+                  ))}
+                </svg>
+              )}
+            </div>
+            {current && (
+              <a className="decision-download-image"
+                download={exportName + "_p" + page.page + ".png"}
+                href={"data:image/png;base64," + page.marked_png}>
+                <Download size={16}/>下载标注图
+              </a>
+            )}
+          </aside>
+        )}
+      </div>
+    </section>
+  );
+}
