@@ -71,7 +71,7 @@ footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
           <span class="label">修改方向</span>
           <p class="action">{{ c.revision_suggestion or issue.action }}</p>
         {% else %}
-          <span class="label">事实对照</span>
+          <span class="label">事实冲突 · 需要核对</span>
           <p class="action">{{ issue.action }}</p>
         {% endif %}
       {% endfor %}
