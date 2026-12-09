@@ -19,8 +19,6 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 .issue-head{display:flex;align-items:start;gap:15px}
 .index{font-weight:760;color:#53836e;font-size:18px}
 .issue-title{flex:1;min-width:0;overflow-wrap:anywhere}
-.flag{font-size:15px;color:#895d39;white-space:nowrap}
-.flag.high{color:#a3483c}
 .field{font-size:15px;font-weight:750;color:#437e70;margin:17px 0 6px}
 .excerpt{margin:0;background:#f1f6f2;padding:14px 17px;border-radius:10px;color:#334f45;overflow-wrap:anywhere}
 .excerpt mark{background:#dbeab3;padding:0 2px}
@@ -63,7 +61,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
     <div class="issue-head">
       <span class="index">{{ '%02d'|format(loop.index) }}</span>
       <h2 class="issue-title">{{ c.quote }}</h2>
-      <span class="flag {{ 'high' if wording and c.risk=='high' else '' }}">{{ '高风险' if wording and c.risk=='high' else '事实差异' if conflict else '表述风险' }}</span>
+
     </div>
     <p class="field">对应原文</p>
     {% if source_text and c.span.start >= 0 and source_text[c.span.start:c.span.end] == c.quote %}
@@ -74,7 +72,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       <p class="excerpt"><mark>{{ c.quote }}</mark></p>
     {% endif %}
     <p class="field">法律风险</p>
-    <p class="risk">{{ wording[0].reason if wording else conflict[0].reason if conflict else c.reason }}{% if wording and conflict %} {{ conflict[0].reason }}{% endif %}</p>
+    <p class="risk">{{ (wording[0].reason if wording else conflict[0].reason if conflict else c.reason)|replace('；不直接作违法认定。','。')|replace('不直接作违法认定。','') }}{% if wording and conflict %} {{ conflict[0].reason }}{% endif %}</p>
     {% if c.legal_bases %}
       <p class="field">相关依据</p>
       <div class="laws">
