@@ -566,7 +566,7 @@ export function Chat() {
       <dialog
         ref={panel}
         className="report-panel"
-        aria-label="专业报告"
+        aria-label="审核报告"
         onClose={() => setOpened(undefined)}
       >
         <button className="back" onClick={() => panel.current?.close()}>
