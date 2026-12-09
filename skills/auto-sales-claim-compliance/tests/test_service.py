@@ -55,9 +55,11 @@ class ServiceTests(unittest.TestCase):
             self.assertEqual(report['material_filename'], filename)
             self.assertEqual(report['material_id'], material)
             self.assertEqual(report['evidence'], records)
-            for expected in (report['report_id'], filename, material, '风险提示', '待补材料', '人工核验结论'):
+            for expected in (report['report_id'], filename, '法务审查报告', '法务复核意见'):
                 self.assertIn(expected, html)
-        self.assertIn('DOC-A（待核验）', a['readable_report'])
+            self.assertNotIn('证据不足', html)
+            self.assertNotIn('材料编号', html)
+        self.assertNotIn('DOC-A（待核验）', a['readable_report'])
         self.assertNotIn('DOC-A', b['readable_report'])
 
     def test_duplicate_registration_ids_keep_server_validation(self):
