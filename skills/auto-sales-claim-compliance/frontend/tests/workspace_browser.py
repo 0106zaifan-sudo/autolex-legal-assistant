@@ -113,8 +113,7 @@ def run(page, url, width, out):
     expect(page.locator(".report-card")).to_have_count(0)
     expect(page.locator(".turn")).to_have_count(0)
     expect(page.locator(".service-message")).to_be_visible()
-    page.get_by_role("button",name="真正的全自动驾驶",exact=False).count()  # history list exists
-    page.locator(".history-list button").first.click()
+    restore_first_chat()
     expect(page.locator(".report-card")).to_have_count(1)
     expect(page.get_by_label("已添加材料")).to_have_count(0)
     expect(page.locator(".turn").last).to_contain_text("审核完成")
