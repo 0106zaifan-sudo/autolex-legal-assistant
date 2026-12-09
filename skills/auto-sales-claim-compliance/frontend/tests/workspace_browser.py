@@ -45,8 +45,15 @@ def run(page, url, width, out):
         expect(page.locator(".report-card").last).to_contain_text("宣传合规审核报告")
         return response
     def upload(name, data, role="material", mime="text/plain"):
-        page.get_by_label("附件用途").select_option(role)
-        picker.set_input_files({"name":name,"mimeType":mime,"buffer":data})
+        button_name = {
+            "material": "上传宣传材料",
+            "product_fact_files": "添加产品资料",
+            "evidence_files": "添加证明材料",
+        }[role]
+        with page.expect_file_chooser() as chooser:
+            page.get_by_role("button", name=button_name).click()
+        chooser.value.set_files({"name":name,"mimeType":mime,"buffer":data})
+        expect(page.get_by_label("已添加材料")).to_contain_text(name)
     def open_report():
         page.locator(".report-card").last.click()
         expect(page.get_by_role("dialog", name="审核报告")).to_be_visible()
@@ -90,6 +97,21 @@ def run(page, url, width, out):
     assert download("导出审核报告").decode() == snapshot["reports"]["legal_detailed"]
     assert json.loads(download("原始数据")) == snapshot["report"]
     close_report()
+    # New conversation must clear the previous case and restore without
+    # sharing credentials, material selection or report authorization.
+    page.get_by_role("button",name="新对话",exact=True).click()
+    expect(page.locator(".report-card")).to_have_count(0)
+    expect(page.locator(".turn")).to_have_count(0)
+    expect(page.locator(".service-message")).to_be_visible()
+    page.get_by_role("button",name="真正的全自动驾驶",exact=False).count()  # history list exists
+    page.locator(".history-list button").first.click()
+    expect(page.locator(".report-card")).to_have_count(1)
+    expect(page.get_by_label("已添加材料")).to_have_count(0)
+    expect(page.locator(".turn").last).to_contain_text("审核完成")
+    # A fresh session must never inherit the last report.
+    page.get_by_role("button",name="新对话",exact=True).click()
+    page.get_by_role("button",name="宣传材料合规审核").first.click()
+    expect(page.locator(".report-card")).to_have_count(0)
     # A real, high-priority wording issue must be prominent by default.
     priority = review("请审核：本车绝对安全，零事故保障！")["review"]
     high_wording = [c for c in priority["report"]["claims"]
