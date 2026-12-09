@@ -46,6 +46,11 @@ type SavedConversation = {
   title: string;
   messages: Message[];
   active: Case;
+  history: HistoryItem[];
+  service: number;
+  model: string;
+  configuration: string;
+  awaitingMaterial: boolean;
 };
 type Answer = {
   observations: string[];
@@ -169,16 +174,32 @@ export function Chat() {
       ...batch.map((file) => ({ file, role })),
     ]);
   }
+  function currentSnapshot(): SavedConversation {
+    return {
+      id: active.id || crypto.randomUUID(),
+      title: messages.find((item) => item.label === "你")?.text.split("\n")[0]?.slice(0, 32) || "未命名审核",
+      messages, active, history, service, model, configuration, awaitingMaterial,
+    };
+  }
+
+  function saveCurrent() {
+    if (!active.id && !messages.some((item) => item.label === "你")) return;
+    const snapshot = currentSnapshot();
+    setSaved((items) => [
+      snapshot, ...items.filter((item) => item.id !== snapshot.id),
+    ].slice(0, 12));
+  }
+
   function newCase() {
-    if (active.id || messages.length) {
-      setSaved((items) => [{ id: active.id || crypto.randomUUID(), title: messages.find((item) => item.label === "你")?.text.split("\n")[0]?.slice(0, 32) || "未命名审核", messages, active }, ...items.filter((item) => item.id !== active.id)].slice(0, 12));
-    }
+    saveCurrent();
     sequence.current++;
+    setMessages([]);
     setActive(emptyCase());
     setCurrent("");
     setHistory([]);
     setHistoryTrimmed(false);
     setUploads([]);
+    setOpened(undefined);
     setDraft("");
     setError("");
     setAwaitingMaterial(false);
@@ -193,11 +214,25 @@ export function Chat() {
   }
 
   function restoreConversation(item: SavedConversation) {
+    // Never reuse a pending request or model authorization from another case.
+    saveCurrent();
+    sequence.current++;
+    setOpened(undefined);
     setMessages(item.messages);
     setActive(item.active);
+    setHistory(item.history);
+    setHistoryTrimmed(false);
+    setAwaitingMaterial(item.awaitingMaterial);
+    setModel(item.model);
+    setConfiguration(item.configuration);
+    setDraft("");
+    setUploads([]);
+    setError("");
+    setCaseConsent(false);
+    setConsent(false);
     setCurrent(item.active.reportId || "");
-    setService(0);
-    setShowServices(false);
+    setService(item.service);
+    setShowServices(item.service < 0);
     setSidebarOpen(false);
   }
 
