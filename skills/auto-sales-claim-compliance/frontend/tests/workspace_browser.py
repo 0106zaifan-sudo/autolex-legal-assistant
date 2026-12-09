@@ -176,7 +176,7 @@ def run_model(page, url, width, out):
     picker.get_by_role("button",name="汽车宣传法律问题咨询").click()
     prompt = page.get_by_label("对话输入")
     expect(prompt).to_be_focused()
-    assert page.locator(".composer .chat-disclosure").is_visible()
+    assert page.locator(".composer .chat-disclosure").count() == 0  # no noisy repeated fine print
     assert page.get_by_label("授权本轮问题及可用咨询历史发送至百炼").count() == 0
     case_consent = page.get_by_label("本轮允许发送当前报告摘要，用于报告追问")
     def chat(text, *, context=False):
