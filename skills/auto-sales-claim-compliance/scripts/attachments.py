@@ -124,8 +124,22 @@ def _table(text: str, suffix: str):
 def _prose(page: int | None, text: str):
     scope = {}
     location = {'page': page} if page else {}
-    for index, line in enumerate(text.splitlines(), 1):
+    raw_lines = text.splitlines()
+    for index, line in enumerate(raw_lines, 1):
         compact = normalize(line)
+        joined_quote = None
+        # Native PDF tables may put a mileage label and its value in
+        # adjacent text blocks/lines. Join only a numeric distance line,
+        # without crossing into a different category or configuration.
+        if "续航" in compact and not RANGE_VALUE.search(compact) and re.search(r"续航\s*$", compact):
+            for following in raw_lines[index:index+3]:
+                if not following.strip():
+                    continue
+                if re.fullmatch(r"\s*\d{2,4}\s*(?:公里|km)\s*", following, re.I):
+                    joined_quote = line.strip() + "\n" + following.strip()
+                    line = line.rstrip() + " " + following.strip()
+                    compact = normalize(line)
+                break
         if match := FIELD_PATTERN.search(compact):
             key = FIELDS[match[1]]
             if key == 'product_model':
@@ -165,7 +179,8 @@ def _prose(page: int | None, text: str):
                 scoped['conditions'] = '、'.join(conditions)
             accepted.append((category, start, end))
             yield scoped | {key: val for key, val in metric.items() if val is not None}, {
-                **location, 'line': index, 'span': {'start': start, 'end': end}, 'quote': quote}
+                **location, 'line': index, 'span': {'start': start, 'end': end},
+                'quote': joined_quote or quote}
         level = LEVEL_RECORD.search(compact) or (LEVEL.search(compact) if ASSIST.search(compact) else None)
         if level and not assertion_negated(compact, level[0], level.start()):
             yield scope | {'kind': 'driving_level', 'value': level[1].upper().removeprefix('L')}, {
