@@ -95,10 +95,15 @@ class ChatApiTests(unittest.TestCase):
         caps = self.client.get('/api/chat/settings')
         self.assertEqual(caps.headers['Cache-Control'], 'no-store')
         self.assertFalse(caps.json['legal_chat_configured'])
+        self.assertIsNone(caps.json['chat_model_name'])
+        self.assertEqual(caps.json['semantic_review_model_name'], 'qwen3.5-plus')
         self.assertTrue(caps.json['review_available'])
         self.assertEqual(caps.json['assessment_version'], self.client.get('/api/settings').json['assessment_version'])
         with patch.dict(os.environ, self.configured):
-            self.assertTrue(self.client.get('/api/chat/settings').json['legal_chat_configured'])
+            state = self.client.get('/api/chat/settings').json
+            self.assertTrue(state['legal_chat_configured'])
+            self.assertEqual(state['chat_model_name'], 'qwen-plus')
+            self.assertEqual(state['semantic_review_model_name'], 'qwen3.5-plus')
         with patch.dict(os.environ, self.configured | {'AUTOCLAIM_CHAT_URL': 'https://example.com/chat/completions'}):
             self.assertFalse(self.client.get('/api/chat/settings').json['legal_chat_configured'])
         response = self.client.post('/api/chat', json={'message': '问题'})
