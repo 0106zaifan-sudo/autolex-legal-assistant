@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import service
 
-HEADER = {"X-AutoClaim-Client": "1"}
+HEADER = {"X-AutoClaim-Review": "1"}
 
 
 def pdf(lines):
