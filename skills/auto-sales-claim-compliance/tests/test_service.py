@@ -42,7 +42,8 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(finding['fact_check']['comparisons'][2]['status'], 'test_standard_mismatch_pending_review')
         self.assertEqual([e['id'] for e in finding['submitted_evidence']], ['exact'])
         self.assertNotIn('<b>demo</b>', data['readable_report'])
-        self.assertIn('&lt;b&gt;demo&lt;/b&gt;', data['readable_report'])
+        self.assertNotIn('&lt;b&gt;demo&lt;/b&gt;', data['readable_report'])
+        self.assertEqual(data['report']['material_id'], '<b>demo</b>')
 
     def test_review_files_and_records_are_bound_to_the_same_response(self):
         evidence = [{'id': 'DOC-A', 'claim_quote': 'CLTC续航800公里'}]
@@ -105,7 +106,8 @@ class ServiceTests(unittest.TestCase):
             response = self.submit({'semantic':True,'consent':True}, 'CLTC续航800公里')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json['report']['ai_status'], 'semantic_provider_failed_rules_fallback')
-        self.assertIn('403', response.json['readable_report'])
+        self.assertNotIn('403', response.json['readable_report'])
+        self.assertTrue(response.json['report']['warnings'])
 
     def test_image_upload_with_mocked_ocr_and_semantic_403(self):
         buffer = io.BytesIO()
