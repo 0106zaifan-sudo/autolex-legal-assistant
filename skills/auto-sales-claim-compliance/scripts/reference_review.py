@@ -197,7 +197,12 @@ def attach_reference_checks(findings, references):
         if not checks:
             continue
         previous = finding["issues"]
+        issue_categories = set()
+        card_issues = []
         for check in checks:
+            if check["category"] not in issue_categories:
+                card_issues.append(check)
+                issue_categories.add(check["category"])
             ref = check["reference"]
             finding["evidence_relations"].append({
                 "source_id": ref["source_id"],
@@ -214,6 +219,6 @@ def attach_reference_checks(findings, references):
         # Preserve definite numeric conflicts as top priority; otherwise let
         # a grounded attachment discrepancy precede generic wording/absence.
         index = 1 if any(item["type"] == "fact_conflict" for item in previous) else 0
-        previous[index:index] = checks
+        previous[index:index] = card_issues
         finding["outcome"] = previous[0]["type"]
     return summary
