@@ -25,6 +25,7 @@ class ChatApiTests(unittest.TestCase):
             'AUTOCLAIM_CHAT_MODEL': 'qwen-plus',
             'AUTOCLAIM_CHAT_URL': '',
             'DASHSCOPE_API_KEY': 'test-private-provider-key',
+            'QWEN_MODEL': '',
         }
         patcher = patch.dict(os.environ, dict.fromkeys(self.configured, ''))
         patcher.start()
