@@ -163,7 +163,7 @@ def _catalogue_references(texts):
     if ('反不正当竞争法' in raw
             and re.search(r'第(?:九|9)条', raw)):
         result.append('AUCL-9')
-    if re.search(r'工信部联通装[〔\\[(]2025[〕\\])]45号', raw):
+    if '工信部联通装〔2025〕45号' in raw:
         result.append('MIIT-2025')
     return result
 
