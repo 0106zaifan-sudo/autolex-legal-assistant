@@ -118,6 +118,17 @@ class ReviewTests(unittest.TestCase):
                 if b["id"] == "AUCL-9":
                     self.assertEqual(b["provision"], "第九条")
 
+    def test_review_does_not_generate_replacement_ad_copy(self):
+        r = self.run_review(
+            "最佳新能源汽车！L2辅助驾驶，实现全自动驾驶。"
+            "CLTC续航800公里，现在只要19.9万元，终身免费充电，绝对安全！"
+        )
+        self.assertTrue(r["findings"])
+        for finding in r["findings"]:
+            self.assertEqual(finding["revision_suggestion"], "")
+            self.assertTrue(finding["reason"])
+            self.assertTrue(finding["quote"])
+
     def test_invalid_input_rejected(self):
         with self.assertRaises(ValueError):
             MODULE.review({"text": ""})
