@@ -170,70 +170,86 @@ def _catalogue_references(texts):
     return result
 
 
+def _text_field(value):
+    """Normalize harmless model presentation differences, never coerce arbitrary objects."""
+    if value is None:
+        return ''
+    if isinstance(value, str):
+        return value
+    if (isinstance(value, list) and len(value) <= 8
+            and all(isinstance(part, str) for part in value)):
+        return '\n'.join(value)
+    if isinstance(value, dict):
+        for field in ('text', 'content'):
+            if isinstance(value.get(field), str):
+                return value[field]
+    raise ValueError('invalid_field_type')
+
+
 def validated_output(result, case, secret):
+    """Validate intent and provenance strictly, but tolerate harmless JSON shape drift.
+
+    The hosted model is a classifier and prose writer, not an execution authority:
+    unknown fields are ignored, never forwarded to the review engine.
+    """
     if not isinstance(result, dict):
-        raise ValueError('invalid output')
+        raise ValueError('invalid_output')
+    if not isinstance(result.get('intent'), str):
+        inner = result.get('result')
+        if isinstance(inner, dict) and len(result) <= 3:
+            result = inner
     intent = result.get('intent')
-    if not isinstance(intent, str) or intent not in INTENTS:
-        raise ValueError('invalid intent')
+    if intent not in INTENTS or not isinstance(intent, str):
+        raise ValueError('invalid_intent')
     if intent in REVIEW_INTENTS:
-        focus = result.get('focus_categories', [])
-        if (set(result) - {'intent', 'focus_categories', 'analysis', 'observations',
-                           'basis_ids', 'question'}
-                or any(result.get(key) not in (None, '', []) for key in
-                       ('analysis', 'observations', 'basis_ids', 'question'))
-                or not isinstance(focus, list) or len(focus) > 3
-                or any(not isinstance(category, str) or category not in CATEGORY for category in focus)):
-            raise ValueError('invalid review focus')
-        return {'intent': intent, 'focus_categories': list(dict.fromkeys(focus))}
+        focus = result.get('focus_categories') or []
+        if isinstance(focus, str):
+            focus = [focus]
+        if not isinstance(focus, list):
+            focus = []
+        return {'intent': intent, 'focus_categories': list(dict.fromkeys(
+            item for item in focus if isinstance(item, str) and item in CATEGORY
+        ))[:3]}
     if intent not in ANSWER_INTENTS:
-        if (set(result) - {'intent', 'focus_categories', 'analysis', 'observations',
-                           'basis_ids', 'question'}
-                or any(result.get(key) not in (None, '', []) for key in
-                       ('focus_categories', 'analysis', 'observations', 'basis_ids', 'question'))):
-            raise ValueError('unexpected fields')
         return {'intent': intent}
-    if set(result) - {'intent', 'analysis', 'observations', 'basis_ids',
-                      'question', 'focus_categories'}:
-        raise ValueError('invalid answer fields')
-    if result.get('focus_categories') not in (None, []):
-        raise ValueError('unexpected answer focus')
-    ids = result.get('basis_ids', [])
-    observations = result.get('observations', [])
-    if (not isinstance(ids, list) or len(ids) > 5
-            or any(not isinstance(key, str) or key not in SOURCES for key in ids)
-            or not isinstance(observations, list) or len(observations) > 4):
-        raise ValueError('invalid sources or observations')
+    ids = result.get('basis_ids') or []
+    if isinstance(ids, str):
+        ids = [ids]
+    if not isinstance(ids, list) or len(ids) > len(SOURCES):
+        raise ValueError('invalid_sources')
+    if any(not isinstance(key, str) or key not in SOURCES for key in ids):
+        raise ValueError('invalid_sources')
+
+    observations = result.get('observations') or []
+    if isinstance(observations, str):
+        observations = [observations]
+    if not isinstance(observations, list):
+        observations = []
+    observations = observations[:4]
+    observations = [_text_field(item) for item in observations]
+
+    analysis_value = result.get('analysis')
+    if analysis_value is None:
+        analysis_value = result.get('answer', result.get('content', ''))
+    analysis_value = _text_field(analysis_value)
+    question_value = _text_field(result.get('question'))
     allowed = {item['id'] for item in case['claims']} if case else set()
-    # Qwen JSON Object mode guarantees valid JSON, not the presence of optional keys.
     citations = list(dict.fromkeys(
-        ids + _catalogue_references([
-            result.get('analysis', ''), result.get('question', ''),
-            *[item for item in observations if isinstance(item, str)],
-        ])
+        ids + _catalogue_references([analysis_value, question_value, *observations])
     ))
-    # Every key is already constrained to the curated SOURCES catalogue.
-    # Artificially limiting the combined IDs to five discarded valid answers:
-    # the model may return up to five IDs and the server may infer more citations.
     if len(citations) > len(SOURCES):
         raise ValueError('too_many_selected_sources')
-    analysis = prose(result.get('analysis'), 6000, allowed, secret, citations, 'analysis')
-    # An optional follow-up may inadvertently contain multiple questions.
-    # Keep the first complete question rather than rejecting the entire legal answer.
-    raw_question = result.get('question', '')
-    if isinstance(raw_question, str):
-        positions = [idx for idx in (raw_question.find('？'), raw_question.find('?')) if idx >= 0]
-        if positions:
-            raw_question = raw_question[:min(positions) + 1]
-    question = prose(raw_question, 500, allowed, secret, citations, 'question')
+    analysis = prose(analysis_value, 6000, allowed, secret, citations, 'analysis')
+    positions = [p for p in (question_value.find('?'), question_value.find('？')) if p >= 0]
+    if positions:
+        question_value = question_value[:min(positions) + 1]
+    question = prose(question_value, 500, allowed, secret, citations, 'question')
     if not (analysis or question):
         raise ValueError('empty_answer')
     return {
         'intent': intent, 'analysis': analysis, 'question': question,
-        'observations': [
-            prose(item, 1000, allowed, secret, citations, 'observation')
-            for item in observations
-        ],
+        'observations': [prose(item, 1000, allowed, secret, citations, 'observation')
+                         for item in observations],
         'basis_ids': citations,
     }
 
@@ -266,13 +282,18 @@ def structured_response_format(model):
     }
 
 
-def infer(config: ModelConfig, context: dict) -> dict:
+def _infer_once(config: ModelConfig, context: dict, repair=False) -> dict:
     body = json.dumps({
         'model': config.model, 'temperature': 0, 'max_tokens': 2300,
         **({'enable_thinking': False} if config.model.startswith('qwen3.5-plus') else {}),
         'response_format': structured_response_format(config.model),
         'messages': [
-            {'role': 'system', 'content': SYSTEM_PROMPT + '\n允许的法源 ID 与适用摘要：' +
+            {'role': 'system', 'content': SYSTEM_PROMPT + (
+                 '\n这是格式校验后的自动重试：请使用六个字段的 JSON 对象，'
+                 '普通法律说明不在正文写法条编号、网页或目录外法规，'
+                 '只在 basis_ids 列明允许的 ID。不要编造证据，'
+                 '没有依据时说明待核验。' if repair else '') +
+                 '\n允许的法源 ID 与适用摘要：' +
              json.dumps(LAW_NOTES, ensure_ascii=False)},
             {'role': 'user', 'content': json.dumps(context, ensure_ascii=False)},
         ],
@@ -315,3 +336,17 @@ def infer(config: ModelConfig, context: dict) -> dict:
             'too_many_selected_sources': 'too_many_sources',
         }.get(reason, 'response_structure')
         raise ModelFailure('invalid_response', diagnostic) from None
+
+
+def infer(config: ModelConfig, context: dict) -> dict:
+    """One normal call; at most one corrective call for invalid model content.
+
+    Never retry permission, provider, network or timeout errors; do not send
+    invalid model text back to the model or disclose user/secret data in errors.
+    """
+    try:
+        return _infer_once(config, context)
+    except ModelFailure as exc:
+        if str(exc) != 'invalid_response':
+            raise
+    return _infer_once(config, context, repair=True)
