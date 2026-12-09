@@ -24,7 +24,7 @@
 }
 ```
 
-自由咨询使用服务端百炼兼容接口。显式设置 `AUTOCLAIM_CHAT_MODEL`（例如 `qwen-plus`）及 `DASHSCOPE_API_KEY` 启用，可通过 `AUTOCLAIM_CHAT_URL` 指定受限的百炼 HTTPS 兼容端点。配置探测不尝试调用接口，权限、额度和网络以实际请求结果为准。`cloud_review_available` 沿用现有审核密钥的可用性探测。浏览器无需模型密钥或服务端配置详情。
+自由咨询使用服务端百炼兼容接口。服务端存在 `DASHSCOPE_API_KEY` 时，聊天和语义审核的默认模型均为 `qwen3.5-plus`。如需覆盖，分别显式设置 `AUTOCLAIM_CHAT_MODEL` 和 `QWEN_MODEL`；`AUTOCLAIM_CHAT_URL` 可指定受限的百炼 HTTPS 兼容端点。Qwen3.5-Plus 的 JSON Object 调用显式关闭思考模式，以兼容百炼结构化输出要求。`GET /api/chat/settings` 的 `chat_model_name`、`semantic_review_model_name` 仅显示模型标识，不返回密钥；`chat_model_name` 在缺少有效聊天配置时为 `null`。配置探测不尝试调用接口，权限、余额和网络以实际请求结果为准。`cloud_review_available` 沿用现有审核密钥的可用性探测。浏览器无需模型密钥或服务端配置详情。
 
 ## 提交一轮消息
 
