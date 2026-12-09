@@ -58,11 +58,12 @@ curl -fsS http://127.0.0.1:8502/api/review \
 | `report.findings[]` | 保留旧字段与 `F-xxx` 级定位，增加 `claim_id` 和本轮审核字段。历史规则可能将充电增加的里程独立列项，结构化结果会把它归到同一充电主张。 |
 | `report.attachments[]` | `id` 如 `AUTO-DOC-001`、`filename`、`role`、`content_sha256`、`status`、`warnings`、`unread_pages`、`extracted_fact_count` |
 | `report.extracted_facts[]` | 每条的 `id`、`source_id`、`kind`、`value`、适用字段、`source_location`、`source: "attachment_unverified"` 和附件用途 |
-| `claims[].evidence_relations[]` | `basis` 为 `registered_quote` 或 `fact_comparison`，包含 `status`、`source_id` 等。事实比对行还包含 `fact_id`、数值和单位。附件行可提供文件名、页码、行号或记录号。 |
+| `report.reference_checks[]` | 附件原文定位的条件、义务或版本范围差异候选，包括 `claim_id`、`category`、`reason`、`reference.filename`、`reference.page`、`reference.line`、`reference.quote`。仅建立待确认的对照，不推定附件真伪或数值必然可比。 |
+| `claims[].evidence_relations[]` | `basis` 为 `registered_quote`、`fact_comparison` 或 `verbatim_reference_excerpt`，包含 `status`、`source_id` 等。事实比对行还包含 `fact_id`、数值和单位；跨资料条目包含 `reference_excerpt`、文件名、页码/行号。 |
 | `report.visual_review.claim_locations` | 图文模式按 `C-xxx` 查页码、真实文字行矩形 `rect` 和 `source` |
 | `report.input_fingerprint` | 当前输入及有效配置的 SHA-256 字符串。可用于标识审核快照。 |
 
-主结论按 `fact_conflict`（事实冲突）、`wording_risk`（表述风险）、`evidence_insufficient`（证据不足）、`no_issue_found`（未发现问题）的顺序确定。一项可有多条 `issues`。业务简版显示有问题的主张和处理要求，法务详细版还展示未发现问题的结构化主张。所有结果仍保留人工审核要求。
+主结论按 `fact_conflict`（适用范围内数值冲突）、`reference_discrepancy`（已定位的参考材料表述差异，适用范围待核验）、`wording_risk`（表述风险）、`evidence_insufficient`（证据不足）、`no_issue_found`（未发现问题）的顺序确定。一项可有多条 `issues`。用户界面只显示一份法务报告，结构化 JSON 保留未发现问题的条目。所有结果仍保留人工审核要求。
 
 `numeric_conflict_pending_human_review` 代表存在可比记录冲突，`numeric_match_unverified` 代表数值一致且仍待核查。`numeric_bound_consistent_unverified` 代表可比记录满足宣传数值门槛，仍需核实。新 `condition_scope_mismatch_pending_review` 代表配置、价格口径、SOC 或其他条件缺失或不一致。比较列表保留各相关事实的比对状态。仅提供附件、登记证明、数值匹配或模型候选时，仍需核查证明力。原有 `submitted_evidence` 继续保存与广告原文匹配的人工证据登记；自动关联从 `evidence_relations` 读取。
 
