@@ -98,6 +98,9 @@ def run(page, url, width, out):
     assert high_wording, priority["report"]["claims"]
     open_report()
     expect(page.locator(".decision-item")).to_have_count(len(high_wording))
+    expect(page.locator(".decision-sourcequote mark").first).to_have_text(high_wording[0]["quote"])
+    expect(page.get_by_text("法律风险").first).to_be_visible()
+    expect(page.get_by_text("相关依据").first).to_be_visible()
     assert "证据不足" not in page.locator(".report-panel").inner_text()
     assert "C-001" not in page.locator(".report-panel").inner_text()
     close_report()
