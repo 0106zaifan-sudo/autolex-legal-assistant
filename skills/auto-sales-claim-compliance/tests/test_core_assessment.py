@@ -178,17 +178,16 @@ class SupportingMaterialsTests(unittest.TestCase):
         self.assertEqual(detailed, data['readable_report'])
         for html in (brief, detailed):
             self.assertIn(report['report_id'], html)  # hidden metadata for cross-file traceability
-        self.assertIn('业务审核意见', brief)
-        self.assertIn('高风险表述', brief)  # evidence-only items do not create a business action
-        self.assertNotIn('修改建议', brief)
-        self.assertNotIn('【车型', brief)
-        self.assertNotIn('C-001', brief)  # internal identifiers are not printed
-        self.assertNotIn('证据不足', brief)
-        self.assertNotIn('处理要求', brief)
-        self.assertIn('法务审查报告', detailed)
-        self.assertIn('事实冲突', detailed)
-        self.assertIn('C-001', detailed)  # machine-readable data attribute only
+        self.assertEqual(brief, detailed)  # backwards-compatible single-report aliases
+        self.assertIn('宣传合规审核报告', detailed)
+        self.assertIn('对应原文', detailed)
+        self.assertIn('法律风险', detailed)
+        self.assertIn('事实差异', detailed)
         self.assertIn('中华人民共和国广告法', detailed)
+        self.assertNotIn('业务审核意见', detailed)
+        self.assertNotIn('修改建议', detailed)
+        self.assertNotIn('证据不足', detailed)
+        self.assertIn('C-001', detailed)  # machine attribute, not visible text
         self.assertNotIn('<lot>', detailed)
 
     def test_mixed_and_scanned_pdf_remain_visible(self):
