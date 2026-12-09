@@ -176,9 +176,12 @@ def response(turn, kind, intent, source, reply, model_status='not_used', **detai
             'model_status': model_status, 'case_id': turn.case_id, 'reply': reply, **details}
 
 
-def unavailable(turn, code, intent=None):
+def unavailable(turn, code, intent=None, diagnostic=None):
+    details = {'diagnostic': diagnostic} if code == 'invalid_response' and diagnostic in (
+        'incomplete_output', 'answer_content_guard', 'answer_validation', 'response_structure') else {}
     return response(turn, 'unavailable', intent, 'system',
-                    '自由法律咨询暂不可用。' + MODEL_MESSAGES[code] + '仍可明确要求执行离线规则审核。', code)
+                    '自由法律咨询暂不可用。' + MODEL_MESSAGES[code] + '仍可明确要求执行离线规则审核。',
+                    code, **details)
 
 
 def material_fingerprint(material):
@@ -372,7 +375,7 @@ def handle(turn, settings, material, files, key, review):
     try:
         result = chat_model.infer(config, context)
     except chat_model.ModelFailure as exc:
-        return unavailable(turn, str(exc), intent)
+        return unavailable(turn, str(exc), intent, diagnostic=exc.diagnostic)
     intent = result['intent']
     if intent in chat_model.REVIEW_INTENTS:
         return review_reply(turn, intent, settings, material, files, previous, serializer, review,
