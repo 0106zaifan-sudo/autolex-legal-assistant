@@ -24,6 +24,14 @@
 }
 ```
 
+### Qwen3.5-Plus 接入（私有验收）
+
+默认模板以 `AUTOCLAIM_CHAT_MODEL=qwen3.5-plus` 作为对话模型示例，审核引擎的 `QWEN_MODEL` 不随之更改。使用北京地域的百炼账户，在 **Codespaces Secrets** 中单独设置 `DASHSCOPE_API_KEY`，并在服务端运行环境设置 `AUTOCLAIM_CHAT_MODEL=qwen3.5-plus`。设置 Secrets 后须重新创建或重启 Codespace，重启 Python 服务让变量生效。请勿在前端 `VITE_*` 变量、网页输入框、仓库文件、提交日志或工单中粘贴密钥。
+
+部署前应检查模型是否对该百炼账户及地域开放。访问私有端口的 `GET /api/chat/settings`，仅能证明变量配置存在；还需先授权，再通过一条虚构汽车广告法律咨询实际调用验证 `model_status=used`。遇到 401/403、额度不足或供应商错误，应保持诚实降级；不可标记为真实调用通过。
+
+**费用说明：** 10 元可用余额是账户级余额，不是 AutoClaim 的单独调用预算；仅凭应用端变量无法设置精确的 8 元硬性止损。应在阿里云费用中心设置可用的预算/预警与服务限制，并在平台侧核查计费。不要用私有演示端口公开提供无限制模型访问。
+
 自由咨询使用服务端百炼兼容接口。显式设置 `AUTOCLAIM_CHAT_MODEL`（例如 `qwen-plus`）及 `DASHSCOPE_API_KEY` 启用，可通过 `AUTOCLAIM_CHAT_URL` 指定受限的百炼 HTTPS 兼容端点。配置探测不尝试调用接口，权限、额度和网络以实际请求结果为准。`cloud_review_available` 沿用现有审核密钥的可用性探测。浏览器无需模型密钥或服务端配置详情。
 
 ## 提交一轮消息
