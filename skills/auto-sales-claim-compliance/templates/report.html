@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="report-id" content="{{ report.report_id }}">
-<title>{{ '业务修改建议' if business else '法务审查报告' }}</title>
+<title>{{ '业务审核意见' if business else '法务审查报告' }}</title>
 <style>
 :root{font:17px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#24433e;background:#f7f9f6}
 *{box-sizing:border-box}
@@ -44,20 +44,21 @@ footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
 {% endfor %}
 <main>
 <header>
-  <h1>{{ '业务修改建议' if business else '法务审查报告' }}</h1>
+  <h1>{{ '业务审核意见' if business else '法务审查报告' }}</h1>
   <p>{{ report.material_filename or '汽车宣传文案' }}</p>
 </header>
 {% if business %}
-  <p class="summary">{{ urgent|length }} 处需要优先修改</p>
+  <p class="summary">{{ urgent|length }} 处高风险表述需处理</p>
   {% for c in urgent %}
     {% set word = c.issues | selectattr('type','equalto','wording_risk') | list %}
     <article data-claim-id="{{ c.id }}">
       <header><span class="index">{{ '%02d'|format(loop.index) }}</span><h3 class="body">{{ c.quote }}</h3></header>
-      <span class="label">修改建议</span>
-      <p class="action">{{ c.revision_suggestion or word[0].action }}</p>
+      <p class="reason">{{ word[0].reason }}</p>
+      <span class="label">处理意见</span>
+      <p class="action">{{ word[0].action }}</p>
     </article>
   {% else %}
-    <p class="empty">没有识别到需要优先修改的高风险措辞。</p>
+    <p class="empty">未识别到需要优先处理的高风险表述。</p>
   {% endfor %}
 {% else %}
   <p class="summary">{{ legal_matters|length }} 处需要法律复核</p>
@@ -67,8 +68,8 @@ footer{padding-top:22px;border-top:1px solid #dce8e1;margin-top:33px}
       {% for issue in c.issues if issue.type in ['wording_risk','fact_conflict'] %}
         <p class="reason">{{ issue.reason }}</p>
         {% if issue.type == 'wording_risk' %}
-          <span class="label">修改方向</span>
-          <p class="action">{{ c.revision_suggestion or issue.action }}</p>
+          <span class="label">处理要求</span>
+          <p class="action">{{ issue.action }}</p>
         {% else %}
           <span class="label">事实冲突 · 需要核对</span>
           <p class="action">{{ issue.action }}</p>
