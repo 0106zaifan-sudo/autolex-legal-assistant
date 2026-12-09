@@ -79,6 +79,178 @@ def configuration() -> ModelConfig | None:
     return ModelConfig(model, endpoint, key)
 
 
+LEGAL_CONCLUSION_OR_APPROVAL = re.compile(
+    r'(?:已经|确定|明确|认定|属于|构成)\s*(?:违法|虚假广告)|'
+    r'可以发布|(?:可以|允许|批准|通过|放心|直接|保证)\s*投放|100\s*%\s*合规', re.I)
+QUALIFIER_BEFORE_CONCLUSION = re.compile(
+    r'(?:可能|疑似|未必|不能|不应|不得|不可|尚未|尚不能|无法|是否|不代表|不意味着|并非)\s*
+    """Only catalogue-backed names and article numbers can appear in model prose.
+
+    These phrases are matched against the *selected* server catalogue sources;
+    unsupported laws or article numbers still fail closed.
+    """
+    phrases = set()
+    digit_provisions = {
+        'AD-4': '第4条', 'AD-8': '第8条', 'AD-9-3': '第9条第3项',
+        'AD-11': '第11条', 'AD-28': '第28条', 'AUCL-9': '第9条',
+    }
+    for key in basis_ids:
+        source = SOURCES[key]
+        title = source['title']
+        phrases.update({title, f'《{title}》', source['provision']})
+        if key in digit_provisions:
+            phrases.add(digit_provisions[key])
+        if key.startswith('AD-'):
+            phrases.update({'广告法', '《广告法》', '《中华人民共和国广告法》'})
+        if key.startswith('AUCL-'):
+            phrases.update({'反不正当竞争法', '《反不正当竞争法》',
+                            '《中华人民共和国反不正当竞争法》'})
+        if key == 'MIIT-2025':
+            phrases.update({'工信部联通装〔2025〕45号', '技术指南'})
+    return sorted(phrases, key=len, reverse=True)
+
+
+def prose(value, limit, allowed_claim_ids, secret, basis_ids=()):
+    if not isinstance(value, str) or len(value) > limit:
+        raise ValueError('invalid prose')
+    normalized = unicodedata.normalize('NFKC', value)
+    for article in _allowed_citation_phrases(basis_ids):
+        normalized = normalized.replace(unicodedata.normalize('NFKC', article), '')
+    if (_contains_unsafe_prose(normalized) or secret in value
+            or any(unicodedata.category(char) in {'Cc', 'Cf', 'Cs'} and char not in '\n\t' for char in value)
+            or set(re.findall(r'\bC-\d+\b', normalized)) - allowed_claim_ids):
+        raise ValueError('untrusted prose')
+    return value.strip()
+
+
+def validated_output(result, case, secret):
+    if not isinstance(result, dict):
+        raise ValueError('invalid output')
+    intent = result.get('intent')
+    if not isinstance(intent, str) or intent not in INTENTS:
+        raise ValueError('invalid intent')
+    if intent in REVIEW_INTENTS:
+        focus = result.get('focus_categories', [])
+        if (set(result) - {'intent', 'focus_categories', 'analysis', 'observations',
+                           'basis_ids', 'question'}
+                or any(result.get(key) not in (None, '', []) for key in
+                       ('analysis', 'observations', 'basis_ids', 'question'))
+                or not isinstance(focus, list) or len(focus) > 3
+                or any(not isinstance(category, str) or category not in CATEGORY for category in focus)):
+            raise ValueError('invalid review focus')
+        return {'intent': intent, 'focus_categories': list(dict.fromkeys(focus))}
+    if intent not in ANSWER_INTENTS:
+        if (set(result) - {'intent', 'focus_categories', 'analysis', 'observations',
+                           'basis_ids', 'question'}
+                or any(result.get(key) not in (None, '', []) for key in
+                       ('focus_categories', 'analysis', 'observations', 'basis_ids', 'question'))):
+            raise ValueError('unexpected fields')
+        return {'intent': intent}
+    if set(result) - {'intent', 'analysis', 'observations', 'basis_ids',
+                      'question', 'focus_categories'}:
+        raise ValueError('invalid answer fields')
+    if result.get('focus_categories') not in (None, []):
+        raise ValueError('unexpected answer focus')
+    ids = result.get('basis_ids', [])
+    observations = result.get('observations', [])
+    if (not isinstance(ids, list) or len(ids) > 5
+            or any(not isinstance(key, str) or key not in SOURCES for key in ids)
+            or not isinstance(observations, list) or len(observations) > 4):
+        raise ValueError('invalid sources or observations')
+    allowed = {item['id'] for item in case['claims']} if case else set()
+    # Qwen JSON Object mode guarantees valid JSON, not the presence of optional keys.
+    citations = list(dict.fromkeys(ids))
+    analysis = prose(result.get('analysis'), 1800, allowed, secret, citations)
+    question = prose(result.get('question', ''), 220, allowed, secret, citations)
+    if not (analysis or question) or len(re.findall('[?？]', question)) > 1:
+        raise ValueError('invalid answer')
+    return {
+        'intent': intent, 'analysis': analysis, 'question': question,
+        'observations': [prose(item, 280, allowed, secret, citations) for item in observations],
+        'basis_ids': citations,
+    }
+
+
+def structured_response_format(model):
+    """Qwen3.5-Plus can enforce the output shape; provider output remains untrusted."""
+    if not model.startswith('qwen3.5-plus'):
+        return {'type': 'json_object'}
+    return {
+        'type': 'json_schema',
+        'json_schema': {
+            'name': 'autoclaim_chat_v1', 'strict': True,
+            'schema': {
+                'type': 'object',
+                'properties': {
+                    'intent': {'type': 'string', 'enum': sorted(INTENTS)},
+                    'analysis': {'type': 'string'},
+                    'observations': {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 4},
+                    'basis_ids': {'type': 'array', 'items': {'type': 'string',
+                                                           'enum': sorted(SOURCES)}, 'maxItems': 5},
+                    'question': {'type': 'string'},
+                    'focus_categories': {'type': 'array', 'items': {'type': 'string',
+                                                                     'enum': sorted(CATEGORY)}, 'maxItems': 3},
+                },
+                'required': ['intent', 'analysis', 'observations', 'basis_ids',
+                             'question', 'focus_categories'],
+                'additionalProperties': False,
+            },
+        },
+    }
+
+
+def infer(config: ModelConfig, context: dict) -> dict:
+    body = json.dumps({
+        'model': config.model, 'temperature': 0, 'max_tokens': 1600,
+        **({'enable_thinking': False} if config.model.startswith('qwen3.5-plus') else {}),
+        'response_format': structured_response_format(config.model),
+        'messages': [
+            {'role': 'system', 'content': SYSTEM_PROMPT + '\n允许的法源 ID 与适用摘要：' +
+             json.dumps(LAW_NOTES, ensure_ascii=False)},
+            {'role': 'user', 'content': json.dumps(context, ensure_ascii=False)},
+        ],
+    }, ensure_ascii=False).encode('utf-8')
+    outgoing = request.Request(config.endpoint, body, headers={
+        'Content-Type': 'application/json', 'Authorization': f'Bearer {config.key}',
+    }, method='POST')
+    try:
+        with request.build_opener(NoRedirect()).open(outgoing, timeout=TIMEOUT_SECONDS) as response:
+            raw = response.read(MAX_PROVIDER_BYTES + 1)
+    except error.HTTPError as exc:
+        exc.close()
+        code = 'access_denied' if exc.code in (401, 403) else 'provider_error'
+        raise ModelFailure(code) from None
+    except error.URLError as exc:
+        code = 'timeout' if isinstance(exc.reason, TimeoutError) else 'provider_error'
+        raise ModelFailure(code) from None
+    except TimeoutError:
+        raise ModelFailure('timeout') from None
+    except (OSError, HTTPException):
+        raise ModelFailure('provider_error') from None
+    try:
+        if len(raw) > MAX_PROVIDER_BYTES:
+            raise ValueError('provider response exceeded limit')
+        choice = json.loads(raw)['choices'][0]
+        if choice.get('finish_reason') != 'stop':
+            raise ValueError('incomplete provider response')
+        result = json.loads(choice['message']['content'])
+        return validated_output(result, context.get('case'), config.key)
+    except (AttributeError, KeyError, IndexError, TypeError, ValueError, RecursionError):
+        raise ModelFailure('invalid_response') from None
+)
+
+
+def _contains_unsafe_prose(normalized):
+    for match in UNSAFE_PROSE.finditer(normalized):
+        if (LEGAL_CONCLUSION_OR_APPROVAL.fullmatch(match.group(0))
+                and QUALIFIER_BEFORE_CONCLUSION.search(normalized[max(0, match.start()-24):match.start()])):
+            # A warning such as "不能认定违法" or "可能构成虚假广告"
+            # is not an unconditional legal conclusion or publication approval.
+            continue
+        return True
+    return False
+
+
 def _allowed_citation_phrases(basis_ids):
     """Only catalogue-backed names and article numbers can appear in model prose.
 
