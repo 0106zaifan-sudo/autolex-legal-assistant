@@ -147,6 +147,32 @@ class CrossDocumentPdfTests(unittest.TestCase):
         self.assertFalse(any(c["category"] == "pricing_and_promotion"
                              for c in reply.json["report"]["reference_checks"]))
 
+    def test_staged_pdf_additions_change_the_report_snapshot(self):
+        stages = [
+            [],
+            [("02_澄岳S7_产品技术参数.pdf", PRODUCT)],
+            [("02_澄岳S7_产品技术参数.pdf", PRODUCT),
+             ("04_澄岳S7_辅助驾驶功能说明.pdf", DRIVER)],
+            [("02_澄岳S7_产品技术参数.pdf", PRODUCT),
+             ("04_澄岳S7_辅助驾驶功能说明.pdf", DRIVER),
+             ("03_澄岳S7_购车活动细则.pdf", PROMOTION)],
+        ]
+        reports = [self.review(stage).json["report"] for stage in stages]
+        self.assertEqual([len(item["attachments"]) for item in reports], [0, 1, 2, 3])
+        self.assertEqual([len(item["reference_checks"]) for item in reports], [0, 2, 3, 5])
+        self.assertEqual(len({item["report_id"] for item in reports}), 4)
+        self.assertEqual(
+            {item["category"] for item in reports[-1]["reference_checks"]},
+            {"range_and_performance", "driving_automation",
+             "pricing_and_promotion", "service_commitment"},
+        )
+        self.assertTrue(all(
+            check["reference"]["page"] == 1
+            and check["reference"]["line"]
+            and check["reference"]["quote"]
+            for check in reports[-1]["reference_checks"]
+        ))
+
 
 if __name__ == "__main__":
     unittest.main()
