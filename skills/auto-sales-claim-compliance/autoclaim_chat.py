@@ -298,10 +298,18 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
         'outcome_counts': counts, 'risk_counts': levels, 'priority': priority, 'priority_text': action,
         'assessment_outcome': assessment['outcome'], 'ai_status': report['ai_status'], 'focus': focus_summary,
     }
-    breakdown = '、'.join(f'{label} {counts[key]} 项' for key, label in OUTCOME_LABELS.items())
-    reply = f'审核完成。识别 {assessment["claim_count"]} 条主张，{risk_count} 条需要处理（{breakdown}）。{action}{EVIDENCE_BOUNDARY}'
-    if focus_summary:
-        reply += f'关注范围内识别 {focus_summary["claim_count"]} 条主张，{focus_summary["risk_count"]} 条需要处理。'
+    # UI summary is a decision, not a recital of every evidence-only state.
+    urgent_wording = sum(
+        item['risk'] == 'high'
+        and any(issue.get('type') == 'wording_risk' for issue in item['issues'])
+        for item in report['claims']
+    )
+    if urgent_wording:
+        reply = f'审核完成，{urgent_wording} 处表述需要优先修改。点击报告查看修改建议。'
+    else:
+        reply = '审核完成，未发现高优先级的表述修改项。'
+    if counts['fact_conflict']:
+        reply += f' 另有 {counts["fact_conflict"]} 处数值差异可在法务视图核对。'
     return response(turn, 'review', intent, 'review_skill', reply, model_status,
                     review=review_payload, report_card=card, report_token=token)
 
