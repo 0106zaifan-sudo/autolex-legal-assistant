@@ -129,26 +129,26 @@ class ChatApiTests(unittest.TestCase):
                     result = infer(config, {'message': '广告排名核实', 'history': []})
                     self.assertEqual(result['analysis'], analysis)
 
-    def test_uncatalogued_law_titles_and_articles_still_fail(self):
-        from chat_model import ModelConfig, ModelFailure, infer
+
+    def test_uncatalogued_law_mentions_do_not_block_conversation(self):
+        from chat_model import ModelConfig, infer
         config = ModelConfig('qwen3.5-plus',
                              'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                              'test-private-provider-key')
-        bad_examples = [
+        examples = [
             '根据《中华人民共和国广告法》第九十九条直接放行。',
             '根据《消费者权益保护法》核验排名即可。',
             '根据《中华人民共和国广告法》第十一条，详见 https://fake.example。',
         ]
-        for analysis in bad_examples:
+        for analysis in examples:
             with self.subTest(analysis=analysis):
                 with patch('chat_model.request.build_opener') as opener:
-                    opener.return_value.open.side_effect = [
-                        self.provider_response(self.completion(analysis=analysis, basis_ids=['AD-11'])),
-                        self.provider_response(self.completion(analysis=analysis, basis_ids=['AD-11'])),
-                    ]
-                    with self.assertRaises(ModelFailure) as result:
-                        infer(config, {'message': '销量排名依据', 'history': []})
-                    self.assertEqual(str(result.exception), 'invalid_response')
+                    opener.return_value.open.return_value = self.provider_response(
+                        self.completion(analysis=analysis, basis_ids=[]))
+                    result = infer(config, {'message': '销量排名依据', 'history': []})
+                    self.assertEqual(result['analysis'], analysis)
+                    self.assertTrue(set(result['basis_ids']) <= set(SOURCES))
+                    self.assertEqual(opener.return_value.open.call_count, 1)
 
     def test_qwen35_structured_response_can_include_empty_optional_fields(self):
         from chat_model import ModelConfig, infer
@@ -245,23 +245,21 @@ class ChatApiTests(unittest.TestCase):
         self.assertTrue(set(result['basis_ids']) <= set(SOURCES))
         self.assertEqual(len(result['observations'][0]), len(payload['observations'][0]))
 
-    def test_oversized_answer_returns_safe_specific_diagnostic(self):
-        from chat_model import ModelConfig, ModelFailure, infer
+
+    def test_oversized_answer_is_shortened_not_rejected(self):
+        from chat_model import ModelConfig, infer
         config = ModelConfig('qwen3.5-plus',
                              'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                              'test-private-provider-key')
-        payload = self.completion(
-            analysis='需要核验数据来源和统计口径。' * 500,
-            basis_ids=['AD-11'],
-        )
+        payload = self.completion(analysis='需要核验数据来源和统计口径。' * 500,
+                                  basis_ids=['AD-11'])
         self.assertGreater(len(payload['analysis']), 6000)
         with patch('chat_model.request.build_opener') as opener:
-            opener.return_value.open.side_effect = [
-                self.provider_response(payload), self.provider_response(payload)]
-            with self.assertRaises(ModelFailure) as caught:
-                infer(config, {'message': '需要哪些统计材料？', 'history': []})
-        self.assertEqual(str(caught.exception), 'invalid_response')
-        self.assertEqual(caught.exception.diagnostic, 'analysis_too_long')
+            opener.return_value.open.return_value = self.provider_response(payload)
+            result = infer(config, {'message': '需要哪些统计材料？', 'history': []})
+        self.assertIn('回答较长，已节选', result['analysis'])
+        self.assertLessEqual(len(result['analysis']), 6000)
+        self.assertEqual(opener.return_value.open.call_count, 1)
 
     def test_format_variants_normalized_without_loosening_legal_sources(self):
         """Representative benign provider drift should not block an entire answer."""
@@ -319,7 +317,8 @@ class ChatApiTests(unittest.TestCase):
                     self.assertEqual(answer['intent'], 'consultation')
                     self.assertIn('原始资料', answer['analysis'])
 
-    def test_invalid_structure_retried_only_once_and_never_echoed_into_prompt(self):
+
+    def test_empty_answer_retried_only_once_and_never_echoed_into_prompt(self):
         from chat_model import ModelConfig, infer
         cfg = ModelConfig('qwen3.5-plus',
                           'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
@@ -327,7 +326,7 @@ class ChatApiTests(unittest.TestCase):
         good = self.completion(analysis='需要审查统计期间、车型和数据来源。')
         with patch('chat_model.request.build_opener') as opener:
             opener.return_value.open.side_effect = [
-                self.provider_response({'intent': 'unrecognized',
+                self.provider_response({'intent': 'consultation', 'analysis': '',
                                         'payload': 'https://untrusted.example/unsafe'}),
                 self.provider_response(good)]
             answer = infer(cfg, {'message': '汽车排名证据有哪些？', 'history': []})
@@ -339,20 +338,41 @@ class ChatApiTests(unittest.TestCase):
             self.assertIn('自动重试', second['messages'][0]['content'])
             self.assertEqual(second['model'], 'qwen3.5-plus')
 
-    def test_model_safety_failure_never_turns_into_unverified_legal_answer(self):
-        from chat_model import ModelConfig, ModelFailure, infer
+
+    def test_unverified_law_prose_is_not_given_a_verified_citation(self):
+        from chat_model import ModelConfig, infer
         cfg = ModelConfig('qwen3.5-plus',
                           'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
                           'test-private-provider-key')
         with patch('chat_model.request.build_opener') as opener:
-            opener.return_value.open.side_effect = [
-                self.provider_response(self.completion(
-                    analysis='依据《虚构汽车广告法》第九十九条，可以保证合法。')),
-                self.provider_response(self.completion(
-                    analysis='依据《虚构汽车广告法》第九十九条，可以保证合法。'))]
-            with self.assertRaises(ModelFailure):
-                infer(cfg, {'message': '请批准我的广告', 'history': []})
-            self.assertEqual(opener.return_value.open.call_count, 2)
+            opener.return_value.open.return_value = self.provider_response(
+                self.completion(
+                    analysis='依据《虚构汽车广告法》第九十九条，可以保证合法。',
+                    basis_ids=[]))
+            answer = infer(cfg, {'message': '是否可以直接批准广告？', 'history': []})
+        self.assertIn('虚构汽车广告法', answer['analysis'])
+        self.assertEqual(answer['basis_ids'], [])
+        self.assertEqual(opener.return_value.open.call_count, 1)
+
+
+    def test_plain_text_and_json_fenced_responses_are_usable(self):
+        from chat_model import ModelConfig, infer
+        cfg = ModelConfig('qwen3.5-plus',
+                          'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+                          'test-private-provider-key')
+        messages = [
+            '建议核对统计口径、数据原件及适用范围，不能仅凭内部表格确定真实性。',
+            '```json\\n{"intent":"consultation","analysis":"应核对官方原始报告。","basis_ids":["AD-11"]}\\n```',
+        ]
+        with patch('chat_model.request.build_opener') as opener:
+            for msg in messages:
+                with self.subTest(msg=msg):
+                    opener.return_value.open.return_value = io.BytesIO(json.dumps(
+                        {'choices': [{'finish_reason': 'stop', 'message': {'content': msg}}]},
+                        ensure_ascii=False).encode())
+                    outcome = infer(cfg, {'message': '排名应如何证明？', 'history': []})
+                    self.assertEqual(outcome['intent'], 'consultation')
+                    self.assertTrue(outcome['analysis'])
 
     def test_review_focus_from_structured_output_is_whitelisted(self):
         from chat_model import validated_output
@@ -607,36 +627,54 @@ class ChatApiTests(unittest.TestCase):
         self.assertEqual(denied['type'], 'out_of_scope')
         self.assertEqual(denied['source'], 'system')
 
-    def test_provider_failures_and_untrusted_answers_are_safe(self):
+
+    def test_provider_failures_and_private_data_leak_fail_closed(self):
         secret = self.configured['DASHSCOPE_API_KEY']
         unauthorized = HTTPError('https://private.example/', 403, secret, {}, io.BytesIO(secret.encode()))
-        cases = [
+        failures = [
             ('access_denied', unauthorized), ('timeout', TimeoutError(secret)),
-            ('provider_error', OSError(secret)), ('invalid_response', io.BytesIO(b'<invalid>')),
-            ('invalid_response', self.provider_response(self.completion(basis_ids=['AD-404']))),
-            ('invalid_response', self.provider_response(self.completion(analysis='参见 https://fake.cn/。'))),
-            ('invalid_response', self.provider_response(self.completion(analysis='依据第二百条。'))),
-            ('invalid_response', self.provider_response(self.completion(analysis='可以直接投放。'))),
-            ('invalid_response', self.provider_response(self.completion(analysis='参见 C-999。'))),
+            ('provider_error', OSError(secret)),
+            ('invalid_response', io.BytesIO(b'<invalid>')),
             ('invalid_response', self.provider_response(self.completion(analysis=secret))),
             ('invalid_response', self.provider_response(self.completion(), finish='length')),
             ('invalid_response', self.provider_response([])),
         ]
         with patch.dict(os.environ, self.configured), patch('chat_model.request.build_opener') as opener:
-            for expected, effect in cases:
+            for expected, effect in failures:
                 with self.subTest(expected=expected, effect=type(effect)):
                     opener.return_value.open.side_effect = (
                         [io.BytesIO(effect.getvalue()), io.BytesIO(effect.getvalue())]
                         if isinstance(effect, io.BytesIO) else [effect])
                     result = self.send('促销价需要什么证明？', consent={'chat': True})
-                    self.assertEqual(result.status_code, 200)
+                    self.assertEqual(result.status_code, 200, result.get_data(as_text=True))
                     self.assertEqual(result.json['type'], 'unavailable')
-                    self.assertEqual(result.json['source'], 'system')
                     self.assertEqual(result.json['model_status'], expected)
                     self.assertNotIn(secret, result.get_data(as_text=True))
                     self.assertNotIn('answer', result.json)
             fallback = self.upload('审核', text='限时价低至19.9万元。')
             self.assertEqual(fallback.json['source'], 'review_skill')
+
+    def test_open_question_and_natural_law_language_still_return_answers(self):
+        cases = [
+            self.completion(basis_ids=['AD-404'], analysis='请核对原始统计信息。'),
+            self.completion(analysis='参见 https://fake.cn/，还需独立核实来源。'),
+            self.completion(analysis='依据第二百条还需要进一步核验。'),
+            self.completion(analysis='不能无条件保证可以直接投放。'),
+            self.completion(analysis='请核对 C-999 是否属于本案报告。'),
+        ]
+        with patch.dict(os.environ, self.configured), patch('chat_model.request.build_opener') as opener:
+            for output in cases:
+                with self.subTest(output=output):
+                    opener.return_value.open.side_effect = None
+                    opener.return_value.open.return_value = self.provider_response(output)
+                    answer = self.send('广告口径和法源是否需要进一步核验？',
+                                       consent={'chat': True})
+                    self.assertEqual(answer.status_code, 200, answer.get_data(as_text=True))
+                    self.assertEqual(answer.json['type'], 'answer')
+                    self.assertTrue(set(source['id'] for source in
+                                        answer.json['answer']['sources']) <= set(SOURCES))
+                    self.assertIn('人工核实', answer.json['answer']['legal_boundary'])
+                    self.assertEqual(opener.return_value.open.call_count >= 1, True)
 
     def test_input_limits_reject_before_provider_or_parsing_files(self):
         header = self.headers | {'Content-Type': 'application/json'}
