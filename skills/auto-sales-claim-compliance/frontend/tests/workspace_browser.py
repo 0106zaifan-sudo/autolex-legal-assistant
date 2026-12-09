@@ -68,11 +68,12 @@ def run(page, url, width, out):
     snapshot = first_turn["review"]
     assert snapshot["report"]["material_filename"] == "ad.txt"
     open_report()
-    expect(page.get_by_role("tab",name="业务修改建议")).to_have_attribute("aria-selected","true")
+    expect(page.get_by_role("tab",name="业务审核意见")).to_have_attribute("aria-selected","true")
     urgent = [c for c in snapshot["report"]["claims"]
               if c["risk"] == "high" and any(i["type"] == "wording_risk" for i in c["issues"])]
     expect(page.locator(".decision-item")).to_have_count(len(urgent))
     visible_report = page.locator(".report-panel").inner_text()
+    assert "修改建议" not in visible_report
     assert "证据不足" not in visible_report
     assert "C-001" not in visible_report
     if urgent:
@@ -80,10 +81,8 @@ def run(page, url, width, out):
         if source_location.count():
             source_location.click()
             expect(page.locator("mark")).to_have_text(urgent[0]["quote"])
-        page.context.grant_permissions(["clipboard-read","clipboard-write"])
-        page.get_by_role("button",name="复制第 1 条修改建议").click()
-        assert page.evaluate("navigator.clipboard.readText()") == page.locator(".decision-change p").first.inner_text()
-    assert download("导出修改意见").decode() == snapshot["reports"]["business_brief"]
+        expect(page.locator(".decision-change strong").first).to_have_text("处理意见")
+    assert download("导出业务审核意见").decode() == snapshot["reports"]["business_brief"]
     page.get_by_role("tab",name="法务审查依据").click()
     substantive = [c for c in snapshot["report"]["claims"]
                   if any(i["type"] in ("wording_risk", "fact_conflict") for i in c["issues"])]
