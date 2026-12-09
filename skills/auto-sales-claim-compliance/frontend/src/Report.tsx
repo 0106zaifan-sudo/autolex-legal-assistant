@@ -13,7 +13,8 @@ type Finding = {
     status: string;
     value?: number;
     unit?: string;
-    source_location?: { page?: number; line?: number; row?: number };
+    source_location?: { page?: number; line?: number; row?: number; quote?: string };
+    reference_excerpt?: string;
   }[];
   id: string;
   quote: string;
