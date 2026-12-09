@@ -16,7 +16,7 @@ MODEL = 'product_scope_mismatch_pending_review'
 STANDARD = 'test_standard_mismatch_pending_review'
 CONDITIONS = 'condition_scope_mismatch_pending_review'
 PRIORITY = (CONFLICT, MATCH, BOUND, CONDITIONS, STANDARD, MODEL)
-OUTCOMES = ('fact_conflict', 'wording_risk', 'evidence_insufficient', 'no_issue_found')
+OUTCOMES = ('fact_conflict', 'reference_discrepancy', 'wording_risk', 'evidence_insufficient', 'no_issue_found')
 DEFAULT_ACTION = '核对原文与适用材料，补充对应证明后提交复核。'
 
 WORDING = {
