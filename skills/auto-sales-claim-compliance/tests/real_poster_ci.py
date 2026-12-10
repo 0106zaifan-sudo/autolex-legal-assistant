@@ -144,6 +144,12 @@ def main() -> None:
     assert "未识别到明确的表述风险或事实冲突" not in exported
     assert all(claim["layout_context"]["standard"] == "CLTC" for claim in range_claims)
     assert len({c["layout_context"]["caption_rect"][0] for c in range_claims}) == 3
+    notes = report["visual_review"].get("source_notes", [])
+    assert len(notes) >= 1, "Poster fine print read by OCR was not retained in the report"
+    assert any("数据来自" in note["text"] for note in notes)
+    assert "查看原图小字说明" in exported and "数据来自" in exported
+    assert report["visual_review"]["complete_graphic_semantic_review"] is False
+
 
 
 if __name__ == "__main__":
