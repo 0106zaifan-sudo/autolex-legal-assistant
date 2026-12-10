@@ -434,3 +434,17 @@
 .decision-parameter-item button {font-size:17px;min-height:44px;padding:8px 14px;border:1px solid #bad7c8;border-radius:11px;background:#edf5ef;color:#245f52;font-weight:700;cursor:pointer}
 .decision-parameter-item button:hover {background:#dcece2}
 .decision-parameter-item button:focus-visible {outline:3px solid #79b7a3;outline-offset:3px}
+
+/* Source-grounded disclaimer OCR. Distinct from a legal-risk finding. */
+.report-panel .decision-source-notes {
+  display: block;
+  padding: 12px 0;
+  margin-top: 22px;
+  border-top: 1px solid #dce8df;
+}
+.report-panel .decision-source-notes p {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
