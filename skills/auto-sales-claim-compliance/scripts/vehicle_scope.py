@@ -25,6 +25,7 @@ class Scope:
     trim: str = ""
     configuration: str = ""
     brand: str = ""
+    eligible_trims: frozenset[str] = frozenset()
 
     def advance(self, line):
         models = model_ids(line)
@@ -48,11 +49,26 @@ class Scope:
             if model_ids(code[0]) and (edition := _EDITION.match(line[code.end():])):
                 trims.add(edition[1].casefold())
         if len(trims) > 1:
-            return Scope()  # A comparison table cannot identify a single trim.
+            # "适用车型：S7 标准版及远行版" states a shared vehicle
+            # identity and a *set* of eligible trims. Do not discard S7,
+            # and do not accidentally treat one trim as all trims.
+            if model_field or re.search(r"(?:适用版本|适用配置|适用范围)\\s*[:：]", line):
+                return replace(scope, trim="", configuration="",
+                               eligible_trims=frozenset(trims))
+            return Scope()  # Comparison table with no single applicability scope.
         if trims:
-            trim = next(iter(trims))
-            if trim != scope.trim:
-                scope = replace(scope, trim=trim, configuration="")
+            # A one-line price, footnote or entitlement ("标准版官方指导价")
+            # must not change the section scope of subsequent paragraphs.
+            # Only a model/trim heading or explicit configuration field does.
+            section_label = re.fullmatch(
+                r"\\s*(?:[\\w]{1,8}版|Pro(?:\\s+Max)?|Max|Plus|Ultra)\\s*[:：]?\\s*",
+                line, re.I,
+            )
+            if models or model_field or section_label or _CONFIG_FIELD.match(line):
+                trim = next(iter(trims))
+                if trim != scope.trim or scope.eligible_trims:
+                    scope = replace(scope, trim=trim, configuration="",
+                                    eligible_trims=frozenset())
         if config := _CONFIG_FIELD.match(line):
             scope = replace(scope, configuration=config[1].strip().casefold())
         return scope
@@ -61,6 +77,12 @@ class Scope:
         return (len(self.models) == 1 and self.models == other.models
                 and not (self.brand and other.brand and self.brand != other.brand)
                 and not (self.trim and other.trim and self.trim != other.trim)
+                and not (self.trim and other.eligible_trims
+                         and self.trim not in other.eligible_trims)
+                and not (other.trim and self.eligible_trims
+                         and other.trim not in self.eligible_trims)
+                and not (self.eligible_trims and other.eligible_trims
+                         and self.eligible_trims.isdisjoint(other.eligible_trims))
                 and not (self.configuration and other.configuration
                          and self.configuration != other.configuration))
 
