@@ -126,6 +126,18 @@ def main() -> None:
     assert result["readable_report"].find(report["report_id"]) >= 0
     assert len(result["pages"]) == 1
     assert (OUT / "marked_p1.png").stat().st_size > 1000
+    # Do not declare success merely because upload, OCR and export work.
+    # Source image contains three visually associated model/range panels;
+    # all three figures are independently recognized by OCR.
+    recognized = (OUT / "ocr_text.txt").read_text(encoding="utf-8")
+    for number in ("835km", "770km", "760km"):
+        assert number in recognized, f"OCR omitted {number}"
+    range_claims = [item for item in report.get("claims", [])
+                    if item["category"] == "range_and_performance"]
+    assert len(range_claims) >= 3, (
+        f"Layout-sensitive range claim extraction failed: {len(range_claims)} "
+        "claims for 3 numeric panels; investigate per-column OCR relationships"
+    )
 
 
 if __name__ == "__main__":
