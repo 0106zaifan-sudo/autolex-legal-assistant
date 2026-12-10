@@ -259,6 +259,7 @@ export function Report({
                               {relation.filename || "关联材料"}
                               {relation.source_location?.page
                                 ? " · 第" + relation.source_location.page + "页" : ""}
+                              {relation.source_location?.line ? " · 第" + relation.source_location.line + "行" : ""}
                               {relation.reference_excerpt
                                 ? " · “" + relation.reference_excerpt + "”" : ""}
                               {fact?.standard ? " · " + fact.standard : ""}

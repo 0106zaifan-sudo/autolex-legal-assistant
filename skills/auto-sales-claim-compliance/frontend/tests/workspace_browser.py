@@ -1,6 +1,7 @@
 """End-to-end acceptance for AutoClaim's single conversation input and review flow."""
 import argparse
 import base64
+import hashlib
 import io
 import json
 import os
@@ -10,8 +11,12 @@ import time
 from pathlib import Path
 from urllib.request import urlopen
 
+import pymupdf
 from PIL import Image
 from playwright.sync_api import expect, sync_playwright
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
+from test_reference_documents import AD, DRIVER, PRODUCT, PROMOTION, pdf as text_pdf
 
 
 def suite(page, url, width, out):
@@ -135,6 +140,65 @@ def suite(page, url, width, out):
     assert "事实对照" in page.locator(".report-panel").inner_text()
     report_close()
 
+    # Each file chooser action adds exactly one PDF to the live conversation.
+    new()
+    stages = []
+    previous_id = None
+    previous_checks = []
+    original_pages = None
+    case = None
+    filenames = ["01_澄岳S7_上市宣传海报.pdf", "02_澄岳S7_产品技术参数.pdf",
+                 "04_澄岳S7_辅助驾驶功能说明.pdf", "03_澄岳S7_购车活动细则.pdf"]
+    for step, (name, lines) in enumerate(zip(filenames, [AD, PRODUCT, DRIVER, PROMOTION])):
+        upload(name, text_pdf(lines), "application/pdf")
+        turn = review()
+        report = turn["review"]["report"]
+        if step == 0:
+            case = turn["case_id"]
+            assert case and case != combined["case_id"]
+        assert turn["case_id"] == case
+        assert turn["report_card"]["supersedes_report_id"] == previous_id
+        assert report["report_id"] not in {r["report_id"] for r in stages}
+        assert report["material_filename"] == filenames[0]
+        assert {a["filename"] for a in report["attachments"]} == set(filenames[1:step+1])
+        page_images = [p["original_png"] for p in turn["review"]["pages"]]
+        if step == 0:
+            original_pages = page_images
+        assert original_pages and page_images == original_pages
+        checks = report["reference_checks"]
+        assert len(checks) == [0, 2, 3, 5][step]
+        assert all(check in checks for check in previous_checks)
+        report_open()
+        html = download("导出审核报告")
+        assert html.decode() == turn["review"]["readable_report"]
+        assert json.loads(download("原始数据")) == report
+        assert report["report_id"] in html.decode()
+        for check in checks:
+            claim = next(c for c in report["claims"] if c["id"] == check["claim_id"])
+            assert claim["quote"] in html.decode() and check["reason"] in html.decode()
+            ref = check["reference"]
+            assert ref["filename"] in html.decode() and ref["quote"] in html.decode()
+            assert ref["page"] and ref["line"] and check["legal_basis_ids"]
+        stages.append({"case_id": case, "report_id": report["report_id"], "supersedes_report_id": previous_id,
+                       "attachments": report["attachments"], "extracted_facts": report["extracted_facts"],
+                       "reference_checks": checks, "html_sha256": hashlib.sha256(html).hexdigest(),
+                       "primary_claims": [{k: c[k] for k in ("id", "quote", "span", "risk", "outcome")}
+                                          for c in report["claims"]]})
+        if step == 3:
+            entry = page.locator(".decision-item").filter(has_text="620").first
+            entry.locator("summary").click()
+            entry.scroll_into_view_if_needed()
+            page.screenshot(path=out / f"{width}-four-pdf.png")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        report_close()
+        previous_id = report["report_id"]
+        previous_checks = checks
+    (out / f"{width}-four-stages.json").write_text(json.dumps(stages, ensure_ascii=False, indent=2))
+    page.locator(".report-card").first.click()
+    expect(page.locator(".decision-source")).to_contain_text("历史报告")
+    expect(page.get_by_text("导出审核报告", exact=True)).to_have_count(0)
+    report_close()
+
     # Drag/drop is the same upload path and gives a visible hover signal.
     new()
     pdf = urlopen(url + "/api/demo.pdf").read()
@@ -199,9 +263,9 @@ def model_suite(page, url, width, out):
     assert "上一轮" in chat("那只写去年可以吗？")["answer"]["analysis"]
     review = chat("请审核：真正的全自动驾驶")
     assert review["type"] == "review"
-    refused = chat("请解释当前报告", authorize=False)
+    refused = chat("请解释报告中的合规审核结论。", authorize=False)
     assert refused["model_status"] == "case_consent_required"
-    approved = chat("请解释当前报告", authorize=True)
+    approved = chat("请解释报告中的合规审核结论。", authorize=True)
     assert approved["answer"]["report_id"] == review["report_card"]["report_id"]
     page.screenshot(path=out / f"{width}-mock-provider.png")
 
@@ -213,6 +277,49 @@ def model_suite(page, url, width, out):
     assert clean["case_id"] is None
     assert clean["answer"]["report_id"] is None
     assert "上一轮" not in clean["answer"]["analysis"]
+
+
+    # Rasterize a synthetic ad to create a real image-only PDF.
+    with pymupdf.open(stream=text_pdf(["绝对安全"]), filetype="pdf") as src, pymupdf.open() as doc:
+        raster = src[0].get_pixmap().tobytes("png")
+        pg = doc.new_page()
+        pg.insert_image(pg.rect, stream=raster)
+        scan = doc.tobytes()
+        doc.insert_pdf(src, start_at=0)
+        mixed = doc.tobytes()
+
+    def upload_pdf(name, raw):
+        page.locator('input[type=file]').set_input_files(
+            {"name": name, "mimeType": "application/pdf", "buffer": raw})
+
+    def submit_ocr(approve, status, expected_page):
+        dialogs = []
+        def respond(dialog):
+            dialogs.append(dialog.message)
+            dialog.accept() if approve else dialog.dismiss()
+        page.once("dialog", respond)
+        with page.expect_response(lambda r: r.url.endswith("/api/chat") and r.status == status) as result:
+            page.get_by_role("button", name="发送", exact=True).click()
+        assert len(dialogs) == 1 and f"第 {expected_page} 页" in dialogs[0], dialogs
+        return result.value.json()
+
+    upload_pdf("扫描宣传.pdf", scan)
+    assert "error" in submit_ocr(False, 400, 1)
+    expect(page.get_by_label("已添加材料")).to_contain_text("扫描宣传.pdf")
+    assert "review" not in submit_ocr(True, 502, 1)
+    expect(page.get_by_role("alert")).to_contain_text("重试")
+    expect(page.get_by_label("已添加材料")).to_contain_text("扫描宣传.pdf")
+    scanned = submit_ocr(True, 200, 1)
+    assert scanned["review"]["report"]["visual_review"]["page_sources"] == ["qwen_ocr"]
+    expect(page.locator(".report-card")).to_have_count(1)
+    prompt.fill("开始一个新的广告审核")
+    prompt.press("Enter")
+    expect(page.locator(".report-card")).to_have_count(0)
+    upload_pdf("混合宣传.pdf", mixed)
+    recovered = submit_ocr(True, 200, 2)
+    assert recovered["case_id"] != scanned["case_id"]
+    assert recovered["report_card"]["supersedes_report_id"] is None
+    assert recovered["review"]["report"]["visual_review"]["page_sources"] == ["pdf_text", "qwen_ocr"]
 
 
 def main():
@@ -242,7 +349,7 @@ def main():
                     executable_path=args.chromium, args=["--no-sandbox"])
                 for width in (1440, 1366, 390):
                     viewport = {"width": width, "height": 844 if width == 390 else 900}
-                    with browser.new_context(viewport=viewport) as context:
+                    with browser.new_context(viewport=viewport, reduced_motion="reduce" if width == 390 else "no-preference") as context:
                         suite(context.new_page(), args.url, width, args.output)
                     with browser.new_context(viewport=viewport) as context:
                         model_suite(context.new_page(), fixture_url, width, args.output)

@@ -16,6 +16,7 @@ from urllib.parse import urlsplit
 from assessment import SCHEMA_VERSION, assess, check_facts, make_claims, validate_facts
 from reference_review import cross_reference, attach_reference_checks
 from attachments import ingest_attachments
+from vehicle_scope import Scope, primary_scopes
 from claim_context import (ASSIST, CHARGE_POWER, IMPLICIT_DRIVING, PRICE_PREFIX, PRICE_SUFFIX, RANGE_VALUE, SCOPE_LABEL,
                            charging_spans, details, nearby_text, normalize, product_scope)
 from review import (PATTERNS, RISK_ORDER, SOURCES, assertion_negated,
@@ -280,9 +281,21 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
         )
     )]
     findings = merge_candidates(base, supplement, text)
+    sections = primary_scopes(text, findings)
     labels = list(SCOPE_LABEL.finditer(normalize(text).replace('\f', '\n')))
     for finding in findings:
         finding['scope'] = product_scope(finding, payload, labels)
+        # A later unlabelled model/trim heading supersedes earlier labelled metadata.
+        section = sections[finding['id']]
+        declared = finding['scope']
+        if section.models and declared['product_model']:
+            identity = Scope().advance('车型：' + declared['product_model'])
+            if identity.models != section.models or (identity.brand and section.brand and identity.brand != section.brand):
+                declared.update(product_model=None, configuration=None)
+        if section.trim and declared['configuration']:
+            config = Scope().advance('配置：' + declared['configuration'])
+            if config.trim and config.trim != section.trim:
+                declared['configuration'] = section.trim
         finding['metric'], finding['qualifiers'] = details(text, finding)
         if finding['metric'] and finding['scope']['configuration']:
             finding['metric']['configuration'] = finding['scope']['configuration']
@@ -313,9 +326,13 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
     check_facts(findings, payload, attachments['extracted_facts'])
     for finding in findings:
         assess(finding, payload, attachments)
-    references = cross_reference(findings, text, attachment_files or [], attachments)
-    reference_checks = attach_reference_checks(findings, references)
+    references = cross_reference(findings, text, attachment_files or [], attachments, sections)
+    attach_reference_checks(findings, references)
     claims, assessment = make_claims(text, findings)
+    reference_checks = [
+        dict(check, finding_id=finding['id'], claim_id=finding['claim_id'])
+        for finding in findings for check in references.get(finding['id'], [])
+    ]
     highest = max((f['risk'] for f in findings), key=RISK_ORDER.__getitem__, default='no_rule_hit')
     recommendations = {'high':'hold_for_legal_review', 'medium':'collect_product_evidence_and_review',
                        'needs_review':'manual_context_verification', 'no_rule_hit':'manual_review_still_required'}

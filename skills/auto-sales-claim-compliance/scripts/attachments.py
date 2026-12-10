@@ -14,6 +14,7 @@ from claim_context import (
     details, normalize,
 )
 from review import assertion_negated
+from vehicle_scope import Scope
 
 MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024
 MAX_ATTACHMENTS = 6
@@ -121,11 +122,26 @@ def _table(text: str, suffix: str):
             raise ValueError('CSV 列分隔或引号格式有误。') from exc
 
 
-def _prose(page: int | None, text: str):
-    scope = {}
+def _prose(page: int | None, text: str, previous_scope: dict):
+    scope = previous_scope.copy()
+    previous_scope.clear()
+    if not text.strip():
+        return
+    section = Scope()
+    if scope.get('product_model'):
+        section = section.advance('车型：' + scope['product_model'])
+    if scope.get('configuration'):
+        section = section.advance('配置：' + scope['configuration'])
     location = {'page': page} if page else {}
     raw_lines = text.splitlines()
     for index, line in enumerate(raw_lines, 1):
+        current = section.advance(line.strip())
+        if current.models != section.models or current.brand != section.brand:
+            scope.clear()
+        elif current.trim != section.trim:
+            scope = {key: scope[key] for key in ('product_model',) if key in scope}
+            scope['configuration'] = current.trim
+        section = current
         compact = normalize(line)
         joined_quote = None
         # Native PDF tables may put a mileage label and its value in
@@ -145,8 +161,9 @@ def _prose(page: int | None, text: str):
             if key == 'product_model':
                 scope.clear()
             elif key == 'configuration':
-                scope = {name: scope[name] for name in ('product_model',) if name in scope}
-            scope[key] = line[match.start(2):match.end(2)].strip().strip('* ').strip()
+                scope = {key: scope[key] for key in ('product_model',) if key in scope}
+            if key != 'product_model' or len(section.models) == 1:
+                scope[key] = line[match.start(2):match.end(2)].strip().strip('* ').strip()
         if not compact.strip() or UNRELIABLE_LINE.search(compact):
             continue
         spans = [(category, m.start(), m.end()) for category, pattern in (
@@ -187,6 +204,8 @@ def _prose(page: int | None, text: str):
                 **location, 'line': index, 'span': {'start': 0, 'end': min(len(line), 150)}, 'quote': line[:150]
             }
 
+    previous_scope.update(scope)
+
 
 def _attachment(content: bytes, filename: str, role: str, source_id: str, remaining: int) -> tuple[dict, list[dict]]:
     attachment = {'id': source_id, 'filename': canonical_filename(filename), 'role': role,
@@ -205,8 +224,9 @@ def _attachment(content: bytes, filename: str, role: str, source_id: str, remain
             warnings.append(f'第 {listed} 页没有可提取文字。扫描页及页内图片未执行 OCR。')
         if suffix == '.pdf' and any(text.strip() for _, text in pages):
             warnings.append('仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。')
+        scope = {}
         for page, text in pages:
-            rows = _table(text, suffix) if suffix in ('.json', '.csv') else _prose(page, text)
+            rows = _table(text, suffix) if suffix in ('.json', '.csv') else _prose(page, text, scope)
             seen = set()
             invalid = 0
             for row, location in rows:

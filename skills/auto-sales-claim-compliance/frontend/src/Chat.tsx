@@ -86,7 +86,6 @@ export function Chat() {
   const [service, setService] = useState(-1);
   const [awaitingMaterial, setAwaitingMaterial] = useState(false);
   const [chatAvailable, setChatAvailable] = useState(false);
-  const [caseConsent, setCaseConsent] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [historyTrimmed, setHistoryTrimmed] = useState(false);
   const sequence = useRef(0);
@@ -99,7 +98,6 @@ export function Chat() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [cloud, setCloud] = useState(false);
-  const [consent, setConsent] = useState(false);
   const [dragging, setDragging] = useState(false);
   const dragDepth = useRef(0);
   const [waitingIndex, setWaitingIndex] = useState(0);
@@ -148,7 +146,6 @@ export function Chat() {
       return;
     }
     setError("");
-    setConsent(false);
     setUploads((previous) => {
       const alreadyMain = !!(active.file || active.text || previous.some((x) => x.role === "material"));
       const primary = alreadyMain ? -1 : Math.max(0, batch.findIndex((file) =>
@@ -206,8 +203,6 @@ export function Chat() {
     setDraft("");
     setError("");
     setAwaitingMaterial(false);
-    setCaseConsent(false);
-    setConsent(false);
     setService(-1);
     input.current?.focus();
     setSidebarOpen(false);
@@ -226,8 +221,6 @@ export function Chat() {
     setDraft("");
     setUploads([]);
     setError("");
-    setCaseConsent(false);
-    setConsent(false);
     setCurrent(item.active.reportId || "");
     setService(item.service);
     setSidebarOpen(false);
@@ -236,8 +229,17 @@ export function Chat() {
   async function send() {
     if (sending.current || (!draft.trim() && !uploads.length)) return;
     const prompt = draft.trim();
-    const main = uploads.find((u) => u.role === "material");
-    const extras = uploads.filter((u) => u.role !== "material");
+    const freshReview = /^(?:请|帮我|麻烦)?(?:开始|开启|新建)(?:一个|一次)?新(?:的)?(?:广告|宣传|材料)(?:合规)?审核[。！!\s]*$/.test(prompt);
+    if (freshReview && !uploads.length) {
+      newCase();
+      append("你", prompt);
+      append("流程提示", "请提交新广告的原文或文件。");
+      setAwaitingMaterial(true);
+      return;
+    }
+    const main = uploads.find((u) => u.role === "material")
+      || (freshReview ? uploads.find((u) => /宣传|海报|广告/.test(u.file.name)) || uploads[0] : undefined);
+    const extras = uploads.filter((u) => u !== main);
     const pasted = prompt.match(inline)?.[1];
     const continuation =
       awaitingMaterial &&
@@ -284,12 +286,10 @@ export function Chat() {
       return;
     }
     // Report context is sent to the model only after an explicit action.
-    const reportQuestion = !!next.token && /报告|依据|为什么|哪条|主张|结论|解释/.test(command);
+    const reportQuestion = !!next.token && /报告|依据|为什么|为何|哪条|主张|结论|解释|C-\d{3,}/i.test(command);
     const contextGranted = chatAvailable && !!next.token
-      && (caseConsent || (reportQuestion && window.confirm("将本次报告摘要发送给云端模型用于回答，是否继续？")));
-    if (cloud && next.file && /\.(?:png|jpe?g|webp)$/i.test(next.file.name)
-        && !consent && !window.confirm("识别图片需要云端处理，是否授权上传本次材料？")) return;
-    const allowImageOcr = consent || (cloud && !!next.file && /\.(?:png|jpe?g|webp)$/i.test(next.file.name));
+      && reportQuestion && window.confirm("将本次报告摘要发送给云端模型用于回答，是否继续？");
+    const promptOcr = cloud && !!next.file && /\.(pdf|png|jpe?g|webp)$/i.test(next.file.name);
 
     const prior = replacing || (next.id && !contextGranted) ? [] : history;
     const metadata = {
@@ -302,16 +302,7 @@ export function Chat() {
     };
     const body = new FormData();
     body.set("chat", JSON.stringify(metadata));
-    body.set(
-      "settings",
-      JSON.stringify({
-        product_model: "",
-        product_configuration: "",
-        semantic: allowImageOcr,
-        ocr: allowImageOcr && !!next.file && !/\.(txt|md)$/i.test(next.file.name),
-        consent: allowImageOcr,
-      }),
-    );
+    body.set("settings", JSON.stringify({ prompt_ocr: promptOcr }));
     if (next.file) body.set("material", next.file);
     else if (next.text) body.set("text", next.text);
     next.extras.forEach(({ role, file }) => body.append(role, file));
@@ -321,14 +312,21 @@ export function Chat() {
     setWaitingIndex(0);
     setError("");
     try {
-      const response = await fetch("/api/chat", {
+      const submit = () => fetch("/api/chat", {
         method: "POST",
         headers: { "X-AutoClaim-Chat": "1" },
         body,
         signal: AbortSignal.timeout(150000),
       });
-      const data: Turn & { error?: { message: string } } =
-        await response.json();
+      let response = await submit();
+      let data: Turn & { error?: { code: string; message: string } } = await response.json();
+      if (turn !== sequence.current) return;
+      if (promptOcr && data.error?.code === "ocr_consent_required") {
+        const approved = window.confirm(data.error.message);
+        body.set("settings", JSON.stringify({ prompt_ocr: approved, ocr: approved, consent: approved }));
+        response = await submit();
+        data = await response.json();
+      }
       if (!response.ok)
         throw Error(data.error?.message || "对话请求失败，请重试。");
       if (turn !== sequence.current) return;
@@ -368,6 +366,10 @@ export function Chat() {
         next.token = data.report_token;
         next.reportId = result.report.report_id;
         setCurrent(result.report.report_id);
+      }
+      if (freshReview && existingMaterial) {
+        saveCurrent();
+        setMessages([]);
       }
       setActive(next);
       append(
@@ -440,8 +442,6 @@ export function Chat() {
     } finally {
       sending.current = false;
       setBusy(false);
-      setConsent(false);
-      setCaseConsent(false);
     }
   }
   return (

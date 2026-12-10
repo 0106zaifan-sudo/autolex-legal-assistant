@@ -19,11 +19,12 @@ import service
 HEADER = {"X-AutoClaim-Review": "1"}
 
 
-def pdf(lines):
+def pdf(lines, *following_pages):
     with pymupdf.open() as document:
-        page = document.new_page(width=700, height=950)
-        for i, line in enumerate(lines):
-            page.insert_text((42, 70 + i * 38), line, fontname="china-s", fontsize=12)
+        for page_lines in (lines, *following_pages):
+            page = document.new_page(width=700, height=950)
+            for i, line in enumerate(page_lines):
+                page.insert_text((42, 70 + i * 38), line, fontname="china-s", fontsize=12)
         return document.tobytes()
 
 
@@ -58,6 +59,7 @@ PROMOTION = [
     "19.9 万元为特定金融方案下的优惠起售价。",
     "申请 19.9 万元活动价须选择指定金融分期方案。",
     "活动价不可与门店其他现金优惠叠加。",
+    "活动有效期：2026 年 12 月 1 日至 12 月 31 日。",
     "免费充电权益：首任非营运车主，限每年 1,200 度。",
     "权益期限：自首次交付之日起 5 年。",
 ]
@@ -74,7 +76,7 @@ class CrossDocumentPdfTests(unittest.TestCase):
                 "material": (io.BytesIO(pdf(primary)), "01_上市宣传.pdf"),
                 "settings": json.dumps({}, ensure_ascii=False),
                 "product_fact_files": [
-                    (io.BytesIO(pdf(lines)), filename)
+                    (io.BytesIO(lines if isinstance(lines, bytes) else pdf(lines)), filename)
                     for filename, lines in materials
                 ],
             },
@@ -110,6 +112,11 @@ class CrossDocumentPdfTests(unittest.TestCase):
             self.assertTrue(check["reference"]["quote"])
             self.assertIn(check["reference"]["filename"], check["reason"])
         self.assertIn("金融", whole.json["readable_report"])
+        rights = next(c["reference"] for c in checks if c["category"] == "service_commitment")
+        self.assertEqual(rights["quote"], PROMOTION[-1])
+        self.assertEqual(rights["related_lines"][0]["quote"], PROMOTION[-2])
+        price = next(c["reference"] for c in checks if c["category"] == "pricing_and_promotion")
+        self.assertIn(PROMOTION[4], [row["quote"] for row in price["related_lines"]])
         self.assertIn("权益期限", whole.json["readable_report"])
         self.assertIn("驾驶员", whole.json["readable_report"])
         self.assertIn("620", whole.json["readable_report"])
@@ -146,6 +153,63 @@ class CrossDocumentPdfTests(unittest.TestCase):
         self.assertEqual(reply.status_code, 200)
         self.assertFalse(any(c["category"] == "pricing_and_promotion"
                              for c in reply.json["report"]["reference_checks"]))
+
+    def test_explicit_model_and_configuration_carry_into_numeric_comparison(self):
+        headers = ["车型：澄岳 S7", "配置：远行版"]
+        material = pdf(headers, ["CLTC 纯电续航 620 公里"])
+        report = self.review([("参数.pdf", material)], primary=[*headers, AD[4]]).json["report"]
+        fact, = report["extracted_facts"]
+        self.assertEqual((fact["product_model"], fact["configuration"]), ("澄岳 S7", "远行版"))
+        self.assertEqual(fact["source_location"]["page"], 2)
+        self.assertEqual(report["assessment"]["outcome_counts"]["fact_conflict"], 1)
+
+    def test_cover_identity_reaches_later_driver_and_range_pages(self):
+        material = pdf(["澄岳 S7 驾驶手册"], DRIVER[1:], ["CLTC 纯电续航 620 公里"])
+        report = self.review([("手册.pdf", material)]).json["report"]
+        refs = {c["category"]: c["reference"] for c in report["reference_checks"]}
+        self.assertEqual(refs["driving_automation"]["page"], 2)
+        self.assertEqual(refs["driving_automation"]["quote"], DRIVER[-1])
+        self.assertEqual(refs["range_and_performance"]["page"], 3)
+        self.assertEqual(refs["range_and_performance"]["line"], 1)
+
+    def test_switching_model_within_page_resets_scope_for_later_pages(self):
+        material = pdf(["澄岳 S7", "车型：澄岳 S8", *DRIVER[1:]], ["CLTC 纯电续航 620 公里"])
+        report = self.review([("S7手册.pdf", material)]).json["report"]
+        self.assertFalse(report["reference_checks"])
+        self.assertEqual(report["assessment"]["outcome_counts"]["fact_conflict"], 0)
+
+    def test_different_trim_does_not_apply_to_primary_claim(self):
+        ad = ["澄岳 S7 旗舰版", *AD[1:]]
+        material = pdf(["澄岳 S7 远行版"], DRIVER[1:], ["CLTC 纯电续航 620 公里"])
+        report = self.review([("配置.pdf", material)], primary=ad).json["report"]
+        self.assertFalse(report["reference_checks"])
+        self.assertEqual(report["assessment"]["outcome_counts"]["fact_conflict"], 0)
+
+    def test_unknown_model_is_pending_even_when_filename_matches(self):
+        report = self.review([("澄岳S7.pdf", pdf(["辅助驾驶说明"], DRIVER[1:]))]).json["report"]
+        self.assertFalse(report["reference_checks"])
+        self.assertIn("第 2 页车型适用范围待确认。", report["attachments"][0]["warnings"])
+
+    def test_ad_with_two_sections_does_not_cross_link_model_names(self):
+        report = self.review([("S7.pdf", DRIVER)], primary=["澄岳 S7", "澄岳 S8", AD[2]]).json["report"]
+        self.assertFalse(report["reference_checks"])
+
+    def test_model_heading_supersedes_label_before_numeric_fact_comparison(self):
+        ad = ["车型：澄岳 S7", "配置：标准版", "澄岳 S8", "CLTC 纯电续航 800 公里"]
+        spec = ["车型：澄岳 S7", "配置：标准版", "CLTC 纯电续航 620 公里"]
+        report = self.review([("规格.pdf", spec)], primary=ad).json["report"]
+        self.assertFalse(report["reference_checks"])
+        self.assertEqual(report["assessment"]["outcome_counts"]["fact_conflict"], 0)
+
+    def test_different_brand_with_same_series_code_is_not_comparable(self):
+        report = self.review([("手册.pdf", pdf(["星海 S7"], DRIVER[1:]))]).json["report"]
+        self.assertFalse(report["reference_checks"])
+
+    def test_unlabelled_pro_and_max_sections_do_not_cross_link(self):
+        ad = ["澄岳 S7 Pro", AD[2]]
+        material = pdf(["澄岳 S7 Pro", "澄岳 S7 Max"], DRIVER[1:])
+        report = self.review([("手册.pdf", material)], primary=ad).json["report"]
+        self.assertFalse(report["reference_checks"])
 
     def test_staged_pdf_additions_change_the_report_snapshot(self):
         stages = [

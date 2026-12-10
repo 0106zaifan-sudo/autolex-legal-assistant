@@ -66,7 +66,7 @@ def read_settings() -> dict:
         raise ValueError('提交的设置或证据 JSON 格式有误。') from exc
     if not isinstance(settings, dict):
         raise ValueError('设置必须为 JSON 对象。')
-    for name in ('semantic', 'ocr', 'full_ocr', 'vision', 'consent'):
+    for name in ('semantic', 'ocr', 'full_ocr', 'vision', 'consent', 'prompt_ocr'):
         if name in settings and type(settings[name]) is not bool:
             raise ValueError('模型开关必须为布尔值。')
     for name in ('material_id', 'product_model', 'product_configuration', 'channel'):
@@ -129,6 +129,13 @@ def text_review(payload, semantic_options, attachment_files):
 
 def visual_review(payload, settings, content, filename, key, semantic_options, attachment_files):
     pages = visual.read_visual(content, filename)
+    missing = [page.number for page in pages if not page.lines]
+    if settings.get('prompt_ocr') and missing and not settings.get('ocr'):
+        numbers = '、'.join(map(str, missing))
+        if len(missing) > visual.MAX_OCR_PAGES:
+            raise ValueError('每次最多 OCR 3 页，请拆分材料。')
+        raise chat.InputError('ocr_consent_required',
+                              f'第 {numbers} 页未提取到文字。是否仅将这些页面发送到云端进行本次 OCR？', 409)
     targets = [i for i, page in enumerate(pages) if settings.get('full_ocr') or
                (settings.get('ocr') and not page.lines)]
     if len(targets) > visual.MAX_OCR_PAGES:
@@ -145,6 +152,8 @@ def visual_review(payload, settings, content, filename, key, semantic_options, a
             continue
         pages[index] = visual.merge_native_and_ocr(page, recognized) if page.lines else recognized
     unread = [p.number for p in pages if not p.lines]
+    if unread and settings.get('prompt_ocr') and settings.get('ocr'):
+        raise chat.InputError('ocr_incomplete', '云端 OCR 未完成。材料已保留，可以重试。', 502)
     if len(unread) == len(pages):
         raise ValueError('没有可审核文字。' + (' '.join(warnings) or '请授权启用 OCR。'))
     if unread:

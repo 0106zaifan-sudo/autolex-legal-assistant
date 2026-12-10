@@ -92,7 +92,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       <details class="evidence">
         <summary>查看事实对照</summary>
         {% for item in c.evidence_relations %}
-          <p>{{ item.filename or '关联材料' }}{% if item.source_location and item.source_location.page %} · 第{{ item.source_location.page }}页{% endif %}{% if item.reference_excerpt %} · “{{ item.reference_excerpt }}”{% endif %}{% if item.value is defined %} · {{ item.value }} {{ item.unit or '' }}{% endif %}</p>
+          <p>{{ item.filename or '关联材料' }}{% if item.source_location and item.source_location.page %} · 第{{ item.source_location.page }}页{% endif %}{% if item.source_location and item.source_location.line %} · 第{{ item.source_location.line }}行{% endif %}{% if item.reference_excerpt %} · “{{ item.reference_excerpt }}”{% endif %}{% if item.value is defined %} · {{ item.value }} {{ item.unit or '' }}{% endif %}</p>
         {% endfor %}
       </details>
     {% endif %}

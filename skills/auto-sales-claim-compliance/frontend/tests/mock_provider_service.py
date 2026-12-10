@@ -36,5 +36,17 @@ if __name__ == "__main__":
     opener = Mock()
     opener.open.side_effect = complete
     env = {"AUTOCLAIM_CHAT_MODEL": "mock-provider", "DASHSCOPE_API_KEY": "fixture-key", "AUTOCLAIM_CHAT_URL": ""}
-    with patch.dict(os.environ, env), patch.object(chat_model.request, "build_opener", return_value=opener):
+    # One simulated transport failure for each newly rendered scan fixture.
+    fail_next = True
+    def recognize(page, *_args, **_kwargs):
+        global fail_next
+        if page.number == 1 and fail_next:
+            fail_next = False
+            raise RuntimeError("Mock OCR unavailable")
+        fail_next = True
+        lines = [{"text": "绝对安全", "rect": [20, 20, 100, 45], "source": "qwen_ocr"}]
+        return service.visual.VisualPage(page.number, page.png, page.width, page.height, lines, "qwen_ocr")
+
+    with patch.dict(os.environ, env), patch.object(service.visual, "ocr_page", side_effect=recognize), \
+            patch.object(chat_model.request, "build_opener", return_value=opener):
         serve(service.app, listen=f"127.0.0.1:{sys.argv[1]}")
