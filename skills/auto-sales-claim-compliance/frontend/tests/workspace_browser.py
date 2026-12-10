@@ -132,18 +132,28 @@ def suite(page, url, width, out):
     text = page.locator(".report-panel").inner_text()
     assert "起止 SOC" in text and "适用条件" in text, text
     expect(page.locator(".decision-action summary")).to_have_count(2)
-    assert "建议处理" in download("导出审核报告").decode()
+    assert page.locator(".decision-why .risk-keyword").count() >= 1
+    assert page.locator(".decision-evidence summary").first.evaluate(
+        "el => parseFloat(getComputedStyle(el).fontSize)") >= 17
+    assert page.locator(".decision-field").first.evaluate(
+        "el => parseFloat(getComputedStyle(el).fontSize)") >= 18
+    exported = download("导出审核报告").decode()
+    assert "建议处理" in exported
+    assert "risk-keyword" in exported
+    assert "待补充证明" not in exported
     report_close()
 
-    # Pure proof gaps remain visible as one compact disclosure, not risk cards.
+    # Pure proof gaps are retained in JSON but no longer shown as a banner.
     new()
     pending = review("请审核：2026年度全国销量第一。")
     assert any(c["category"] == "market_ranking" and c["outcome"] == "evidence_insufficient"
                for c in pending["review"]["report"]["claims"])
     report_open()
-    expect(page.locator(".decision-pending summary")).to_contain_text("另有 1 项待补充证明")
+    expect(page.locator(".decision-pending")).to_have_count(0)
     expect(page.locator(".decision-item")).to_have_count(0)
-    assert "销量第一" in download("导出审核报告").decode()
+    exported = download("导出审核报告").decode()
+    assert "待补充证明" not in exported
+    assert "销量第一" not in exported
     report_close()
 
     # Complete review of one main material and multiple supporting files.
