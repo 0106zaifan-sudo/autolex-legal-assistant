@@ -292,6 +292,14 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
             identity = Scope().advance('车型：' + declared['product_model'])
             if identity.models != section.models or (identity.brand and section.brand and identity.brand != section.brand):
                 declared.update(product_model=None, configuration=None)
+        # An unlabelled document heading is a model-family clue, not proof
+        # that an unknown advertised trim matches a supporting variant.
+        if not declared['product_model'] and len(section.models) == 1:
+            declared['document_model'] = next(iter(section.models))
+            if section.brand:
+                declared['document_brand'] = section.brand
+            if section.trim:
+                declared['document_trim'] = section.trim
         if section.trim and declared['configuration']:
             config = Scope().advance('配置：' + declared['configuration'])
             if config.trim and config.trim != section.trim:
