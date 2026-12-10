@@ -299,7 +299,7 @@ def annotate_page(page: VisualPage, findings: list[dict], mapped: dict[str, list
 # OCR/PDF small print is source evidence, not proof that a disclaimer is legally
 # sufficient, prominent or applicable to a nearby headline.
 _SOURCE_NOTE = re.compile(
-    r"^\\s*(?:[*＊※]|注[:：]|说明[:：]|备注[:：])|"
+    r"^\s*(?:[*＊※]|注[:：]|说明[:：]|备注[:：])|"
     r"数据(?:来自|来源|由)|背景图.{0,12}示意|图片仅供|以实际(?:产品|配置|车辆)为准"
 )
 
