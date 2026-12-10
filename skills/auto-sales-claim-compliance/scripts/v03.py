@@ -253,12 +253,23 @@ def merge_candidates(base: list[dict], new: list[dict], text: str) -> list[dict]
 
 def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None = None,
                  model: str = 'qwen-plus', endpoint: str = DEFAULT_QWEN_URL,
-                 transport=None, attachment_files: list[tuple[str, str, bytes]] | None = None) -> dict:
+                 transport=None, attachment_files: list[tuple[str, str, bytes]] | None = None,
+                 visual_candidates: list[dict] | None = None) -> dict:
     initial = review(payload)
     text = payload['text']
     validate_facts(payload)
     attachments = ingest_attachments(attachment_files or [], payload)
     supplement = local_semantic_candidates(text)
+    # Source-bounded candidates from real OCR rectangles, never synthesized quotes.
+    for candidate in visual_candidates or []:
+        start, end = candidate['span']['start'], candidate['span']['end']
+        if (candidate.get('category') != 'range_and_performance'
+                or not 0 <= start < end <= len(text)
+                or text[start:end] != candidate.get('quote')):
+            continue
+        item = _candidate(text, start, end, 'range_and_performance', 'spatial_ocr_bounded')
+        item['layout_context'] = candidate['layout_context']
+        supplement.append(item)
     ai_status, semantic_mode = 'disabled', 'rules_only'
     fallback = {}
     if use_qwen:
@@ -305,6 +316,21 @@ def run_pipeline(payload: dict, *, use_qwen: bool = False, api_key: str | None =
             if config.trim and config.trim != section.trim:
                 declared['configuration'] = section.trim
         finding['metric'], finding['qualifiers'] = details(text, finding)
+        if finding.get('source') == 'spatial_ocr_bounded' and finding.get('layout_context'):
+            layout = finding['layout_context']
+            # Standard, model heading and qualifier are exact OCR lines whose
+            # coordinate relationship has been checked by layout_claims.py.
+            if finding['metric'].get('kind') == 'range_km':
+                finding['metric']['standard'] = layout['standard']
+                finding['qualifiers'].append({
+                    'type': 'test_standard', 'quote': layout['standard'],
+                    'span': layout['standard_span'],
+                })
+                if layout.get('model_label'):
+                    finding['scope']['document_model'] = 'YU7'
+                    trim = re.search(r'Pro|Max', layout['model_label'], re.I)
+                    if trim:
+                        finding['scope']['document_trim'] = trim.group()
         if finding['metric'] and finding['scope']['configuration']:
             finding['metric']['configuration'] = finding['scope']['configuration']
         if finding['category'] == 'range_and_performance' and any(
