@@ -65,12 +65,20 @@ def _same_price(line, target):
             return True
     return False
 
+_ACTIONS = {
+    "driving_automation": "确认实际驾驶辅助等级、功能开放条件与驾驶员接管责任；避免使用暗示驾驶员无需接管的宣传语。",
+    "range_and_performance": "先核对同一车型版本与 CLTC 等测试工况、原始检测报告，再决定保留、限定或修正续航数值。",
+    "pricing_and_promotion": "核实活动价的车型、指定金融方案、有效期及优惠叠加限制；在宣传价格附近完整披露适用条件。",
+    "service_commitment": "核实权益条款后，在免费充电承诺旁明确适用车主、年度额度及有效期限。",
+}
+
+
 def _make_issue(kind, reason, doc, page, line, excerpt, laws):
     return {
         "type": "reference_discrepancy",
         "category": kind,
         "reason": reason,
-        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "action": _ACTIONS.get(kind, "核对原始附件与宣传主张的适用范围，再决定是否修改文案。"),
         "legal_basis_ids": list(laws),
         "reference": {
             "source_id": doc["id"], "filename": doc["filename"],
