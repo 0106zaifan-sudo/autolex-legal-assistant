@@ -8,7 +8,7 @@ from dataclasses import dataclass, replace
 _MODEL = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]{1,4}[\s-]?\d{1,4}[A-Za-z]?)(?![A-Za-z0-9])", re.I)
 _MODEL_EXCLUDE = re.compile(r"^(?:L[0-5]|V\d+|G\d{3,}|(?:CLTC|WLTC|NEDC|SOC|GB|KW|KWH|KM|WLTP|EPA)\d+)$", re.I)
 _TRIM = re.compile(r"(?:标准|远行|长续航|旗舰|性能|豪华|尊享|入门|基础|四驱|两驱|专业|运动|舒适|高配|低配|Pro|Max|Plus)版", re.I)
-_EDITION = re.compile(r"^\s*(?:[-（(]\s*)?([\w]{1,8}版|Pro(?:\s+Max)?|Max|Plus|Ultra)(?![a-zA-Z])", re.I)
+_EDITION = re.compile(r"^\s*(?:[-（(]\s*)?((?:标准|远行|长续航|旗舰|性能|豪华|尊享|入门|基础|四驱|两驱|专业|运动|舒适|高配|低配|Pro|Max|Plus)版|Pro(?:\s+Max)?|Max|Plus|Ultra)(?![a-zA-Z])", re.I)
 _UNKNOWN = re.compile(r"待确认|未知|待定|未指定|不详|另见|待补")
 _MODEL_FIELD = re.compile(r"^\s*(?:适用车型|车型|产品型号|产品车型)\s*[:：]\s*(.+)")
 _CONFIG_FIELD = re.compile(r"^\s*(?:车型配置|配置)\s*[:：]\s*(.+)")
@@ -52,7 +52,7 @@ class Scope:
             # "适用车型：S7 标准版及远行版" states a shared vehicle
             # identity and a *set* of eligible trims. Do not discard S7,
             # and do not accidentally treat one trim as all trims.
-            if model_field or re.search(r"(?:适用版本|适用配置|适用范围)\\s*[:：]", line):
+            if model_field or re.search(r"(?:适用版本|适用配置|适用范围)\s*[:：]", line):
                 return replace(scope, trim="", configuration="",
                                eligible_trims=frozenset(trims))
             return Scope()  # Comparison table with no single applicability scope.
@@ -61,7 +61,7 @@ class Scope:
             # must not change the section scope of subsequent paragraphs.
             # Only a model/trim heading or explicit configuration field does.
             section_label = re.fullmatch(
-                r"\\s*(?:[\\w]{1,8}版|Pro(?:\\s+Max)?|Max|Plus|Ultra)\\s*[:：]?\\s*",
+                r"\s*(?:(?:标准|远行|长续航|旗舰|性能|豪华|尊享|入门|基础|四驱|两驱|专业|运动|舒适|高配|低配|Pro|Max|Plus)版|Pro(?:\s+Max)?|Max|Plus|Ultra)\s*[:：]?\s*",
                 line, re.I,
             )
             if models or model_field or section_label or _CONFIG_FIELD.match(line):
