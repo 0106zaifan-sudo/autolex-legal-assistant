@@ -95,6 +95,13 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       {% endfor %}
       </div>
     {% endif %}
+    {% set actions=[] %}
+    {% for issue in wording+conflict+discrepancy %}
+      {% if issue.action and issue.action not in actions %}{% set _=actions.append(issue.action) %}{% endif %}
+    {% endfor %}
+    {% if actions %}
+      <details class="evidence"><summary>建议处理</summary>{% for action in actions %}<p>{{ action }}</p>{% endfor %}</details>
+    {% endif %}
     {% if (conflict or discrepancy) and c.evidence_relations %}
       <details class="evidence">
         <summary>查看事实对照</summary>
