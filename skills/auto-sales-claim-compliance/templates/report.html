@@ -28,6 +28,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 .evidence{margin:15px 0 0;padding:12px 0;border-radius:10px}.evidence p{font-size:17px;line-height:1.7;padding:0 12px;overflow-wrap:anywhere}
 .evidence summary{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;color:#245f52;background:#edf5ef;border:1px solid #bad7c8;border-radius:11px;padding:10px 15px;font-size:18px;font-weight:720;min-height:46px}.evidence summary::-webkit-details-marker{display:none}.evidence summary:after{content:"⌄";font-size:23px;line-height:1}.evidence[open] summary:after{transform:rotate(180deg)}.evidence summary:hover{background:#dcece2;border-color:#8bb7a4}.evidence summary:focus-visible{outline:3px solid #79b7a3;outline-offset:3px}
 .empty{padding:25px;background:#f5f8f3;border-radius:12px;font-size:19px}
+.parameter-review{margin-top:24px;display:grid;gap:12px}.parameter-review h2{font-size:24px;color:#264b41}.parameter-review>p{margin:0;color:#597168;line-height:1.7;font-size:17px}.parameter-item{border:1px solid #dbe8df;padding:17px 20px;border-radius:14px}.parameter-item strong{font-size:22px;color:#264b41}.parameter-item p{margin:5px 0 0;font-size:17px;color:#557266}
 @media(max-width:620px){main{margin:0;width:100%;border-radius:0;border:0;padding:22px 16px}article{padding:17px 15px}.issue-head{flex-wrap:wrap;gap:9px}}
 @media print{body,:root{background:white}main{border:0;margin:0;width:100%;padding:0}article{break-inside:avoid}}
 </style>
@@ -36,6 +37,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 {% set high=[] %}
 {% set conflicts=[] %}
 {% set other=[] %}
+{% set spatial=[] %}
 {% for c in report.claims %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
@@ -46,6 +48,8 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
     {% set _=conflicts.append(c) %}
   {% elif wording %}
     {% set _=other.append(c) %}
+  {% elif c.source == 'spatial_ocr_bounded' and c.layout_context %}
+    {% set _=spatial.append(c) %}
   {% endif %}
 {% endfor %}
 {% set matters=high+conflicts+other %}
@@ -54,7 +58,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
   <h1>宣传合规审核报告</h1>
   <p>{{ report.material_filename or '本次宣传材料' }}</p>
 </header>
-<p class="summary">{% if matters %}{{ matters|length }} 处风险需要审查{% else %}未识别到明确的表述风险或事实冲突{% endif %}</p>
+<p class="summary">{% if matters %}{{ matters|length }} 处风险需要审查{% elif spatial %}{{ spatial|length }} 项宣传参数待核对{% else %}未识别到明确的表述风险或事实冲突{% endif %}</p>
 {% for c in matters %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
@@ -105,8 +109,20 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
     {% endif %}
   </article>
 {% else %}
-  <p class="empty">本次没有需要单独列出的表述风险或事实冲突。</p>
+  {% if not spatial %}<p class="empty">本次没有需要单独列出的表述风险或事实冲突。未命中不代表已确认合规。</p>{% endif %}
 {% endfor %}
+{% if spatial %}
+<section class="parameter-review" aria-label="待核对的宣传参数">
+  <h2>需核对的宣传参数</h2>
+  <p>以下数值与测试工况来自原图识别，尚未独立核验产品配置和检测报告。</p>
+  {% for c in spatial %}
+  <div class="parameter-item" data-claim-id="{{ c.id }}">
+    <strong>{{ c.layout_context.model_label or '对应车型待确认' }} · {{ c.quote }}</strong>
+    <p>{{ c.layout_context.caption }} · 证据待核验</p>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
 </main>
 </body>
 </html>
