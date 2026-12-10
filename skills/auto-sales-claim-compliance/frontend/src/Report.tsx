@@ -113,7 +113,7 @@ function issueReason(item: Finding) {
     .replace(/。。/g, "。");
 }
 // Safe presentation emphasis: React escapes every text fragment.
-const RISK_HIGHLIGHTS = /无需驾驶员接管|驾驶员仍承担动态驾驶任务|持续关注道路|及时接管|指定金融分期方案|特定金融方案|首任非营运车主|起止 SOC 区间|明显误导风险|绝对安全|终身免费|零事故|同一配置|适用范围|适用条件|不可叠加|不得叠加|存在差异|测试工况|待核对|核对|(?<![\\w.])\\d+(?:[.,]\\d+)*(?:\\s*(?:公里|万元|分钟|元|年|度|km|%))(?!\\w)/gi;
+const RISK_HIGHLIGHTS = /无需驾驶员接管|驾驶员仍承担动态驾驶任务|持续关注道路|及时接管|指定金融分期方案|特定金融方案|首任非营运车主|起止 SOC 区间|明显误导风险|绝对安全|终身免费|零事故|同一配置|适用范围|适用条件|不可叠加|不得叠加|存在差异|测试工况|待核对|核对|(?<![\w.])\d+(?:[.,]\d+)*(?:\s*(?:公里|万元|分钟|元|年|度|km|%))(?!\w)/gi;
 function emphasizeRisk(value: string) {
   const nodes: React.ReactNode[] = [];
   let start = 0;
