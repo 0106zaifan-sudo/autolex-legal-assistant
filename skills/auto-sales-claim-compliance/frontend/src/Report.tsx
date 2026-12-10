@@ -20,6 +20,7 @@ type Finding = {
   quote: string;
   risk: string;
   source: string;
+  layout_context?: { standard: string; caption: string; model_label?: string | null };
   span: { start: number; end: number };
   reason: string;
 
