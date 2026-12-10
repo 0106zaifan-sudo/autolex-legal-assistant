@@ -131,6 +131,8 @@ def suite(page, url, width, out):
     report_open()
     text = page.locator(".report-panel").inner_text()
     assert "起止 SOC" in text and "适用条件" in text, text
+    expect(page.locator(".decision-action summary")).to_have_count(2)
+    assert "建议处理" in download("导出审核报告").decode()
     report_close()
 
     # Pure proof gaps remain visible as one compact disclosure, not risk cards.
