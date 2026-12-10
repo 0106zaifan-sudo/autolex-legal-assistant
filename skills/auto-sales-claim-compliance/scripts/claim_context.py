@@ -24,7 +24,7 @@ RANGE_VALUE = re.compile(
 # SOC prefixes/suffixes may occur beside the endpoints. A bare percentage interval
 # needs charging vocabulary or a direct charging construction to be comparable.
 SOC = re.compile(
-    r"(?<![\d.])(?:从|由)?[ \t]*(?P<start>\d{1,3})\s*%\s*(?:到|至|升至|充至|充到|补至|补到|[-–—~～])\s*(?P<end>\d{1,3})\s*%",
+    r"(?<![\d.])(?:从|由)?[ \t]*(?P<start>\d{1,3})\s*%\s*(?:充电)?(?:到|至|升至|充至|充到|补至|补到)|[-–—~～]\s*(?P<end>\d{1,3})\s*%",
     re.I,
 )
 SOC_END = re.compile(r"(?:充至|充到|充电至|充电到|补到|补至)\s*(\d{1,3})\s*%")
@@ -33,10 +33,10 @@ TIME_UNIT = r"分钟|小时|min\b|[分h](?![钟期优惠档次贝割a-z])"
 DURATION = rf"(?P<duration>{TIME_NUMBER})\s*(?P<time_unit>{TIME_UNIT})"
 TIME_VALUE = rf"{TIME_NUMBER}\s*(?:{TIME_UNIT})"
 TIME = re.compile(DURATION, re.I)
-CHARGE_WORD = re.compile(r"充电|快充|充[至到]|补[至到电]|补能|SOC|电量", re.I)
+CHARGE_WORD = re.compile(r"充电|快充|闪充|充[至到]|补[至到电]|补能|SOC|电量", re.I)
 CHARGE_TIME = re.compile(
-    rf"(?:充电|快充|补电|补能)(?:[ ：:]|仅需|只需|耗时|用时|最快|约|可|需)*{TIME_VALUE}"
-    rf"|{TIME_VALUE}\s*(?:即可|就能|可)?\s*(?:充至|充到|补至|补到|充电|快充|补电|补能)",
+    rf"(?:充电|快充|闪充|补电|补能)(?:[ ：:]|仅需|只需|耗时|用时|最快|约|可|需)*{TIME_VALUE}"
+    rf"|{TIME_VALUE}\s*(?:即可|就能|可)?\s*(?:充至|充到|充好|充饱|补至|补到|充电|快充|闪充|补电|补能)",
     re.I,
 )
 CHARGE_POWER = re.compile(
@@ -125,7 +125,7 @@ def charging_spans(text: str):
         following = re.match(
             rf"[ \t]*(?:的?SOC)?[ \t,;]*"
             rf"(?:(?:[。;\n][ \t]*)?(?:在(?:这(?:一|个)|该)(?:充电|SOC)区间|该(?:过程|区间)|充电)[, \t]*)?"
-            rf"(?:\n[ \t]*)?(?P<marker>仅需|只需|用时|耗时|最快|约|需)?\s*{DURATION}",
+            rf"(?:\n[ \t]*)?(?P<marker>最快(?:仅需|只需)?|仅需|只需|用时|耗时|约|需)?\s*{DURATION}",
             text[end:end+70], re.I,
         )
         if following:
