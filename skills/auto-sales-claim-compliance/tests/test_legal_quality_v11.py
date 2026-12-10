@@ -116,7 +116,7 @@ class LegalQualityV11Tests(unittest.TestCase):
 
     def test_heading_same_series_unknown_trim_does_not_mean_different_model(self):
         r = self.review(
-            "澄岳 S7 上市宣传\\nCLTC续航800公里",
+            "澄岳 S7 上市宣传\nCLTC续航800公里",
             product_facts=[{
                 "id": "D-1", "kind": "range_km", "value": 620,
                 "standard": "CLTC", "product_model": "澄岳 S7 远行版",
@@ -133,7 +133,7 @@ class LegalQualityV11Tests(unittest.TestCase):
         for spec in ("澄岳 S8 远行版", "星海 S7 远行版"):
             with self.subTest(spec=spec):
                 r = self.review(
-                    "澄岳 S7 上市宣传\\nCLTC续航800公里",
+                    "澄岳 S7 上市宣传\nCLTC续航800公里",
                     product_facts=[{
                         "id": "D-1", "kind": "range_km", "value": 620,
                         "standard": "CLTC", "product_model": spec,
@@ -147,7 +147,7 @@ class LegalQualityV11Tests(unittest.TestCase):
 
     def test_document_heading_explicitly_different_trim_still_incomparable(self):
         r = self.review(
-            "澄岳 S7 旗舰版\\nCLTC续航800公里",
+            "澄岳 S7 旗舰版\nCLTC续航800公里",
             product_facts=[{
                 "id": "D-1", "kind": "range_km", "value": 620,
                 "standard": "CLTC", "product_model": "澄岳 S7 远行版",
