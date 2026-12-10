@@ -1,24 +1,23 @@
 """Real image HTTP end-to-end review, without credentials or fabricated OCR.
 
 Downloads a public repost of a Xiaomi YU7 promotional image. For diagnostics,
-uses a REAL local Tesseract OCR binary, NOT Qwen. No provider service used.
+uses a REAL local RapidOCR ONNX model, NOT Qwen. No provider service used.
 Produces the actual service JSON/HTML/annotated PNG outputs.
 This is a visual pipeline smoke test, NOT an independent verification of specs.
 """
 from __future__ import annotations
 
-import csv
 import hashlib
 import io
 import json
 import os
 from pathlib import Path
-import re
-import subprocess
 import urllib.request
 from unittest.mock import patch
 
 from PIL import Image
+import numpy as np
+from rapidocr_onnxruntime import RapidOCR
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -47,46 +46,32 @@ def download() -> bytes:
     return data
 
 
+_reader = None
+
+
 def actual_local_ocr(page: visual.VisualPage, _key: str, **kwargs) -> visual.VisualPage:
-    image_path = OUT / "ocr_input.png"
-    image_path.write_bytes(page.png)
-    # tesseract emits actual OCR text + physical coordinates; no scripted recognition.
-    result = subprocess.run(
-        ["tesseract", str(image_path), "stdout", "-l", "chi_sim+eng",
-         "--psm", "11", "tsv"], capture_output=True, text=True, check=True,
-    )
-    grouped: dict[tuple[int, int, int], list[dict]] = {}
-    for word in csv.DictReader(io.StringIO(result.stdout), delimiter="\t"):
-        raw = (word.get("text") or "").strip()
-        if not raw:
-            continue
-        try:
-            confidence = float(word.get("conf") or "-1")
-        except ValueError:
-            continue
-        if confidence < 20:
-            continue
-        key = (int(word["block_num"]), int(word["par_num"]), int(word["line_num"]))
-        grouped.setdefault(key, []).append(word)
+    global _reader
+    if _reader is None:
+        _reader = RapidOCR()
+    image = np.asarray(Image.open(io.BytesIO(page.png)).convert("RGB"))
+    recognition, _ = _reader(image)
     lines = []
-    for group in grouped.values():
-        group.sort(key=lambda w: (int(w["top"]), int(w["left"])))
-        text = " ".join(w["text"].strip() for w in group)
-        text = re.sub(r"(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])", "", text)
-        x = min(int(w["left"]) for w in group)
-        y = min(int(w["top"]) for w in group)
-        right = max(int(w["left"]) + int(w["width"]) for w in group)
-        bottom = max(int(w["top"]) + int(w["height"]) for w in group)
-        lines.append({"text": text, "rect": [x, y, right, bottom],
-                      "source": "tesseract_local_real_ocr"})
+    for item in (recognition or []):
+        polygon, text, confidence = item
+        if float(confidence) < 0.25 or not text.strip():
+            continue
+        xs = [int(p[0]) for p in polygon]
+        ys = [int(p[1]) for p in polygon]
+        lines.append({"text": text.strip(),
+                      "rect": [min(xs), min(ys), max(xs), max(ys)],
+                      "source": "rapidocr_real"})
+    lines.sort(key=lambda x: (x["rect"][1], x["rect"][0]))
     (OUT / "ocr_lines.json").write_text(
-        json.dumps(lines, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+        json.dumps(lines, ensure_ascii=False, indent=2), encoding="utf-8")
     (OUT / "ocr_text.txt").write_text(
-        "\n".join(item["text"] for item in lines), encoding="utf-8"
-    )
+        "\\n".join(item["text"] for item in lines), encoding="utf-8")
     return visual.VisualPage(page.number, page.png, page.width, page.height,
-                             lines, "tesseract_local_real_ocr")
+                             lines, "rapidocr_real")
 
 
 def main() -> None:
@@ -126,7 +111,7 @@ def main() -> None:
         "source": URL,
         "source_provenance": "third-party repost; NOT independently verified official original",
         "image_sha256": hashlib.sha256(data).hexdigest(),
-        "ocr_engine": "tesseract chi_sim+eng, real OCR, not Qwen",
+        "ocr_engine": "RapidOCR ONNX, real local OCR, not Qwen",
         "report_id": report["report_id"],
         "recognized_lines": len(json.loads((OUT / "ocr_lines.json").read_text())),
         "claims": claims,
