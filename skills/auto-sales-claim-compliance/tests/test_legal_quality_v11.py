@@ -114,6 +114,50 @@ class LegalQualityV11Tests(unittest.TestCase):
         self.assertFalse(any(c["category"] == "driving_automation"
                              and "wording_risk" in self.issue_types(c) for c in r["claims"]))
 
+    def test_heading_same_series_unknown_trim_does_not_mean_different_model(self):
+        r = self.review(
+            "澄岳 S7 上市宣传\\nCLTC续航800公里",
+            product_facts=[{
+                "id": "D-1", "kind": "range_km", "value": 620,
+                "standard": "CLTC", "product_model": "澄岳 S7 远行版",
+                "source": "attachment_unverified",
+            }],
+        )
+        item = self.claim(r, "range_and_performance")
+        self.assertEqual(item["scope"]["document_model"], "S7")
+        self.assertEqual(item["fact_check"]["status"],
+                         "condition_scope_mismatch_pending_review")
+        self.assertNotIn("fact_conflict", self.issue_types(item))
+
+    def test_document_heading_different_series_or_brand_remains_incomparable(self):
+        for spec in ("澄岳 S8 远行版", "星海 S7 远行版"):
+            with self.subTest(spec=spec):
+                r = self.review(
+                    "澄岳 S7 上市宣传\\nCLTC续航800公里",
+                    product_facts=[{
+                        "id": "D-1", "kind": "range_km", "value": 620,
+                        "standard": "CLTC", "product_model": spec,
+                        "source": "attachment_unverified",
+                    }],
+                )
+                item = self.claim(r, "range_and_performance")
+                self.assertEqual(item["fact_check"]["status"],
+                                 "product_scope_mismatch_pending_review")
+                self.assertNotIn("fact_conflict", self.issue_types(item))
+
+    def test_document_heading_explicitly_different_trim_still_incomparable(self):
+        r = self.review(
+            "澄岳 S7 旗舰版\\nCLTC续航800公里",
+            product_facts=[{
+                "id": "D-1", "kind": "range_km", "value": 620,
+                "standard": "CLTC", "product_model": "澄岳 S7 远行版",
+                "source": "attachment_unverified",
+            }],
+        )
+        item = self.claim(r, "range_and_performance")
+        self.assertEqual(item["fact_check"]["status"],
+                         "product_scope_mismatch_pending_review")
+
     def test_evidence_flags_never_establish_publication_approval(self):
         r = self.review("销量第一。", evidence=[{
             "id": "E-1", "claim_quote": "销量第一", "verified": True,
