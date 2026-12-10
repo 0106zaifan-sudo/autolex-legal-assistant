@@ -211,6 +211,88 @@ class CrossDocumentPdfTests(unittest.TestCase):
         report = self.review([("手册.pdf", material)], primary=ad).json["report"]
         self.assertFalse(report["reference_checks"])
 
+    def test_real_s7_promotion_multitrim_terms_and_preceding_activity_dates(self):
+        # Verbatim text-layer lines of the user's 03_澄岳S7_购车活动细则.pdf.
+        # Synthetic native PDF only; do not commit the user's binary document.
+        promotion = [
+            "澄岳 S7 购车活动细则",
+            "活动名称：春季优享购车计划",
+            "活动期限：2026 年 3 月 1 日至 2026 年 3 月 31 日。",
+            "适用车型：澄岳 S7 标准版及远行版，具体以门店库存为准。",
+            "标准版官方指导价：22.9 万元。",
+            "19.9 万元为特定金融方案下的优惠起售价。",
+            "申请 19.9 万元活动价须选择指定金融分期方案。",
+            "活动价不可与门店其他现金优惠叠加。",
+            "免费充电权益：首任非营运车主，限每年 1,200 度。",
+            "权益期限：自首次交付之日起 5 年。",
+            "权益不可转让，须使用合作运营商指定充电网络。",
+        ]
+        materials = [
+            ("02_澄岳S7_产品技术参数.pdf", PRODUCT),
+            ("04_澄岳S7_辅助驾驶功能说明.pdf", DRIVER),
+            ("03_澄岳S7_购车活动细则.pdf", promotion),
+        ]
+        reply = self.review(materials)
+        self.assertEqual(reply.status_code, 200, reply.get_data(as_text=True)[:400])
+        report = reply.json["report"]
+        self.assertEqual(len(report["reference_checks"]), 5, report["reference_checks"])
+        prices = [c for c in report["reference_checks"]
+                  if c["category"] == "pricing_and_promotion"]
+        rights = [c for c in report["reference_checks"]
+                  if c["category"] == "service_commitment"]
+        self.assertEqual(len(prices), 1)
+        self.assertEqual(len(rights), 1)
+        self.assertEqual(prices[0]["reference"]["quote"], promotion[5])
+        price_terms = [entry["quote"] for entry in prices[0]["reference"]["related_lines"]]
+        self.assertIn(promotion[2], price_terms)
+        self.assertIn(promotion[6], price_terms)
+        self.assertIn(promotion[7], price_terms)
+        self.assertEqual(rights[0]["reference"]["quote"], promotion[9])
+        self.assertEqual(rights[0]["reference"]["related_lines"][0]["quote"], promotion[8])
+        self.assertEqual(prices[0]["reference"]["page"], 1)
+        self.assertEqual(prices[0]["reference"]["line"], 6)
+        self.assertEqual(rights[0]["reference"]["line"], 10)
+        # Scope remains S7 despite mentioning two eligible trims.
+        self.assertEqual(report["attachments"][2]["status"], "extracted")
+
+        excluded = self.review([materials[-1]], primary=["澄岳 S7 旗舰版", *AD[1:]])
+        excluded_kinds = {c["category"] for c in excluded.json["report"]["reference_checks"]}
+        self.assertNotIn("pricing_and_promotion", excluded_kinds)
+        self.assertNotIn("service_commitment", excluded_kinds)
+
+    def test_multitrim_scope_and_single_price_do_not_bleed_into_next_paragraph(self):
+        from vehicle_scope import Scope
+        section = Scope().advance("澄岳 S7 购车活动细则").advance(
+            "适用车型：澄岳 S7 标准版及远行版，具体以门店库存为准。")
+        self.assertEqual(section.models, frozenset({"S7"}))
+        self.assertEqual(section.eligible_trims, frozenset({"标准版", "远行版"}))
+        price_note = section.advance("标准版官方指导价：22.9 万元。")
+        self.assertEqual(price_note.trim, "")
+        self.assertEqual(price_note.eligible_trims, section.eligible_trims)
+        self.assertTrue(price_note.comparable(Scope().advance("澄岳 S7 远行版")))
+        self.assertFalse(price_note.comparable(Scope().advance("澄岳 S7 旗舰版")))
+        self.assertFalse(price_note.comparable(Scope().advance("澄岳 S8 标准版")))
+        # A comparison line is not an applicability statement; fail closed.
+        self.assertFalse(section.advance("澄岳 S7 标准版与远行版续航对比").models)
+
+    def test_campaign_date_must_not_leak_into_second_promotion(self):
+        promotion = [
+            "澄岳 S7 活动细则",
+            "活动名称：早鸟计划",
+            "活动期限：2026 年 1 月 1 日至 1 月 31 日。",
+            "活动名称：春季计划",
+            "适用车型：澄岳 S7 标准版及远行版。",
+            "19.9 万元为特定金融方案下的优惠起售价。",
+            "申请 19.9 万元活动价须选择指定金融分期方案。",
+        ]
+        reply = self.review([("03_活动.pdf", promotion)])
+        self.assertEqual(reply.status_code, 200)
+        price = next(c for c in reply.json["report"]["reference_checks"]
+                     if c["category"] == "pricing_and_promotion")
+        self.assertNotIn("早鸟计划", price["reason"])
+        self.assertFalse(any("1 月 31 日" in item["quote"]
+                             for item in price["reference"].get("related_lines", [])))
+
     def test_staged_pdf_additions_change_the_report_snapshot(self):
         stages = [
             [],
