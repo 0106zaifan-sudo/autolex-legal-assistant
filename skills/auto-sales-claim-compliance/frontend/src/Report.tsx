@@ -20,6 +20,7 @@ type Finding = {
   quote: string;
   risk: string;
   source: string;
+  layout_context?: { standard: string; caption: string; model_label?: string | null };
   span: { start: number; end: number };
   reason: string;
 
@@ -45,6 +46,7 @@ type Visual = {
   located_findings: number;
   regions: (Line & { page: number })[];
   reading_conflicts: { page: number; native: Line; ocr: Line }[];
+  source_notes?: { page: number; rect: number[]; text: string; source: string }[];
   visual_relationships?: {
     page: number;
     headline: string;
@@ -112,6 +114,22 @@ function issueReason(item: Finding) {
     .replace(/；?不直接作违法认定[。；]?/g, "。")
     .replace(/。。/g, "。");
 }
+// Safe presentation emphasis: React escapes every text fragment.
+const RISK_HIGHLIGHTS = /无需驾驶员接管|驾驶员仍承担动态驾驶任务|持续关注道路|及时接管|指定金融分期方案|特定金融方案|首任非营运车主|起止 SOC 区间|明显误导风险|绝对安全|终身免费|零事故|同一配置|适用范围|适用条件|不可叠加|不得叠加|存在差异|测试工况|待核对|核对|(?<![\w.])\d+(?:[.,]\d+)*(?:\s*(?:公里|万元|分钟|元|年|度|km|%))(?!\w)/gi;
+function emphasizeRisk(value: string) {
+  const nodes: React.ReactNode[] = [];
+  let start = 0;
+  const regex = new RegExp(RISK_HIGHLIGHTS.source, RISK_HIGHLIGHTS.flags);
+  for (const match of value.matchAll(regex)) {
+    const index = match.index ?? 0;
+    if (index > start) nodes.push(value.slice(start, index));
+    nodes.push(<strong className="risk-keyword" key={index}>{match[0]}</strong>);
+    start = index + match[0].length;
+  }
+  if (start < value.length) nodes.push(value.slice(start));
+  return nodes;
+}
+
 function priority(item: Finding) {
   if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
   if (hasIssue(item, "fact_conflict")) return 1;
@@ -136,6 +154,11 @@ export function Report({
     hasIssue(item, "reference_discrepancy")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
+  // Visually located numeric ad claims can require verification without being
+  // legal risks; keep them visible below risk cards, never in the former top banner.
+  const spatialParameters = claims.filter((item) =>
+    item.source === "spatial_ocr_bounded" &&
+    !findings.includes(item) && item.layout_context?.standard);
   const visual = result.report.visual_review;
   const page = result.pages[pageIndex];
   const sourceName = result.report.material_filename || "本次宣传材料";
@@ -214,6 +237,7 @@ export function Report({
 
       <div className="decision-hero">
         <strong>{findings.length ? findings.length + " 处风险需要审查"
+          : spatialParameters.length ? spatialParameters.length + " 项宣传参数待核对"
           : "未识别到明确的表述风险或事实冲突"}</strong>
       </div>
 
@@ -223,6 +247,9 @@ export function Report({
             const conflicting = hasIssue(item, "fact_conflict") ||
               hasIssue(item, "reference_discrepancy");
             const evidence = item.evidence_relations || [];
+            const actions = [...new Set((item.issues || [])
+              .filter((issue) => ["wording_risk", "fact_conflict", "reference_discrepancy"].includes(issue.type))
+              .map((issue) => issue.action).filter(Boolean))];
             return (
               <article className="decision-item" key={item.id}>
                 <div className="decision-item-top">
@@ -236,7 +263,7 @@ export function Report({
                     <strong className="decision-field">对应原文</strong>
                     {originalExcerpt(item)}
                     <strong className="decision-field">法律风险</strong>
-                    <p className="decision-why">{issueReason(item)}</p>
+                    <p className="decision-why">{emphasizeRisk(issueReason(item))}</p>
                     {item.legal_bases?.length > 0 && (
                       <div className="decision-law">
                         <strong>相关依据</strong>
@@ -247,6 +274,12 @@ export function Report({
                           </a>
                         ))}
                       </div>
+                    )}
+                    {actions.length > 0 && (
+                      <details className="decision-evidence decision-action">
+                        <summary>建议处理</summary>
+                        {actions.map((action, i) => <p key={i}>{action}</p>)}
+                      </details>
                     )}
                     {conflicting && evidence.length > 0 && (
                       <details className="decision-evidence">
@@ -272,7 +305,7 @@ export function Report({
                     )}
                     {visual?.claim_locations?.[item.id]?.length ? (
                       <div className="decision-actions">
-                        <button type="button" onClick={() => locate(item)}>定位原图</button>
+                        <button type="button" onClick={() => locate(item)}>定位原图 <span aria-hidden="true">↗</span></button>
                       </div>
                     ) : null}
                   </div>
@@ -280,9 +313,39 @@ export function Report({
               </article>
             );
           })}
-          {!findings.length && (
+          {spatialParameters.length > 0 && (
+            <section className="decision-parameter-review" aria-label="待核对的宣传参数">
+              <h3>需核对的宣传参数</h3>
+              <p>以下数值与测试工况来自原图识别，尚未独立核验产品配置和检测报告。</p>
+              {spatialParameters.map((item) => {
+                const layout = item.layout_context!;
+                const sourceLabel = layout.model_label || "对应车型待确认";
+                return (
+                  <article className="decision-parameter-item" key={item.id}>
+                    <div>
+                      <strong>{sourceLabel} · {item.quote}</strong>
+                      <p>{layout.caption} · 证据待核验</p>
+                    </div>
+                    {visual?.claim_locations?.[item.id]?.length ? (
+                      <button type="button" onClick={() => locate(item)}>定位原图 ↗</button>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </section>
+          )}
+          {!!visual?.source_notes?.length && (
+            <details className="decision-evidence decision-source-notes">
+              <summary>查看原图小字说明 · {visual.source_notes.length} 处</summary>
+              <p>以下内容由原图文字识别取得，是否清晰可见、是否充分解释宣传参数，仍需人工核对。</p>
+              {visual.source_notes.map((note, i) => (
+                <p key={i}>第 {note.page} 页 · {note.text}</p>
+              ))}
+            </details>
+          )}
+          {!findings.length && !spatialParameters.length && (
             <p className="decision-empty">
-              本次未识别到需要单独列示的表述风险或事实冲突。
+              本次未识别到需要单独列示的表述风险或事实冲突。未命中不代表已确认合规。
             </p>
           )}
         </section>

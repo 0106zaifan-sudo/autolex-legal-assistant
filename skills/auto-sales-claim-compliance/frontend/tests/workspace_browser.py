@@ -4,6 +4,8 @@ import base64
 import hashlib
 import io
 import json
+import html as html_lib
+import re
 import os
 import subprocess
 import sys
@@ -119,6 +121,43 @@ def suite(page, url, width, out):
     page.screenshot(path=out / f"{width}-report.png")
     report_close()
 
+    # V1.1: the actual browser report, not just the Python engine, must
+    # distinguish an unqualified sale price and a charge gain without SOC.
+    new()
+    v11 = review("请审核：充电 5 分钟，续航增加 200 公里。现在购车仅需 19.9 万元。")
+    v11_claims = v11["review"]["report"]["claims"]
+    for category in ("charging_performance", "pricing_and_promotion"):
+        assert any(c["category"] == category and
+                   any(issue["type"] == "wording_risk" for issue in c["issues"])
+                   for c in v11_claims), (category, v11_claims)
+    report_open()
+    text = page.locator(".report-panel").inner_text()
+    assert "起止 SOC" in text and "适用条件" in text, text
+    expect(page.locator(".decision-action summary")).to_have_count(2)
+    assert page.locator(".decision-why .risk-keyword").count() >= 1
+    assert page.locator(".decision-evidence summary").first.evaluate(
+        "el => parseFloat(getComputedStyle(el).fontSize)") >= 17
+    assert page.locator(".decision-field").first.evaluate(
+        "el => parseFloat(getComputedStyle(el).fontSize)") >= 18
+    exported = download("导出审核报告").decode()
+    assert "建议处理" in exported
+    assert "risk-keyword" in exported
+    assert "待补充证明" not in exported
+    report_close()
+
+    # Pure proof gaps are retained in JSON but no longer shown as a banner.
+    new()
+    pending = review("请审核：2026年度全国销量第一。")
+    assert any(c["category"] == "market_ranking" and c["outcome"] == "evidence_insufficient"
+               for c in pending["review"]["report"]["claims"])
+    report_open()
+    expect(page.locator(".decision-pending")).to_have_count(0)
+    expect(page.locator(".decision-item")).to_have_count(0)
+    exported = download("导出审核报告").decode()
+    assert "待补充证明" not in exported
+    assert "销量第一" not in exported
+    report_close()
+
     # Complete review of one main material and multiple supporting files.
     new()
     upload_many(
@@ -173,9 +212,12 @@ def suite(page, url, width, out):
         assert html.decode() == turn["review"]["readable_report"]
         assert json.loads(download("原始数据")) == report
         assert report["report_id"] in html.decode()
+        # The HTML presentation now uses <strong> inside reasons; compare the
+        # visible text rather than assuming reasons are one raw HTML substring.
+        rendered_text = html_lib.unescape(re.sub(r"<[^>]*>", "", html.decode()))
         for check in checks:
             claim = next(c for c in report["claims"] if c["id"] == check["claim_id"])
-            assert claim["quote"] in html.decode() and check["reason"] in html.decode()
+            assert claim["quote"] in rendered_text and check["reason"] in rendered_text
             ref = check["reference"]
             assert ref["filename"] in html.decode() and ref["quote"] in html.decode()
             assert ref["page"] and ref["line"] and check["legal_basis_ids"]
@@ -186,7 +228,7 @@ def suite(page, url, width, out):
                                           for c in report["claims"]]})
         if step == 3:
             entry = page.locator(".decision-item").filter(has_text="620").first
-            entry.locator("summary").click()
+            entry.locator(".decision-evidence").filter(has=page.get_by_text("查看事实对照", exact=True)).locator("summary").click()
             entry.scroll_into_view_if_needed()
             page.screenshot(path=out / f"{width}-four-pdf.png")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -359,3 +359,92 @@
   .decision-law a { font-size: 18px; }
   .decision-why { font-size: 18px; }
 }
+
+/* V1.1 reading polish: make hierarchy and controls visibly interactive. */
+.report-panel .decision-field,
+.report-panel .decision-law strong {
+  font-size: 19px;
+  font-weight: 770;
+  color: #255f53;
+  letter-spacing: .01em;
+}
+.report-panel .decision-why { font-size: clamp(19px, 1.55vw, 21px); line-height: 1.82; }
+.report-panel .risk-keyword {
+  color: #215d50;
+  font-weight: 780;
+}
+.report-panel .decision-evidence {
+  margin-top: 16px;
+}
+.report-panel .decision-evidence summary,
+.report-panel .decision-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 9px 15px;
+  background: #edf5ef;
+  border: 1px solid #bad7c8;
+  border-radius: 11px;
+  color: #245f52;
+  font-size: 18px;
+  font-weight: 720;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.report-panel .decision-evidence summary::after {
+  content: "⌄";
+  margin-left: 5px;
+  font-size: 23px;
+  line-height: 1;
+  transition: transform .15s;
+}
+.report-panel .decision-evidence[open] summary::after { transform: rotate(180deg); }
+.report-panel .decision-evidence summary:hover,
+.report-panel .decision-actions button:hover {
+  background: #dcece2;
+  border-color: #8bb7a4;
+}
+.report-panel .decision-evidence summary:focus-visible,
+.report-panel .decision-actions button:focus-visible {
+  outline: 3px solid #79b7a3;
+  outline-offset: 3px;
+}
+.report-panel .decision-actions button span[aria-hidden] { font-size: 20px; }
+.report-panel .decision-evidence p { font-size: 17px; line-height: 1.7; }
+@media (max-width: 650px) {
+  .report-panel .decision-field, .report-panel .decision-law strong { font-size: 18px; }
+  .report-panel .decision-why { font-size: 18px; }
+  .report-panel .decision-evidence summary,
+  .report-panel .decision-actions button {
+    font-size: 17px;
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+}
+
+/* Poster numerals: source-grounded proof work, not a legal risk verdict. */
+.decision-parameter-review {margin-top:15px;display:grid;gap:11px}
+.decision-parameter-review h3 {font-size:24px;font-weight:740;color:#264b41}
+.decision-parameter-review > p {font-size:17px;line-height:1.7;color:#597168}
+.decision-parameter-item {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:18px 21px;border:1px solid #dbe8df;border-radius:15px;background:#fff}
+.decision-parameter-item strong {font-size:22px;color:#264b41;line-height:1.5}
+.decision-parameter-item p {font-size:17px;color:#557266;line-height:1.6;margin-top:4px}
+.decision-parameter-item button {font-size:17px;min-height:44px;padding:8px 14px;border:1px solid #bad7c8;border-radius:11px;background:#edf5ef;color:#245f52;font-weight:700;cursor:pointer}
+.decision-parameter-item button:hover {background:#dcece2}
+.decision-parameter-item button:focus-visible {outline:3px solid #79b7a3;outline-offset:3px}
+
+/* Source-grounded disclaimer OCR. Distinct from a legal-risk finding. */
+.report-panel .decision-source-notes {
+  display: block;
+  padding: 12px 0;
+  margin-top: 22px;
+  border-top: 1px solid #dce8df;
+}
+.report-panel .decision-source-notes p {
+  margin: 10px 0 0;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}

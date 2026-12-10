@@ -96,7 +96,12 @@ class CoreAssessmentTests(unittest.TestCase):
         charge, = report['claims']
         self.assertEqual(charge['metric']['charge_range_km'], 400)
         self.assertEqual(report['findings'][0]['claim_id'], report['findings'][1]['claim_id'])
-        self.assertEqual(charge['outcome'], 'evidence_insufficient')
+        # A charge gain in km is not an SOC interval. The duplicate claim
+        # still collapses to one structured claim; missing test conditions
+        # are now surfaced as wording risk alongside the proof gap.
+        self.assertEqual(charge['outcome'], 'wording_risk')
+        self.assertEqual([issue['type'] for issue in charge['issues']],
+                         ['wording_risk', 'evidence_insufficient'])
 
     def test_driving_disclaimer_does_not_cross_pdf_page(self):
         pages = [VisualPage(i, b'', 1, 1, [{'text': text, 'rect': None, 'source': 'pdf_native'}], 'pdf_text')

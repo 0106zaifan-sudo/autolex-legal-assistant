@@ -296,6 +296,32 @@ def annotate_page(page: VisualPage, findings: list[dict], mapped: dict[str, list
     return out.getvalue()
 
 
+# OCR/PDF small print is source evidence, not proof that a disclaimer is legally
+# sufficient, prominent or applicable to a nearby headline.
+_SOURCE_NOTE = re.compile(
+    r"^\s*(?:[*＊※]|注[:：]|说明[:：]|备注[:：])|"
+    r"数据(?:来自|来源|由)|背景图.{0,12}示意|图片仅供|以实际(?:产品|配置|车辆)为准"
+)
+
+
+def extracted_source_notes(regions: list[dict]) -> list[dict]:
+    notes = []
+    for region in regions:
+        value = region.get('text')
+        rect = region.get('rect')
+        if (not isinstance(value, str) or len(value.strip()) < 8
+                or not isinstance(rect, list) or len(rect) != 4
+                or not _SOURCE_NOTE.search(value)):
+            continue
+        notes.append({
+            'text': value, 'page': region['page'], 'rect': rect[:],
+            'source': region['source'],
+            'span': {'start': region['start'], 'end': region['end']},
+            'status': 'extracted_source_note_pending_human_review',
+        })
+    return notes
+
+
 def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = False,
                    api_key: str | None = None, model: str = 'qwen-plus',
                    endpoint: str | None = None, transport=None, attachment_files=None) -> dict:
@@ -308,9 +334,11 @@ def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = F
     if len(text) > MAX_TEXT_LENGTH:
         raise ValueError('图文识别文本超过当前版本可审核上限')
     payload = dict(payload, text=text)
+    from layout_claims import spatial_range_candidates
+    spatial = spatial_range_candidates(regions)
     result = run_pipeline(payload, use_qwen=use_qwen, api_key=api_key,
                           model=model, endpoint=endpoint or DEFAULT_QWEN_URL, transport=transport,
-                          attachment_files=attachment_files)
+                          attachment_files=attachment_files, visual_candidates=spatial)
     mapped, unmatched = match_findings(result['findings'], regions)
     result['version'] = '0.4.0'
     result['visual_review'] = {
@@ -318,6 +346,8 @@ def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = F
         'located_findings': len(mapped), 'unlocated_findings': unmatched,
         'location_granularity': 'text_line_bbox_not_exact_characters',
         'complete_graphic_semantic_review': False,
+        'spatial_candidates': spatial,
+        'source_notes': extracted_source_notes(regions),
         'warning': '仅标记可与原文字符对应的文本行，不代表视觉层级、脚注显著性或图片暗示已经完成语义审核。'
     }
     return {'report': result, 'mapped': mapped, 'regions': regions,

@@ -6,6 +6,7 @@ import re
 
 from claim_context import ASSIST, DRIVING_DUTY, details, excerpt, normalize
 from review import SOURCES, assertion_negated, clause_bounds
+from vehicle_scope import Scope, model_ids
 
 SCHEMA_VERSION = '1.0'
 MAX_FACTS = 100
@@ -54,10 +55,26 @@ def _number(value, *, zero=False) -> bool:
     return type(value) in (int, float) and (0 if zero else 1e-9) <= value <= 10**12 and math.isfinite(value)
 
 
-def _comparison_state(fact: dict, target: dict, expected_model: str | None, qualifiers: list[dict]) -> str:
+def _comparison_state(fact: dict, target: dict, expected_model: str | None, qualifiers: list[dict],
+                      heading: dict | None = None) -> str:
     attached = fact.get('source') == 'attachment_unverified'
     model = _scope(expected_model)
-    if _scope(fact.get('product_model')) != model or (attached and not model):
+    if attached and not model:
+        # Only the series can be corroborated from an unlabelled cover heading.
+        # Never promote this clue to an established same-trim numeric conflict.
+        family = (heading or {}).get('document_model')
+        fact_model = fact.get('product_model')
+        if not family or not isinstance(fact_model, str) or model_ids(fact_model) != frozenset({family}):
+            return MODEL
+        identity = Scope().advance('车型：' + fact_model)
+        brand = (heading or {}).get('document_brand')
+        trim = (heading or {}).get('document_trim')
+        if brand and identity.brand and brand != identity.brand:
+            return MODEL
+        if trim and identity.trim and trim != identity.trim:
+            return MODEL
+        return CONDITIONS
+    if _scope(fact.get('product_model')) != model:
         return MODEL
     if target['kind'] == 'range_km' and _scope(fact.get('standard')) != _scope(target.get('standard')):
         return STANDARD
@@ -128,7 +145,8 @@ def check_facts(findings: list[dict], payload: dict, extracted: list[dict] = ())
                 continue
             row = {'id': fact['id'], 'source_id': fact.get('source_id'), 'value': fact['value'],
                    'status': _comparison_state(
-                       fact, target, finding.get('scope', payload).get('product_model'), qualifiers)}
+                       fact, target, finding.get('scope', payload).get('product_model'),
+                       qualifiers, finding.get('scope', {}))}
             if 'source_location' in fact:
                 row['source_location'] = fact['source_location']
             comparisons.append(row)
@@ -155,14 +173,20 @@ def _wording_reason(finding: dict) -> str | None:
                 if 'driving_assistance' in qualifiers else finding['reason'])
     if category == 'range_and_performance' and not metric.get('standard'):
         return '续航数值未关联清楚的测试工况，消费者难以比较。'
-    if category == 'pricing_and_promotion' and metric.get('price_kind') in (
-        'starting_price', 'net_price', 'promotion_price', 'monthly_payment', 'down_payment'
+    if category == 'pricing_and_promotion' and (
+        metric.get('price_kind') in (
+            'starting_price', 'net_price', 'promotion_price', 'monthly_payment', 'down_payment'
+        ) or re.search(r'仅需|只要|低至', finding['quote'])
     ):
+        # The price parser may leave 'price_kind' unset for "仅需 19.9 万元".
+        # A clear acquisition price still needs its payment/eligibility basis.
         if not qualifiers.intersection({'payment', 'trade_in', 'period', 'eligibility', 'fees'}):
             return '宣传价款未关联可定位的适用条件，最终应付金额或取得优惠的门槛待核对。'
     if (category == 'charging_performance' and metric.get('kind') == 'charge_minutes'
-            and metric.get('soc_start') is None and not metric.get('charge_range_km')):
-        return '充电时间缺少明确的起止 SOC 区间，无法按同一充电条件理解。'
+            and (metric.get('soc_start') is None or metric.get('soc_end') is None)):
+        # "5 minutes gives 200 km" is a charge gain, not a SOC interval.
+        # Do not silently treat distance as proof of a comparable SOC test.
+        return '充电时间未关联完整的起止 SOC 区间；即使标出补能里程，也须核对测试工况。'
     return None
 
 
