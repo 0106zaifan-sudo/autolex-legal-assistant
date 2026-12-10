@@ -137,7 +137,7 @@ def suite(page, url, width, out):
 
     # Pure proof gaps remain visible as one compact disclosure, not risk cards.
     new()
-    pending = review("2026年度全国销量第一。")
+    pending = review("请审核：2026年度全国销量第一。")
     assert any(c["category"] == "market_ranking" and c["outcome"] == "evidence_insufficient"
                for c in pending["review"]["report"]["claims"])
     report_open()
