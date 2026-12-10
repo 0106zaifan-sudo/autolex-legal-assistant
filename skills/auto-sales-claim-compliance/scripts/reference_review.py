@@ -36,7 +36,9 @@ def _scoped_pages(content, filename):
             scoped.append((scope, line, quote))
         for current, rows in groupby(scoped, key=lambda row: row[0]):
             block = [(line, quote) for _, line, quote in rows]
-            yield current, page, "\n".join(quote for _, quote in block), block
+            # Keep full-page lines for a campaign period preceding the
+            # applicable-model section; scoped evidence remains block-local.
+            yield current, page, "\n".join(quote for _, quote in block), block, lines
 
 
 def _paragraphs(content: bytes, filename: str):
@@ -88,7 +90,7 @@ def cross_reference(findings, main_text, attachment_files, extracted, primary_se
     for doc, (role, filename, content) in zip(
         extracted["attachments"], attachment_files, strict=True
     ):
-        for scope, page, text, lines in _scoped_pages(content, filename):
+        for scope, page, text, lines, page_lines in _scoped_pages(content, filename):
             if len(scope.models) != 1:
                 warning = f"第 {page or 1} 页车型适用范围待确认。"
                 if warning not in doc["warnings"]:
@@ -166,6 +168,21 @@ def cross_reference(findings, main_text, attachment_files, extracted, primary_se
                         # Keep nearby eligibility, stacking and campaign dates traceable too.
                         terms = [{"line": n, "quote": q} for n, q in lines[index+1:index+5]
                                  if re.search(r"金融|分期|叠加|活动(?:有效期|时间|期间|期限)", q)]
+                        # The actual S7 activity PDF puts its campaign dates
+                        # *before* the "适用车型" section and price. Only inherit
+                        # the nearest preceding campaign period if no newer
+                        # campaign heading separates it from this price.
+                        preceding = [(n, q) for n, q in page_lines if n < line
+                                     and re.search(r"活动(?:有效期|时间|期间|期限)", q)]
+                        if preceding:
+                            period_line, period_text = preceding[-1]
+                            another_campaign = any(
+                                period_line < n < line
+                                and re.match(r"\\s*(?:活动名称|活动主题)\\s*[:：]", q)
+                                for n, q in page_lines
+                            )
+                            if not another_campaign:
+                                terms.insert(0, {"line": period_line, "quote": period_text})
                         if terms:
                             reason += "活动细则另载" + "、".join(f"“{t['quote']}”" for t in terms) + "。"
                         issue = _make_issue(category, reason, doc, page, line, excerpt,
