@@ -138,6 +138,12 @@ def main() -> None:
         f"Layout-sensitive range claim extraction failed: {len(range_claims)} "
         "claims for 3 numeric panels; investigate per-column OCR relationships"
     )
+    exported = result["readable_report"]
+    assert "3 项宣传参数待核对" in exported
+    assert all(number in exported for number in ("835km", "770km", "760km"))
+    assert "未识别到明确的表述风险或事实冲突" not in exported
+    assert all(claim["layout_context"]["standard"] == "CLTC" for claim in range_claims)
+    assert len({c["layout_context"]["caption_rect"][0] for c in range_claims}) == 3
 
 
 if __name__ == "__main__":
