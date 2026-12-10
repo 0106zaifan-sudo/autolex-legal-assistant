@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 
 NUMBER_LINE = re.compile(r"^\s*\d{2,4}(?:\.\d+)?\s*(?:km|公里|千米)\s*$", re.I)
-STANDARD_CAPTION = re.compile(r"(?:CLTC|WLTC|NEDC|WLTP|EPA)\\s*续航|续航\\s*(?:CLTC|WLTC|NEDC|WLTP|EPA)", re.I)
+STANDARD_CAPTION = re.compile(r"(?:CLTC|WLTC|NEDC|WLTP|EPA)\s*续航|续航\s*(?:CLTC|WLTC|NEDC|WLTP|EPA)", re.I)
 STANDARD = re.compile(r"CLTC|WLTC|NEDC|WLTP|EPA", re.I)
 MODEL = re.compile(r"YU\s*7\s*(?:Pro|Max)?", re.I)
 
