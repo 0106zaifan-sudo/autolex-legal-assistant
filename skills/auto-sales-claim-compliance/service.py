@@ -21,10 +21,12 @@ import v03
 from assessment import SCHEMA_VERSION
 from attachments import MAX_ATTACHMENT_BYTES, MAX_ATTACHMENTS
 import visual
+from risk_emphasis import emphasize_risk
 
 VERSION = '0.6.3-review.1'
 DIST = ROOT / 'frontend' / 'dist'
 app = Flask(__name__)
+app.add_template_filter(emphasize_risk, 'emphasize_risk')
 app.config.update(MAX_CONTENT_LENGTH=13 * 1024 * 1024, MAX_FORM_MEMORY_SIZE=768 * 1024,
                   MAX_FORM_PARTS=MAX_ATTACHMENTS + 4)
 context_secret = os.getenv('AUTOCLAIM_CHAT_CONTEXT_SECRET', '').encode('utf-8')
