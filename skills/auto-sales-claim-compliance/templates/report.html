@@ -19,18 +19,15 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 .issue-head{display:flex;align-items:start;gap:15px}
 .index{font-weight:760;color:#53836e;font-size:18px}
 .issue-title{flex:1;min-width:0;overflow-wrap:anywhere}
-.field{font-size:15px;font-weight:750;color:#437e70;margin:17px 0 6px}
+.field{font-size:19px;font-weight:770;color:#255f53;margin:19px 0 8px}
 .excerpt{margin:0;background:#f1f6f2;padding:14px 17px;border-radius:10px;color:#334f45;overflow-wrap:anywhere}
 .excerpt mark{background:#dbeab3;padding:0 2px}
-.risk{margin:0;font-size:18px;line-height:1.75;color:#38564c}
+.risk{margin:0;font-size:19px;line-height:1.82;color:#38564c}.risk+.risk{margin-top:12px}.risk-keyword{font-weight:780;color:#215d50}
 .laws{display:flex;flex-wrap:wrap;gap:7px 16px;margin:0}
 .laws a{color:#2c7565}
-.evidence{margin:15px 0 0;padding:12px;background:#f5f8f5;border-radius:10px}
-.evidence summary{cursor:pointer;color:#346e61}
+.evidence{margin:15px 0 0;padding:12px 0;border-radius:10px}.evidence p{font-size:17px;line-height:1.7;padding:0 12px;overflow-wrap:anywhere}
+.evidence summary{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;color:#245f52;background:#edf5ef;border:1px solid #bad7c8;border-radius:11px;padding:10px 15px;font-size:18px;font-weight:720;min-height:46px}.evidence summary::-webkit-details-marker{display:none}.evidence summary:after{content:"⌄";font-size:23px;line-height:1}.evidence[open] summary:after{transform:rotate(180deg)}.evidence summary:hover{background:#dcece2;border-color:#8bb7a4}.evidence summary:focus-visible{outline:3px solid #79b7a3;outline-offset:3px}
 .empty{padding:25px;background:#f5f8f3;border-radius:12px;font-size:19px}
-.pending{margin:12px 0 22px;padding:13px 16px;border:1px solid #dce7df;border-radius:10px;background:#f7faf7;color:#436b5c}
-.pending summary{cursor:pointer;font-weight:650}
-.pending p{font-size:15px;margin:8px 0 2px;overflow-wrap:anywhere}
 @media(max-width:620px){main{margin:0;width:100%;border-radius:0;border:0;padding:22px 16px}article{padding:17px 15px}.issue-head{flex-wrap:wrap;gap:9px}}
 @media print{body,:root{background:white}main{border:0;margin:0;width:100%;padding:0}article{break-inside:avoid}}
 </style>
@@ -39,7 +36,6 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 {% set high=[] %}
 {% set conflicts=[] %}
 {% set other=[] %}
-{% set pending=[] %}
 {% for c in report.claims %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
@@ -50,8 +46,6 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
     {% set _=conflicts.append(c) %}
   {% elif wording %}
     {% set _=other.append(c) %}
-  {% elif c.issues | selectattr('type','equalto','evidence_insufficient') | list %}
-    {% set _=pending.append(c) %}
   {% endif %}
 {% endfor %}
 {% set matters=high+conflicts+other %}
@@ -61,7 +55,6 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
   <p>{{ report.material_filename or '本次宣传材料' }}</p>
 </header>
 <p class="summary">{% if matters %}{{ matters|length }} 处风险需要审查{% else %}未识别到明确的表述风险或事实冲突{% endif %}</p>
-{% if pending %}<details class="pending"><summary>另有 {{ pending|length }} 项待补充证明</summary><p>{{ pending|map(attribute='quote')|join('、') }}</p></details>{% endif %}
 {% for c in matters %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
@@ -81,10 +74,10 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
       <p class="excerpt"><mark>{{ c.quote }}</mark></p>
     {% endif %}
     <p class="field">法律风险</p>
-    <p class="risk">{{ (wording[0].reason if wording else conflict[0].reason if conflict else discrepancy[0].reason if discrepancy else c.reason)|replace('；不直接作违法认定。','。')|replace('不直接作违法认定。','') }}{% if wording and conflict %} {{ conflict[0].reason }}{% endif %}</p>
+    <p class="risk">{{ (wording[0].reason if wording else conflict[0].reason if conflict else discrepancy[0].reason if discrepancy else c.reason)|replace('；不直接作违法认定。','。')|replace('不直接作违法认定。','')|emphasize_risk }}{% if wording and conflict %} {{ conflict[0].reason|emphasize_risk }}{% endif %}</p>
     {% for issue in discrepancy %}
       {% if not loop.first or wording or conflict %}
-        <p class="risk">{{ issue.reason }}</p>
+        <p class="risk">{{ issue.reason|emphasize_risk }}</p>
       {% endif %}
     {% endfor %}
     {% if c.legal_bases %}
