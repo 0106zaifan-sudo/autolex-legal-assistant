@@ -119,6 +119,20 @@ def suite(page, url, width, out):
     page.screenshot(path=out / f"{width}-report.png")
     report_close()
 
+    # V1.1: the actual browser report, not just the Python engine, must
+    # distinguish an unqualified sale price and a charge gain without SOC.
+    new()
+    v11 = review("请审核：充电 5 分钟，续航增加 200 公里。现在购车仅需 19.9 万元。")
+    v11_claims = v11["review"]["report"]["claims"]
+    for category in ("charging_performance", "pricing_and_promotion"):
+        assert any(c["category"] == category and
+                   any(issue["type"] == "wording_risk" for issue in c["issues"])
+                   for c in v11_claims), (category, v11_claims)
+    report_open()
+    text = page.locator(".report-panel").inner_text()
+    assert "起止 SOC" in text and "适用条件" in text, text
+    report_close()
+
     # Complete review of one main material and multiple supporting files.
     new()
     upload_many(
