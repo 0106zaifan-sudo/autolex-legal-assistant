@@ -4,6 +4,8 @@ import base64
 import hashlib
 import io
 import json
+import html as html_lib
+import re
 import os
 import subprocess
 import sys
@@ -210,9 +212,12 @@ def suite(page, url, width, out):
         assert html.decode() == turn["review"]["readable_report"]
         assert json.loads(download("原始数据")) == report
         assert report["report_id"] in html.decode()
+        # The HTML presentation now uses <strong> inside reasons; compare the
+        # visible text rather than assuming reasons are one raw HTML substring.
+        rendered_text = html_lib.unescape(re.sub(r"<[^>]*>", "", html.decode()))
         for check in checks:
             claim = next(c for c in report["claims"] if c["id"] == check["claim_id"])
-            assert claim["quote"] in html.decode() and check["reason"] in html.decode()
+            assert claim["quote"] in rendered_text and check["reason"] in rendered_text
             ref = check["reference"]
             assert ref["filename"] in html.decode() and ref["quote"] in html.decode()
             assert ref["page"] and ref["line"] and check["legal_basis_ids"]
