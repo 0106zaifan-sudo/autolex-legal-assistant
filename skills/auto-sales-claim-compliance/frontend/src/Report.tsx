@@ -46,6 +46,7 @@ type Visual = {
   located_findings: number;
   regions: (Line & { page: number })[];
   reading_conflicts: { page: number; native: Line; ocr: Line }[];
+  source_notes?: { page: number; rect: number[]; text: string; source: string }[];
   visual_relationships?: {
     page: number;
     headline: string;
@@ -332,6 +333,15 @@ export function Report({
                 );
               })}
             </section>
+          )}
+          {!!visual?.source_notes?.length && (
+            <details className="decision-evidence decision-source-notes">
+              <summary>查看原图小字说明 · {visual.source_notes.length} 处</summary>
+              <p>以下内容由原图文字识别取得，是否清晰可见、是否充分解释宣传参数，仍需人工核对。</p>
+              {visual.source_notes.map((note, i) => (
+                <p key={i}>第 {note.page} 页 · {note.text}</p>
+              ))}
+            </details>
           )}
           {!findings.length && !spatialParameters.length && (
             <p className="decision-empty">
