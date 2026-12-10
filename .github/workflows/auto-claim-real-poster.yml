@@ -1,0 +1,41 @@
+name: AutoClaim Real Poster HTTP E2E
+
+on:
+  pull_request:
+    paths:
+      - 'skills/auto-sales-claim-compliance/tests/real_poster_ci.py'
+      - '.github/workflows/auto-claim-real-poster.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  real-public-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install local Chinese OCR
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-chi-sim
+      - name: Install AutoClaim service dependencies
+        working-directory: skills/auto-sales-claim-compliance
+        run: python -m pip install -r requirements-workbench.txt
+      - name: Download real public poster, OCR and upload through actual Flask HTTP endpoint
+        working-directory: skills/auto-sales-claim-compliance
+        env:
+          AUTOCLAIM_REAL_POSTER_OUT: ${{ runner.temp }}/real-poster
+        run: python tests/real_poster_ci.py
+      - name: Archive actual report and marked image even if review fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-yu7-upload-ocr-json-html-png
+          path: ${{ runner.temp }}/real-poster
+          retention-days: 10
+          if-no-files-found: warn
