@@ -213,7 +213,7 @@ def suite(page, url, width, out):
                                           for c in report["claims"]]})
         if step == 3:
             entry = page.locator(".decision-item").filter(has_text="620").first
-            entry.locator("summary").click()
+            entry.locator(".decision-evidence").filter(has=page.get_by_text("查看事实对照", exact=True)).locator("summary").click()
             entry.scroll_into_view_if_needed()
             page.screenshot(path=out / f"{width}-four-pdf.png")
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
