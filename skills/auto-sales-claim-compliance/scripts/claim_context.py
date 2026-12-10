@@ -24,7 +24,7 @@ RANGE_VALUE = re.compile(
 # SOC prefixes/suffixes may occur beside the endpoints. A bare percentage interval
 # needs charging vocabulary or a direct charging construction to be comparable.
 SOC = re.compile(
-    r"(?<![\d.])(?:从|由)?[ \t]*(?P<start>\d{1,3})\s*%\s*(?:充电)?(?:到|至|升至|充至|充到|补至|补到)|[-–—~～]\s*(?P<end>\d{1,3})\s*%",
+    r"(?<![\d.])(?:从|由)?[ \t]*(?P<start>\d{1,3})\s*%\s*(?:(?:充电)?(?:到|至|升至|充至|充到|补至|补到)|[-–—~～])\s*(?P<end>\d{1,3})\s*%",
     re.I,
 )
 SOC_END = re.compile(r"(?:充至|充到|充电至|充电到|补到|补至)\s*(\d{1,3})\s*%")
