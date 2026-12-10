@@ -308,9 +308,11 @@ def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = F
     if len(text) > MAX_TEXT_LENGTH:
         raise ValueError('图文识别文本超过当前版本可审核上限')
     payload = dict(payload, text=text)
+    from layout_claims import spatial_range_candidates
+    spatial = spatial_range_candidates(regions)
     result = run_pipeline(payload, use_qwen=use_qwen, api_key=api_key,
                           model=model, endpoint=endpoint or DEFAULT_QWEN_URL, transport=transport,
-                          attachment_files=attachment_files)
+                          attachment_files=attachment_files, visual_candidates=spatial)
     mapped, unmatched = match_findings(result['findings'], regions)
     result['version'] = '0.4.0'
     result['visual_review'] = {
@@ -318,6 +320,7 @@ def analyze_visual(payload: dict, pages: list[VisualPage], *, use_qwen: bool = F
         'located_findings': len(mapped), 'unlocated_findings': unmatched,
         'location_granularity': 'text_line_bbox_not_exact_characters',
         'complete_graphic_semantic_review': False,
+        'spatial_candidates': spatial,
         'warning': '仅标记可与原文字符对应的文本行，不代表视觉层级、脚注显著性或图片暗示已经完成语义审核。'
     }
     return {'report': result, 'mapped': mapped, 'regions': regions,
