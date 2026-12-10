@@ -19,13 +19,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install local Chinese OCR
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-chi-sim
-      - name: Install AutoClaim service dependencies
+      - name: Install AutoClaim and portable Chinese OCR dependencies
         working-directory: skills/auto-sales-claim-compliance
-        run: python -m pip install -r requirements-workbench.txt
+        run: |
+          python -m pip install -r requirements-workbench.txt
+          python -m pip install rapidocr_onnxruntime==1.4.4
       - name: Download real public poster, OCR and upload through actual Flask HTTP endpoint
         working-directory: skills/auto-sales-claim-compliance
         env:
