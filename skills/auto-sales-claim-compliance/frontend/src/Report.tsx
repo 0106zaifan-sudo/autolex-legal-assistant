@@ -112,6 +112,22 @@ function issueReason(item: Finding) {
     .replace(/；?不直接作违法认定[。；]?/g, "。")
     .replace(/。。/g, "。");
 }
+// Safe presentation emphasis: React escapes every text fragment.
+const RISK_HIGHLIGHTS = /无需驾驶员接管|驾驶员仍承担动态驾驶任务|持续关注道路|及时接管|指定金融分期方案|特定金融方案|首任非营运车主|起止 SOC 区间|明显误导风险|绝对安全|终身免费|零事故|同一配置|适用范围|适用条件|不可叠加|不得叠加|存在差异|测试工况|待核对|核对|(?<![\\w.])\\d+(?:[.,]\\d+)*(?:\\s*(?:公里|万元|分钟|元|年|度|km|%))(?!\\w)/gi;
+function emphasizeRisk(value: string) {
+  const nodes: React.ReactNode[] = [];
+  let start = 0;
+  const regex = new RegExp(RISK_HIGHLIGHTS.source, RISK_HIGHLIGHTS.flags);
+  for (const match of value.matchAll(regex)) {
+    const index = match.index ?? 0;
+    if (index > start) nodes.push(value.slice(start, index));
+    nodes.push(<strong className="risk-keyword" key={index}>{match[0]}</strong>);
+    start = index + match[0].length;
+  }
+  if (start < value.length) nodes.push(value.slice(start));
+  return nodes;
+}
+
 function priority(item: Finding) {
   if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
   if (hasIssue(item, "fact_conflict")) return 1;
@@ -136,13 +152,6 @@ export function Report({
     hasIssue(item, "reference_discrepancy")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
-  // Keep the main report focused while preserving proof gaps that have no
-  // confirmed wording or source discrepancy. This is not an approval count.
-  const pendingEvidence = claims.filter((item) =>
-    hasIssue(item, "evidence_insufficient") &&
-    !hasIssue(item, "wording_risk") && !hasIssue(item, "fact_conflict") &&
-    !hasIssue(item, "reference_discrepancy")
-  );
   const visual = result.report.visual_review;
   const page = result.pages[pageIndex];
   const sourceName = result.report.material_filename || "本次宣传材料";
@@ -224,13 +233,6 @@ export function Report({
           : "未识别到明确的表述风险或事实冲突"}</strong>
       </div>
 
-      {pendingEvidence.length > 0 && (
-        <details className="decision-pending">
-          <summary>另有 {pendingEvidence.length} 项待补充证明</summary>
-          <p>{pendingEvidence.map((item) => item.quote).join("、")}</p>
-        </details>
-      )}
-
       <div className={"decision-layout " + (page ? "has-preview" : "")}>
         <section className="decision-list" aria-label="逐项审核结果">
           {findings.map((item, index) => {
@@ -253,7 +255,7 @@ export function Report({
                     <strong className="decision-field">对应原文</strong>
                     {originalExcerpt(item)}
                     <strong className="decision-field">法律风险</strong>
-                    <p className="decision-why">{issueReason(item)}</p>
+                    <p className="decision-why">{emphasizeRisk(issueReason(item))}</p>
                     {item.legal_bases?.length > 0 && (
                       <div className="decision-law">
                         <strong>相关依据</strong>
@@ -295,7 +297,7 @@ export function Report({
                     )}
                     {visual?.claim_locations?.[item.id]?.length ? (
                       <div className="decision-actions">
-                        <button type="button" onClick={() => locate(item)}>定位原图</button>
+                        <button type="button" onClick={() => locate(item)}>定位原图 <span aria-hidden="true">↗</span></button>
                       </div>
                     ) : null}
                   </div>
