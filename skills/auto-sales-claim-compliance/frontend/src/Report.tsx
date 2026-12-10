@@ -237,6 +237,9 @@ export function Report({
             const conflicting = hasIssue(item, "fact_conflict") ||
               hasIssue(item, "reference_discrepancy");
             const evidence = item.evidence_relations || [];
+            const actions = [...new Set((item.issues || [])
+              .filter((issue) => ["wording_risk", "fact_conflict", "reference_discrepancy"].includes(issue.type))
+              .map((issue) => issue.action).filter(Boolean))];
             return (
               <article className="decision-item" key={item.id}>
                 <div className="decision-item-top">
@@ -261,6 +264,12 @@ export function Report({
                           </a>
                         ))}
                       </div>
+                    )}
+                    {actions.length > 0 && (
+                      <details className="decision-evidence decision-action">
+                        <summary>建议处理</summary>
+                        {actions.map((action, i) => <p key={i}>{action}</p>)}
+                      </details>
                     )}
                     {conflicting && evidence.length > 0 && (
                       <details className="decision-evidence">
