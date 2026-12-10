@@ -347,3 +347,15 @@
   .decision-field { margin-top: 15px; }
   .decision-why { font-size: 17px; }
 }
+
+/* Legal report: source excerpts and statute references are primary reading material. */
+.decision-sourcequote { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.8; }
+.decision-sourcequote mark { font-weight: 750; }
+.decision-law strong, .decision-field { font-size: 17px; }
+.decision-law a { font-size: clamp(18px, 1.45vw, 20px); line-height: 1.65; }
+.decision-why { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.75; }
+@media (max-width: 650px) {
+  .decision-sourcequote { font-size: 19px; }
+  .decision-law a { font-size: 18px; }
+  .decision-why { font-size: 18px; }
+}

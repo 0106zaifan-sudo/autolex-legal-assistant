@@ -1,0 +1,872 @@
+[
+  {
+    "case_id": "27fa0cd7-b189-4875-96f7-0816caf746e0",
+    "report_id": "AC-B64082EE451C458F",
+    "supersedes_report_id": null,
+    "attachments": [],
+    "extracted_facts": [],
+    "reference_checks": [],
+    "html_sha256": "b83918df35f0e65cd13c2fba5d2d246976aa7740e958962df9cffac59c2fc53f",
+    "primary_claims": [
+      {
+        "id": "C-001",
+        "quote": "无需驾驶员接管",
+        "span": {
+          "end": 39,
+          "start": 32
+        },
+        "risk": "needs_review",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-002",
+        "quote": "销量第一",
+        "span": {
+          "end": 53,
+          "start": 49
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-003",
+        "quote": "CLTC 纯电续航 800 公里",
+        "span": {
+          "end": 70,
+          "start": 54
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-004",
+        "quote": "充电 5 分钟，续航增加 200 公里",
+        "span": {
+          "end": 90,
+          "start": 71
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-005",
+        "quote": "仅需 19.9 万元",
+        "span": {
+          "end": 105,
+          "start": 95
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-006",
+        "quote": "终身免费",
+        "span": {
+          "end": 116,
+          "start": 112
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-007",
+        "quote": "绝对安全",
+        "span": {
+          "end": 123,
+          "start": 119
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      },
+      {
+        "id": "C-008",
+        "quote": "零事故",
+        "span": {
+          "end": 127,
+          "start": 124
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      }
+    ]
+  },
+  {
+    "case_id": "27fa0cd7-b189-4875-96f7-0816caf746e0",
+    "report_id": "AC-D03ACA88909C4007",
+    "supersedes_report_id": "AC-B64082EE451C458F",
+    "attachments": [
+      {
+        "content_sha256": "8fb862edbaffdda95f8505fee28c0143a0c9cadd0f0a3ca7c35682376fb3f605",
+        "extracted_fact_count": 3,
+        "filename": "02_澄岳S7_产品技术参数.pdf",
+        "id": "AUTO-DOC-001",
+        "role": "product_facts",
+        "status": "extracted",
+        "unread_pages": [],
+        "warnings": [
+          "仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。"
+        ]
+      }
+    ],
+    "extracted_facts": [
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-001",
+        "kind": "range_km",
+        "product_model": "澄岳 S7 远行版",
+        "range_type": "electric",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 10,
+          "page": 1,
+          "quote": "CLTC 纯电续航 620 公里",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "standard": "CLTC",
+        "value": 620.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-002",
+        "kind": "range_km",
+        "product_model": "澄岳 S7 远行版",
+        "range_type": "electric",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 13,
+          "page": 1,
+          "quote": "WLTC 纯电续航 510 公里",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "standard": "WLTC",
+        "value": 510.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-003",
+        "kind": "driving_level",
+        "product_model": "澄岳 S7 远行版",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 16,
+          "page": 1,
+          "quote": "智能驾驶功能 L2 组合驾驶辅助",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "value": 2.0
+      }
+    ],
+    "reference_checks": [
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "driving_automation",
+        "claim_id": "C-001",
+        "finding_id": "F-001",
+        "legal_basis_ids": [
+          "MIIT-2025",
+          "AD-8"
+        ],
+        "reason": "宣传表述“无需驾驶员接管”与《02_澄岳S7_产品技术参数.pdf》第1页“驾驶员责任 持续关注道路，必要时及时接管”对驾驶员接管责任的描述存在差异，应核对产品功能等级与使用边界。",
+        "reference": {
+          "filename": "02_澄岳S7_产品技术参数.pdf",
+          "line": 19,
+          "page": 1,
+          "quote": "驾驶员责任 持续关注道路，必要时及时接管",
+          "source_id": "AUTO-DOC-001"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "range_and_performance",
+        "claim_id": "C-003",
+        "finding_id": "F-003",
+        "legal_basis_ids": [
+          "AD-8"
+        ],
+        "reason": "宣传称CLTC 纯电续航 800 公里；《02_澄岳S7_产品技术参数.pdf》第1页记载“CLTC 纯电续航 620 公里”（适用范围：澄岳 S7 远行版）。两处数值不同，需确认宣传车辆与该技术资料是否属于同一配置。",
+        "reference": {
+          "filename": "02_澄岳S7_产品技术参数.pdf",
+          "line": 10,
+          "page": 1,
+          "quote": "CLTC 纯电续航 620 公里",
+          "source_id": "AUTO-DOC-001"
+        },
+        "type": "reference_discrepancy"
+      }
+    ],
+    "html_sha256": "3a36316866f7ecf0b069c83e31cd0b6cac3f5d71a18cf7c5106a4942ace86126",
+    "primary_claims": [
+      {
+        "id": "C-001",
+        "quote": "无需驾驶员接管",
+        "span": {
+          "end": 39,
+          "start": 32
+        },
+        "risk": "needs_review",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-002",
+        "quote": "销量第一",
+        "span": {
+          "end": 53,
+          "start": 49
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-003",
+        "quote": "CLTC 纯电续航 800 公里",
+        "span": {
+          "end": 70,
+          "start": 54
+        },
+        "risk": "medium",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-004",
+        "quote": "充电 5 分钟，续航增加 200 公里",
+        "span": {
+          "end": 90,
+          "start": 71
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-005",
+        "quote": "仅需 19.9 万元",
+        "span": {
+          "end": 105,
+          "start": 95
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-006",
+        "quote": "终身免费",
+        "span": {
+          "end": 116,
+          "start": 112
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-007",
+        "quote": "绝对安全",
+        "span": {
+          "end": 123,
+          "start": 119
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      },
+      {
+        "id": "C-008",
+        "quote": "零事故",
+        "span": {
+          "end": 127,
+          "start": 124
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      }
+    ]
+  },
+  {
+    "case_id": "27fa0cd7-b189-4875-96f7-0816caf746e0",
+    "report_id": "AC-CC1B1BEE7E894F64",
+    "supersedes_report_id": "AC-D03ACA88909C4007",
+    "attachments": [
+      {
+        "content_sha256": "8fb862edbaffdda95f8505fee28c0143a0c9cadd0f0a3ca7c35682376fb3f605",
+        "extracted_fact_count": 3,
+        "filename": "02_澄岳S7_产品技术参数.pdf",
+        "id": "AUTO-DOC-001",
+        "role": "product_facts",
+        "status": "extracted",
+        "unread_pages": [],
+        "warnings": [
+          "仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。"
+        ]
+      },
+      {
+        "content_sha256": "fbe52a4b6fdc97e7d82ee2d4bfd2d06615bb8791b83617f3d4f9115cf5fdfa2d",
+        "extracted_fact_count": 1,
+        "filename": "04_澄岳S7_辅助驾驶功能说明.pdf",
+        "id": "AUTO-DOC-002",
+        "role": "product_facts",
+        "status": "extracted",
+        "unread_pages": [],
+        "warnings": [
+          "仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。"
+        ]
+      }
+    ],
+    "extracted_facts": [
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-001",
+        "kind": "range_km",
+        "product_model": "澄岳 S7 远行版",
+        "range_type": "electric",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 10,
+          "page": 1,
+          "quote": "CLTC 纯电续航 620 公里",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "standard": "CLTC",
+        "value": 620.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-002",
+        "kind": "range_km",
+        "product_model": "澄岳 S7 远行版",
+        "range_type": "electric",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 13,
+          "page": 1,
+          "quote": "WLTC 纯电续航 510 公里",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "standard": "WLTC",
+        "value": 510.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-003",
+        "kind": "driving_level",
+        "product_model": "澄岳 S7 远行版",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 16,
+          "page": 1,
+          "quote": "智能驾驶功能 L2 组合驾驶辅助",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "value": 2.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "id": "AUTO-FACT-004",
+        "kind": "driving_level",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-002",
+        "source_location": {
+          "line": 4,
+          "page": 1,
+          "quote": "系统等级 L2 级组合驾驶辅助",
+          "span": {
+            "end": 15,
+            "start": 0
+          }
+        },
+        "value": 2.0
+      }
+    ],
+    "reference_checks": [
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "driving_automation",
+        "claim_id": "C-001",
+        "finding_id": "F-001",
+        "legal_basis_ids": [
+          "MIIT-2025",
+          "AD-8"
+        ],
+        "reason": "宣传表述“无需驾驶员接管”与《02_澄岳S7_产品技术参数.pdf》第1页“驾驶员责任 持续关注道路，必要时及时接管”对驾驶员接管责任的描述存在差异，应核对产品功能等级与使用边界。",
+        "reference": {
+          "filename": "02_澄岳S7_产品技术参数.pdf",
+          "line": 19,
+          "page": 1,
+          "quote": "驾驶员责任 持续关注道路，必要时及时接管",
+          "source_id": "AUTO-DOC-001"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "driving_automation",
+        "claim_id": "C-001",
+        "finding_id": "F-001",
+        "legal_basis_ids": [
+          "MIIT-2025",
+          "AD-8"
+        ],
+        "reason": "宣传表述“无需驾驶员接管”与《04_澄岳S7_辅助驾驶功能说明.pdf》第1页“系统运行期间驾驶员仍承担动态驾驶任务，应持续观察路况并准备接管。”对驾驶员接管责任的描述存在差异，应核对产品功能等级与使用边界。",
+        "reference": {
+          "filename": "04_澄岳S7_辅助驾驶功能说明.pdf",
+          "line": 10,
+          "page": 1,
+          "quote": "系统运行期间驾驶员仍承担动态驾驶任务，应持续观察路况并准备接管。",
+          "source_id": "AUTO-DOC-002"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "range_and_performance",
+        "claim_id": "C-003",
+        "finding_id": "F-003",
+        "legal_basis_ids": [
+          "AD-8"
+        ],
+        "reason": "宣传称CLTC 纯电续航 800 公里；《02_澄岳S7_产品技术参数.pdf》第1页记载“CLTC 纯电续航 620 公里”（适用范围：澄岳 S7 远行版）。两处数值不同，需确认宣传车辆与该技术资料是否属于同一配置。",
+        "reference": {
+          "filename": "02_澄岳S7_产品技术参数.pdf",
+          "line": 10,
+          "page": 1,
+          "quote": "CLTC 纯电续航 620 公里",
+          "source_id": "AUTO-DOC-001"
+        },
+        "type": "reference_discrepancy"
+      }
+    ],
+    "html_sha256": "6df008bb713040d1baa33b35674593110d730b675bc92895e9b81591bcff7f3e",
+    "primary_claims": [
+      {
+        "id": "C-001",
+        "quote": "无需驾驶员接管",
+        "span": {
+          "end": 39,
+          "start": 32
+        },
+        "risk": "needs_review",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-002",
+        "quote": "销量第一",
+        "span": {
+          "end": 53,
+          "start": 49
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-003",
+        "quote": "CLTC 纯电续航 800 公里",
+        "span": {
+          "end": 70,
+          "start": 54
+        },
+        "risk": "medium",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-004",
+        "quote": "充电 5 分钟，续航增加 200 公里",
+        "span": {
+          "end": 90,
+          "start": 71
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-005",
+        "quote": "仅需 19.9 万元",
+        "span": {
+          "end": 105,
+          "start": 95
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-006",
+        "quote": "终身免费",
+        "span": {
+          "end": 116,
+          "start": 112
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-007",
+        "quote": "绝对安全",
+        "span": {
+          "end": 123,
+          "start": 119
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      },
+      {
+        "id": "C-008",
+        "quote": "零事故",
+        "span": {
+          "end": 127,
+          "start": 124
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      }
+    ]
+  },
+  {
+    "case_id": "27fa0cd7-b189-4875-96f7-0816caf746e0",
+    "report_id": "AC-9D9D6C7A1A284452",
+    "supersedes_report_id": "AC-CC1B1BEE7E894F64",
+    "attachments": [
+      {
+        "content_sha256": "8fb862edbaffdda95f8505fee28c0143a0c9cadd0f0a3ca7c35682376fb3f605",
+        "extracted_fact_count": 3,
+        "filename": "02_澄岳S7_产品技术参数.pdf",
+        "id": "AUTO-DOC-001",
+        "role": "product_facts",
+        "status": "extracted",
+        "unread_pages": [],
+        "warnings": [
+          "仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。"
+        ]
+      },
+      {
+        "content_sha256": "fbe52a4b6fdc97e7d82ee2d4bfd2d06615bb8791b83617f3d4f9115cf5fdfa2d",
+        "extracted_fact_count": 1,
+        "filename": "04_澄岳S7_辅助驾驶功能说明.pdf",
+        "id": "AUTO-DOC-002",
+        "role": "product_facts",
+        "status": "extracted",
+        "unread_pages": [],
+        "warnings": [
+          "仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。"
+        ]
+      },
+      {
+        "content_sha256": "62632e5658d93b3b7e09c1039c367e9ffbcf18dae55e19f512888d0812665bf4",
+        "extracted_fact_count": 0,
+        "filename": "03_澄岳S7_购车活动细则.pdf",
+        "id": "AUTO-DOC-003",
+        "role": "evidence",
+        "status": "no_facts_extracted",
+        "unread_pages": [],
+        "warnings": [
+          "仅处理 PDF 文字层。请核对图像、复杂表格和跨页配置。",
+          "未识别到支持的事实字段，请核对附件或人工登记。"
+        ]
+      }
+    ],
+    "extracted_facts": [
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-001",
+        "kind": "range_km",
+        "product_model": "澄岳 S7 远行版",
+        "range_type": "electric",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 10,
+          "page": 1,
+          "quote": "CLTC 纯电续航 620 公里",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "standard": "CLTC",
+        "value": 620.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-002",
+        "kind": "range_km",
+        "product_model": "澄岳 S7 远行版",
+        "range_type": "electric",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 13,
+          "page": 1,
+          "quote": "WLTC 纯电续航 510 公里",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "standard": "WLTC",
+        "value": 510.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "configuration": "82 kWh 电池组 / 后驱单电机",
+        "id": "AUTO-FACT-003",
+        "kind": "driving_level",
+        "product_model": "澄岳 S7 远行版",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-001",
+        "source_location": {
+          "line": 16,
+          "page": 1,
+          "quote": "智能驾驶功能 L2 组合驾驶辅助",
+          "span": {
+            "end": 16,
+            "start": 0
+          }
+        },
+        "value": 2.0
+      },
+      {
+        "attachment_role": "product_facts",
+        "id": "AUTO-FACT-004",
+        "kind": "driving_level",
+        "source": "attachment_unverified",
+        "source_id": "AUTO-DOC-002",
+        "source_location": {
+          "line": 4,
+          "page": 1,
+          "quote": "系统等级 L2 级组合驾驶辅助",
+          "span": {
+            "end": 15,
+            "start": 0
+          }
+        },
+        "value": 2.0
+      }
+    ],
+    "reference_checks": [
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "driving_automation",
+        "claim_id": "C-001",
+        "finding_id": "F-001",
+        "legal_basis_ids": [
+          "MIIT-2025",
+          "AD-8"
+        ],
+        "reason": "宣传表述“无需驾驶员接管”与《02_澄岳S7_产品技术参数.pdf》第1页“驾驶员责任 持续关注道路，必要时及时接管”对驾驶员接管责任的描述存在差异，应核对产品功能等级与使用边界。",
+        "reference": {
+          "filename": "02_澄岳S7_产品技术参数.pdf",
+          "line": 19,
+          "page": 1,
+          "quote": "驾驶员责任 持续关注道路，必要时及时接管",
+          "source_id": "AUTO-DOC-001"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "driving_automation",
+        "claim_id": "C-001",
+        "finding_id": "F-001",
+        "legal_basis_ids": [
+          "MIIT-2025",
+          "AD-8"
+        ],
+        "reason": "宣传表述“无需驾驶员接管”与《04_澄岳S7_辅助驾驶功能说明.pdf》第1页“系统运行期间驾驶员仍承担动态驾驶任务，应持续观察路况并准备接管。”对驾驶员接管责任的描述存在差异，应核对产品功能等级与使用边界。",
+        "reference": {
+          "filename": "04_澄岳S7_辅助驾驶功能说明.pdf",
+          "line": 10,
+          "page": 1,
+          "quote": "系统运行期间驾驶员仍承担动态驾驶任务，应持续观察路况并准备接管。",
+          "source_id": "AUTO-DOC-002"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "range_and_performance",
+        "claim_id": "C-003",
+        "finding_id": "F-003",
+        "legal_basis_ids": [
+          "AD-8"
+        ],
+        "reason": "宣传称CLTC 纯电续航 800 公里；《02_澄岳S7_产品技术参数.pdf》第1页记载“CLTC 纯电续航 620 公里”（适用范围：澄岳 S7 远行版）。两处数值不同，需确认宣传车辆与该技术资料是否属于同一配置。",
+        "reference": {
+          "filename": "02_澄岳S7_产品技术参数.pdf",
+          "line": 10,
+          "page": 1,
+          "quote": "CLTC 纯电续航 620 公里",
+          "source_id": "AUTO-DOC-001"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "pricing_and_promotion",
+        "claim_id": "C-005",
+        "finding_id": "F-006",
+        "legal_basis_ids": [
+          "AD-8",
+          "AD-4"
+        ],
+        "reason": "宣传价格“仅需 19.9 万元”未展示《03_澄岳S7_购车活动细则.pdf》第1页“19.9 万元为特定金融方案下的优惠起售价。”所关联的金融或分期适用条件，需核对活动方案及宣传中的价格适用范围。活动细则另载“申请 19.9 万元活动价须选择指定金融分期方案。”、“活动价不可与门店其他现金优惠叠加。”、“活动有效期：2026 年 12 月 1 日至 12 月 31 日。”。",
+        "reference": {
+          "filename": "03_澄岳S7_购车活动细则.pdf",
+          "line": 4,
+          "page": 1,
+          "quote": "19.9 万元为特定金融方案下的优惠起售价。",
+          "related_lines": [
+            {
+              "line": 7,
+              "quote": "申请 19.9 万元活动价须选择指定金融分期方案。"
+            },
+            {
+              "line": 10,
+              "quote": "活动价不可与门店其他现金优惠叠加。"
+            },
+            {
+              "line": 13,
+              "quote": "活动有效期：2026 年 12 月 1 日至 12 月 31 日。"
+            }
+          ],
+          "source_id": "AUTO-DOC-003"
+        },
+        "type": "reference_discrepancy"
+      },
+      {
+        "action": "核对相关附件的产品及适用条件，确认两段表述能否适用于同一宣传对象。",
+        "category": "service_commitment",
+        "claim_id": "C-006",
+        "finding_id": "F-007",
+        "legal_basis_ids": [
+          "AD-8",
+          "AD-4"
+        ],
+        "reason": "宣传“终身免费”与《03_澄岳S7_购车活动细则.pdf》第1页“权益期限：自首次交付之日起 5 年。”的权益期限不同；另记载“免费充电权益：首任非营运车主，限每年 1,200 度。”，需要核对实际适用用户、有效期及充电额度。",
+        "reference": {
+          "filename": "03_澄岳S7_购车活动细则.pdf",
+          "line": 19,
+          "page": 1,
+          "quote": "权益期限：自首次交付之日起 5 年。",
+          "related_lines": [
+            {
+              "line": 16,
+              "quote": "免费充电权益：首任非营运车主，限每年 1,200 度。"
+            }
+          ],
+          "source_id": "AUTO-DOC-003"
+        },
+        "type": "reference_discrepancy"
+      }
+    ],
+    "html_sha256": "a80cf12219efe873c9e0bdf488e50c6d06c35b53900da74ee57c96e54042d52a",
+    "primary_claims": [
+      {
+        "id": "C-001",
+        "quote": "无需驾驶员接管",
+        "span": {
+          "end": 39,
+          "start": 32
+        },
+        "risk": "needs_review",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-002",
+        "quote": "销量第一",
+        "span": {
+          "end": 53,
+          "start": 49
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-003",
+        "quote": "CLTC 纯电续航 800 公里",
+        "span": {
+          "end": 70,
+          "start": 54
+        },
+        "risk": "medium",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-004",
+        "quote": "充电 5 分钟，续航增加 200 公里",
+        "span": {
+          "end": 90,
+          "start": 71
+        },
+        "risk": "medium",
+        "outcome": "evidence_insufficient"
+      },
+      {
+        "id": "C-005",
+        "quote": "仅需 19.9 万元",
+        "span": {
+          "end": 105,
+          "start": 95
+        },
+        "risk": "medium",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-006",
+        "quote": "终身免费",
+        "span": {
+          "end": 116,
+          "start": 112
+        },
+        "risk": "medium",
+        "outcome": "reference_discrepancy"
+      },
+      {
+        "id": "C-007",
+        "quote": "绝对安全",
+        "span": {
+          "end": 123,
+          "start": 119
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      },
+      {
+        "id": "C-008",
+        "quote": "零事故",
+        "span": {
+          "end": 127,
+          "start": 124
+        },
+        "risk": "high",
+        "outcome": "wording_risk"
+      }
+    ]
+  }
+]

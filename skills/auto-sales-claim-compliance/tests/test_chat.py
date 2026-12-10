@@ -317,6 +317,19 @@ class ChatApiTests(unittest.TestCase):
                     self.assertEqual(answer['intent'], 'consultation')
                     self.assertIn('原始资料', answer['analysis'])
 
+    def test_natural_review_wordings_are_classified_without_fixed_prefix(self):
+        from autoclaim_chat import NATURAL_REVIEW
+        requests = [
+            '请审核以下汽车宣传文案', '帮我看看这段有没有风险', '这个广告能不能发',
+            '麻烦检查海报是否合规', '请帮忙评估这份材料', '把关一下这句宣传',
+            '这段文案需要初审', '请排查附件里的宣传风险', '能否复核当前广告',
+            '请判断这份海报有没有法律风险', '帮我审一下新上传的材料',
+            '这个宣传语是否适合发布', '请看看附件中的汽车广告', '我想做一次合规审核',
+            '请检查这段广告文案的风险', '帮忙扫描宣传材料', '请评估这句能不能发',
+            '这份广告麻烦复核', '请排查这段是否合规', '帮我看看这个宣传有没有问题',
+        ]
+        self.assertTrue(all(NATURAL_REVIEW.search(request) for request in requests))
+
 
     def test_empty_answer_retried_only_once_and_never_echoed_into_prompt(self):
         from chat_model import ModelConfig, infer
@@ -513,6 +526,63 @@ class ChatApiTests(unittest.TestCase):
         self.assertEqual(report['attachments'][0]['status'], 'no_text')
         self.assertEqual(report['attachments'][0]['unread_pages'], [1])
         self.assertEqual(report['extracted_facts'], [])
+
+    def test_mixed_pdf_requests_consent_per_upload_and_retries_only_missing_page(self):
+        with pymupdf.open(stream=service.demo_pdf(), filetype='pdf') as doc:
+            doc.new_page()
+            material = (doc.tobytes(), '混合.pdf')
+        prompt = {'prompt_ocr': True}
+        approved = dict(prompt, ocr=True, consent=True)
+        def recognize(page, *_args, **kwargs):
+            self.assertEqual(page.number, 2)
+            lines = [{'text': 'CLTC续航650公里', 'rect': [5, 5, 150, 25], 'source': 'qwen_ocr'}]
+            return service.visual.VisualPage(page.number, page.png, page.width, page.height, lines, 'qwen_ocr')
+        with patch.dict(os.environ, self.configured), patch('visual.ocr_page') as ocr:
+            def review(settings):
+                return self.upload('审核', material=material, settings=settings)
+            first = review(prompt)
+            self.assertEqual(first.json['error']['code'], 'ocr_consent_required')
+            self.assertIn('第 2 页', first.json['error']['message'])
+            declined = review({})
+            self.assertEqual(declined.json['review']['report']['visual_review']['unread_pages'], [2])
+            self.assertEqual(review(dict(prompt, ocr=True)).status_code, 400)
+            ocr.assert_not_called()
+            ocr.side_effect = RuntimeError('test failure')
+            failed = review(approved)
+            self.assertEqual(failed.json['error']['code'], 'ocr_incomplete')
+            self.assertNotIn('report_token', failed.json)
+            ocr.side_effect = recognize
+            done = review(approved)
+            self.assertEqual(done.json['review']['report']['visual_review']['page_sources'], ['pdf_text', 'qwen_ocr'])
+            self.assertEqual(review(prompt).json['error']['code'], 'ocr_consent_required')
+            self.assertEqual(ocr.call_count, 2)
+
+    def test_explicit_explanations_and_rereviews_with_active_material(self):
+        material = '澄岳 S7 真正的全自动驾驶'
+        first = self.upload('审核', text=material).json
+        turn = {'report_token': first['report_token'], 'consent': {'chat': True}}
+        report_id = first['report_card']['report_id']
+        with patch.dict(os.environ, self.configured), patch('chat_model.infer') as infer:
+            for question in ('请解释报告中的合规审核结论。', '解释当前报告', '为什么判定这一项有风险', '这条法律依据是什么'):
+                refused = self.upload(question, text=material, turn=turn).json
+                self.assertEqual(refused['model_status'], 'case_consent_required')
+                infer.assert_not_called()
+                authorized = dict(turn, consent={'chat': True, 'case_context': True})
+                infer.return_value = self.completion('consultation')
+                answer = self.upload(question, text=material, turn=authorized).json
+                self.assertEqual(answer['answer']['report_id'], report_id)
+                self.assertNotIn('review', answer)
+                infer.reset_mock()
+            infer.return_value = {'intent': 'review'}
+            guarded = self.upload('解释当前报告', text=material, turn=authorized).json
+            self.assertEqual(guarded['model_status'], 'invalid_response')
+            for command in ('根据新增附件重新审核', '重新核验所有材料'):
+                report = self.upload(command, text=material, turn=turn).json
+                self.assertEqual(report['report_card']['supersedes_report_id'], report_id)
+                self.assertNotEqual(report['report_card']['report_id'], report_id)
+            new = self.upload('开始一个新的广告审核', text=material, turn=turn).json
+            self.assertEqual(new['intent'], 'new_review')
+            self.assertNotIn('review', new)
 
     def test_image_ocr_requires_its_own_consent_and_preserves_coordinates(self):
         image = io.BytesIO()

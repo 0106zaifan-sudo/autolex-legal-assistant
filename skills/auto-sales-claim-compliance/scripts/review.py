@@ -42,7 +42,7 @@ SOURCES = {
 PATTERNS = {
     "restricted_superlative": re.compile(r"国家级|最高级|最佳"),
     "ranking_claim": re.compile(r"全国第一|行业第一|同级第一|全球第一|全网第一|销量第一|第一名"),
-    "driving_overclaim": re.compile(r"全自动驾驶|完全自动驾驶|无人驾驶|无需接管|不用看路|无需驾驶员|不需要驾驶员|解放双手|全程不用管|自动驾驶"),
+    "driving_overclaim": re.compile(r"全自动驾驶|完全自动驾驶|无人驾驶|无需(?:驾驶员|人工)?接管|不用看路|无需驾驶员|不需要驾驶员|解放双手|全程不用管|自动驾驶"),
     "range_claim": re.compile(r"(?:CLTC|WLTC|NEDC|纯电|综合|实际|实测)?\s*续航[^，。；;\n]{0,28}?(?:(?:[2-9]\d{2}|1\d{3})\s*(?:km|KM|公里)|[一二三四五六七八九]百(?:[零一二三四五六七八九十]{0,3})?公里)", re.I),
     "price_claim": re.compile(r"(?:只要|仅需|起售价|售价|到手价|低至|首付|限时价|优惠价|购车价)[^，。；;\n]{0,24}?\d+(?:\.\d+)?\s*(?:万元|万|元)"),
     "commitment_claim": re.compile(r"终身免费|永久免费|永不收费|免费升级|保证升级|必定升级"),

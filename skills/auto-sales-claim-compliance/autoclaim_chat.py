@@ -32,6 +32,17 @@ INLINE = re.compile(
     r'(?:审核|审查|核验|复核)(?:以下|这段|这份)?(?:汽车)?(?:广告|宣传文案|文案|材料)?'
     r'\s*[：:]\s*(?P<text>\S[\s\S]*)$', re.I,
 )
+# Natural language review requests commonly omit a colon or use conversational
+# wording.  Keep this deliberately narrow so ordinary legal questions still go
+# through the consultation path.
+NATURAL_REVIEW = re.compile(
+    r'(?=[\s\S]{0,80}(?:广告|宣传|文案|海报|材料|附件|这段|这句|风险|合规|能不能发|能否发布))'
+    r'(?=[\s\S]{0,80}(?:审核|审查|初审|复核|核验|检查|看看|评估|判断|把关|扫描|排查|审一下|发布|能不能发))',
+    re.I | re.S,
+)
+NATURAL_VERIFY = re.compile(
+    r'(?:核对|对照|比对|核验).{0,30}(?:产品|事实|证据|证明|数据|续航|价格|配置)', re.I | re.S
+)
 COURTESY = r'(?:(?:请你|请|麻烦|我想|我需要|我希望|能否|能不能|可以|能|帮我|帮忙)\s*)*'
 SUBJECT = r'(?:一下|一遍)?(?:这份|这段|这个|该|当前|上述|附件(?:里|中的)?|刚(?:刚)?上传的|以下)?'
 OBJECT = r'(?:广告(?:文案|材料)?|宣传(?:文案|材料)?|文案|海报|材料|附件|文件)?'
@@ -40,7 +51,7 @@ DIRECT_REQUESTS = {
     'rereview': re.compile(
         COURTESY + r'(?:根据|基于|结合|用|按)?\s*(?:这份|这些|刚补充的)?'
         r'(?:新增(?:的)?(?:证明|产品|证据)?材料|(?:新增(?:的)?|新的?|补充(?:的)?)(?:证据|材料|附件|检测报告|证明文件))?[，,\s]*'
-        r'(?:重新(?:审核|审查|核验|比对|检查)|重审|再(?:审核|审查|核验|比对))' + SUBJECT + OBJECT + END),
+        r'(?:重新(?:审核|审查|核验|比对|检查)|重审|再(?:审核|审查|核验|比对))(?:所有|全部)?' + SUBJECT + OBJECT + END),
     'verify': re.compile(
         COURTESY + r'(?:(?:做一次|做个|做|进行|开始)?(?:产品事实与证据核验|证据核验|事实核验)'
         r'|(?:核验|对照|比对|核对)' + SUBJECT + OBJECT + r'(?:的)?(?:产品事实|事实|证据|数值|续航|价格|和证据)?'
@@ -69,7 +80,9 @@ UPLOAD_NOTE = re.compile(
     r'(?:这是|这里是|附件是|文件已上传|已上传|上传了|发给你了|见附件|请查收|请看附件|材料在附件)'
     r'(?:(?!审核|核验|审查|检查|比对|风险|是否|合规|请问)[^？?。！!\n]){0,44}[。！!\s]*'
 )
+NEW_REVIEW = re.compile(COURTESY + r'(?:开始|开启|新建)(?:一个|一次)?新(?:的)?(?:广告|宣传|材料)(?:合规)?审核' + END)
 REPORT_REF = re.compile(
+    r'(?:为什么|为何).{0,20}(?:这[一条项句]|判定).{0,15}风险|这(?:条|项)(?:法律)?依据|'
     r'(?:当前|刚才|上[一份个次]|上面|这份|这个|该|前面|刚出的)(?:的)?(?:审核)?(?:报告|主张|结论|风险)|'
     r'(?:报告|结论)(?:里|中|上|显示|为什么|为何)|(?:解释|解读)(?:一下)?(?:审核)?(?:报告|主张|结论)|'
     r'^(?:为什么|为何|怎么改|如何改|什么依据|哪条|该补什么|需要补什么|那这句)[？?。\s]*$'
@@ -255,6 +268,8 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
         intent = 'rereview'
     try:
         review_payload = review(settings, material, files)
+    except InputError:
+        raise
     except (ValueError, RecursionError) as exc:
         # Existing validation errors carry useful user-facing instructions, such as the OCR requirement.
         if isinstance(exc, (UnicodeError, RecursionError)):
@@ -274,6 +289,8 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
         priority, action = 'high', '优先暂停这部分宣传并提交法务复核。'
     elif counts['fact_conflict']:
         priority, action = 'fact_conflict', '优先核对同范围冲突数据、原始证明与适用条件。'
+    elif counts.get('reference_discrepancy'):
+        priority, action = 'reference_discrepancy', '请核对宣传与附件的适用配置、承诺范围和其他限定条件。'
     elif risk_count:
         priority, action = 'needs_review', '补齐对应证据和适用条件，并复核表述。'
     else:
@@ -309,7 +326,9 @@ def review_reply(turn, intent, settings, material, files, previous, serializer, 
     else:
         reply = '审核完成，未发现高优先级的表述修改项。'
     if counts['fact_conflict']:
-        reply += f' 另有 {counts["fact_conflict"]} 处数值差异可在法务视图核对。'
+        reply += f' 另有 {counts["fact_conflict"]} 处同范围数值差异需核对。'
+    if counts.get('reference_discrepancy'):
+        reply += f' 另外发现 {counts["reference_discrepancy"]} 处与补充材料相关的适用条件或表述差异，详见报告。'
     return response(turn, 'review', intent, 'review_skill', reply, model_status,
                     review=review_payload, report_card=card, report_token=token)
 
@@ -347,6 +366,10 @@ def handle(turn, settings, material, files, key, review):
         raise InputError('invalid_review_input', '广告文字格式无效或超过 50,000 字。')
     if (has_material or files) and not turn.case_id:
         raise InputError('invalid_case', '请为本轮材料指定当前案件 ID。')
+    if NEW_REVIEW.fullmatch(message):
+        if previous or not has_material:
+            return response(turn, 'clarification', 'new_review', 'system', '请在新对话提交新广告的原文或文件。')
+        message = '请审核'
     if previous and has_material and material_fingerprint(material) != previous['material_fingerprint']:
         raise InputError('case_material_mismatch', '主材料已变化。请创建新案件，再提交新广告。', 409)
 
@@ -357,16 +380,25 @@ def handle(turn, settings, material, files, key, review):
                         '已收到材料。希望我做全面审核、重点审查，还是核验产品事实与证据？',
                         received={'material': has_material, 'product_fact_files': sum(role == 'product_facts' for role, _, _ in files),
                                   'evidence_files': sum(role == 'evidence' for role, _, _ in files)})
-    if match := FOCUS_COMMAND.fullmatch(message):
-        topics = [category for category, pattern in FOCUS_TOPICS.items() if re.search(pattern, match['topics'], re.I)]
-        if topics:
-            return review_reply(turn, 'review', settings, material, files, previous, serializer, review,
-                                'not_used', topics[:3])
     for intent, pattern in DIRECT_REQUESTS.items():
         if pattern.fullmatch(message):
             return review_reply(turn, intent, settings, material, files, previous, serializer, review, 'not_used')
-
     referring_to_report = previous and (REPORT_REF.search(message) or CLAIM_ID.search(message))
+    if not referring_to_report:
+        if match := FOCUS_COMMAND.fullmatch(message):
+            topics = [category for category, pattern in FOCUS_TOPICS.items() if re.search(pattern, match['topics'], re.I)]
+            if topics:
+                return review_reply(turn, 'review', settings, material, files, previous, serializer, review,
+                                    'not_used', topics[:3])
+        # A supplied main material is a strong signal. Accept conversational
+        # requests such as “帮我看看这段有没有风险” without requiring a fixed
+        # prefix, while leaving pure legal questions to the model consultation
+        # route. Repeated submissions with an existing report remain re-reviews.
+        if has_material and NATURAL_VERIFY.search(message):
+            return review_reply(turn, 'verify', settings, material, files, previous, serializer, review, 'not_used')
+        if has_material and NATURAL_REVIEW.search(message):
+            return review_reply(turn, 'rereview' if previous else 'review', settings, material, files, previous, serializer, review, 'not_used')
+
     intent = 'report_followup' if referring_to_report else None
     config = chat_model.configuration()
     if not config:
@@ -388,6 +420,11 @@ def handle(turn, settings, material, files, key, review):
     except chat_model.ModelFailure as exc:
         return unavailable(turn, str(exc), intent, diagnostic=exc.diagnostic)
     intent = result['intent']
+    if referring_to_report and intent in chat_model.ANSWER_INTENTS:
+        result = dict(result, intent='report_followup')
+        intent = 'report_followup'
+    if referring_to_report and intent in chat_model.REVIEW_INTENTS:
+        return unavailable(turn, 'invalid_response', 'report_followup')
     if intent in chat_model.REVIEW_INTENTS:
         return review_reply(turn, intent, settings, material, files, previous, serializer, review,
                             'used', result['focus_categories'])

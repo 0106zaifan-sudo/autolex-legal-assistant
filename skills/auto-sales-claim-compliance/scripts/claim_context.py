@@ -16,7 +16,7 @@ PRICE_LABEL = r"整车价|车价|起售价|厂家指导价|厂商指导价|建�
 PRICE_PREFIX = re.compile(rf"(?:{PRICE_LABEL})[ ：:=　]*(?:(?:低至|最低|仅需|只要|为)\s*)?{AMOUNT}", re.I)
 PRICE_SUFFIX = re.compile(rf"(?<![\d.,]){AMOUNT}[ \t]*(?:起售|起价|起(?!步))", re.I)
 RANGE_VALUE = re.compile(
-    rf"(?:(?:{RANGE_STANDARD}|综合|纯电|实际|实测|满电)\s*)?续航"
+    rf"(?:(?:{RANGE_STANDARD}\s*)?(?:综合|纯电|实际|实测|满电)\s*|{RANGE_STANDARD}\s*)?续航"
     rf"(?:里程)?[ \t]*(?:[：:]\s*|(?:最高|可达|高达|长达|大约|约|为|达|可跑|突破|超过|不少于|至少|低于|不超过)[ \t]*)*"
     rf"(?:{NUMBER}[ \t]*(?:至|到|[-–—~～])[ \t]*)?{KM}",
     re.I,

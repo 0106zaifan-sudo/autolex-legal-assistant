@@ -13,7 +13,8 @@ type Finding = {
     status: string;
     value?: number;
     unit?: string;
-    source_location?: { page?: number; line?: number; row?: number };
+    source_location?: { page?: number; line?: number; row?: number; quote?: string };
+    reference_excerpt?: string;
   }[];
   id: string;
   quote: string;
@@ -105,14 +106,17 @@ function hasIssue(item: Finding, type: string) {
 }
 function issueReason(item: Finding) {
   const reasons = item.issues.filter((issue) =>
-    issue.type === "wording_risk" || issue.type === "fact_conflict")
+    issue.type === "wording_risk" || issue.type === "fact_conflict" || issue.type === "reference_discrepancy")
     .map((issue) => issue.reason).filter(Boolean);
-  return [...new Set(reasons)].join(" ") || item.reason || "";
+  return ([...new Set(reasons)].join(" ") || item.reason || "")
+    .replace(/；?不直接作违法认定[。；]?/g, "。")
+    .replace(/。。/g, "。");
 }
 function priority(item: Finding) {
   if (hasIssue(item, "wording_risk") && item.risk === "high") return 0;
   if (hasIssue(item, "fact_conflict")) return 1;
-  return 2;
+  if (hasIssue(item, "reference_discrepancy")) return 2;
+  return 3;
 }
 
 export function Report({
@@ -128,12 +132,10 @@ export function Report({
   const heading = useRef<HTMLHeadingElement>(null);
   const claims = result.report.claims || [];
   const findings = claims.filter((item) =>
-    hasIssue(item, "wording_risk") || hasIssue(item, "fact_conflict")
+    hasIssue(item, "wording_risk") || hasIssue(item, "fact_conflict") ||
+    hasIssue(item, "reference_discrepancy")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
-  const highCount = findings.filter((item) =>
-    hasIssue(item, "wording_risk") && item.risk === "high").length;
-  const conflictCount = findings.filter((item) => hasIssue(item, "fact_conflict")).length;
   const visual = result.report.visual_review;
   const page = result.pages[pageIndex];
   const sourceName = result.report.material_filename || "本次宣传材料";
@@ -187,7 +189,12 @@ export function Report({
       <header className="decision-header">
         <div>
           <h2 id="results-title" tabIndex={-1} ref={heading}>宣传合规审核报告</h2>
-          <p className="decision-source">{sourceName}{!current && " · 历史报告"}</p>
+          {(sourceName !== "本次宣传材料" || !current) && (
+            <p className="decision-source">
+              {sourceName !== "本次宣传材料" ? sourceName : "历史报告"}
+              {sourceName !== "本次宣传材料" && !current ? " · 历史报告" : ""}
+            </p>
+          )}
         </div>
         {current && (
           <div className="decision-exports">
@@ -208,15 +215,13 @@ export function Report({
       <div className="decision-hero">
         <strong>{findings.length ? findings.length + " 处风险需要审查"
           : "未识别到明确的表述风险或事实冲突"}</strong>
-        {highCount > 0 && <span>{highCount} 处高风险表述</span>}
-        {conflictCount > 0 && <span>{conflictCount} 处事实差异待核实</span>}
       </div>
 
       <div className={"decision-layout " + (page ? "has-preview" : "")}>
         <section className="decision-list" aria-label="逐项审核结果">
           {findings.map((item, index) => {
-            const conflicting = hasIssue(item, "fact_conflict");
-            const serious = hasIssue(item, "wording_risk") && item.risk === "high";
+            const conflicting = hasIssue(item, "fact_conflict") ||
+              hasIssue(item, "reference_discrepancy");
             const evidence = item.evidence_relations || [];
             return (
               <article className="decision-item" key={item.id}>
@@ -227,9 +232,6 @@ export function Report({
                   <div className="decision-item-content">
                     <div className="decision-heading">
                       <h3>{item.quote}</h3>
-                      <span className={"decision-kind" + (serious ? " is-high" : "")}>
-                        {serious ? "高风险" : conflicting ? "事实差异" : "表述风险"}
-                      </span>
                     </div>
                     <strong className="decision-field">对应原文</strong>
                     {originalExcerpt(item)}
@@ -255,6 +257,11 @@ export function Report({
                           return (
                             <p key={i}>
                               {relation.filename || "关联材料"}
+                              {relation.source_location?.page
+                                ? " · 第" + relation.source_location.page + "页" : ""}
+                              {relation.source_location?.line ? " · 第" + relation.source_location.line + "行" : ""}
+                              {relation.reference_excerpt
+                                ? " · “" + relation.reference_excerpt + "”" : ""}
                               {fact?.standard ? " · " + fact.standard : ""}
                               {relation.value !== undefined
                                 ? " · " + relation.value + " " + (relation.unit || "") : ""}

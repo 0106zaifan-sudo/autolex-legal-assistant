@@ -1,5 +1,5 @@
 body {
-  background: #f7f8f4;
+  background: radial-gradient(circle at 12% 20%, #f2e7d8aa 0 15%, transparent 38%), radial-gradient(circle at 90% 75%, #dce9e0aa 0 18%, transparent 40%), #fbfaf5;
   color: #244b4d;
   margin: 0;
 }
@@ -16,6 +16,7 @@ body {
   cursor: pointer;
   font: inherit;
 }
+.topbar .top-inner > button { color: #f4fbf4; }
 .chat-shell#workspace {
   max-width: none;
   width: 100%;
@@ -24,7 +25,23 @@ body {
   display: flex;
   flex-direction: column;
   margin: 0 auto;
+  position: relative;
+  padding-left: 292px;
 }
+.mobile-menu { display:none; }
+.workspace-sidebar { position:absolute; left:16px; top:0; bottom:16px; width:252px; padding:18px 14px; border:1px solid #d8d9ca; border-radius:18px; background:#fffdf8dd; box-shadow:0 12px 35px #47635c16; z-index:4; }
+.sidebar-head { display:flex; align-items:center; justify-content:space-between; color:#244b4d; font-size:19px; padding:0 5px 13px; }
+.sidebar-head button { border:0; background:transparent; color:#55706b; }
+.new-chat { display:flex; align-items:center; justify-content:center; gap:7px; width:100%; padding:10px; border:1px solid #8eb7aa; border-radius:11px; background:#e6f0e8; color:#244b4d; font-weight:700; }
+.sidebar-section { display:grid; gap:4px; margin-top:20px; }
+.sidebar-section > span { padding:0 6px 5px; color:#71807a; font-size:12px; font-weight:700; letter-spacing:.08em; }
+.sidebar-section button { padding:9px 10px; border:0; border-radius:9px; background:transparent; text-align:left; color:#365654; font-size:14px; }
+.sidebar-section button:hover,.sidebar-section button.selected { background:#e8f0ea; color:#174c4a; }
+.history-list small { padding:6px; color:#87918b; }
+.sidebar-settings { margin:22px 5px 0; border-top:1px solid #e2e1d4; padding-top:12px; color:#526761; font-size:13px; }
+.sidebar-settings summary { display:flex; align-items:center; gap:6px; font-weight:700; }
+.sidebar-settings p { line-height:1.6; }
+.sidebar-scrim { display:none; }
 .chat-scroll {
   flex: 1;
   overflow: auto;
@@ -34,6 +51,17 @@ body {
   width: min(100%, 780px);
   margin: auto;
 }
+.attachment-cards { display:flex; flex-wrap:wrap; gap:7px; padding:3px 0 8px; }
+.attachment-card { display:flex; align-items:center; gap:7px; max-width:100%; padding:7px 8px; border:1px solid #c8d8ca; border-radius:10px; background:#f4f8f1; color:#31534e; }
+.attachment-card span { display:grid; min-width:0; }
+.attachment-card strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; }
+.attachment-card small { color:#788781; font-size:11px; }
+.attachment-card button { padding:2px; border:0; background:transparent; color:#6b7872; }
+.upload-main,.upload-secondary { display:inline-flex; align-items:center; gap:6px; border:1px solid #8eb7aa !important; border-radius:9px; padding:8px 10px !important; }
+.upload-main { background:#e6f0e8 !important; font-weight:700; }
+.upload-secondary { color:#55706b !important; font-size:13px !important; }
+.waiting-copy { color:#49746c; font-size:14px; }
+.chat-shell::before { content:""; position:fixed; right:2vw; top:13vh; width:180px; height:160px; opacity:.18; pointer-events:none; background:linear-gradient(145deg, transparent 35%, #b9cbbd 36% 40%, transparent 41%), linear-gradient(28deg, transparent 45%, #d7bda6 46% 50%, transparent 51%); transform:rotate(-8deg); filter:blur(.2px); }
 .chat-intro {
   text-align: center;
   margin: clamp(32px, 9vh, 100px) auto;
@@ -152,6 +180,18 @@ body {
 button:disabled {
   opacity: 0.48;
 }
+
+@media (max-width: 800px) {
+  .chat-shell#workspace { padding-left:16px; }
+  .workspace-sidebar { left:0; top:-10px; bottom:0; width:min(300px,88vw); transform:translateX(-105%); transition:transform .18s ease; }
+  .workspace-sidebar.is-open { transform:translateX(0); }
+  .sidebar-scrim { display:block; position:fixed; inset:0; border:0; background:#173d3a45; z-index:3; }
+  .mobile-menu { display:inline-flex; border:0; background:transparent; color:white; padding:5px; }
+  .top-inner { gap:5px; }
+  .top-inner .brand { margin-right:auto; }
+  .top-service { font-size:13px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .workspace-sidebar { transition:none; } }
 .welcome,
 .report-panel {
   color: #244b4d;
@@ -432,4 +472,128 @@ button:disabled {
   line-height: 1.55;
   color: #526a60;
   font-size: 15px;
+}
+
+/* Conversation-first workspace: one composer, one upload control, no services grid. */
+.chat-shell#workspace { padding-left: 284px; }
+.workspace-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 244px;
+  background: #f8f9f6;
+  border: 1px solid #e4e9e4;
+  box-shadow: none;
+  padding: 18px 13px;
+}
+.sidebar-head { padding: 0 8px 17px; }
+.sidebar-head strong { font-size: 17px; }
+.sidebar-head button { display: none; }
+.new-chat {
+  min-height: 45px;
+  justify-content: flex-start;
+  padding: 11px 15px;
+  border: 1px solid #dae4dd;
+  background: white;
+  color: #254b47;
+  font-size: 15px;
+  cursor: pointer;
+}
+.history-list { margin-top: 26px; overflow-y: auto; min-height: 0; }
+.history-list > span { font-size: 13px; font-weight: 650; letter-spacing: 0; }
+.history-list button {
+  display: block;
+  width: 100%;
+  border-radius: 11px;
+  padding: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  cursor: pointer;
+}
+.sidebar-bottom { margin-top: auto; padding: 15px 5px 2px; border-top: 1px solid #e3e9e4; }
+.sidebar-bottom label { display: block; font-size: 13px; color: #71827b; margin-bottom: 8px; }
+.mode-picker { position: relative; display: flex; align-items: center; }
+.mode-picker select {
+  appearance: none;
+  border: none;
+  width: 100%;
+  padding: 10px 30px 10px 9px;
+  border-radius: 10px;
+  color: #345b53;
+  background: #eef2ee;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mode-picker svg { position: absolute; right: 9px; pointer-events: none; color: #667c75; }
+.empty-state {
+  margin: clamp(80px, 22vh, 200px) auto 36px;
+  text-align: center;
+  padding: 0 20px;
+}
+.empty-state h1 { margin: 0 0 10px; font-size: clamp(29px, 3vw, 40px); font-weight: 710; letter-spacing: -.035em; color: #2b534c; }
+.empty-state p { color: #667d75; font-size: 17px; line-height: 1.6; margin: 0; }
+.chat-column { padding-bottom: 30px; }
+.chat-shell#workspace::before { opacity: .045; }
+.composer {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid #d2dfd9;
+  padding: 14px 16px 12px;
+  box-shadow: 0 5px 21px #193b3410;
+}
+.composer textarea {
+  height: 68px;
+  font-size: 18px;
+  line-height: 1.55;
+  padding: 10px 8px;
+  outline: none;
+}
+.composer-tools { gap: 10px; min-height: 44px; }
+.composer .upload-icon {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  color: #3c6760;
+  padding: 0;
+}
+.composer .upload-icon:hover,.composer .upload-icon:focus-visible { background: #eaf2ed; }
+.composer .send { width: 42px; height: 42px; border-radius: 50%; padding: 0; display:flex; align-items:center; justify-content:center; }
+.attachment-cards { gap: 8px; margin: 0 0 10px; }
+.attachment-card { padding: 9px 10px; }
+.attachment-card strong { max-width: 190px; font-size: 14px; }
+.attachment-card small { font-size: 12px; }
+.active-material { font-size: 14px; color: #57776a; padding: 2px 8px 10px; overflow-wrap: anywhere; }
+.drop-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #ecf7eeef;
+  border: 2px dashed #589b80;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-size: 19px;
+  font-weight: 650;
+  color: #275c4a;
+}
+.report-card { width: min(100%, 380px); padding: 15px 16px; }
+.report-card strong { flex: 1; }
+@media (max-width: 800px) {
+  .chat-shell#workspace { padding-left: 12px; }
+  .workspace-sidebar { width: min(298px, 86vw); border-radius: 0 17px 17px 0; top: -12px; bottom: -12px; left: -12px; }
+  .sidebar-head button { display: inline-flex; }
+  .composer textarea { height: 68px; }
+}
+@media (max-width: 700px) {
+  .empty-state { margin-top: 16vh; }
+  .empty-state h1 { font-size: 29px; }
+  .composer { padding: 10px 12px 9px; }
+  .composer-tools { gap: 6px; }
+  .attachment-card strong { max-width: 155px; }
 }
