@@ -178,7 +178,7 @@ def cross_reference(findings, main_text, attachment_files, extracted, primary_se
                             period_line, period_text = preceding[-1]
                             another_campaign = any(
                                 period_line < n < line
-                                and re.match(r"\\s*(?:活动名称|活动主题)\\s*[:：]", q)
+                                and re.match(r"\s*(?:活动名称|活动主题)\s*[:：]", q)
                                 for n, q in page_lines
                             )
                             if not another_campaign:
