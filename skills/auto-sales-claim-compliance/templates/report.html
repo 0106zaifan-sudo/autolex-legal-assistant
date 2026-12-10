@@ -123,6 +123,15 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
   {% endfor %}
 </section>
 {% endif %}
+{% if report.visual_review and report.visual_review.source_notes %}
+<details class="evidence source-notes">
+  <summary>查看原图小字说明 · {{ report.visual_review.source_notes|length }} 处</summary>
+  <p>以下内容由原图文字识别取得，是否清晰可见、是否充分解释宣传参数，仍需人工核对。</p>
+  {% for note in report.visual_review.source_notes %}
+  <p>第 {{ note.page }} 页 · {{ note.text }}</p>
+  {% endfor %}
+</details>
+{% endif %}
 </main>
 </body>
 </html>
