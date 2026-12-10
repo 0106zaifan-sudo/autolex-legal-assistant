@@ -359,3 +359,67 @@
   .decision-law a { font-size: 18px; }
   .decision-why { font-size: 18px; }
 }
+
+/* V1.1 reading polish: make hierarchy and controls visibly interactive. */
+.report-panel .decision-field,
+.report-panel .decision-law strong {
+  font-size: 19px;
+  font-weight: 770;
+  color: #255f53;
+  letter-spacing: .01em;
+}
+.report-panel .decision-why { font-size: clamp(19px, 1.55vw, 21px); line-height: 1.82; }
+.report-panel .risk-keyword {
+  color: #215d50;
+  font-weight: 780;
+}
+.report-panel .decision-evidence {
+  margin-top: 16px;
+}
+.report-panel .decision-evidence summary,
+.report-panel .decision-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 9px 15px;
+  background: #edf5ef;
+  border: 1px solid #bad7c8;
+  border-radius: 11px;
+  color: #245f52;
+  font-size: 18px;
+  font-weight: 720;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s;
+}
+.report-panel .decision-evidence summary::after {
+  content: "⌄";
+  margin-left: 5px;
+  font-size: 23px;
+  line-height: 1;
+  transition: transform .15s;
+}
+.report-panel .decision-evidence[open] summary::after { transform: rotate(180deg); }
+.report-panel .decision-evidence summary:hover,
+.report-panel .decision-actions button:hover {
+  background: #dcece2;
+  border-color: #8bb7a4;
+}
+.report-panel .decision-evidence summary:focus-visible,
+.report-panel .decision-actions button:focus-visible {
+  outline: 3px solid #79b7a3;
+  outline-offset: 3px;
+}
+.report-panel .decision-actions button span[aria-hidden] { font-size: 20px; }
+.report-panel .decision-evidence p { font-size: 17px; line-height: 1.7; }
+@media (max-width: 650px) {
+  .report-panel .decision-field, .report-panel .decision-law strong { font-size: 18px; }
+  .report-panel .decision-why { font-size: 18px; }
+  .report-panel .decision-evidence summary,
+  .report-panel .decision-actions button {
+    font-size: 17px;
+    min-height: 44px;
+    padding: 9px 12px;
+  }
+}
