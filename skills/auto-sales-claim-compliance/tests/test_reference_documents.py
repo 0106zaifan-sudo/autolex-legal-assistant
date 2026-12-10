@@ -119,6 +119,14 @@ class CrossDocumentPdfTests(unittest.TestCase):
         self.assertIn(PROMOTION[4], [row["quote"] for row in price["related_lines"]])
         self.assertIn("权益期限", whole.json["readable_report"])
         self.assertIn("驾驶员", whole.json["readable_report"])
+        # V1.1 source-backed steps must help editors act on the real
+        # discrepancy without turning reference material into a verdict.
+        actions = {check["category"]: check["action"] for check in checks}
+        self.assertIn("金融方案", actions["pricing_and_promotion"])
+        self.assertIn("适用车主", actions["service_commitment"])
+        self.assertIn("CLTC", actions["range_and_performance"])
+        self.assertIn("接管", actions["driving_automation"])
+        self.assertIn("建议处理", whole.json["readable_report"])
         self.assertIn("620", whole.json["readable_report"])
         self.assertNotIn("修改建议", whole.json["readable_report"])
         self.assertNotIn("不直接作违法认定", whole.json["readable_report"])
