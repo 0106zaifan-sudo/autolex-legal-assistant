@@ -152,6 +152,11 @@ export function Report({
     hasIssue(item, "reference_discrepancy")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
+  // Visually located numeric ad claims can require verification without being
+  // legal risks; keep them visible below risk cards, never in the former top banner.
+  const spatialParameters = claims.filter((item) =>
+    item.source === "spatial_ocr_bounded" &&
+    !findings.includes(item) && item.layout_context?.standard);
   const visual = result.report.visual_review;
   const page = result.pages[pageIndex];
   const sourceName = result.report.material_filename || "本次宣传材料";
@@ -230,6 +235,7 @@ export function Report({
 
       <div className="decision-hero">
         <strong>{findings.length ? findings.length + " 处风险需要审查"
+          : spatialParameters.length ? spatialParameters.length + " 项宣传参数待核对"
           : "未识别到明确的表述风险或事实冲突"}</strong>
       </div>
 
@@ -305,9 +311,30 @@ export function Report({
               </article>
             );
           })}
-          {!findings.length && (
+          {spatialParameters.length > 0 && (
+            <section className="decision-parameter-review" aria-label="待核对的宣传参数">
+              <h3>需核对的宣传参数</h3>
+              <p>以下数值与测试工况来自原图识别，尚未独立核验产品配置和检测报告。</p>
+              {spatialParameters.map((item) => {
+                const layout = item.layout_context!;
+                const sourceLabel = layout.model_label || "对应车型待确认";
+                return (
+                  <article className="decision-parameter-item" key={item.id}>
+                    <div>
+                      <strong>{sourceLabel} · {item.quote}</strong>
+                      <p>{layout.caption} · 证据待核验</p>
+                    </div>
+                    {visual?.claim_locations?.[item.id]?.length ? (
+                      <button type="button" onClick={() => locate(item)}>定位原图 ↗</button>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </section>
+          )}
+          {!findings.length && !spatialParameters.length && (
             <p className="decision-empty">
-              本次未识别到需要单独列示的表述风险或事实冲突。
+              本次未识别到需要单独列示的表述风险或事实冲突。未命中不代表已确认合规。
             </p>
           )}
         </section>
