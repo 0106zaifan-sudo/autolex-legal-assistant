@@ -28,6 +28,9 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 .evidence{margin:15px 0 0;padding:12px;background:#f5f8f5;border-radius:10px}
 .evidence summary{cursor:pointer;color:#346e61}
 .empty{padding:25px;background:#f5f8f3;border-radius:12px;font-size:19px}
+.pending{margin:12px 0 22px;padding:13px 16px;border:1px solid #dce7df;border-radius:10px;background:#f7faf7;color:#436b5c}
+.pending summary{cursor:pointer;font-weight:650}
+.pending p{font-size:15px;margin:8px 0 2px;overflow-wrap:anywhere}
 @media(max-width:620px){main{margin:0;width:100%;border-radius:0;border:0;padding:22px 16px}article{padding:17px 15px}.issue-head{flex-wrap:wrap;gap:9px}}
 @media print{body,:root{background:white}main{border:0;margin:0;width:100%;padding:0}article{break-inside:avoid}}
 </style>
@@ -36,6 +39,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
 {% set high=[] %}
 {% set conflicts=[] %}
 {% set other=[] %}
+{% set pending=[] %}
 {% for c in report.claims %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
@@ -46,6 +50,8 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
     {% set _=conflicts.append(c) %}
   {% elif wording %}
     {% set _=other.append(c) %}
+  {% elif c.issues | selectattr('type','equalto','evidence_insufficient') | list %}
+    {% set _=pending.append(c) %}
   {% endif %}
 {% endfor %}
 {% set matters=high+conflicts+other %}
@@ -55,6 +61,7 @@ article{border:1px solid #dce7df;border-radius:15px;padding:22px 24px;margin:15p
   <p>{{ report.material_filename or '本次宣传材料' }}</p>
 </header>
 <p class="summary">{% if matters %}{{ matters|length }} 处风险需要审查{% else %}未识别到明确的表述风险或事实冲突{% endif %}</p>
+{% if pending %}<details class="pending"><summary>另有 {{ pending|length }} 项待补充证明</summary><p>{{ pending|map(attribute='quote')|join('、') }}</p></details>{% endif %}
 {% for c in matters %}
   {% set wording=c.issues | selectattr('type','equalto','wording_risk') | list %}
   {% set conflict=c.issues | selectattr('type','equalto','fact_conflict') | list %}
