@@ -133,6 +133,17 @@ def suite(page, url, width, out):
     assert "起止 SOC" in text and "适用条件" in text, text
     report_close()
 
+    # Pure proof gaps remain visible as one compact disclosure, not risk cards.
+    new()
+    pending = review("2026年度全国销量第一。")
+    assert any(c["category"] == "market_ranking" and c["outcome"] == "evidence_insufficient"
+               for c in pending["review"]["report"]["claims"])
+    report_open()
+    expect(page.locator(".decision-pending summary")).to_contain_text("另有 1 项待补充证明")
+    expect(page.locator(".decision-item")).to_have_count(0)
+    assert "销量第一" in download("导出审核报告").decode()
+    report_close()
+
     # Complete review of one main material and multiple supporting files.
     new()
     upload_many(
