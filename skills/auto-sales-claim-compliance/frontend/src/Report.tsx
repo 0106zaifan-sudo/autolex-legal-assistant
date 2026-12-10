@@ -136,6 +136,13 @@ export function Report({
     hasIssue(item, "reference_discrepancy")
   ).sort((a, b) => priority(a) - priority(b)
     || a.span.start - b.span.start);
+  // Keep the main report focused while preserving proof gaps that have no
+  // confirmed wording or source discrepancy. This is not an approval count.
+  const pendingEvidence = claims.filter((item) =>
+    hasIssue(item, "evidence_insufficient") &&
+    !hasIssue(item, "wording_risk") && !hasIssue(item, "fact_conflict") &&
+    !hasIssue(item, "reference_discrepancy")
+  );
   const visual = result.report.visual_review;
   const page = result.pages[pageIndex];
   const sourceName = result.report.material_filename || "本次宣传材料";
@@ -216,6 +223,13 @@ export function Report({
         <strong>{findings.length ? findings.length + " 处风险需要审查"
           : "未识别到明确的表述风险或事实冲突"}</strong>
       </div>
+
+      {pendingEvidence.length > 0 && (
+        <details className="decision-pending">
+          <summary>另有 {pendingEvidence.length} 项待补充证明</summary>
+          <p>{pendingEvidence.map((item) => item.quote).join("、")}</p>
+        </details>
+      )}
 
       <div className={"decision-layout " + (page ? "has-preview" : "")}>
         <section className="decision-list" aria-label="逐项审核结果">
