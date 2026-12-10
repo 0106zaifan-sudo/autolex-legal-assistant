@@ -155,14 +155,20 @@ def _wording_reason(finding: dict) -> str | None:
                 if 'driving_assistance' in qualifiers else finding['reason'])
     if category == 'range_and_performance' and not metric.get('standard'):
         return '续航数值未关联清楚的测试工况，消费者难以比较。'
-    if category == 'pricing_and_promotion' and metric.get('price_kind') in (
-        'starting_price', 'net_price', 'promotion_price', 'monthly_payment', 'down_payment'
+    if category == 'pricing_and_promotion' and (
+        metric.get('price_kind') in (
+            'starting_price', 'net_price', 'promotion_price', 'monthly_payment', 'down_payment'
+        ) or re.search(r'仅需|只要|低至', finding['quote'])
     ):
+        # The price parser may leave 'price_kind' unset for "仅需 19.9 万元".
+        # A clear acquisition price still needs its payment/eligibility basis.
         if not qualifiers.intersection({'payment', 'trade_in', 'period', 'eligibility', 'fees'}):
             return '宣传价款未关联可定位的适用条件，最终应付金额或取得优惠的门槛待核对。'
     if (category == 'charging_performance' and metric.get('kind') == 'charge_minutes'
-            and metric.get('soc_start') is None and not metric.get('charge_range_km')):
-        return '充电时间缺少明确的起止 SOC 区间，无法按同一充电条件理解。'
+            and (metric.get('soc_start') is None or metric.get('soc_end') is None)):
+        # "5 minutes gives 200 km" is a charge gain, not a SOC interval.
+        # Do not silently treat distance as proof of a comparable SOC test.
+        return '充电时间未关联完整的起止 SOC 区间；即使标出补能里程，也须核对测试工况。'
     return None
 
 
