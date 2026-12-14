@@ -4,5 +4,7 @@
   "adaptation": "仅在阶段三和阶段四加入汽车专项/去重入口；v0.2新增法源精准定位和优先级约束；v0.2.2增加跨模型输出边界、结构化字段和确定性输出校验；v0.2.2.1仅增加驾驶辅助法源事实边界、摘要结论一致性和校验失败传播；原版 references 00-20 和 Word script 未改动",
   "skill_name": "autoclaim-auto-review-v022",
   "version": "0.2.2-rc1",
+  "legal_quality_fix": "2026-12-14",
+  "base_recovery_commit": "01c97d8ae07b76cebfaeeb629a3754a850d29d29",
   "license": "Apache-2.0"
 }

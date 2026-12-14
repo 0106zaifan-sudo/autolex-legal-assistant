@@ -25,6 +25,27 @@ DRIVER_ASSIST_SOURCE_TERMS = (
     "城市领航辅助", "领航辅助驾驶", "领航辅助",
 )
 DRIVER_ASSIST_BASIS_TERMS = ("工信部", "miit.gov.cn", "智能网联汽车产品准入", "组合驾驶辅助", "45号通知")
+ARTICLE_28_THREE = ("第二十八条第二款第（三）项", "第二十八条第二款（三）项")
+ARTICLE_28_FOUR = ("第二十八条第二款第（四）项", "第二十八条第二款（四）项")
+SCIENTIFIC_PROOF_TERMS = ("科研成果", "统计资料", "调查结果", "文摘", "引用语", "证明材料")
+EFFECT_TERMS = ("使用商品或者接受服务的效果", "使用商品的效果", "接受服务的效果")
+
+
+def article_28_mapping_errors(basis: str) -> list[str]:
+    """Catch the two commonly confused Article 28(2) subparagraphs.
+
+    This is deliberately a narrow citation-consistency check. It does not
+    decide whether the underlying facts are proved; a missing attachment or
+    an unresolved source remains a legal-review question for the model/user.
+    """
+    errors: list[str] = []
+    has_scientific = any(term in basis for term in SCIENTIFIC_PROOF_TERMS)
+    has_effect = any(term in basis for term in EFFECT_TERMS)
+    if has_scientific and any(term in basis for term in ARTICLE_28_FOUR):
+        errors.append("basis maps scientific/statistical proof materials to Article 28(2)(4); use (3)")
+    if has_effect and any(term in basis for term in ARTICLE_28_THREE):
+        errors.append("basis maps product/service use effects to Article 28(2)(3); use (4)")
+    return errors
 
 
 def validate(source: str, report: dict) -> list[str]:
@@ -59,6 +80,7 @@ def validate(source: str, report: dict) -> list[str]:
             errors.append(f"issue {number}: reason adds unsupported layout/display fact")
         if any(term in issue["basis"] for term in DRIVER_ASSIST_BASIS_TERMS) and not any(term in source for term in DRIVER_ASSIST_SOURCE_TERMS):
             errors.append(f"issue {number}: driver-assistance-specific basis lacks explicit source fact")
+        errors.extend(f"issue {number}: {message}" for message in article_28_mapping_errors(issue["basis"]))
     for index, left in enumerate(spans):
         for right in spans[index + 1 :]:
             overlap = max(0, min(left[1], right[1]) - max(left[0], right[0]))
