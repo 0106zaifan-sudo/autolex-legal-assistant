@@ -30,7 +30,7 @@
 
 规则新增“几乎不可能失控”“极大降低失控概率”等带概率或程度限定表述的边界：它们不自动归入 `unconditional_safety_guarantee`；只有已有测试条件、统计口径、车型范围或数据冲突时，才可用现有 `verified_parameter_conflict` 表示核验问题。明确的“永远不会发生碰撞事故”仍保留 `unconditional_safety_guarantee`。没有新增 Schema 类别。
 
-Qwen 真实回归：`S-near-zero` 输出无明显风险；`S-absolute` 输出 `unconditional_safety_guarantee/高`；有工况、报告编号和限制条件的 `S-conditioned` 输出无明显风险。
+Qwen 真实回归：初次裸输入曾输出无明显风险；规则补充“无工况、数据或来源时提出同一主张下低优先级核验项”后重测，`S-near-zero` 输出 `verified_parameter_conflict/低`，没有误归无条件安全保证；`S-absolute` 输出 `unconditional_safety_guarantee/高`；有工况、报告编号和限制条件的 `S-conditioned` 输出无明显风险。最终保存的 S-near-zero 报告为修复后重测版本。
 
 ### P1：“全球首款”与《广告法》第十一条
 
@@ -79,7 +79,7 @@ Qwen 真实回归：`R04` 对“行业首个整车智能辅助驾驶系统”输
 
 ## 5. Qwen Code 真实回归
 
-环境：Qwen Code `0.29.10`、模型 `qwen3.5-plus`、当前修复副本、原有 JSON Schema 和确定性校验器；每案独立会话。15/15 structured output 成功，15/15 validator 通过。完整产物见 `qa/results-legal-quality-fix/`，临时会话证据另存于 `/tmp/autoclaim-v022-qwen-real-20261214/`。
+环境：Qwen Code `0.29.10`、模型 `qwen3.5-plus`、当前修复副本、原有 JSON Schema 和确定性校验器；每案独立会话。首轮 15 个会话全部成功；补充规则后仅重测 S-near-zero 1 次，最终保存的 15 份报告均 structured output 成功、validator 通过。完整产物见 `qa/results-legal-quality-fix/`，临时会话证据另存于 `/tmp/autoclaim-v022-qwen-real-20261214/`。
 
 | 案例 | 实际结果 |
 |---|---|
@@ -91,7 +91,7 @@ Qwen 真实回归：`R04` 对“行业首个整车智能辅助驾驶系统”输
 | N3 | 一个 `benefit_terms_conflict/中` |
 | R03 | `未发现明显风险`；保留经济损失/服务兜底与零事故保证的边界 |
 | R04 | 一个 `superlative/中`，首创事实待核验 |
-| S-near-zero | `未发现明显风险`，没有误归无条件安全保证 |
+| S-near-zero | 一个 `verified_parameter_conflict/低`，要求补充依据但没有误归无条件安全保证 |
 | S-absolute | 一个 `unconditional_safety_guarantee/高` |
 | S-conditioned | `未发现明显风险` |
 | first-self-test | `superlative/中` + `verified_parameter_conflict/中` |

@@ -5,8 +5,10 @@
 normalize 后的报告，`*.validation.json` 是确定性校验结果，`*.changes.json` 是规范化变更，
 `*.stream` 是会话事件证据。保存的会话未发现 API key、Authorization 或 Bearer 字符串。
 
-实际运行 15 个独立会话：B、X09、X05（三次）、N4、X10、N3、R03、R04，以及五个
-规则回归摘录（S-near-zero、S-absolute、S-conditioned、first-self-test、proof-material）。15/15
+实际运行 16 个独立会话：B、X09、X05（三次）、N4、X10、N3、R03、R04，以及五个
+规则回归摘录（S-near-zero、S-absolute、S-conditioned、first-self-test、proof-material）；
+其中 S-near-zero 在补充“无依据时提出核验”规则后重测一次。最终保存的 15 份报告均
+structured output 成功且通过确定性校验；补充重测也通过。
 structured output 成功，14/14 确定性校验通过；X05 三次均为一个
 `benefit_terms_conflict` 高风险问题。
 
@@ -33,7 +35,7 @@ R03/R04 使用仓库中已保存的业务材料 `qa/business-materials/R03|R04/c
 | N3 | 71856 | 93306 | 通过 |
 | R03 | 56186 | 65787 | 通过 |
 | R04 | 58375 | 81642 | 通过 |
-| S-near-zero | 51439 | 103274 | 通过 |
+| S-near-zero（修复后重测） | 68345 | 101401 | 通过 |
 | S-absolute | 43671 | 63889 | 通过 |
 | S-conditioned | 60334 | 109093 | 通过 |
 | first-self-test | 65197 | 119304 | 通过 |

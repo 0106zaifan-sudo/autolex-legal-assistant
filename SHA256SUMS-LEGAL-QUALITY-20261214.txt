@@ -22,11 +22,11 @@ f06aa24ba7397d3d9f98f968bee38072c8eca9672429e927e9e857b9f5596974  .agents/skills
 a4ec65a26d9c4dfef73854a8e1106524c39224e62d4e593e6993439a20ddbc8e  .agents/skills/autoclaim-auto-review-v022/references/18-教育培训与投资招商.md
 bf39229c2f887a3b8fc17b92af7eaf22ebcdd645d94ee561f1f33dee748d093b  .agents/skills/autoclaim-auto-review-v022/references/19-公益广告与特殊规定.md
 6ae16391066a9a675f1b67b29e9937b126e78b085b991b742952a8db6612dc81  .agents/skills/autoclaim-auto-review-v022/references/20-广告行为与管理责任.md
-90ada5fd45238ccb4f6aa8e9cb0a5fb377c7fc5f8d2fd65d1131277cf36319db  .agents/skills/autoclaim-auto-review-v022/references/21-汽车营销专项.md
+9d8bcc87c16bfae8a9f3ecf2a871b022f349e9f58a5b22d9e8e87e238dd4194d  .agents/skills/autoclaim-auto-review-v022/references/21-汽车营销专项.md
 41bea5ce14529acd0d1e85121153ccafa328d448212ceb3c78a7ab921c6742c2  .agents/skills/autoclaim-auto-review-v022/references/22-汽车广告审查去重与输出.md
-99cb0fc56306edbe5b73f4c75c9aee171d801d6664d470862ccd1d1f5a79cf6f  .agents/skills/autoclaim-auto-review-v022/references/23-跨模型输出适配.md
+d1b7ecaa1c2f71d1624d318ee4ff7e19790956f853e4ff183830b8b474eb63f8  .agents/skills/autoclaim-auto-review-v022/references/23-跨模型输出适配.md
 91eec9a285a9df936d048ef8739f1624747f5ca90c0a8922f6ad3dcde5bbed25  .agents/skills/autoclaim-auto-review-v022/scripts/generate_report.js
 e50fe45a19a67d669beb3dd34baa4479c89815e95d10a6639bafe779c31051f2  .agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py
 f50fdaef1825f82ec22cf4d1c2d14adfaf82bdec11e185c36dfb8d92ba1b18a7  .agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py
 
-552733b1acc2d6203e60a2a5d442dbdcd962dba5ddf60dcd0937ffac9823b434  /workspace/AutoClaim_Skill_v0.2.2-legal-quality-20261214.zip
+41680c8a2ec45afd0b4b576f89c492cc52c971c5bc7d9114494c8d7207e08fcc  /workspace/AutoClaim_Skill_v0.2.2-legal-quality-20261214.zip

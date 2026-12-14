@@ -86,6 +86,12 @@ class LegalQualityFixTests(unittest.TestCase):
         }
         self.assertEqual(validate_output.validate(source, report), [])
 
+    def test_probability_without_conditions_requires_same_claim_verification(self):
+        rules = (ROOT / ".agents/skills/autoclaim-auto-review-v022/references/23-跨模型输出适配.md").read_text(encoding="utf-8")
+        self.assertIn("没有任何工况、数据或来源", rules)
+        self.assertIn("低优先级 `verified_parameter_conflict`", rules)
+        self.assertIn("不认定性能虚假", rules)
+
     def test_conditioned_safety_performance_can_pass(self):
         source = "在封闭测试场、干燥路面且由专业驾驶员操作时，失控概率低于0.1%，测试报告编号为A-2026-01。"
         report = {"conclusion": "未发现明显风险", "summary": "已披露工况、来源和限制条件", "issues": []}
