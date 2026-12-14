@@ -1,0 +1,256 @@
+--- "/tmp/autoclaim-pre-v0221/.agents/skills/autoclaim-auto-review-v022/references/21-\346\261\275\350\275\246\350\220\245\351\224\200\344\270\223\351\241\271.md"	2026-12-12 16:01:25.148704857 +0000
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/21-\346\261\275\350\275\246\350\220\245\351\224\200\344\270\223\351\241\271.md"	2026-12-12 15:32:42.679045005 +0000
+@@ -15,6 +15,8 @@
+ - 符合场景限定的 L2 辅助驾驶、车道保持、自适应巡航等正常表述，不应因未附全部产品资料而自动列为违规或中高风险。
+ - 若车型和具体能力资料未提供，只在对应主张需要实证核查时列一个简短的待核实信息，不生成独立风险项。
+ - 不从“L2”推断某车型已经通过何种审批或具有何种功能；如宣传没有作具体能力主张，不猜测。
++- **专项法源的事实适用边界：** 只有在输入明确出现 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，才将 2025 年 45 号通知附件 1 第一部分第（三）项作为组合驾驶辅助宣传的直接依据。普通汽车安全或事故结果宣传没有上述事实时，不得反推存在驾驶辅助系统；应优先依据《中华人民共和国广告法》第四条、第八条、第二十八条等与具体表述相对应的条款。
++- 对“公开测试数据显示”“调查表明”等引证内容，缺少出处只支持引证规范和可核验性风险的判断；可结合《中华人民共和国广告法》第十一条及 2026 年《广告引证内容执法指南》要求补充来源，但不得仅因未标出处就认定数据虚假或测试机构无资质。
+ 
+ **法源选择与风险分级（按直接关联程度引用）**
+ 
+--- "/tmp/autoclaim-pre-v0221/.agents/skills/autoclaim-auto-review-v022/references/22-\346\261\275\350\275\246\345\271\277\345\221\212\345\256\241\346\237\245\345\216\273\351\207\215\344\270\216\350\276\223\345\207\272.md"	2026-12-12 16:01:25.148868105 +0000
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/22-\346\261\275\350\275\246\345\271\277\345\221\212\345\256\241\346\237\245\345\216\273\351\207\215\344\270\216\350\276\223\345\207\272.md"	2026-12-12 15:32:43.655029146 +0000
+@@ -32,6 +32,6 @@
+ 
+ ## 法源引注精度
+ 
+-1. 驾驶辅助能力夸大优先用2025年45号通知**附件1第一部分第（三）项**，避免仅引用通知总括条款。
++1. 只有在材料明确写出 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，驾驶辅助能力夸大才优先用2025年45号通知**附件1第一部分第（三）项**，避免仅引用通知总括条款。普通汽车安全或事故结果宣传没有这些事实时，不得套用该驾驶辅助专项依据，应回到《中华人民共和国广告法》第四条、第八条、第二十八条等一般规则。
+ 2. 促销资格冲突用2026年汽车价格合规指南第十五条第（五）项、第十六条；保留《明码标价和禁止价格欺诈规定》第十九条第（四）项对误导性价格信息的适用。引用第十九条第（六）项时，必须写明文件全称：《汽车行业价格行为合规指南》第十九条第（六）项指低价宣传吸引消费者但实际无相关产品销售；《明码标价和禁止价格欺诈规定》第十九条第（六）项指不标示或显著弱化不利价格条件并诱骗消费者交易。二者不得混淆，后一项须有对应事实支持。
+ 3. 一个问题只列最直接的法规依据（通常1至3组）。原版检查清单不代替真实法条，保留官方链接和规范的性质。
+--- "/tmp/autoclaim-pre-v0221/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md"	2026-12-12 16:01:43.302458538 +0000
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md"	2026-12-12 15:32:44.631013249 +0000
+@@ -26,6 +26,8 @@
+ - `promotion_eligibility_conflict` 适用于购车资格、付款方式、名额或促销适用范围等交易准入条件的冲突。只有当该事实独立于同一赠送权益，或广告与规则分别描述一般购车优惠时才单列。
+ - 已有材料直接显示普遍承诺与限定条件冲突时，通常按高优先级处理。对于同一赠送权益的车型范围、内容、期限或次数已经被活动细则具体限定且与主文案直接冲突的情形，使用高风险。购车资格、付款方式或名额与“人人”“全系”等普遍促销承诺直接冲突时，也使用高风险。仅有可能性或缺少关键事实时，可以使用中或低，不因关键词自动抬高等级。
+ - 独立的最高级或比较用语没有安全结果保证时，按其事实和证据判断，通常不因相邻问题自动升为高风险。
++- 驾驶辅助专项法源必须有事实前提：只有输入明确出现 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，才可将 2025 年 45 号通知附件 1 第一部分第（三）项作为直接依据。普通汽车安全或事故结果宣传不得反推驾驶辅助事实，应优先适用《中华人民共和国广告法》第四条、第八条、第二十八条等一般条款。
++- “公开测试数据显示”等引证缺少出处时，只能据此提出引证规范和可核验性问题；可依据《中华人民共和国广告法》第十一条及 2026 年《广告引证内容执法指南》要求补充来源，不得直接推断数据虚假或测试机构无资质。
+ 
+ ## 事实和原文约束
+ 
+@@ -33,6 +35,7 @@
+ - `reason` 只能陈述输入材料明确提供的事实。除非输入明确写出“小字”“字号”“显著位置”“同一版面”“脚注”等版面信息，不得推断展示大小、位置或视觉效果。输入写有“随页服务说明”只说明存在补充说明，不等于小字披露。
+ - 修改建议可以要求显著披露或核对版面，但建议语句不能倒推成已经发生的版面事实。
+ - 同一广告主张在不同通用规则下命中时，按最直接分类合并。不要为增加问题数量而重复列出同一事实。
++- JSON 的 `summary` 在表达总体结论时使用与 `conclusion` 一致的“需修改”或“未发现明显风险”，不得使用“需修改后通过”等旧模板别名。
+ 
+ ## 输出前检查
+ 
+--- /tmp/autoclaim-pre-v0221/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py	2026-12-12 16:01:25.147773194 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py	2026-12-12 15:32:45.598997148 +0000
+@@ -12,6 +12,12 @@
+ import re
+ from pathlib import Path
+ 
++SUMMARY_ALIASES = {
++    "需修改后通过": "需修改",
++    "需修改并通过": "需修改",
++    "需修改/通过": "需修改",
++}
++
+ 
+ def compact_with_offsets(text: str) -> tuple[str, list[int]]:
+     compact: list[str] = []
+@@ -50,6 +56,12 @@
+     elif conclusion in {"通过", "通过审核", "未发现风险"} and not issues:
+         result["conclusion"] = "未发现明显风险"
+         changes.append("conclusion: alias mapped to 未发现明显风险")
++    summary = result.get("summary")
++    if isinstance(summary, str):
++        for alias, canonical in SUMMARY_ALIASES.items():
++            if alias in summary:
++                result["summary"] = result["summary"].replace(alias, canonical)
++                changes.append(f"summary: {alias} mapped to {canonical}")
+     for number, issue in enumerate(issues, start=1):
+         quote = issue.get("quote")
+         if not isinstance(quote, str):
+--- /tmp/autoclaim-pre-v0221/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py	2026-12-12 16:01:25.147924507 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py	2026-12-12 15:32:46.570980979 +0000
+@@ -19,6 +19,9 @@
+ SEVERITIES = {"高", "中", "低"}
+ FIELDS = {"title", "category", "severity", "quote", "reason", "basis", "action"}
+ LAYOUT_TERMS = ("小字", "小字体", "字号", "字体大小", "显著位置", "版面", "同一版面", "脚注", "页脚")
++SUMMARY_ALIASES = ("需修改后通过", "需修改并通过", "需修改/通过")
++DRIVER_ASSIST_SOURCE_TERMS = ("L2", "L3", "L4", "组合驾驶辅助", "辅助驾驶", "自动驾驶", "智能驾驶", "智能网联")
++DRIVER_ASSIST_BASIS_TERMS = ("工信部", "miit.gov.cn", "智能网联汽车产品准入", "组合驾驶辅助", "45号通知")
+ 
+ 
+ def validate(source: str, report: dict) -> list[str]:
+@@ -29,6 +32,8 @@
+         errors.append("invalid conclusion enum")
+     if not isinstance(report.get("summary"), str):
+         errors.append("summary must be a string")
++    elif any(alias in report["summary"] for alias in SUMMARY_ALIASES):
++        errors.append("summary uses non-canonical conclusion alias")
+     issues = report.get("issues")
+     if not isinstance(issues, list):
+         return errors + ["issues must be an array"]
+@@ -49,6 +54,8 @@
+         spans.append((start, start + len(quote), issue["category"], str(number)))
+         if any(term in issue["reason"] for term in LAYOUT_TERMS) and not any(term in source for term in LAYOUT_TERMS):
+             errors.append(f"issue {number}: reason adds unsupported layout/display fact")
++        if any(term in issue["basis"] for term in DRIVER_ASSIST_BASIS_TERMS) and not any(term in source for term in DRIVER_ASSIST_SOURCE_TERMS):
++            errors.append(f"issue {number}: driver-assistance-specific basis lacks explicit source fact")
+     for index, left in enumerate(spans):
+         for right in spans[index + 1 :]:
+             overlap = max(0, min(left[1], right[1]) - max(left[0], right[0]))
+--- /tmp/autoclaim-pre-v0221/qa/run_qwen_v022.py	2026-12-12 16:01:25.148480986 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/run_qwen_v022.py	2026-12-12 15:35:17.020482628 +0000
+@@ -15,6 +15,13 @@
+ SKILL = ROOT / ".agents/skills/autoclaim-auto-review-v022"
+ 
+ 
++def validation_outcome(validation_exit: int) -> tuple[str, int]:
++    """Return the externally visible status and exit code for validation."""
++    if validation_exit == 0:
++        return "ok", 0
++    return "validation_failed", validation_exit or 1
++
++
+ def run_one(case_id: str, run_number: int = 1) -> int:
+     suffix = f"{case_id}-run{run_number}"
+     raw_path = ROOT / "qa/sessions-v0.2.2" / f"{suffix}.stream"
+@@ -24,7 +31,7 @@
+         f"/autoclaim-auto-review-v022 独立审核 qa/inputs/{case_id}.txt。"
+         "先实际读取当前 Skill 的 SKILL.md、其指向的通用参考文件和汽车专项 references/21、22、23，"
+         "完整执行原版四阶段。只根据输入材料陈述事实，按当前 JSON Schema 通过 structured_output 提交最终 JSON，"
+-        "不要输出 Markdown，不要把 issues 序列化成字符串。"
++        "不要输出 Markdown，不要把 issues 序列化成字符串。提交前再次核对法源事实适用性：只有输入明确出现 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联事实时，才可在 basis 中引用工信部45号通知附件1；普通汽车安全或事故结果宣传应使用广告法一般条款，不得反推驾驶辅助系统。"
+     )
+     environment = dict(os.environ)
+     environment["QWEN_HOME"] = str(QWEN_HOME)
+@@ -60,8 +67,21 @@
+     ], capture_output=True, text=True, check=False)
+     (ROOT / "qa/results-v0.2.2" / f"{suffix}.validation.json").write_text(checked.stdout, encoding="utf-8")
+     summary = json.loads(normalized_path.read_text(encoding="utf-8"))
+-    print(json.dumps({"case": case_id, "run": run_number, "status": "ok", "exit": completed.returncode, "conclusion": summary["conclusion"], "issues": [[i["category"], i["severity"]] for i in summary["issues"]], "validation_exit": checked.returncode}, ensure_ascii=False), flush=True)
+-    return 0
++    status, propagated_exit = validation_outcome(checked.returncode)
++    issues = summary.get("issues", [])
++    if not isinstance(issues, list):
++        issues = []
++    print(json.dumps({
++        "case": case_id,
++        "run": run_number,
++        "status": status,
++        "counted_as_pass": status == "ok",
++        "exit": completed.returncode,
++        "conclusion": summary.get("conclusion"),
++        "issues": [[i.get("category"), i.get("severity")] for i in issues if isinstance(i, dict)],
++        "validation_exit": checked.returncode,
++    }, ensure_ascii=False), flush=True)
++    return propagated_exit
+ 
+ 
+ def main() -> int:
+--- /tmp/autoclaim-pre-v0221/qa/test_quality_adapter.py	2026-12-12 16:01:25.149165096 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/test_quality_adapter.py	2026-12-12 15:32:48.586947445 +0000
+@@ -75,6 +75,43 @@
+         self.assertTrue(any("category" in error for error in errors))
+         self.assertTrue(any("severity" in error for error in errors))
+ 
++    def test_summary_alias_is_normalized(self):
++        source = "本车绝对安全。"
++        report = {
++            "conclusion": "需修改",
++            "summary": "存在问题，需修改后通过。",
++            "issues": [{
++                "title": "安全保证",
++                "category": "unconditional_safety_guarantee",
++                "severity": "高",
++                "quote": "本车绝对安全",
++                "reason": "无条件安全保证",
++                "basis": "《中华人民共和国广告法》第四条",
++                "action": "删除绝对安全表述",
++            }],
++        }
++        normalized, changes = normalize_output.normalize(source, report)
++        self.assertEqual(normalized["summary"], "存在问题，需修改。")
++        self.assertIn("summary: 需修改后通过 mapped to 需修改", changes)
++        self.assertEqual(validate_output.validate(source, normalized), [])
++
++    def test_driver_assistance_basis_requires_source_fact(self):
++        source = "本车绝对安全，任何事故都不会造成人员伤亡。"
++        report = {
++            "conclusion": "需修改",
++            "summary": "存在安全保证问题",
++            "issues": [{
++                "title": "安全保证",
++                "category": "unconditional_safety_guarantee",
++                "severity": "高",
++                "quote": "本车绝对安全",
++                "reason": "无条件安全保证",
++                "basis": "工信部45号通知附件1第一部分第（三）项",
++                "action": "修改表述",
++            }],
++        }
++        errors = validate_output.validate(source, report)
++        self.assertTrue(any("driver-assistance-specific basis" in error for error in errors))
+ 
+ 
+ if __name__ == "__main__":
+--- /dev/null	2026-12-12 14:04:58.078605781 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/test_runner_validation_propagation.py	2026-12-12 15:32:49.558931283 +0000
+@@ -0,0 +1,56 @@
++import json
++import subprocess
++import sys
++import tempfile
++import unittest
++from pathlib import Path
++
++from importlib.util import module_from_spec, spec_from_file_location
++
++ROOT = Path(__file__).resolve().parents[1]
++spec = spec_from_file_location("run_qwen_v022", ROOT / "qa/run_qwen_v022.py")
++run_qwen = module_from_spec(spec)
++assert spec.loader
++spec.loader.exec_module(run_qwen)
++
++
++class RunnerValidationPropagationTests(unittest.TestCase):
++    def test_validation_failure_is_not_counted_as_pass(self):
++        status, exit_code = run_qwen.validation_outcome(1)
++        self.assertEqual(status, "validation_failed")
++        self.assertEqual(exit_code, 1)
++
++    def test_success_validation_is_counted_as_pass(self):
++        self.assertEqual(run_qwen.validation_outcome(0), ("ok", 0))
++
++    def test_deliberately_invalid_report_returns_nonzero(self):
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            source = root / "input.txt"
++            report = root / "invalid.json"
++            source.write_text("本车绝对安全。", encoding="utf-8")
++            report.write_text(json.dumps({
++                "conclusion": "需修改",
++                "summary": "需修改后通过",
++                "issues": [{
++                    "title": "问题",
++                    "category": "not-an-enum",
++                    "severity": "高",
++                    "quote": "不存在的原文",
++                    "reason": "问题",
++                    "basis": "规则",
++                    "action": "修改",
++                }],
++            }, ensure_ascii=False), encoding="utf-8")
++            completed = subprocess.run([
++                sys.executable,
++                str(ROOT / ".agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py"),
++                str(source),
++                str(report),
++            ], capture_output=True, text=True, check=False)
++            self.assertNotEqual(completed.returncode, 0)
++            self.assertFalse(json.loads(completed.stdout)["passed"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null	2026-12-12 14:04:58.078605781 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/inputs/N4.txt	2026-12-12 15:32:50.510915442 +0000
+@@ -0,0 +1 @@
++某品牌汽车宣称：本车绝对安全，任何交通事故都不会造成人员伤亡。

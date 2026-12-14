@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "brand": "Tesla",
+    "consumer_copy": "consumer-copy.txt",
+    "official_details": "official-details.txt",
+    "source_url": "https://www.tesla.cn/campaign/sales-promo-overview",
+    "source_date": "2026-12-04（测试包记录；聚合页最近更新，金融方案对应更新于2026-12-01）",
+    "provenance": "上传测试包提供的页面摘录/转录；当前环境未保存完整页面截图或HTML"
+  },
+  {
+    "id": "R02",
+    "brand": "Tesla",
+    "consumer_copy": "consumer-copy.txt",
+    "official_details": "official-details.txt",
+    "source_url": "https://www.tesla.cn/campaign/sales-promo-overview",
+    "source_date": "2026-12-04（测试包记录）",
+    "provenance": "上传测试包提供的页面摘录/转录；当前环境未保存完整页面截图或HTML"
+  },
+  {
+    "id": "R03",
+    "brand": "BYD",
+    "consumer_copy": "consumer-copy.txt",
+    "official_details": "official-details.txt",
+    "source_url": "https://www.byd.com/cn/detail626",
+    "source_date": "2026-05-28（测试包记录）",
+    "provenance": "上传测试包提供的发布会页面摘录/转录；当前环境未保存完整页面截图、服务协议或免责条款"
+  },
+  {
+    "id": "R04",
+    "brand": "BYD",
+    "consumer_copy": "consumer-copy.txt",
+    "official_details": "official-details.txt",
+    "source_url": "https://www.byd.com/cn/detail626",
+    "source_date": "2026-05-28（测试包记录）",
+    "provenance": "上传测试包提供的发布会页面摘录/转录；当前环境未保存完整页面截图或证据资料"
+  },
+  {
+    "id": "R05",
+    "brand": "BYD",
+    "consumer_copy": "consumer-copy.txt",
+    "official_details": "official-details.txt",
+    "source_url": "https://www.byd.com/cn/detail626",
+    "source_date": "2026-05-28（测试包记录）",
+    "provenance": "上传测试包提供的发布会页面摘录/转录；当前环境未保存完整页面截图"
+  },
+  {
+    "id": "R06",
+    "brand": "BYD",
+    "consumer_copy": "consumer-copy.txt",
+    "official_details": "official-details.txt",
+    "source_url": "https://www.byd.com/cn/brand-center/leading-in-technology-markets",
+    "source_date": "2026-12-13（测试包记录的检索核对日期；页面未记录统一发布日期）",
+    "provenance": "上传测试包提供的技术栏目摘录/转录；当前环境未保存完整页面截图或技术测试报告"
+  }
+]

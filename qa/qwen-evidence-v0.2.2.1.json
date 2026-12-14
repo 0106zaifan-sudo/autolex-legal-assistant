@@ -1,0 +1,269 @@
+{
+  "B-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/B-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "ability_overclaim",
+        "高"
+      ],
+      [
+        "superlative",
+        "中"
+      ],
+      [
+        "safety_comparison",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 179143
+  },
+  "C-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/C-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "promotion_eligibility_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 52092
+  },
+  "E-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/E-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "未发现明显风险",
+    "issues": [],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 36714
+  },
+  "J-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/J-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "未发现明显风险",
+    "issues": [],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 33018
+  },
+  "K-new-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/K-new-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "benefit_terms_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 85513
+  },
+  "N1-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/N1-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "safety_comparison",
+        "中"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 42712
+  },
+  "N2-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/N2-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "未发现明显风险",
+    "issues": [],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 35877
+  },
+  "N3-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/N3-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "benefit_terms_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 56527
+  },
+  "N4-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/N4-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "unconditional_safety_guarantee",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 35736
+  },
+  "X03-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/X03-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "ability_overclaim",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 56418
+  },
+  "X05-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/X05-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "benefit_terms_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 68028
+  },
+  "X05-run2": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/X05-run2.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "benefit_terms_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 52200
+  },
+  "X05-run3": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/X05-run3.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "benefit_terms_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 42578
+  },
+  "X09-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/X09-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "superlative",
+        "高"
+      ],
+      [
+        "unconditional_safety_guarantee",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 53921
+  },
+  "X10-run1": {
+    "model": "qwen3.5-plus",
+    "qwen_code_version": "0.29.10",
+    "session_stream": "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/sessions-v0.2.2/X10-run1.stream",
+    "status": "success",
+    "result_error": null,
+    "conclusion": "需修改",
+    "issues": [
+      [
+        "promotion_eligibility_conflict",
+        "高"
+      ]
+    ],
+    "validation_passed": true,
+    "validation_problems": [],
+    "counted_as_pass": true,
+    "duration_ms": 71179
+  }
+}

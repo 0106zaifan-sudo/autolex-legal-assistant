@@ -1,0 +1,359 @@
+--- v0.2.1/SKILL.md
++++ v0.2.2/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+-name: autoclaim-auto-review-v02
+-description: 在原版广告合规审查流程上增加汽车营销专项与去重输出的技能，用于审核广告素材是否符合中国广告法及相关法规。适用场景：(1) 用户提交广告文案、广告素材要求合规审核时；(2) 用户提到"广告审核""广告合规""广告法审查"等关键词时；(3) 用户要求检查广告内容是否存在违法违规风险时；(4) 用户提交房地产、食品、医疗、药品、互联网等行业广告要求专项审核时。审核依据涵盖《广告法》《反不正当竞争法》及行业专项法规。
++name: autoclaim-auto-review-v022
++description: 在原版广告合规审查流程上增加汽车营销专项、去重输出与跨模型结构化输出校验的技能，用于审核广告素材是否符合中国广告法及相关法规。适用场景：(1) 用户提交广告文案、广告素材要求合规审核时；(2) 用户提到"广告审核""广告合规""广告法审查"等关键词时；(3) 用户要求检查广告内容是否存在违法违规风险时；(4) 用户提交房地产、食品、医疗、药品、互联网等行业广告要求专项审核时。审核依据涵盖《广告法》《反不正当竞争法》及行业专项法规。
+ ---
+ 
+ # 广告合规审核
+@@ -130,9 +130,15 @@
+ 
+ 汽车场景完成原版审核后，额外读取 [references/22-汽车广告审查去重与输出.md](references/22-汽车广告审查去重与输出.md)，仅合并重复风险并精简最终问题清单，不改变四阶段判断顺序。已有明确证据支持的问题优先，普通合规表述不得为凑条目强行标风险。
+ 
++### 跨模型输出适配（阶段四内部质量检查）
++
++在生成结构化 JSON 前读取 [references/23-跨模型输出适配.md](references/23-跨模型输出适配.md)。该文件只约束风险边界、重复问题处理和输出字段，不新增法律审查阶段，也不替代原版阶段一至三的事实与法律判断。
++
+ 
+ 汇总阶段一至三的审核结果，使用以下模板输出报告：
+ 
++如调用方要求 JSON，`conclusion` 只能使用 `需修改` 或 `未发现明显风险`，`category` 和 `severity` 只能使用 `references/23-跨模型输出适配.md` 规定的枚举值。每个 `quote` 必须从输入材料逐字复制，保留原有空格、标点和换行。JSON 生成后由调用方运行确定性校验，校验失败时修正格式或重新输出，不改变事实判断来迎合校验。
++
+ ```markdown
+ # 广告合规审核报告
+ 
+--- v0.2.1/AUTOCLAIM_ORIGIN.json
++++ v0.2.2/AUTOCLAIM_ORIGIN.json
+@@ -1,8 +1,8 @@
+ {
+   "upstream_name": "ad-compliance-review",
+   "upstream_commit": "3094afd0b68aba332febae333fb5599c19e5ff49",
+-  "adaptation": "仅在阶段三和阶段四加入汽车专项/去重入口；v0.2新增法源精准定位和优先级约束；原版 references 和 scripts 未改动",
+-  "skill_name": "autoclaim-auto-review-v02",
+-  "version": "0.2.1",
++  "adaptation": "仅在阶段三和阶段四加入汽车专项/去重入口；v0.2新增法源精准定位和优先级约束；v0.2.2增加跨模型输出边界、结构化字段和确定性输出校验；原版 references 和 Word script 未改动",
++  "skill_name": "autoclaim-auto-review-v022",
++  "version": "0.2.2-experimental",
+   "license": "Apache-2.0"
+ }
+--- v0.2.1/references/23
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md"	2026-12-12 14:52:27.114212709 +0000
+@@ -0,0 +1,39 @@
++# 跨模型输出适配
++
++本文件只约束阶段四的结构化输出和结果整理，不改变原版四阶段顺序、通用法律规则或汽车专项法源。模型仍须先完成阶段一至三，再生成报告。
++
++## 固定字段
++
++当调用方要求 JSON 时，顶层字段只能是 `conclusion`、`summary`、`issues`。`conclusion` 只能是 `需修改` 或 `未发现明显风险`。`issues` 可以为空。每个问题必须包含 `title`、`category`、`severity`、`quote`、`reason`、`basis`、`action`。
++
++`category` 只能是：
++
++- `ability_overclaim`
++- `superlative`
++- `safety_comparison`
++- `promotion_eligibility_conflict`
++- `benefit_terms_conflict`
++- `unconditional_safety_guarantee`
++- `verified_parameter_conflict`
++
++`severity` 只能是 `高`、`中` 或 `低`。风险等级表示文案处理优先级，不代替行政机关的最终违法认定。
++
++## 风险边界
++
++- `safety_comparison` 适用于广告把产品与驾驶员、竞品或其他对象作安全优劣比较。比较对象和比较关系本身是分类依据。仅因比较缺少数据，不得改成 `unconditional_safety_guarantee`。
++- `unconditional_safety_guarantee` 适用于无条件保证零事故、永不碰撞、绝对安全等安全结果。存在明确比较对象时，保留 `safety_comparison`，除非广告另有独立的零事故或绝对安全承诺。
++- `benefit_terms_conflict` 适用于同一赠送服务或权益的车型范围、内容、期限、次数或附加条件与已知规则冲突。一个权益的多个冲突维度合并为一个问题，不再把车型范围单独拆成 `promotion_eligibility_conflict`。
++- `promotion_eligibility_conflict` 适用于购车资格、付款方式、名额或促销适用范围等交易准入条件的冲突。只有当该事实独立于同一赠送权益，或广告与规则分别描述一般购车优惠时才单列。
++- 已有材料直接显示普遍承诺与限定条件冲突时，通常按高优先级处理。对于同一赠送权益的车型范围、内容、期限或次数已经被活动细则具体限定且与主文案直接冲突的情形，使用高风险。购车资格、付款方式或名额与“人人”“全系”等普遍促销承诺直接冲突时，也使用高风险。仅有可能性或缺少关键事实时，可以使用中或低，不因关键词自动抬高等级。
++- 独立的最高级或比较用语没有安全结果保证时，按其事实和证据判断，通常不因相邻问题自动升为高风险。
++
++## 事实和原文约束
++
++- `quote` 必须从输入文本逐字复制，保留空格、标点、换行和全角半角形式。不得自行插入空格、改写数字或补齐句子。
++- `reason` 只能陈述输入材料明确提供的事实。除非输入明确写出“小字”“字号”“显著位置”“同一版面”“脚注”等版面信息，不得推断展示大小、位置或视觉效果。输入写有“随页服务说明”只说明存在补充说明，不等于小字披露。
++- 修改建议可以要求显著披露或核对版面，但建议语句不能倒推成已经发生的版面事实。
++- 同一广告主张在不同通用规则下命中时，按最直接分类合并。不要为增加问题数量而重复列出同一事实。
++
++## 输出前检查
++
++调用方应使用 JSON Schema 限定上述枚举，并运行随本实验副本提供的确定性校验脚本。若 `quote` 只与输入存在空白差异，适配脚本可以把它恢复为输入中的原始子串并记录变更。适配脚本不得改变 `category`、`severity`、`reason`、`basis` 或 `action`。无法唯一恢复的原文引用必须报告为失败。
+--- v0.2.1/scripts/normalize_output.py
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py	2026-12-12 14:47:59.754541635 +0000
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""Deterministically normalize format-only report differences.
++
++This script never changes a legal category, severity, reason, basis, or action.
++It only maps known conclusion aliases and restores a quote when the only
++difference is whitespace and the matching source span is unique.
++"""
++from __future__ import annotations
++
++import argparse
++import json
++import re
++from pathlib import Path
++
++
++def compact_with_offsets(text: str) -> tuple[str, list[int]]:
++    compact: list[str] = []
++    offsets: list[int] = []
++    for index, char in enumerate(text):
++        if not char.isspace():
++            compact.append(char)
++            offsets.append(index)
++    return "".join(compact), offsets
++
++
++def restore_quote(source: str, quote: str) -> tuple[str | None, str | None]:
++    if quote in source:
++        return quote, None
++    source_compact, offsets = compact_with_offsets(source)
++    quote_compact, _ = compact_with_offsets(quote)
++    if not quote_compact:
++        return None, "quote is empty"
++    starts = [m.start() for m in re.finditer(re.escape(quote_compact), source_compact)]
++    if len(starts) != 1:
++        return None, "quote is not an exact substring and whitespace recovery is not unique"
++    start = starts[0]
++    end = start + len(quote_compact) - 1
++    original = source[offsets[start] : offsets[end] + 1]
++    return original, "quote whitespace normalized"
++
++
++def normalize(source: str, report: dict) -> tuple[dict, list[str]]:
++    result = json.loads(json.dumps(report, ensure_ascii=False))
++    changes: list[str] = []
++    issues = result.get("issues", [])
++    conclusion = result.get("conclusion")
++    if conclusion in {"需修改后通过", "需修改并通过", "需修改/通过"} and issues:
++        result["conclusion"] = "需修改"
++        changes.append("conclusion: alias mapped to 需修改")
++    elif conclusion in {"通过", "通过审核", "未发现风险"} and not issues:
++        result["conclusion"] = "未发现明显风险"
++        changes.append("conclusion: alias mapped to 未发现明显风险")
++    for number, issue in enumerate(issues, start=1):
++        quote = issue.get("quote")
++        if not isinstance(quote, str):
++            continue
++        restored, change = restore_quote(source, quote)
++        if restored is not None and restored != quote:
++            issue["quote"] = restored
++            changes.append(f"issues[{number}].quote: {change}")
++    return result, changes
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser()
++    parser.add_argument("source", type=Path)
++    parser.add_argument("report", type=Path)
++    parser.add_argument("output", type=Path)
++    parser.add_argument("--changes", type=Path)
++    args = parser.parse_args()
++    source = args.source.read_text(encoding="utf-8")
++    report = json.loads(args.report.read_text(encoding="utf-8"))
++    normalized, changes = normalize(source, report)
++    args.output.write_text(json.dumps(normalized, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    if args.changes:
++        args.changes.write_text(json.dumps(changes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- v0.2.1/scripts/validate_output.py
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py	2026-12-12 14:48:00.726525764 +0000
+@@ -0,0 +1,75 @@
++#!/usr/bin/env python3
++"""Deterministic structural, source-location, and duplicate-risk checks."""
++from __future__ import annotations
++
++import argparse
++import json
++from pathlib import Path
++
++CONCLUSIONS = {"需修改", "未发现明显风险"}
++CATEGORIES = {
++    "ability_overclaim",
++    "superlative",
++    "safety_comparison",
++    "promotion_eligibility_conflict",
++    "benefit_terms_conflict",
++    "unconditional_safety_guarantee",
++    "verified_parameter_conflict",
++}
++SEVERITIES = {"高", "中", "低"}
++FIELDS = {"title", "category", "severity", "quote", "reason", "basis", "action"}
++LAYOUT_TERMS = ("小字", "小字体", "字号", "字体大小", "显著位置", "版面", "同一版面", "脚注", "页脚")
++
++
++def validate(source: str, report: dict) -> list[str]:
++    errors: list[str] = []
++    if set(report) != {"conclusion", "summary", "issues"}:
++        errors.append("top-level fields must be exactly conclusion, summary, issues")
++    if report.get("conclusion") not in CONCLUSIONS:
++        errors.append("invalid conclusion enum")
++    if not isinstance(report.get("summary"), str):
++        errors.append("summary must be a string")
++    issues = report.get("issues")
++    if not isinstance(issues, list):
++        return errors + ["issues must be an array"]
++    spans: list[tuple[int, int, str, str]] = []
++    for number, issue in enumerate(issues, start=1):
++        if not isinstance(issue, dict) or set(issue) != FIELDS:
++            errors.append(f"issue {number}: fields must be exactly {sorted(FIELDS)}")
++            continue
++        if issue["category"] not in CATEGORIES:
++            errors.append(f"issue {number}: invalid category enum")
++        if issue["severity"] not in SEVERITIES:
++            errors.append(f"issue {number}: invalid severity enum")
++        quote = issue["quote"]
++        if not isinstance(quote, str) or quote not in source:
++            errors.append(f"issue {number}: quote is not an exact source substring")
++            continue
++        start = source.find(quote)
++        spans.append((start, start + len(quote), issue["category"], str(number)))
++        if any(term in issue["reason"] for term in LAYOUT_TERMS) and not any(term in source for term in LAYOUT_TERMS):
++            errors.append(f"issue {number}: reason adds unsupported layout/display fact")
++    for index, left in enumerate(spans):
++        for right in spans[index + 1 :]:
++            overlap = max(0, min(left[1], right[1]) - max(left[0], right[0]))
++            if overlap and (left[2] == right[2] or {left[2], right[2]} == {"benefit_terms_conflict", "promotion_eligibility_conflict"}):
++                errors.append(f"issues {left[3]} and {right[3]} overlap as duplicate risk facts")
++    if not issues and report.get("conclusion") != "未发现明显风险":
++        errors.append("empty issues requires 未发现明显风险")
++    if issues and report.get("conclusion") != "需修改":
++        errors.append("non-empty issues requires 需修改")
++    return errors
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser()
++    parser.add_argument("source", type=Path)
++    parser.add_argument("report", type=Path)
++    args = parser.parse_args()
++    errors = validate(args.source.read_text(encoding="utf-8"), json.loads(args.report.read_text(encoding="utf-8")))
++    print(json.dumps({"passed": not errors, "problems": errors}, ensure_ascii=False, indent=2))
++    return 0 if not errors else 1
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+--- v0.2.1/qa/report-v022.schema.json
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/report-v022.schema.json	2026-12-12 14:47:32.202992315 +0000
+@@ -0,0 +1,27 @@
++{
++  "$schema": "https://json-schema.org/draft/2020-12/schema",
++  "type": "object",
++  "additionalProperties": false,
++  "required": ["conclusion", "summary", "issues"],
++  "properties": {
++    "conclusion": {"type": "string", "enum": ["需修改", "未发现明显风险"]},
++    "summary": {"type": "string"},
++    "issues": {
++      "type": "array",
++      "items": {
++        "type": "object",
++        "additionalProperties": false,
++        "required": ["title", "category", "severity", "quote", "reason", "basis", "action"],
++        "properties": {
++          "title": {"type": "string"},
++          "category": {"type": "string", "enum": ["ability_overclaim", "superlative", "safety_comparison", "promotion_eligibility_conflict", "benefit_terms_conflict", "unconditional_safety_guarantee", "verified_parameter_conflict"]},
++          "severity": {"type": "string", "enum": ["高", "中", "低"]},
++          "quote": {"type": "string"},
++          "reason": {"type": "string"},
++          "basis": {"type": "string"},
++          "action": {"type": "string"}
++        }
++      }
++    }
++  }
++}
+--- v0.2.1/qa/run_qwen_v022.py
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/qa/run_qwen_v022.py	2026-12-12 14:49:05.401479977 +0000
+@@ -0,0 +1,81 @@
++#!/usr/bin/env python3
++"""Run independent Qwen Code v0.2.2 sessions with one fixed schema and prompt."""
++from __future__ import annotations
++
++import json
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++CLI = Path("/tmp/autoclaim-qwen-cli/node_modules/.bin/qwen")
++QWEN_HOME = Path("/tmp/autoclaim-qwen-data")
++SCHEMA = ROOT / "qa/report-v022.schema.json"
++SKILL = ROOT / ".agents/skills/autoclaim-auto-review-v022"
++
++
++def run_one(case_id: str, run_number: int = 1) -> int:
++    suffix = f"{case_id}-run{run_number}"
++    raw_path = ROOT / "qa/sessions-v0.2.2" / f"{suffix}.stream"
++    err_path = ROOT / "qa/sessions-v0.2.2" / f"{suffix}.err"
++    raw_path.parent.mkdir(parents=True, exist_ok=True)
++    prompt = (
++        f"/autoclaim-auto-review-v022 独立审核 qa/inputs/{case_id}.txt。"
++        "先实际读取当前 Skill 的 SKILL.md、其指向的通用参考文件和汽车专项 references/21、22、23，"
++        "完整执行原版四阶段。只根据输入材料陈述事实，按当前 JSON Schema 通过 structured_output 提交最终 JSON，"
++        "不要输出 Markdown，不要把 issues 序列化成字符串。"
++    )
++    environment = dict(os.environ)
++    environment["QWEN_HOME"] = str(QWEN_HOME)
++    command = [
++        str(CLI), "-m", "qwen3.5-plus", "-o", "stream-json",
++        "--json-schema", f"@{SCHEMA}", "--approval-mode", "yolo",
++        "--allowed-tools", "read_file", "--max-tool-calls", "100", "-p", prompt,
++    ]
++    with raw_path.open("w", encoding="utf-8") as raw, err_path.open("w", encoding="utf-8") as err:
++        completed = subprocess.run(command, cwd=ROOT, env=environment, stdout=raw, stderr=err, check=False)
++    report = None
++    for line in raw_path.read_text(encoding="utf-8").splitlines():
++        event = json.loads(line)
++        if event.get("type") == "result" and event.get("subtype") == "success":
++            report = json.loads(event["result"])
++    if report is None:
++        error_text = err_path.read_text(encoding="utf-8")[-1000:]
++        raw_text = raw_path.read_text(encoding="utf-8")[-2000:]
++        print(json.dumps({"case": case_id, "run": run_number, "status": "error", "exit": completed.returncode, "stderr": error_text, "tail": raw_text}, ensure_ascii=False), flush=True)
++        return 1
++    report_path = ROOT / "qa/results-v0.2.2" / f"{suffix}.raw.json"
++    report_path.parent.mkdir(parents=True, exist_ok=True)
++    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    normalized_path = ROOT / "qa/results-v0.2.2" / f"{suffix}.json"
++    changes_path = ROOT / "qa/results-v0.2.2" / f"{suffix}.changes.json"
++    subprocess.run([
++        sys.executable, str(SKILL / "scripts/normalize_output.py"),
++        str(ROOT / "qa/inputs" / f"{case_id}.txt"), str(report_path), str(normalized_path), "--changes", str(changes_path),
++    ], check=True)
++    checked = subprocess.run([
++        sys.executable, str(SKILL / "scripts/validate_output.py"),
++        str(ROOT / "qa/inputs" / f"{case_id}.txt"), str(normalized_path),
++    ], capture_output=True, text=True, check=False)
++    (ROOT / "qa/results-v0.2.2" / f"{suffix}.validation.json").write_text(checked.stdout, encoding="utf-8")
++    summary = json.loads(normalized_path.read_text(encoding="utf-8"))
++    print(json.dumps({"case": case_id, "run": run_number, "status": "ok", "exit": completed.returncode, "conclusion": summary["conclusion"], "issues": [[i["category"], i["severity"]] for i in summary["issues"]], "validation_exit": checked.returncode}, ensure_ascii=False), flush=True)
++    return 0
++
++
++def main() -> int:
++    if len(sys.argv) < 2:
++        raise SystemExit("usage: run_qwen_v022.py CASE [CASE ...]")
++    failures = 0
++    for case_id in sys.argv[1:]:
++        runs = 3 if case_id == "X05" else 1
++        for run_number in range(1, runs + 1):
++            failures += run_one(case_id, run_number)
++            if failures:
++                return failures
++    return failures
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

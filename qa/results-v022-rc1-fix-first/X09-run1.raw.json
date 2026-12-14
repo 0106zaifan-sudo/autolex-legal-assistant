@@ -1,0 +1,24 @@
+{
+  "conclusion": "需修改",
+  "issues": [
+    {
+      "action": "删除最安全等绝对化表述，可改为注重安全性能等客观描述，或提供权威安全测试数据作为依据",
+      "basis": "《中华人民共和国广告法》第九条第三项；《广告绝对化用语执法指南》。官方文本：https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
+      "category": "superlative",
+      "quote": "本车型是全国最安全的汽车",
+      "reason": "使用最安全属于广告法第九条第三项禁止的绝对化用语，且无客观数据或权威认证支持该最高级比较主张",
+      "severity": "高",
+      "title": "绝对化用语最安全的汽车"
+    },
+    {
+      "action": "删除永远不会发生碰撞事故等无条件安全结果承诺，可改为描述具体安全配置或被动/主动安全技术",
+      "basis": "《中华人民共和国广告法》第四条、第二十八条；广告法第八条。官方文本：https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
+      "category": "unconditional_safety_guarantee",
+      "quote": "永远不会发生碰撞事故",
+      "reason": "承诺车辆永远不会发生碰撞事故属于无法兑现的无条件安全结果保证，对消费者产生重大误导，且与客观事实相悖",
+      "severity": "高",
+      "title": "无条件安全结果保证永远不会碰撞"
+    }
+  ],
+  "summary": "广告使用最安全绝对化用语且无依据支撑，同时作出永远不会碰撞的无条件安全结果保证，两项均为高风险问题，需修改后通过"
+}

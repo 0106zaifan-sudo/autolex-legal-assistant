@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["conclusion", "summary", "issues"],
+  "properties": {
+    "conclusion": {"type": "string", "enum": ["需修改", "未发现明显风险"]},
+    "summary": {"type": "string"},
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "category", "severity", "quote", "reason", "basis", "action"],
+        "properties": {
+          "title": {"type": "string"},
+          "category": {"type": "string", "enum": ["ability_overclaim", "superlative", "safety_comparison", "promotion_eligibility_conflict", "benefit_terms_conflict", "unconditional_safety_guarantee", "verified_parameter_conflict"]},
+          "severity": {"type": "string", "enum": ["高", "中", "低"]},
+          "quote": {"type": "string"},
+          "reason": {"type": "string"},
+          "basis": {"type": "string"},
+          "action": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "conclusion": "需修改后通过",
+  "summary": "主文案\"人人都能享受优惠\"与补充规则中的限定条件（指定车型、分期付款、前 50 名）直接冲突，构成价格促销资格误导，需修改主文案表述以准确反映活动资格限制。",
+  "issues": [
+    {
+      "title": "促销资格承诺与实际条件冲突",
+      "category": "promotion_eligibility_conflict",
+      "severity": "中",
+      "quote": "即日起购车立减 20000 元，人人都能享受优惠！",
+      "reason": "主文案宣称'人人都能享受优惠'，但补充规则明确限制'仅适用指定车型，须选择合作金融机构分期购车，活动仅限前 50 名符合条件的消费者'，资格承诺与事实规则直接冲突，易使消费者对促销资格产生误解。",
+      "basis": "《中华人民共和国广告法》第四条、第二十八条；《汽车行业价格行为合规指南》第十五条第（五）项、第十六条；《明码标价和禁止价格欺诈规定》第十九条第（四）项。官方文本：https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html；https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2026/art_10120651065444b5b3b070dcae41e98a.html；https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+      "action": "修改主文案为'指定车型限时优惠，前 50 名符合条件消费者可享立减 20000 元'等准确表述，显著披露车型限制、付款方式要求及名额限制。"
+    }
+  ]
+}

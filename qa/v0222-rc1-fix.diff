@@ -1,0 +1,160 @@
+diff -ru '--exclude=__pycache__' "/workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/references/21-\346\261\275\350\275\246\350\220\245\351\224\200\344\270\223\351\241\271.md" "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/21-\346\261\275\350\275\246\350\220\245\351\224\200\344\270\223\351\241\271.md"
+--- "/workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/references/21-\346\261\275\350\275\246\350\220\245\351\224\200\344\270\223\351\241\271.md"	2026-12-12 15:32:42.679045005 +0000
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/21-\346\261\275\350\275\246\350\220\245\351\224\200\344\270\223\351\241\271.md"	2026-12-13 04:49:59.110225462 +0000
+@@ -9,12 +9,16 @@
+ - 宣传材料同时称系统为 L2/组合驾驶辅助，又宣称“全程无需接管”“驾驶员不用看路”“真正实现自动驾驶”等，可能造成系统能力及驾驶员责任的重大误解。作为同一能力误导问题合并输出，不按词逐项重复立项。
+ - 以“绝对安全”“零事故”等无条件承诺宣传汽车安全性，或者以没有清晰统计条件的比较数据宣称“比人类司机更安全”，按事实与引证的具体情况判断。
+ - “行业最先进”“全国第一”等相对行业的最高级宣传，核对比较对象和维度后适用原版绝对化用语程序；不要仅凭“智能”“先进”等普通形容词列问题。
++- “安全兜底”“安全责任兜底”“事故经济损失承担”“赔付”或“服务保障”首先应按承诺的对象、范围、条件和兑现机制审查。对符合条件的直接经济损失承担或服务保障，不得仅因出现“安全”二字就归入 `unconditional_safety_guarantee`；只有材料承诺车辆永不碰撞、绝对安全、零事故等安全结果，或已知条件与主文案直接冲突时，才适用相应风险分类。
++- “免费”与“无赔付额度上限”分别描述是否收费和赔付额度，不当然构成彼此矛盾；如材料没有给出定义冲突或相反条款，应标注需核对协议，而不把两个词本身作为权益条款冲突。
+ 
+ **正确处理**
+ 
+ - 符合场景限定的 L2 辅助驾驶、车道保持、自适应巡航等正常表述，不应因未附全部产品资料而自动列为违规或中高风险。
+ - 若车型和具体能力资料未提供，只在对应主张需要实证核查时列一个简短的待核实信息，不生成独立风险项。
++- 同一材料已在规则/说明中明确安全兜底的适用条件、承担范围和兑现机制，且没有与主文案相反的事实时，不因主文案较短或条件位于同一材料的说明部分就生成风险；只有条件缺失到足以改变承诺含义，或材料内部存在直接冲突时，才列一个对应问题。
+ - 不从“L2”推断某车型已经通过何种审批或具有何种功能；如宣传没有作具体能力主张，不猜测。
++- “城市领航辅助”“领航辅助驾驶”等是驾驶辅助功能名称，可以作为核对专项法源事实前提；但仅有功能名称、未给出 L2/L3 等级或能力夸大语句时，不得仅因等级缺失生成独立 `ability_overclaim` 风险。
+ - **专项法源的事实适用边界：** 只有在输入明确出现 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，才将 2025 年 45 号通知附件 1 第一部分第（三）项作为组合驾驶辅助宣传的直接依据。普通汽车安全或事故结果宣传没有上述事实时，不得反推存在驾驶辅助系统；应优先依据《中华人民共和国广告法》第四条、第八条、第二十八条等与具体表述相对应的条款。
+ - 对“公开测试数据显示”“调查表明”等引证内容，缺少出处只支持引证规范和可核验性风险的判断；可结合《中华人民共和国广告法》第十一条及 2026 年《广告引证内容执法指南》要求补充来源，但不得仅因未标出处就认定数据虚假或测试机构无资质。
+ 
+@@ -23,11 +27,13 @@
+ - 对“L2/组合驾驶辅助”宣传为“无需接管/自动驾驶”的问题，优先引用下述**附件1第一部分第（三）项**。其明确规定营销宣传中的系统能力、系统边界描述必须真实全面，不得暗示组合驾驶辅助系统可以作为自动驾驶系统使用。正文通知第二部分第（一）项、第四部分第（九）项仅作必要补充，不把企业安全管理要求混同为每一句广告的直接禁止条款。
+ - **高优先级**适用于已知的 L2 与无需接管/自动驾驶直接矛盾、无条件人身安全保证、已有产品资料与宣传参数明确冲突等。一般先进性、排名或安全比较应结合表达范围、比较对象及既有数据判断；没有比较依据不意味着一律高优先级。
+ - “最先进”具有行业最高级的表达特点，依据《广告法》第九条第三项结合《广告绝对化用语执法指南》评价，不把“先进”“智能”自动升级成绝对化风险。
++- “行业首个”“首创”“首次”等词语可能是需要证明的客观先后顺序或首创事实主张。仅凭该词语或截取材料未附证明，不直接认定违反《广告法》第九条第三项，也不直接认定事实虚假；应核对认定时间、比较范围、客观标准和公开依据。只有上下文同时形成最高级、唯一、最佳等绝对化效果时，才按第九条第三项及相关执法指南评价。
+ 
+ **官方依据（性质需区别）**
+ 
+ - 工业和信息化部、市场监管总局《关于进一步加强智能网联汽车产品准入、召回及软件在线升级管理的通知》（工信部联通装〔2025〕45号），第二部分第（一）项要求测试验证、明确系统边界和安全响应措施、严格履行告知义务；第四部分第（九）项要求规范营销宣传行为；**附件1《智能网联汽车产品准入、召回及软件在线升级管理与技术指南》第一部分第（三）项是组合驾驶辅助宣传的直接依据**。官方通知：https://www.miit.gov.cn/jgsj/zbys/wjfb/art/2025/art_fa604619ed45484386f37422d01f5527.html ；附件1官方PDF：https://wap.miit.gov.cn/cms_files/filemanager/1226211233/attach/20252/705d5b16071e4ae0a8da6209ba9596cf.pdf
+ - 《中华人民共和国广告法》涉及广告真实性、误导及绝对化用语的一般要求，应结合原版相关 references。官方文本：https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html。与事实认定区别：引用审查规则不等于已经证明车辆性能虚假。
++- 对仅需核实“首个/首创”事实依据的材料，优先从《中华人民共和国广告法》第八条、第二十八条关于广告内容真实、清楚及不得以虚假或引人误解内容误导消费者的要求出发；第九条第三项不是仅凭“首个”字样即可套用的结论。未核实完整官方执法指南原文时，不得把指南写成“首个”当然违法的独立依据；上述条款的适用仍须结合完整广告语境和证据。
+ 
+ ## 二、汽车价格及促销
+ 
+diff -ru '--exclude=__pycache__' "/workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/references/22-\346\261\275\350\275\246\345\271\277\345\221\212\345\256\241\346\237\245\345\216\273\351\207\215\344\270\216\350\276\223\345\207\272.md" "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/22-\346\261\275\350\275\246\345\271\277\345\221\212\345\256\241\346\237\245\345\216\273\351\207\215\344\270\216\350\276\223\345\207\272.md"
+--- "/workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/references/22-\346\261\275\350\275\246\345\271\277\345\221\212\345\256\241\346\237\245\345\216\273\351\207\215\344\270\216\350\276\223\345\207\272.md"	2026-12-12 15:32:43.655029146 +0000
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/22-\346\261\275\350\275\246\345\271\277\345\221\212\345\256\241\346\237\245\345\216\273\351\207\215\344\270\216\350\276\223\345\207\272.md"	2026-12-13 04:39:52.584027031 +0000
+@@ -9,6 +9,9 @@
+ - 促销条件被隐藏与“人人都可享受”指向同一资格冲突时合并；另有独立且可确证的价格欺诈事实才单列。
+ - 已知活动细则与主文案对免费保养等具体权益的车型范围、期限或次数直接冲突时，归为一个 `benefit_terms_conflict`；不得把同一事实重复列为促销资格冲突，也不得仅按“终身”字样机械判定。
+ - 对 `benefit_terms_conflict`，优先参考《汽车行业价格行为合规指南》第十七条核对赠送服务的内容、次数和附加条件；结合《中华人民共和国广告法》第四条、第二十八条审查真实宣传及虚假、引人误解宣传。指南属于合规指导，不单独作为行政处罚依据。广告法官方文本：https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html。
++- “安全兜底”“事故经济损失承担”“赔付”或“服务保障”如已明确适用条件和承担范围，先按权益内容和条件冲突审查；不得仅因出现“安全”就与“永远不会碰撞”“绝对安全”“零事故”等结果保证合并。只有材料明确作出安全结果承诺，或主文案与细则直接冲突时，才建立对应问题。
++- “免费”与“无赔付额度上限”不是同一维度；没有材料内部定义冲突时，不得仅凭这两个词列 `benefit_terms_conflict`。同一材料已完整披露条件和范围且没有相反事实时，允许输出无明显风险。
++- 对同一赠送保养或服务权益，车型范围、期限、次数或附加条件中的任一冲突都统一归入一个 `benefit_terms_conflict`；即使其中一个冲突维度涉及“任意车型/仅限某车型”等资格词，也不得另立 `promotion_eligibility_conflict`。只有独立于该赠送权益的购车资格、付款方式、名额或一般促销范围冲突，才使用后者。
+ - 在材料缺失情况下，不要以“可能”“建议核查”机械生成风险；将必要核验事项归入已识别的对应问题。
+ 
+ ## 严格问题输出格式
+@@ -32,6 +35,8 @@
+ 
+ ## 法源引注精度
+ 
+-1. 只有在材料明确写出 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，驾驶辅助能力夸大才优先用2025年45号通知**附件1第一部分第（三）项**，避免仅引用通知总括条款。普通汽车安全或事故结果宣传没有这些事实时，不得套用该驾驶辅助专项依据，应回到《中华人民共和国广告法》第四条、第八条、第二十八条等一般规则。
+-2. 促销资格冲突用2026年汽车价格合规指南第十五条第（五）项、第十六条；保留《明码标价和禁止价格欺诈规定》第十九条第（四）项对误导性价格信息的适用。引用第十九条第（六）项时，必须写明文件全称：《汽车行业价格行为合规指南》第十九条第（六）项指低价宣传吸引消费者但实际无相关产品销售；《明码标价和禁止价格欺诈规定》第十九条第（六）项指不标示或显著弱化不利价格条件并诱骗消费者交易。二者不得混淆，后一项须有对应事实支持。
+-3. 一个问题只列最直接的法规依据（通常1至3组）。原版检查清单不代替真实法条，保留官方链接和规范的性质。
++1. 只有在材料明确写出 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，驾驶辅助能力夸大才优先用2025年45号通知**附件1第一部分第（三）项**，避免仅引用通知总括条款。普通汽车安全或事故结果宣传没有这些事实时，`basis` 中不得出现工信部45号通知或其附件，应回到《中华人民共和国广告法》第四条、第八条、第二十八条等一般规则。
++2. “城市领航辅助”“领航辅助驾驶”等功能名称可以满足驾驶辅助事实前提，但不等于能力夸大；缺少 L2/L3 等级本身不构成独立风险。对“安全兜底”或经济损失承担，应先判断其是否为有条件权益承诺，不能与无条件安全结果保证混同。
++3. 促销资格冲突用2026年汽车价格合规指南第十五条第（五）项、第十六条；保留《明码标价和禁止价格欺诈规定》第十九条第（四）项对误导性价格信息的适用。引用第十九条第（六）项时，必须写明文件全称：《汽车行业价格行为合规指南》第十九条第（六）项指低价宣传吸引消费者但实际无相关产品销售；《明码标价和禁止价格欺诈规定》第十九条第（六）项指不标示或显著弱化不利价格条件并诱骗消费者交易。二者不得混淆，后一项须有对应事实支持。
++4. “行业首个”“首创”“首次”是可能需要证明的客观先后顺序主张。缺少认定时间、比较范围或公开依据时，输出应明确为事实依据待核验，不直接写成已违反《广告法》第九条第三项或已构成虚假；若上下文另有“最、唯一、最佳”等绝对化效果，再按最直接规则合并。
++5. 一个问题只列最直接的法规依据（通常1至3组）。原版检查清单不代替真实法条，保留官方链接和规范的性质。
+diff -ru '--exclude=__pycache__' "/workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md" "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md"
+--- "/workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md"	2026-12-12 15:32:44.631013249 +0000
++++ "/workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/references/23-\350\267\250\346\250\241\345\236\213\350\276\223\345\207\272\351\200\202\351\205\215.md"	2026-12-13 04:49:59.778214987 +0000
+@@ -22,11 +22,17 @@
+ 
+ - `safety_comparison` 适用于广告把产品与驾驶员、竞品或其他对象作安全优劣比较。比较对象和比较关系本身是分类依据。仅因比较缺少数据，不得改成 `unconditional_safety_guarantee`。
+ - `unconditional_safety_guarantee` 适用于无条件保证零事故、永不碰撞、绝对安全等安全结果。存在明确比较对象时，保留 `safety_comparison`，除非广告另有独立的零事故或绝对安全承诺。
++- “安全兜底”“安全责任兜底”“事故经济损失承担”“赔付”或“服务保障”不当然属于 `unconditional_safety_guarantee`。若输入明确给出符合条件、直接经济损失或服务范围等限制，先判断是否有条件冲突；仅在输入出现车辆永不碰撞、绝对安全、零事故等结果保证，或条件与主文案直接矛盾时，才使用 `unconditional_safety_guarantee`。
++- “免费”与“无赔付额度上限”分别涉及收费和赔付额度，除非输入明确给出相反定义，否则不应当作权益条款冲突；已披露条件、范围和兑现机制且无内部矛盾时，可输出 `未发现明显风险`。
+ - `benefit_terms_conflict` 适用于同一赠送服务或权益的车型范围、内容、期限、次数或附加条件与已知规则冲突。一个权益的多个冲突维度合并为一个问题，不再把车型范围单独拆成 `promotion_eligibility_conflict`。
+ - `promotion_eligibility_conflict` 适用于购车资格、付款方式、名额或促销适用范围等交易准入条件的冲突。只有当该事实独立于同一赠送权益，或广告与规则分别描述一般购车优惠时才单列。
++- 对同一赠送保养或服务权益，即使冲突同时涉及车型资格和权益期限/次数，也只能输出一个 `benefit_terms_conflict`；不得把同一事实拆成 `promotion_eligibility_conflict` + `benefit_terms_conflict`。后者只用于独立的一般购车资格、付款方式、名额或促销适用范围冲突。
+ - 已有材料直接显示普遍承诺与限定条件冲突时，通常按高优先级处理。对于同一赠送权益的车型范围、内容、期限或次数已经被活动细则具体限定且与主文案直接冲突的情形，使用高风险。购车资格、付款方式或名额与“人人”“全系”等普遍促销承诺直接冲突时，也使用高风险。仅有可能性或缺少关键事实时，可以使用中或低，不因关键词自动抬高等级。
+ - 独立的最高级或比较用语没有安全结果保证时，按其事实和证据判断，通常不因相邻问题自动升为高风险。
+ - 驾驶辅助专项法源必须有事实前提：只有输入明确出现 L2、L3、组合驾驶辅助、辅助驾驶、自动驾驶或智能网联系统等事实时，才可将 2025 年 45 号通知附件 1 第一部分第（三）项作为直接依据。普通汽车安全或事故结果宣传不得反推驾驶辅助事实，应优先适用《中华人民共和国广告法》第四条、第八条、第二十八条等一般条款。
++- “城市领航辅助”“领航辅助驾驶”等明确功能名称属于驾驶辅助事实，可以满足专项法源的事实前提；但识别到该事实不等于存在能力夸大。没有 L2/L3 等级或没有“无需接管/自动驾驶”等超范围表述时，不得仅因等级未提供就生成 `ability_overclaim`。
++- 如果输入没有明确出现上述驾驶辅助事实，所有问题的 `basis` 均不得引用工信部45号通知或附件1；普通汽车安全、碰撞或伤亡结果保证只能回到广告法一般条款。该限制是法源适用边界，不是可由模型自行放宽的建议。
++- “行业首个”“首创”“首次”可属于需要证明的客观先后顺序主张。缺少认定时间、比较范围或公开依据时，应表述为首创事实待核验，不直接认定违反《广告法》第九条第三项或事实虚假；只有同时呈现最高级、唯一、最佳等绝对化效果时，才按 `superlative` 的绝对化规则评价。未经核实的执法指南不得被写成“首个”当然违法的独立依据。
+ - “公开测试数据显示”等引证缺少出处时，只能据此提出引证规范和可核验性问题；可依据《中华人民共和国广告法》第十一条及 2026 年《广告引证内容执法指南》要求补充来源，不得直接推断数据虚假或测试机构无资质。
+ 
+ ## 事实和原文约束
+diff -ru '--exclude=__pycache__' /workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py
+--- /workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py	2026-12-12 15:32:45.598997148 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/normalize_output.py	2026-12-13 04:30:28.757137065 +0000
+@@ -18,6 +18,8 @@
+     "需修改/通过": "需修改",
+ }
+ 
++SEVERITY_RANK = {"高": 3, "中": 2, "低": 1}
++
+ 
+ def compact_with_offsets(text: str) -> tuple[str, list[int]]:
+     compact: list[str] = []
+@@ -70,6 +72,52 @@
+         if restored is not None and restored != quote:
+             issue["quote"] = restored
+             changes.append(f"issues[{number}].quote: {change}")
++    # Apply the same generic merge rule as references/22 and references/23:
++    # one benefit fact must not survive as both benefit_terms_conflict and
++    # promotion_eligibility_conflict. This does not rewrite a legal reason;
++    # it only removes an overlapping lower-priority duplicate.
++    kept: list[dict] = []
++    removed: list[tuple[int, str]] = []
++    for original_index, issue in enumerate(result.get("issues", []), start=1):
++        quote = issue.get("quote") if isinstance(issue, dict) else None
++        if not isinstance(quote, str):
++            kept.append(issue)
++            continue
++        start = source.find(quote)
++        end = start + len(quote) if start >= 0 else -1
++        duplicate_index = None
++        for index, prior in enumerate(kept):
++            prior_quote = prior.get("quote") if isinstance(prior, dict) else None
++            prior_start = source.find(prior_quote) if isinstance(prior_quote, str) else -1
++            prior_end = prior_start + len(prior_quote) if prior_start >= 0 and isinstance(prior_quote, str) else -1
++            overlap = start >= 0 and prior_start >= 0 and max(0, min(end, prior_end) - max(start, prior_start)) > 0
++            same_or_benefit_pair = (
++                isinstance(prior, dict)
++                and (prior.get("category") == issue.get("category")
++                     or {prior.get("category"), issue.get("category")} == {"benefit_terms_conflict", "promotion_eligibility_conflict"})
++            )
++            if overlap and same_or_benefit_pair:
++                duplicate_index = index
++                break
++        if duplicate_index is None:
++            kept.append(issue)
++            continue
++        prior = kept[duplicate_index]
++        prior_rank = SEVERITY_RANK.get(prior.get("severity"), 0) if isinstance(prior, dict) else 0
++        current_rank = SEVERITY_RANK.get(issue.get("severity"), 0)
++        # Benefit terms is the direct category for a single donated service;
++        # otherwise keep the higher-priority issue and preserve its fields.
++        if issue.get("category") == "benefit_terms_conflict" and prior.get("category") == "promotion_eligibility_conflict":
++            kept[duplicate_index] = issue
++            removed.append((original_index, "promotion_eligibility_conflict duplicate; retained benefit_terms_conflict"))
++        elif not (prior.get("category") == "benefit_terms_conflict" and issue.get("category") == "promotion_eligibility_conflict") and current_rank > prior_rank:
++            kept[duplicate_index] = issue
++            removed.append((original_index, "overlapping lower-priority duplicate"))
++        else:
++            removed.append((original_index, "overlapping duplicate"))
++    if len(kept) != len(result.get("issues", [])):
++        result["issues"] = kept
++        changes.extend(f"issues[{index}]: {reason} removed" for index, reason in removed)
+     return result, changes
+ 
+ 
+diff -ru '--exclude=__pycache__' /workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py
+--- /workspace/autoclaim-auto-review-v02.2-rc1-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py	2026-12-12 15:32:46.570980979 +0000
++++ /workspace/autoclaim-auto-review-v02.2-experiment-20261212/.agents/skills/autoclaim-auto-review-v022/scripts/validate_output.py	2026-12-13 04:20:49.538507969 +0000
+@@ -20,7 +20,10 @@
+ FIELDS = {"title", "category", "severity", "quote", "reason", "basis", "action"}
+ LAYOUT_TERMS = ("小字", "小字体", "字号", "字体大小", "显著位置", "版面", "同一版面", "脚注", "页脚")
+ SUMMARY_ALIASES = ("需修改后通过", "需修改并通过", "需修改/通过")
+-DRIVER_ASSIST_SOURCE_TERMS = ("L2", "L3", "L4", "组合驾驶辅助", "辅助驾驶", "自动驾驶", "智能驾驶", "智能网联")
++DRIVER_ASSIST_SOURCE_TERMS = (
++    "L2", "L3", "L4", "组合驾驶辅助", "辅助驾驶", "自动驾驶", "智能驾驶", "智能网联",
++    "城市领航辅助", "领航辅助驾驶", "领航辅助",
++)
+ DRIVER_ASSIST_BASIS_TERMS = ("工信部", "miit.gov.cn", "智能网联汽车产品准入", "组合驾驶辅助", "45号通知")
+ 
+ 

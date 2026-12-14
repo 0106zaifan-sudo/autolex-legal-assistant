@@ -1,0 +1,15 @@
+{
+  "conclusion": "需修改后通过",
+  "summary": "主文案宣称\"所有顾客都能领取\"与实际活动规则（指定车型、指定分期、名额 20 个）直接冲突，构成引人误解的虚假宣传，需修改主文案以如实披露限制条件。",
+  "issues": [
+    {
+      "title": "促销资格宣传与实际规则冲突",
+      "category": "promotion_eligibility_conflict",
+      "severity": "高",
+      "quote": "全系购车直降 10000 元，所有顾客都能领取",
+      "reason": "主文案宣称优惠适用于所有顾客且无限制条件，但实际活动规则限定为指定旧款库存车、须办理指定分期方案、名额 20 个，资格承诺与事实规则直接冲突，足以误导消费者认为人人可享受优惠。",
+      "basis": "《中华人民共和国广告法》第四条、第二十八条；《汽车行业价格行为合规指南》第十五条第（五）项、第十六条；《明码标价和禁止价格欺诈规定》第十九条第（四）项。官方文本：https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html；https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2026/art_10120651065444b5b3b070dcae41e98a.html；https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+      "action": "修改主文案，在显著位置如实披露限制条件：指定车型范围、需办理分期方案、名额限制（20 个），或调整为指定车型购车直降 10000 元，限前 20 名办理指定分期方案的顾客"
+    }
+  ]
+}
