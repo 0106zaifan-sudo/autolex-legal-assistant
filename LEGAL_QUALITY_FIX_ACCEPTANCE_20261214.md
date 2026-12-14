@@ -68,7 +68,7 @@ Qwen 真实回归：`R04` 对“行业首个整车智能辅助驾驶系统”输
 
 | 检查 | 命令/范围 | 实际结果 |
 |---|---|---|
-| Python 单元测试 | `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s qa -p 'test_*.py'` | 24/24 通过 |
+| Python 单元测试 | `PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s qa -p 'test_*.py'` | 25/25 通过 |
 | Schema + 确定性校验 | `qa/results-legal-quality-fix` 的 15 份规范化报告 | Schema 15/15；validator 15/15 |
 | 既有 v0.2.2 结果 | `qa/results-v0.2.2` | 15 份 Schema/validator 均通过 |
 | 既有 rc1 修复结果 | `qa/results-v022-rc1-fix` | 8 份 Schema/validator 均通过 |
