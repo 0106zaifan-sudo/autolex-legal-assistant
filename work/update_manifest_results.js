@@ -35,11 +35,31 @@ function failedAttemptPaths(sampleId) {
   return found;
 }
 
+function latestAttemptEvidence(group, sampleId) {
+  const attempts = path.join(bench, group, sampleId, 'attempts');
+  if (!fs.existsSync(attempts)) return null;
+  const names = fs.readdirSync(attempts).filter(name =>
+    fs.statSync(path.join(attempts, name)).isDirectory() &&
+    fs.existsSync(path.join(attempts, name, 'call.json'))
+  ).sort();
+  if (!names.length) return null;
+  const name = names[names.length - 1];
+  return { file: path.join(attempts, name, 'call.json'), evidence: `${group}/${sampleId}/attempts/${name}` };
+}
+
 const callEvidence = {};
+const evidencePaths = {};
 for (const call of calls) {
   const callFile = path.join(bench, call.group, id, 'call.json');
-  if (!fs.existsSync(callFile)) throw new Error(`missing ${callFile}`);
-  callEvidence[call.group] = JSON.parse(fs.readFileSync(callFile, 'utf8'));
+  if (fs.existsSync(callFile)) {
+    callEvidence[call.group] = JSON.parse(fs.readFileSync(callFile, 'utf8'));
+    evidencePaths[call.group] = `${call.group}/${id}`;
+    continue;
+  }
+  const attempt = latestAttemptEvidence(call.group, id);
+  if (!attempt) throw new Error(`missing final and attempt evidence for ${call.group}/${id}`);
+  callEvidence[call.group] = JSON.parse(fs.readFileSync(attempt.file, 'utf8'));
+  evidencePaths[call.group] = attempt.evidence;
 }
 const skillValidationFile = path.join(bench, 'skill', id, 'validation.json');
 const skillValidation = fs.existsSync(skillValidationFile)
@@ -55,8 +75,8 @@ sample.ab_pair = {
   successful_calls: successfulCalls,
   call_order: calls.map(call => `${call.group_label}-${call.group}`),
   input_sha256: crypto.createHash('sha256').update(fs.readFileSync(inputFile)).digest('hex'),
-  baseline_evidence: `baseline/${id}`,
-  skill_evidence: `skill/${id}`,
+  baseline_evidence: evidencePaths.baseline,
+  skill_evidence: evidencePaths.skill,
   skill_validation: skillValidation,
   failed_attempts_recorded: failedAttempts,
 };
