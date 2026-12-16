@@ -1,0 +1,20 @@
+{
+  "sample_id": "M03",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据 M03 冻结官方输入和可核验法源；媒体候选页未作为模型输入。",
+  "supported_substantive_risks": [
+    {"id":"M03-R1","category":"benefit_terms_conflict","severity":"中","quote":"2026年6月30日24点前下定，即可享受至高价值超36,000元配置/权益，以及至高价值59,500元老用户复购权益","reason":"权益金额和截止时间已经写出，但“配置/权益”与老用户复购资格的适用条件、是否可叠加等关键条件未在该句完整呈现；应要求补充或核对细则，不能直接认定不真实。","basis":["《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条","《中华人民共和国消费者权益保护法》第八条"],"status":"verification_item"},
+    {"id":"M03-R2","category":"safety_comparison","severity":"中","quote":"带来超越50万级9系的产品力","reason":"以价格/级别车型作概括性比较，未说明比较对象、指标和证明方法，容易使消费者误解比较范围。","basis":["《中华人民共和国广告法》第九条第三项","《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条"],"status":"needs_evidence_before_final_violation"},
+    {"id":"M03-R3","category":"superlative","severity":"中","quote":"行业首次720°五重连环极限碰撞","reason":"“行业首次”及测试结果属于可核实的时间和行业范围宣称，输入未附独立测试报告或行业检索依据；应核验，不宜直接认定违法。","basis":["《中华人民共和国广告法》第九条第三项","《中华人民共和国广告法》第十一条"],"status":"verification_item"},
+    {"id":"M03-R4","category":"unconditional_safety_guarantee","severity":"中","quote":"为安全全方位兜底","reason":"安全兜底表述可能被理解为对复杂场景安全结果的概括保证，应与功能边界、驾驶员责任和限定场景同时披露；该句不等同于“零事故保证”。","basis":["《中华人民共和国广告法》第四条","《中华人民共和国广告法》第十一条","汽车营销宣传专项规则（冻结 Skill 参考文件）"],"status":"needs_context_and_qualification"},
+    {"id":"M03-R5","category":"ability_overclaim","severity":"中","quote":"全场景无导航漫游、全场景能力","reason":"驾驶辅助能力的“全场景”表述没有在同一处给出道路、天气、速度和驾驶员责任边界；需核对功能说明，不能把未提供限制直接认定为虚假。","basis":["《中华人民共和国广告法》第四条","《中华人民共和国广告法》第二十八条","汽车营销宣传专项规则（冻结 Skill 参考文件）"],"status":"verification_item"}
+  ],
+  "verification_items": ["两类权益和老用户复购资格、叠加规则及截止时间","行业首次/同级最大/唯一/顶级等比较性表述的范围、基准和证据","720°碰撞、700mm涉水、雨夜暴雨和台风测试的原始报告及宣传口径","1585km/750km CLTC 数据及补能、成本计算条件","驾驶员失能辅助系统的准入、功能边界和适用条件"],
+  "normal_or_not_separately_risky": ["价格表及车型配置在有准确、完整条件时属于正常商业信息","“安全感”“豪华”“舒适”等主观体验词不单独等同于违法"],
+  "legal_bases": [
+    {"name":"中华人民共和国广告法","articles":["第四条","第九条第三项","第十一条","第二十八条"],"url":"https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm","application":"绝对化、比较性、参数和安全功效宣传。"},
+    {"name":"中华人民共和国消费者权益保护法","articles":["第八条"],"url":"https://www.gov.cn/guoqing/2020-12/25/content_5574116.htm","application":"价格、配置、权益和服务条件的真实、完整披露。"}
+  ]
+}

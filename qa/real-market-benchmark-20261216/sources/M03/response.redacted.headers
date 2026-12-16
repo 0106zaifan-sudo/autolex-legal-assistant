@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:12:37 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html; charset=utf-8
+vary: Accept-Encoding,Accept-Encoding,Accept-Encoding,Accept-Encoding,rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+date: Wed, 16 Dec 2026 11:12:39 GMT
+x-powered-by: Next.js
+link: <https://xps01.xiaopeng.com/domestic/_next/static/chunks/012d22e9b44a6683.css>; rel=preload; as="style", <https://xps01.xiaopeng.com/domestic/_next/static/chunks/d4038494d622e3ee.css>; rel=preload; as="style", <https://xps01.xiaopeng.com/domestic/_next/static/chunks/a293db575d2809ca.css>; rel=preload; as="style", <https://xps01.xiaopeng.com/domestic/_next/static/chunks/06d579959df94200.css>; rel=preload; as="style", <https://xps01.xiaopeng.com/domestic/_next/static/chunks/05c3948b2dbd9e83.css>; rel=preload; as="style", <https://xps01.xiaopeng.com/domestic/_next/static/chunks/3055ccbb8f3c2e4b.css>; rel=preload; as="style", <https://xps01.xiaopeng.com/domestic/_next/static/chunks/f3d9b494b076cdae.css>; rel=preload; as="style"
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+access-control-allow-origin: *
+allow: GET, POST, HEAD, OPTIONS
+strict-transport-security: max-age=31536000
+via: ens-cache16.l2eu95-10[102,0], ens-cache16.l2eu95-10[102,0], cache2.l2jp1[169,0], cache2.l2jp1[169,0], cache14.l2sg5[237,0], cache14.l2sg5[238,0], cache20.sg12[253,0]
+timing-allow-origin: *
+eagleid: a3b551a817974195591393798e
+x-envoy-upstream-service-time: 1886

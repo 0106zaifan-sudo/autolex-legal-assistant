@@ -1,0 +1,36 @@
+{
+  "id": "M03",
+  "brand": "小鹏",
+  "material": "GX上市",
+  "source_type": "官方新闻稿",
+  "source_url": "https://www.xiaopeng.com/news/company_news/5563.html",
+  "final_url": "https://www.xiaopeng.com/news/company_news/5563.html",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:12:33Z",
+  "publication_date": "2026-05-20",
+  "activity_period": null,
+  "date_note": "官方 5563 号新闻稿；页面正文对应 GX 正式上市和限时权益。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "bf662fc5c2ef4c51f5d20fd5fd960df979288b266abd3a3b596a74bf175833a3",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "f9a4817362c8e4a74ad1d9fefa74d35e08b979e814c722e7e34a5af9a4edfa4f",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}
