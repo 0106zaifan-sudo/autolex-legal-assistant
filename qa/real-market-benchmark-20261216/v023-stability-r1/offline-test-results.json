@@ -1,0 +1,60 @@
+{
+  "evidence_version": "v023-stability-r1-offline-tests-2026-12-17",
+  "model_calls": 0,
+  "historical_recorded_suite": {
+    "v023_reported": "39/39",
+    "note": "historical report retained; not overwritten"
+  },
+  "rerun": {
+    "existing_v023_tests": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "qa.test_legal_quality_fix",
+        "qa.test_quality_adapter",
+        "qa.test_runner_validation_propagation",
+        "qa.test_v0222_regressions",
+        "qa.test_v023_evaluation",
+        "qa.test_v023_quality",
+        "-v"
+      ],
+      "returncode": 0,
+      "tests": 41,
+      "log": "offline-tests-v023-existing.log"
+    },
+    "stability_r1_tests": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "qa.test_v023_stability",
+        "-v"
+      ],
+      "returncode": 0,
+      "tests": 10,
+      "log": "offline-tests-stability-r1.log"
+    },
+    "all_qa_tests": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "qa",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "tests": 51,
+      "log": "offline-tests-all.log"
+    }
+  },
+  "syntax": {
+    "python_compile_returncode": 0,
+    "node_check_returncode": 0
+  },
+  "pass_condition": "existing_v023_tests and stability_r1_tests and all_qa_tests return zero; syntax checks return zero"
+}

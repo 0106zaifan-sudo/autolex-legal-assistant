@@ -1,0 +1,151 @@
+{
+  "replay_version": "v023-stability-r1-offline-replay-2026-12-17",
+  "model_calls": 0,
+  "historical_inputs_modified": false,
+  "historical_reports_modified": false,
+  "rows": [
+    {
+      "sample_id": "M08",
+      "source_evidence_unchanged": true,
+      "recorded_validation": {
+        "passed": false,
+        "problems": [
+          "verification_items 1: reason adds unsupported layout/display fact (页脚)",
+          "verification_items 1: verification item must preserve conditional/evidence language",
+          "verification_items 5: reason adds unsupported layout/display fact (页脚)",
+          "verification_items 6: reason adds unsupported layout/display fact (页脚)",
+          "dimension_review 1: not_applicable must explain why the dimension is not applicable",
+          "dimension_review 2: not_applicable must explain why the dimension is not applicable",
+          "result item CI-01 is not referenced by dimension_review",
+          "result item VR-06 is not referenced by dimension_review",
+          "result item SR-01 is not referenced by dimension_review",
+          "result item CI-02 is not referenced by dimension_review",
+          "issues 3: reason adds unsupported layout/display fact (页脚)",
+          "issues 7: reason adds unsupported layout/display fact (页脚)",
+          "issues 8: reason adds unsupported layout/display fact (页脚)"
+        ]
+      },
+      "frozen_validator_rerun": {
+        "passed": false,
+        "problems": [
+          "verification_items 1: reason adds unsupported layout/display fact (页脚)",
+          "verification_items 1: verification item must preserve conditional/evidence language",
+          "verification_items 5: reason adds unsupported layout/display fact (页脚)",
+          "verification_items 6: reason adds unsupported layout/display fact (页脚)",
+          "dimension_review 1: not_applicable must explain why the dimension is not applicable",
+          "dimension_review 2: not_applicable must explain why the dimension is not applicable",
+          "result item CI-01 is not referenced by dimension_review",
+          "result item SR-01 is not referenced by dimension_review",
+          "result item VR-06 is not referenced by dimension_review",
+          "result item CI-02 is not referenced by dimension_review",
+          "issues 3: reason adds unsupported layout/display fact (页脚)",
+          "issues 7: reason adds unsupported layout/display fact (页脚)",
+          "issues 8: reason adds unsupported layout/display fact (页脚)"
+        ]
+      },
+      "replay_matches_recorded": true,
+      "candidate_not_applied_to_old_report": true,
+      "word_generator_replay": {
+        "old": {
+          "returncode": 0,
+          "output_bytes": 21620
+        },
+        "candidate": {
+          "returncode": 0,
+          "output_bytes": 21620
+        }
+      }
+    },
+    {
+      "sample_id": "M24",
+      "source_evidence_unchanged": true,
+      "recorded_validation": {
+        "passed": false,
+        "problems": [
+          "verification_items 3: verification item must preserve conditional/evidence language",
+          "verification_items 6: verification item must preserve conditional/evidence language",
+          "verification_items 7: verification item must preserve conditional/evidence language",
+          "verification_items 8: verification item must preserve conditional/evidence language",
+          "verification_items 9: quote is not an exact non-empty source substring",
+          "result item VR-09 is not referenced by dimension_review",
+          "result item SR-01 is not referenced by dimension_review",
+          "result item CI-02 is not referenced by dimension_review",
+          "result item VR-08 is not referenced by dimension_review",
+          "result item CI-01 is not referenced by dimension_review",
+          "issues 12: quote is not an exact non-empty source substring"
+        ]
+      },
+      "frozen_validator_rerun": {
+        "passed": false,
+        "problems": [
+          "verification_items 3: verification item must preserve conditional/evidence language",
+          "verification_items 6: verification item must preserve conditional/evidence language",
+          "verification_items 7: verification item must preserve conditional/evidence language",
+          "verification_items 8: verification item must preserve conditional/evidence language",
+          "verification_items 9: quote is not an exact non-empty source substring",
+          "result item CI-01 is not referenced by dimension_review",
+          "result item SR-01 is not referenced by dimension_review",
+          "result item VR-08 is not referenced by dimension_review",
+          "result item VR-09 is not referenced by dimension_review",
+          "result item CI-02 is not referenced by dimension_review",
+          "issues 12: quote is not an exact non-empty source substring"
+        ]
+      },
+      "replay_matches_recorded": true,
+      "candidate_not_applied_to_old_report": true,
+      "word_generator_replay": {
+        "old": {
+          "returncode": 0,
+          "output_bytes": 26039
+        },
+        "candidate": {
+          "returncode": 0,
+          "output_bytes": 26035
+        }
+      }
+    },
+    {
+      "sample_id": "M29",
+      "source_evidence_unchanged": true,
+      "recorded_validation": {
+        "passed": false,
+        "problems": [
+          "verification_items 7: reason adds unsupported layout/display fact (页面底部)",
+          "verification_items 10: verification item must preserve conditional/evidence language",
+          "result item VR-09 is not referenced by dimension_review",
+          "result item CI-01 is not referenced by dimension_review",
+          "result item CI-02 is not referenced by dimension_review",
+          "result item VR-10 is not referenced by dimension_review",
+          "result item CI-03 is not referenced by dimension_review",
+          "issues 10: reason adds unsupported layout/display fact (页面底部)"
+        ]
+      },
+      "frozen_validator_rerun": {
+        "passed": false,
+        "problems": [
+          "verification_items 7: reason adds unsupported layout/display fact (页面底部)",
+          "verification_items 10: verification item must preserve conditional/evidence language",
+          "result item CI-01 is not referenced by dimension_review",
+          "result item VR-09 is not referenced by dimension_review",
+          "result item VR-10 is not referenced by dimension_review",
+          "result item CI-03 is not referenced by dimension_review",
+          "result item CI-02 is not referenced by dimension_review",
+          "issues 10: reason adds unsupported layout/display fact (页面底部)"
+        ]
+      },
+      "replay_matches_recorded": true,
+      "candidate_not_applied_to_old_report": true,
+      "word_generator_replay": {
+        "old": {
+          "returncode": 0,
+          "output_bytes": 26011
+        },
+        "candidate": {
+          "returncode": 0,
+          "output_bytes": 26009
+        }
+      }
+    }
+  ],
+  "interpretation": "M08/M24/M29 remain V0.2.3 historical outputs; this replay re-runs their frozen validator and Word compatibility only. Candidate raw normalization is tested separately and is not back-applied to historical model responses."
+}

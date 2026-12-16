@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoClaim V0.2.3 Stability R1 normalized report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "conclusion", "summary", "material_status", "dimension_review", "substantive_risks", "verification_items", "compliant_items", "numeric_checks", "issues"],
+  "properties": {
+    "version": {"const": "0.2.3-stability-r1"},
+    "conclusion": {"type": "string", "enum": ["需修改", "未发现明显风险"]},
+    "summary": {"type": "string", "minLength": 1},
+    "material_status": {"type": "string", "enum": ["材料完整", "材料部分缺失", "关键图片或正文未识别", "不具备充分审核条件"]},
+    "dimension_review": {"type": "array", "minItems": 7, "maxItems": 7, "items": {"$ref": "#/$defs/dimensionReview"}},
+    "substantive_risks": {"type": "array", "items": {"$ref": "#/$defs/risk"}},
+    "verification_items": {"type": "array", "items": {"$ref": "#/$defs/verification"}},
+    "compliant_items": {"type": "array", "items": {"$ref": "#/$defs/compliant"}},
+    "numeric_checks": {"type": "array", "items": {"$ref": "#/$defs/numeric"}},
+    "issues": {"type": "array", "items": {"$ref": "#/$defs/legacyIssue"}}
+  },
+  "$defs": {
+    "category": {"type": "string", "enum": ["ability_overclaim", "superlative", "safety_comparison", "promotion_eligibility_conflict", "benefit_terms_conflict", "unconditional_safety_guarantee", "verified_parameter_conflict", "financial_disclosure", "privacy_data", "third_party_authorization", "material_scope", "format_terms", "measurement_consistency"]},
+    "severity": {"type": "string", "enum": ["高", "中", "低"]},
+    "dimensionReview": {
+      "type": "object", "additionalProperties": false, "required": ["dimension", "status", "evidence", "item_ids"],
+      "properties": {
+        "dimension": {"type": "string"}, "status": {"type": "string", "enum": ["checked", "not_applicable", "verification_needed"]}, "evidence": {"type": "string", "minLength": 1}, "item_ids": {"type": "array", "items": {"type": "string", "pattern": "^(SR|VR|CI)-[0-9]{2}$"}}
+      }
+    },
+    "risk": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "category", "severity", "quote", "reason", "basis", "action"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^SR-[0-9]{2}$"}, "title": {"type": "string", "minLength": 1}, "category": {"$ref": "#/$defs/category"}, "severity": {"$ref": "#/$defs/severity"}, "quote": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "basis": {"type": "string", "minLength": 1}, "action": {"type": "string", "minLength": 1}
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "category", "severity", "quote", "reason", "basis", "action", "what_to_verify", "why_needed", "business_owner", "potential_legal_impact"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^VR-[0-9]{2}$"}, "title": {"type": "string", "minLength": 1}, "category": {"$ref": "#/$defs/category"}, "severity": {"$ref": "#/$defs/severity"}, "quote": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "basis": {"type": "string", "minLength": 1}, "action": {"type": "string", "minLength": 1}, "what_to_verify": {"type": "string", "minLength": 1}, "why_needed": {"type": "string", "minLength": 1}, "business_owner": {"type": "string", "minLength": 1}, "potential_legal_impact": {"type": "string", "minLength": 1}
+      }
+    },
+    "compliant": {
+      "type": "object", "additionalProperties": false, "required": ["id", "title", "quote", "reason", "basis", "conditions"],
+      "properties": {"id": {"type": "string", "pattern": "^CI-[0-9]{2}$"}, "title": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "basis": {"type": "string", "minLength": 1}, "conditions": {"type": "string", "minLength": 1}}
+    },
+    "numeric": {
+      "type": "object", "additionalProperties": false, "required": ["id", "expression", "result", "status", "source_quotes", "note"],
+      "properties": {"id": {"type": "string", "pattern": "^NC-[0-9]{2}$"}, "expression": {"type": "string", "minLength": 1}, "result": {"type": "string", "minLength": 1}, "status": {"type": "string", "enum": ["consistent", "conflict", "needs_context"]}, "source_quotes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "note": {"type": "string", "minLength": 1}}
+    },
+    "legacyIssue": {
+      "type": "object", "additionalProperties": false, "required": ["title", "category", "severity", "quote", "reason", "basis", "action"],
+      "properties": {"title": {"type": "string"}, "category": {"$ref": "#/$defs/category"}, "severity": {"$ref": "#/$defs/severity"}, "quote": {"type": "string"}, "reason": {"type": "string"}, "basis": {"type": "string"}, "action": {"type": "string"}}
+    }
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "analysis_version": "v023-stability-r1-offline-2026-12-17",
+  "source": {
+    "old_evidence_root": "qa/real-market-benchmark-20261216/v023/representative",
+    "candidate_version": "0.2.3-stability-r1",
+    "model": "qwen4-max",
+    "no_new_model_calls": true
+  },
+  "calls": {
+    "total": 41,
+    "finish_reason_counts": {
+      "length": 25,
+      "stop": 3,
+      "None": 13
+    },
+    "http_status_counts": {
+      "200": 28,
+      "400": 13
+    },
+    "truncated_count": 25,
+    "truncated_all_completion_tokens_8000": true,
+    "complete_json_count": 3,
+    "complete_samples": [
+      "M08",
+      "M24",
+      "M29"
+    ],
+    "per_sample": {
+      "M05": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 4
+        },
+        "http_statuses": {
+          "200": 4
+        },
+        "prompt_tokens": [
+          16886
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M06": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 4
+        },
+        "http_statuses": {
+          "200": 4
+        },
+        "prompt_tokens": [
+          17115
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M07": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 4
+        },
+        "http_statuses": {
+          "200": 4
+        },
+        "prompt_tokens": [
+          17384
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M08": {
+        "calls": 1,
+        "finish_reasons": {
+          "stop": 1
+        },
+        "http_statuses": {
+          "200": 1
+        },
+        "prompt_tokens": [
+          16163
+        ],
+        "completion_tokens": [
+          6148
+        ],
+        "successful_complete_response": true
+      },
+      "M13": {
+        "calls": 5,
+        "finish_reasons": {
+          "length": 2,
+          "None": 3
+        },
+        "http_statuses": {
+          "200": 2,
+          "400": 3
+        },
+        "prompt_tokens": [
+          27239
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M15": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 2,
+          "None": 2
+        },
+        "http_statuses": {
+          "200": 2,
+          "400": 2
+        },
+        "prompt_tokens": [
+          19440
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M19": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 2,
+          "None": 2
+        },
+        "http_statuses": {
+          "200": 2,
+          "400": 2
+        },
+        "prompt_tokens": [
+          33906
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M20": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 2,
+          "None": 2
+        },
+        "http_statuses": {
+          "200": 2,
+          "400": 2
+        },
+        "prompt_tokens": [
+          44122
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M21": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 2,
+          "None": 2
+        },
+        "http_statuses": {
+          "200": 2,
+          "400": 2
+        },
+        "prompt_tokens": [
+          18191
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M24": {
+        "calls": 2,
+        "finish_reasons": {
+          "length": 1,
+          "stop": 1
+        },
+        "http_statuses": {
+          "200": 2
+        },
+        "prompt_tokens": [
+          15616
+        ],
+        "completion_tokens": [
+          6821,
+          8000
+        ],
+        "successful_complete_response": true
+      },
+      "M28": {
+        "calls": 4,
+        "finish_reasons": {
+          "length": 2,
+          "None": 2
+        },
+        "http_statuses": {
+          "200": 2,
+          "400": 2
+        },
+        "prompt_tokens": [
+          16125
+        ],
+        "completion_tokens": [
+          8000
+        ],
+        "successful_complete_response": false
+      },
+      "M29": {
+        "calls": 1,
+        "finish_reasons": {
+          "stop": 1
+        },
+        "http_statuses": {
+          "200": 1
+        },
+        "prompt_tokens": [
+          16122
+        ],
+        "completion_tokens": [
+          7418
+        ],
+        "successful_complete_response": true
+      }
+    }
+  },
+  "requests": {
+    "top_level_fields": [
+      "model",
+      "messages",
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "stream",
+      "enable_thinking"
+    ],
+    "roles_seen": [
+      "system",
+      "user"
+    ],
+    "max_tokens_values": [
+      8000
+    ],
+    "temperature_values": [
+      0.2
+    ],
+    "top_p_values": [
+      0.9
+    ],
+    "stream_values": [
+      false
+    ],
+    "enable_thinking_values": [
+      false
+    ],
+    "system_chars": {
+      "min": 24176,
+      "max": 26912,
+      "median": 26912
+    },
+    "user_chars": {
+      "min": 2492,
+      "max": 51108,
+      "median": 7459
+    },
+    "request_shape_keys": [
+      "enable_thinking",
+      "max_tokens",
+      "model",
+      "roles",
+      "stream",
+      "system_chars",
+      "temperature",
+      "top_p",
+      "user_chars"
+    ]
+  },
+  "complete_response_shapes": {
+    "M08": {
+      "json": true,
+      "top_level_fields": [
+        "compliant_items",
+        "conclusion",
+        "dimension_review",
+        "material_status",
+        "numeric_checks",
+        "substantive_risks",
+        "summary",
+        "verification_items",
+        "version"
+      ],
+      "substantive_risks_count": 2,
+      "verification_items_count": 6,
+      "compliant_items_count": 2,
+      "dimension_review_count": 7,
+      "numeric_checks_count": 3
+    },
+    "M24": {
+      "json": true,
+      "top_level_fields": [
+        "compliant_items",
+        "conclusion",
+        "dimension_review",
+        "material_status",
+        "numeric_checks",
+        "substantive_risks",
+        "summary",
+        "verification_items",
+        "version"
+      ],
+      "substantive_risks_count": 3,
+      "verification_items_count": 9,
+      "compliant_items_count": 2,
+      "dimension_review_count": 7,
+      "numeric_checks_count": 8
+    },
+    "M29": {
+      "json": true,
+      "top_level_fields": [
+        "compliant_items",
+        "conclusion",
+        "dimension_review",
+        "material_status",
+        "numeric_checks",
+        "substantive_risks",
+        "summary",
+        "verification_items",
+        "version"
+      ],
+      "substantive_risks_count": 3,
+      "verification_items_count": 10,
+      "compliant_items_count": 3,
+      "dimension_review_count": 7,
+      "numeric_checks_count": 4
+    }
+  },
+  "historical_validator_replay": {
+    "M08": {
+      "passed": false,
+      "problem_count": 13,
+      "problems": [
+        "verification_items 1: reason adds unsupported layout/display fact (页脚)",
+        "verification_items 1: verification item must preserve conditional/evidence language",
+        "verification_items 5: reason adds unsupported layout/display fact (页脚)",
+        "verification_items 6: reason adds unsupported layout/display fact (页脚)",
+        "dimension_review 1: not_applicable must explain why the dimension is not applicable",
+        "dimension_review 2: not_applicable must explain why the dimension is not applicable",
+        "result item CI-01 is not referenced by dimension_review",
+        "result item VR-06 is not referenced by dimension_review",
+        "result item SR-01 is not referenced by dimension_review",
+        "result item CI-02 is not referenced by dimension_review",
+        "issues 3: reason adds unsupported layout/display fact (页脚)",
+        "issues 7: reason adds unsupported layout/display fact (页脚)",
+        "issues 8: reason adds unsupported layout/display fact (页脚)"
+      ],
+      "evidence_path": "qa/real-market-benchmark-20261216/v023/representative/M08/validation.json"
+    },
+    "M24": {
+      "passed": false,
+      "problem_count": 11,
+      "problems": [
+        "verification_items 3: verification item must preserve conditional/evidence language",
+        "verification_items 6: verification item must preserve conditional/evidence language",
+        "verification_items 7: verification item must preserve conditional/evidence language",
+        "verification_items 8: verification item must preserve conditional/evidence language",
+        "verification_items 9: quote is not an exact non-empty source substring",
+        "result item VR-09 is not referenced by dimension_review",
+        "result item SR-01 is not referenced by dimension_review",
+        "result item CI-02 is not referenced by dimension_review",
+        "result item VR-08 is not referenced by dimension_review",
+        "result item CI-01 is not referenced by dimension_review",
+        "issues 12: quote is not an exact non-empty source substring"
+      ],
+      "evidence_path": "qa/real-market-benchmark-20261216/v023/representative/M24/validation.json"
+    },
+    "M29": {
+      "passed": false,
+      "problem_count": 8,
+      "problems": [
+        "verification_items 7: reason adds unsupported layout/display fact (页面底部)",
+        "verification_items 10: verification item must preserve conditional/evidence language",
+        "result item VR-09 is not referenced by dimension_review",
+        "result item CI-01 is not referenced by dimension_review",
+        "result item CI-02 is not referenced by dimension_review",
+        "result item VR-10 is not referenced by dimension_review",
+        "result item CI-03 is not referenced by dimension_review",
+        "issues 10: reason adds unsupported layout/display fact (页面底部)"
+      ],
+      "evidence_path": "qa/real-market-benchmark-20261216/v023/representative/M29/validation.json"
+    }
+  },
+  "candidate_prompt_size_comparison_M13": {
+    "old_system_chars": 27368,
+    "new_system_chars": 24498,
+    "old_user_chars": 23832,
+    "new_user_chars": 23826,
+    "old_contract_chars": 605,
+    "new_contract_chars": 599,
+    "system_reduction_ratio": 0.1049,
+    "user_reduction_ratio": 0.0003,
+    "contract_reduction_ratio": 0.0099,
+    "max_tokens_unchanged": true
+  },
+  "interpretation": [
+    "25/25 truncations ended at completion_tokens=8000, so the cap was reached rather than a random JSON parse failure.",
+    "The prior request repeatedly sent the full reference/prompt contract and required model output for IDs, seven-dimension associations, numeric checks, and issues compatibility projection.",
+    "Stability R1 removes only deterministic/duplicate model-owned fields; it does not remove legal judgment fields or weaken frozen validation.",
+    "The three complete historical responses remain read-only evidence and are not converted into candidate-version outputs."
+  ]
+}

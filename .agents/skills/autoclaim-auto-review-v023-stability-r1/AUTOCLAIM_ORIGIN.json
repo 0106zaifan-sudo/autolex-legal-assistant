@@ -1,0 +1,12 @@
+{
+  "upstream_name": "ad-compliance-review",
+  "upstream_commit": "3094afd0b68aba332febae333fb5599c19e5ff49",
+  "adaptation": "基于 AutoClaim V0.2.3 的运行稳定性候选版：模型只生成法律判断和紧凑事实字段，程序生成 canonical ID、七维 item_ids、numeric_checks、旧版 issues 投影和 Word 兼容结构；保留材料边界、驾驶辅助逐问题法源门槛、三级结果和确定性校验，不修改 V0.2.3 原始响应。",
+  "skill_name": "autoclaim-auto-review-v023-stability-r1",
+  "version": "0.2.3-stability-r1",
+  "legal_quality_fix": "2026-12-17",
+  "source_version": "autoclaim-auto-review-v023@0.2.3",
+  "candidate_only": true,
+  "base_recovery_commit": "01c97d8ae07b76cebfaeeb629a3754a850d29d29",
+  "license": "Apache-2.0"
+}

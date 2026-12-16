@@ -1,0 +1,15 @@
+test_candidate_prompt_is_materially_shorter_and_keeps_max_tokens (qa.test_v023_stability.StabilityR1Tests.test_candidate_prompt_is_materially_shorter_and_keeps_max_tokens) ... ok
+test_candidate_word_generator_accepts_normalized_report (qa.test_v023_stability.StabilityR1Tests.test_candidate_word_generator_accepts_normalized_report) ... ok
+test_compact_model_object_is_normalized_and_validated (qa.test_v023_stability.StabilityR1Tests.test_compact_model_object_is_normalized_and_validated) ... ok
+test_external_evidence_gap_does_not_become_material_missing (qa.test_v023_stability.StabilityR1Tests.test_external_evidence_gap_does_not_become_material_missing) ... ok
+test_negative_driver_semantics_and_unrelated_global_term_are_not_promoted (qa.test_v023_stability.StabilityR1Tests.test_negative_driver_semantics_and_unrelated_global_term_are_not_promoted) ... ok
+test_numeric_observation_is_computed_by_program_and_keeps_context (qa.test_v023_stability.StabilityR1Tests.test_numeric_observation_is_computed_by_program_and_keeps_context) ... ok
+test_numeric_signal_cannot_be_silently_dropped_from_raw_model_output (qa.test_v023_stability.StabilityR1Tests.test_numeric_signal_cannot_be_silently_dropped_from_raw_model_output) ... ok
+test_raw_contract_rejects_program_owned_fields (qa.test_v023_stability.StabilityR1Tests.test_raw_contract_rejects_program_owned_fields) ... ok
+test_runner_does_not_hide_raw_contract_failure_after_normalization (qa.test_v023_stability.StabilityR1Tests.test_runner_does_not_hide_raw_contract_failure_after_normalization) ... ok
+test_unsupported_layout_fact_is_still_rejected (qa.test_v023_stability.StabilityR1Tests.test_unsupported_layout_fact_is_still_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.449s
+
+OK

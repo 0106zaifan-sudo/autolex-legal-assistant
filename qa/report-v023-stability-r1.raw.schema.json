@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoClaim V0.2.3 Stability R1 model output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "conclusion", "summary", "material_status", "dimensions", "substantive_risks", "verification_items", "compliant_items", "numeric_observations"],
+  "properties": {
+    "version": {"const": "0.2.3-stability-r1"},
+    "conclusion": {"type": "string", "enum": ["需修改", "未发现明显风险"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 600},
+    "material_status": {"type": "string", "enum": ["材料完整", "材料部分缺失", "关键图片或正文未识别", "不具备充分审核条件"]},
+    "dimensions": {
+      "type": "array", "minItems": 7, "maxItems": 7,
+      "items": {"$ref": "#/$defs/dimension"}
+    },
+    "substantive_risks": {"type": "array", "items": {"$ref": "#/$defs/risk"}},
+    "verification_items": {"type": "array", "items": {"$ref": "#/$defs/verification"}},
+    "compliant_items": {"type": "array", "items": {"$ref": "#/$defs/compliant"}},
+    "numeric_observations": {"type": "array", "items": {"$ref": "#/$defs/numericObservation"}}
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dimension", "status", "note"],
+      "properties": {
+        "dimension": {"type": "string", "enum": ["driving_assistance", "safety_performance", "technical_parameters", "pricing_finance", "promotion_benefits", "privacy_data", "third_party_authorization"]},
+        "status": {"type": "string", "enum": ["checked", "not_applicable", "verification_needed"]},
+        "note": {"type": "string", "minLength": 1}
+      }
+    },
+    "category": {"type": "string", "enum": ["ability_overclaim", "superlative", "safety_comparison", "promotion_eligibility_conflict", "benefit_terms_conflict", "unconditional_safety_guarantee", "verified_parameter_conflict", "financial_disclosure", "privacy_data", "third_party_authorization", "material_scope", "format_terms", "measurement_consistency"]},
+    "severity": {"type": "string", "enum": ["高", "中", "低"]},
+    "dimensions": {"type": "array", "minItems": 1, "items": {"type": "string", "enum": ["driving_assistance", "safety_performance", "technical_parameters", "pricing_finance", "promotion_benefits", "privacy_data", "third_party_authorization"]}},
+    "risk": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "category", "severity", "quote", "reason", "basis", "action", "dimensions"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1}, "category": {"$ref": "#/$defs/category"}, "severity": {"$ref": "#/$defs/severity"},
+        "quote": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "basis": {"type": "string", "minLength": 1}, "action": {"type": "string", "minLength": 1}, "dimensions": {"$ref": "#/$defs/dimensions"}
+      }
+    },
+    "verification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "category", "severity", "quote", "reason", "basis", "action", "verify", "why", "owner", "impact", "dimensions"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1}, "category": {"$ref": "#/$defs/category"}, "severity": {"$ref": "#/$defs/severity"},
+        "quote": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "basis": {"type": "string", "minLength": 1}, "action": {"type": "string", "minLength": 1},
+        "verify": {"type": "string", "minLength": 1}, "why": {"type": "string", "minLength": 1}, "owner": {"type": "string", "minLength": 1}, "impact": {"type": "string", "minLength": 1}, "dimensions": {"$ref": "#/$defs/dimensions"}
+      }
+    },
+    "compliant": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "quote", "reason", "basis", "conditions", "dimensions"],
+      "properties": {
+        "title": {"type": "string", "minLength": 1}, "quote": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}, "basis": {"type": "string", "minLength": 1}, "conditions": {"type": "string", "minLength": 1}, "dimensions": {"$ref": "#/$defs/dimensions"}
+      }
+    },
+    "numericObservation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_quotes", "legal_significance"],
+      "properties": {
+        "source_quotes": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "legal_significance": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

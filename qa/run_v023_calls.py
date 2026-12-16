@@ -125,6 +125,21 @@ def conditional_reference_names(source: str) -> list[str]:
 def skill_system(skill_root: Path, source: str, version: str) -> str:
     if version == "baseline":
         return "你是独立的原生 Qwen4-Max 审核模型。本次对照组不加载 AutoClaim、任何专项知识库、审核脚本或历史答案；只依据用户消息中提供的材料和任务作出判断，不访问互联网或其他文件。"
+    if version == "v023-lite":
+        pieces = [
+            "你正在执行冻结的 AutoClaim Skill：autoclaim-auto-review-v023-stability-r1。不要加载任何其他 Skill、历史答案或外部网页。只依据本次用户消息中的冻结材料和下列紧凑规则。",
+            f"Skill frozen source directory: {skill_root}",
+            "--- PROMPT_RUNTIME.md ---\n" + read_text(skill_root / "PROMPT_RUNTIME.md"),
+        ]
+        # Keep the frozen legal reference knowledge and only replace the
+        # output/structure contract; do not trade legal coverage for a short
+        # prompt.  The candidate reference 23 is itself R1-aware.
+        ref_root = skill_root / "references"
+        for name in conditional_reference_names(source):
+            path = ref_root / name
+            if path.exists():
+                pieces.append(f"--- references/{name} ---\n" + read_text(path))
+        return "\n\n".join(pieces)
     skill_name = "autoclaim-auto-review-v022" if version == "v022" else "autoclaim-auto-review-v023"
     pieces = [
         f"你正在执行冻结的 AutoClaim Skill：{skill_name}。不要加载任何其他 Skill、历史答案或外部网页。只依据本次用户消息中的冻结材料和下列规则。",
@@ -153,7 +168,9 @@ def skill_system(skill_root: Path, source: str, version: str) -> str:
 
 
 def user_prompt(sample_id: str, source: str, version: str) -> str:
-    if version == "v023":
+    if version == "v023-lite":
+        contract = """只返回 JSON，不要 Markdown。顶层只能有 version、conclusion、summary、material_status、dimensions、substantive_risks、verification_items、compliant_items、numeric_observations；version 固定为 0.2.3-stability-r1。不要输出 id、issues、dimension_review、numeric_checks。dimensions 恰好七项；每个结果项带 dimensions。numeric_observations 只含 source_quotes、legal_significance；不计算。summary 约240字内，结果字段简洁且不重复原文。"""
+    elif version == "v023":
         contract = """只返回一个 JSON 对象，不要 Markdown 代码围栏。顶层字段必须为 version、conclusion、summary、material_status、dimension_review、substantive_risks、verification_items、compliant_items、numeric_checks；version 固定为 0.2.3。可额外提供兼容性 issues 投影，但不能删减三层结果。七个 dimension_review 必须各出现一次。quote 和 numeric_checks.source_quotes 必须逐字来自输入；只能把材料已经支持的风险放入 substantive_risks，证据缺失放入 verification_items，不能把证据缺失直接认定为虚假。"""
     elif version == "v022":
         contract = "只返回一个 JSON 对象，不要 Markdown 代码围栏。顶层字段为 conclusion、summary、issues；每个 issue 包含 title、category、severity、quote、reason、basis、action。quote 必须从输入逐字复制，不能把证据缺失直接认定为虚假。"
@@ -186,19 +203,42 @@ def postprocess(run_dir: Path, source_path: Path, version: str) -> None:
     report_path = run_dir / "report.json"
     report = parse_json_object((run_dir / "response.txt").read_text(encoding="utf-8")) or {}
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if version == "v023":
-        skill = ROOT / ".agents/skills/autoclaim-auto-review-v023/scripts"
+    if version in {"v023", "v023-lite"}:
+        skill = ROOT / (".agents/skills/autoclaim-auto-review-v023-stability-r1/scripts" if version == "v023-lite" else ".agents/skills/autoclaim-auto-review-v023/scripts")
+        normalizer = "normalize_output.py"
+        validator = "validate_output.py"
+        raw_validation = None
+        if version == "v023-lite":
+            raw_checked = subprocess.run(
+                [sys.executable, str(skill / validator), str(source_path), str(report_path), "--raw"],
+                capture_output=True, text=True, check=False,
+            )
+            raw_payload = raw_checked.stdout or json.dumps({"passed": False, "problems": [raw_checked.stderr]}, ensure_ascii=False)
+            (run_dir / "raw-validation.json").write_text(raw_payload, encoding="utf-8")
+            try:
+                raw_validation = json.loads(raw_payload)
+            except json.JSONDecodeError:
+                raw_validation = {"passed": False, "problems": ["raw validator did not return JSON"]}
         subprocess.run(
-            [sys.executable, str(skill / "normalize_output.py"), str(source_path), str(report_path), str(run_dir / "normalized.json"), "--changes", str(run_dir / "normalization-changes.json")],
+            [sys.executable, str(skill / normalizer), str(source_path), str(report_path), str(run_dir / "normalized.json"), "--changes", str(run_dir / "normalization-changes.json")],
             capture_output=True, text=True, check=False,
         )
         normalized = run_dir / "normalized.json"
         if normalized.exists():
             checked = subprocess.run(
-                [sys.executable, str(skill / "validate_output.py"), str(source_path), str(normalized)],
+                [sys.executable, str(skill / validator), str(source_path), str(normalized)],
                 capture_output=True, text=True, check=False,
             )
             payload = checked.stdout or json.dumps({"passed": False, "problems": [checked.stderr]}, ensure_ascii=False)
+            if version == "v023-lite" and isinstance(raw_validation, dict) and not raw_validation.get("passed"):
+                try:
+                    final_payload = json.loads(payload)
+                except json.JSONDecodeError:
+                    final_payload = {"passed": False, "problems": [payload]}
+                final_payload["passed"] = False
+                raw_problems = raw_validation.get("problems", [])
+                final_payload["problems"] = [f"raw: {problem}" for problem in raw_problems] + list(final_payload.get("problems", []))
+                payload = json.dumps(final_payload, ensure_ascii=False, indent=2)
             (run_dir / "validation.json").write_text(payload, encoding="utf-8")
 
 
@@ -227,6 +267,8 @@ def run_one(sample_id: str, version: str, input_root: Path, result_root: Path, m
 
     if version in {"baseline", "v022"}:
         skill_root = ROOT / ".agents/skills/autoclaim-auto-review-v022"
+    elif version == "v023-lite":
+        skill_root = ROOT / ".agents/skills/autoclaim-auto-review-v023-stability-r1"
     else:
         skill_root = ROOT / ".agents/skills/autoclaim-auto-review-v023"
     system = skill_system(skill_root, source, version)
@@ -325,16 +367,29 @@ def run_one(sample_id: str, version: str, input_root: Path, result_root: Path, m
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--version", choices=["baseline", "v022", "v023"], default="v023")
+    parser.add_argument("--version", choices=["baseline", "v022", "v023", "v023-lite"], default="v023")
     parser.add_argument("--samples", nargs="+", required=True)
     parser.add_argument("--input-root", type=Path, default=BENCHMARK / "inputs")
-    parser.add_argument("--result-root", type=Path, default=BENCHMARK / "v023/results")
+    parser.add_argument("--result-root", type=Path, default=None)
     parser.add_argument("--concurrency", type=int, default=3)
-    parser.add_argument("--max-technical-retries", type=int, default=1)
+    parser.add_argument("--max-technical-retries", type=int, default=None)
+    parser.add_argument("--max-formal-samples", type=int, default=None, help="稳定性候选版的正式样本上限；默认最多 3 份")
     args = parser.parse_args()
     if not os.environ.get("DASHSCOPE_API_KEY"):
         print("DASHSCOPE_API_KEY is not configured", file=sys.stderr)
         return 2
+    if args.max_technical_retries is None:
+        args.max_technical_retries = 0 if args.version == "v023-lite" else 1
+    if args.version == "v023-lite":
+        formal_limit = 3 if args.max_formal_samples is None else args.max_formal_samples
+        if formal_limit < 1 or formal_limit > 3:
+            print("v023-lite formal sample limit must be between 1 and 3", file=sys.stderr)
+            return 2
+        if len(args.samples) > formal_limit:
+            print(f"v023-lite is locked to at most {formal_limit} formal samples in this stability round", file=sys.stderr)
+            return 2
+    if args.result_root is None:
+        args.result_root = BENCHMARK / ("v023-stability-r1/results" if args.version == "v023-lite" else "v023/results")
     args.result_root.mkdir(parents=True, exist_ok=True)
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(3, args.concurrency))) as pool:
