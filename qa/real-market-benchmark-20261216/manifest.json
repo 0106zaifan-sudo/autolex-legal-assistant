@@ -1,5 +1,5 @@
 {
-  "status": "collection_in_progress",
+  "status": "evaluation_in_progress",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 6,
+  "ab_pairs_completed": 7,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -251,7 +251,7 @@
       "source_url": "https://www.avatr.com/rights?car=12",
       "focus": "权益条件及期限",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.avatr.com/rights?car=12",
       "publication_date": null,
@@ -266,7 +266,29 @@
         "screenshot": null,
         "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
       },
-      "collection_note": "页面显示权益有效期间；未把期间误写成发布日期。"
+      "collection_note": "页面显示权益有效期间；未把期间误写成发布日期。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "4d01d5f28dcd05876c76fe16f861dde5d4dbb2daf896a9710bfb5663884cbd93",
+        "baseline_evidence": "baseline/M06",
+        "skill_evidence": "skill/M06",
+        "skill_validation": {
+          "passed": false,
+          "problems": [
+            "issue 1: reason adds unsupported layout/display fact",
+            "issue 2: reason adds unsupported layout/display fact"
+          ]
+        },
+        "failed_attempts_recorded": [
+          "skill/M06/attempts/01",
+          "skill/M06/attempts/02"
+        ]
+      }
     },
     {
       "id": "M07",
@@ -1103,15 +1125,17 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T11:44:25Z",
-  "resume_note": "M01/M05/M10 pilot completed; 30/30 official materials are frozen, with remaining candidates being collected and tested sequentially.",
+  "last_updated_at_utc": "2026-12-16T11:51:54Z",
+  "resume_note": "7/30 samples have two successful formal calls; 14/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 12,
+  "formal_ab_calls_successful": 14,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
-    "skill/M05/attempts/02"
+    "skill/M05/attempts/02",
+    "skill/M06/attempts/01",
+    "skill/M06/attempts/02"
   ],
-  "formal_ab_calls_started": 15,
-  "sample_count_official": 6
+  "formal_ab_calls_started": 19,
+  "sample_count_official": 30
 }
