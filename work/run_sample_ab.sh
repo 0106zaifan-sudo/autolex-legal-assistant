@@ -9,8 +9,19 @@ log="/tmp/autoclaim-${sample_id}-call.log"
 run_group() {
   local group="$1"
   local run_dir="$bench_dir/$group/$sample_id"
-  local attempt=1
-  while [ "$attempt" -le 2 ]; do
+  local retry=1
+  local formal_attempt=1
+  if [ -d "$run_dir/attempts" ]; then
+    for existing in "$run_dir"/attempts/[0-9][0-9]; do
+      [ -d "$existing" ] || continue
+      local existing_number="${existing##*/}"
+      existing_number=$((10#$existing_number))
+      if [ "$existing_number" -ge "$formal_attempt" ]; then
+        formal_attempt=$((existing_number + 1))
+      fi
+    done
+  fi
+  while [ "$retry" -le 2 ]; do
     bash /workspace/autoclaim-real-market-eval-20261216/work/run_qwen_call.sh "$sample_id" "$group" >>"$log" 2>&1
     local rc=$?
     local good=0
@@ -21,12 +32,17 @@ run_group() {
       fi
     fi
     if [ "$good" -eq 1 ]; then return 0; fi
-    mkdir -p "$run_dir/attempts/$(printf '%02d' "$attempt")"
-    for file in raw.json response.txt call.json; do
-      if [ -f "$run_dir/$file" ]; then mv "$run_dir/$file" "$run_dir/attempts/$(printf '%02d' "$attempt")/$file"; fi
+    while [ -e "$run_dir/attempts/$(printf '%02d' "$formal_attempt")" ]; do
+      formal_attempt=$((formal_attempt + 1))
     done
-    echo "$sample_id $group formal attempt $attempt failed rc=$rc; evidence preserved under attempts/$(printf '%02d' "$attempt")" >>"$log"
-    attempt=$((attempt + 1))
+    local attempt_dir="$run_dir/attempts/$(printf '%02d' "$formal_attempt")"
+    mkdir -p "$attempt_dir"
+    for file in raw.json response.txt call.json; do
+      if [ -f "$run_dir/$file" ]; then mv "$run_dir/$file" "$attempt_dir/$file"; fi
+    done
+    echo "$sample_id $group retry $retry failed rc=$rc; evidence preserved under attempts/$(printf '%02d' "$formal_attempt")" >>"$log"
+    formal_attempt=$((formal_attempt + 1))
+    retry=$((retry + 1))
   done
   return 1
 }

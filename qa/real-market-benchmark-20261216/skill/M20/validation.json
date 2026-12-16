@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "problems": [
+    "issue 3: driver-assistance-specific basis lacks explicit source fact",
+    "issue 4: driver-assistance-specific basis lacks explicit source fact",
+    "issue 5: driver-assistance-specific basis lacks explicit source fact"
+  ]
+}

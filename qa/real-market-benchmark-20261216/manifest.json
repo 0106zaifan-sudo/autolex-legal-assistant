@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 18,
+  "ab_pairs_completed": 21,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -853,7 +853,7 @@
       "source_url": "https://www.zeekrlife.com/zh-cn/zeekr7x",
       "focus": "终身质保、免费充电",
       "collection_status": "frozen",
-      "test_status": "completed_with_failures",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.zeekrlife.com/zh-cn/zeekr7x",
       "publication_date": null,
@@ -883,15 +883,18 @@
       },
       "ab_pair": {
         "independent_calls": 2,
-        "successful_calls": 0,
+        "successful_calls": 2,
         "call_order": [
           "A-baseline",
           "B-skill"
         ],
         "input_sha256": "42e0b82cf1f6e00ffe28b44a0d3f0953ee4dd32ed0f682e2dd793d01760c7a71",
-        "baseline_evidence": "baseline/M19/attempts/02",
-        "skill_evidence": "skill/M19/attempts/02",
-        "skill_validation": null,
+        "baseline_evidence": "baseline/M19",
+        "skill_evidence": "skill/M19",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
         "failed_attempts_recorded": [
           "baseline/M19/attempts/01",
           "baseline/M19/attempts/02",
@@ -909,7 +912,7 @@
       "source_url": "https://www.zeekrlife.com/zh-cn/zeekr8x",
       "focus": "碰撞测试、比较宣传",
       "collection_status": "frozen",
-      "test_status": "completed_with_failures",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.zeekrlife.com/zh-cn/zeekr8x",
       "publication_date": null,
@@ -939,18 +942,26 @@
       },
       "ab_pair": {
         "independent_calls": 2,
-        "successful_calls": 0,
+        "successful_calls": 2,
         "call_order": [
           "B-skill",
           "A-baseline"
         ],
         "input_sha256": "5fba8447217ab2bd8765d9c104cd7be0d8a88964086870c11b77aba082ad134a",
-        "baseline_evidence": "baseline/M20/attempts/02",
-        "skill_evidence": "skill/M20/attempts/02",
-        "skill_validation": null,
+        "baseline_evidence": "baseline/M20",
+        "skill_evidence": "skill/M20",
+        "skill_validation": {
+          "passed": false,
+          "problems": [
+            "issue 3: driver-assistance-specific basis lacks explicit source fact",
+            "issue 4: driver-assistance-specific basis lacks explicit source fact",
+            "issue 5: driver-assistance-specific basis lacks explicit source fact"
+          ]
+        },
         "failed_attempts_recorded": [
           "baseline/M20/attempts/01",
           "baseline/M20/attempts/02",
+          "baseline/M20/attempts/03",
           "skill/M20/attempts/01",
           "skill/M20/attempts/02"
         ]
@@ -965,7 +976,7 @@
       "source_url": "https://www.leapmotor.net/models/b10",
       "focus": "限时权益、销量排名",
       "collection_status": "frozen",
-      "test_status": "completed_with_failures",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.leapmotor.net/models/b10",
       "publication_date": null,
@@ -988,15 +999,20 @@
       },
       "ab_pair": {
         "independent_calls": 2,
-        "successful_calls": 0,
+        "successful_calls": 2,
         "call_order": [
           "A-baseline",
           "B-skill"
         ],
         "input_sha256": "20f5295bc3db2f089f102cbd18beab51b416104653ec072099c5ef86366acbdc",
-        "baseline_evidence": "baseline/M21/attempts/02",
-        "skill_evidence": "skill/M21/attempts/02",
-        "skill_validation": null,
+        "baseline_evidence": "baseline/M21",
+        "skill_evidence": "skill/M21",
+        "skill_validation": {
+          "passed": false,
+          "problems": [
+            "issue 3: reason adds unsupported layout/display fact"
+          ]
+        },
         "failed_attempts_recorded": [
           "baseline/M21/attempts/01",
           "baseline/M21/attempts/02",
@@ -1380,10 +1396,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:36:39Z",
-  "resume_note": "18/30 samples have two successful formal calls; 36/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:44:10Z",
+  "resume_note": "21/30 samples have two successful formal calls; 42/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 36,
+  "formal_ab_calls_successful": 42,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "baseline/M17/attempts/01",
@@ -1391,6 +1407,7 @@
     "baseline/M19/attempts/02",
     "baseline/M20/attempts/01",
     "baseline/M20/attempts/02",
+    "baseline/M20/attempts/03",
     "baseline/M21/attempts/01",
     "baseline/M21/attempts/02",
     "skill/M05/attempts/01",
@@ -1406,7 +1423,7 @@
     "skill/M21/attempts/01",
     "skill/M21/attempts/02"
   ],
-  "formal_ab_calls_started": 56,
+  "formal_ab_calls_started": 63,
   "sample_count_official": 30,
   "evaluation_blocker": {
     "provider": "DashScope compatible API",
