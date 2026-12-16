@@ -1,0 +1,79 @@
+{
+  "sample_id": "M05",
+  "review_status": "independent_preliminary_supplement",
+  "primary_metric_eligible": false,
+  "blind_review_status": "post_model_supplement_not_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "M05 为先行链路样本。该补充答案在模型调用完成后依据冻结输入补建，不能作为 pre-model 盲评基线；仅用于定性差异和敏感性分析。",
+  "supported_substantive_risks": [
+    {
+      "id": "M05-R1",
+      "category": "benefit_terms_conflict",
+      "severity": "中",
+      "quote": "首任车主终身三电质保¹",
+      "reason": "同页另列“8年或16万公里三电质保”，终身权益的适用范围、除外责任和与基础质保的衔接未在可见文本中说明；应避免让消费者将其理解为无条件、无限制质保。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "《中华人民共和国消费者权益保护法》第二十条"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M05-R2",
+      "category": "benefit_terms_conflict",
+      "severity": "中",
+      "quote": "如有调整，以官网实时信息为准",
+      "reason": "对已经支付定金或取得权益的用户，单方调整和概括解释权的适用时点、通知方式及既有权益保护未说明；页尾还以交付车辆和 OTA 为准概括限制页面配置承诺，需避免排除经营者责任或减损消费者主要权利。",
+      "basis": ["《中华人民共和国广告法》第四条", "《中华人民共和国广告法》第八条", "《中华人民共和国民法典》第四百九十七条"],
+      "status": "needs_contract_and_notice_review"
+    },
+    {
+      "id": "M05-R3",
+      "category": "promotion_eligibility_conflict",
+      "severity": "中",
+      "quote": "通过阿维塔官方合作金融机构办理贷款业务，可享5年0息，16万限额贷款",
+      "reason": "“0息”与脚注中的年均费率、最终合同和金融机构审批条件存在口径衔接要求；贷款限额、资质、手续费/其他费用和适用城市应在同一交易链路清楚呈现。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "《中华人民共和国消费者权益保护法》第二十条"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M05-R4",
+      "category": "benefit_terms_conflict",
+      "severity": "中",
+      "quote": "本权益有效期为车辆交付之日起30天内，请在有效期内及时查看并使用，逾期视为自动放弃该权益",
+      "reason": "抵扣券有效期从交付起算，而功能包实际开通、车辆交付和 OTA 时点可能错位；需要明确权益可用时间、软件交付状态、失效例外和退款/替代安排。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "《中华人民共和国消费者权益保护法》第二十六条"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M05-R5",
+      "category": "verified_parameter_conflict",
+      "severity": "低",
+      "quote": "¥10,000购置税补贴³",
+      "reason": "“购置税补贴”是经营者优惠而非法定税收减免，需核对税额、开票、支付时点和 2026 年税收政策匹配关系，避免让消费者误认税务机关直接减免。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条"],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "终身三电质保的协议全文、除外责任、身份和维保条件",
+    "金融机构合同、年均费率与实际资金成本、贷款额度和审批条件",
+    "抵扣券开通/OTA/交付时点及逾期处理规则",
+    "购置税补贴、座椅/外饰色价值基准和道路救援范围"
+  ],
+  "normal_or_not_separately_risky": [
+    "页面明确的活动期间、金额和外饰色不同减免金额属于正常条件披露。",
+    "“金融机构最终审批”“实际办理为准”等风险提示本身是必要限定，不应单独作为违法问题。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": ["第四条", "第八条", "第十一条"],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "评价促销、金融、质保和价格信息的清楚明白与真实披露。"
+    },
+    {
+      "name": "中华人民共和国消费者权益保护法",
+      "articles": ["第二十条", "第二十六条"],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "评价商品服务信息完整性与格式条款提示。"
+    }
+  ]
+}

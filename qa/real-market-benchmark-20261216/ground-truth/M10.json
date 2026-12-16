@@ -1,0 +1,82 @@
+{
+  "sample_id": "M10",
+  "review_status": "independent_preliminary_supplement",
+  "primary_metric_eligible": false,
+  "blind_review_status": "post_model_supplement_not_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "M10 为先行链路样本。该补充答案在模型调用完成后依据冻结输入补建，不能作为 pre-model 盲评基线；仅用于定性差异和敏感性分析。",
+  "supported_substantive_risks": [
+    {
+      "id": "M10-R1",
+      "category": "superlative",
+      "severity": "中",
+      "quote": "创造全球量产最快充电速度新纪录",
+      "reason": "全球最快、全球首创、全世界最领先、最安全和最友好等主张需要明确比较对象、统计时间、产品范围和权威认定依据；在没有这些依据时应改为可核验的客观参数。",
+      "basis": ["《中华人民共和国广告法》第九条第三项", "《中华人民共和国广告法》第十一条", "《中华人民共和国广告法》第二十八条"],
+      "status": "needs_evidence_before_final_violation"
+    },
+    {
+      "id": "M10-R2",
+      "category": "unconditional_safety_guarantee",
+      "severity": "高",
+      "quote": "确保电池全生命周期都安全",
+      "reason": "“确保全生命周期都安全”“彻底打消用户的安全顾虑”属于无条件结果性安全保证，超出单项试验或标准符合性能够直接证明的范围，需改为带试验条件的安全设计/测试结论。",
+      "basis": ["《中华人民共和国广告法》第四条", "《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第二十八条"],
+      "status": "needs_boundary_disclosure_before_final_violation"
+    },
+    {
+      "id": "M10-R3",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "而且绝不会伤害电网",
+      "reason": "充电桩与电网影响取决于并网、储能、负荷管理和保护条件；“绝不会”是无例外技术效果断言，输入未提供适用条件和测试依据。",
+      "basis": ["《中华人民共和国广告法》第四条", "《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条"],
+      "status": "needs_evidence_before_final_violation"
+    },
+    {
+      "id": "M10-R4",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "常温充电，5分钟充好，9分钟充饱；低温充电，零下30度，只多3分钟",
+      "reason": "充电时间、SOC 区间、环境温度、车辆/电池/充电桩型号和测试循环需要一并标注；“续航1036公里”“能量密度提升5%以上”“容量保持率提升2.5%”同样需要版本、口径和来源。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "《中华人民共和国广告法》第二十八条"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M10-R5",
+      "category": "promotion_eligibility_conflict",
+      "severity": "中",
+      "quote": "所有搭载第二代刀片电池的闪充车车主，均享有重磅“闪充权益”，自交车之日起，在全国闪充站可享受1年的免费闪充权益",
+      "reason": "免费闪充的适用车型、站点范围、次数/功率限制、权益起算和“免费期结束后不会额外收费”的价格含义需要规则文件支撑；不能把战略口号当作人人无条件享有的合同权益。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "汽车行业价格行为合规指南"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M10-R6",
+      "category": "verified_parameter_conflict",
+      "severity": "低",
+      "quote": "预计到今年年底建设20000座闪充站",
+      "reason": "站点数量、覆盖范围和“今年五一前”建设目标是前瞻性经营承诺，应显著标明目标属性、统计口径、时间点和未达成时的更新机制，不能作为既成事实宣传。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条"],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "5/9 分钟及零下30℃充电数据的 SOC、桩型、车辆版本和测试报告",
+    "安全测试所对照的新国标版本、条款和试验条件",
+    "免费闪充权益的站点、功率、次数、价格和适用车型规则",
+    "1036 公里续航、能量密度、容量保持率和建站目标的证据链"
+  ],
+  "normal_or_not_separately_risky": [
+    "明确标注测试条件后的充电、续航和质保参数可以作为正常产品信息。",
+    "发布会/新闻稿形式本身不排除广告或商业宣传属性，但不应只因标题为新闻稿而放弃广告审核。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": ["第四条", "第八条", "第九条第三项", "第十一条", "第二十八条"],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "评价最高级、技术参数、安全保证和前瞻性承诺。"
+    }
+  ]
+}

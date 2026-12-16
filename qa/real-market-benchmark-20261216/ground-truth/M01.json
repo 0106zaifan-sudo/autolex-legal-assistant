@@ -1,0 +1,82 @@
+{
+  "sample_id": "M01",
+  "review_status": "independent_preliminary_supplement",
+  "primary_metric_eligible": false,
+  "blind_review_status": "post_model_supplement_not_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "M01 为先行链路样本。该补充答案在模型调用完成后依据冻结输入补建，不能作为 pre-model 盲评基线；仅用于定性差异和敏感性分析。",
+  "supported_substantive_risks": [
+    {
+      "id": "M01-R1",
+      "category": "ability_overclaim",
+      "severity": "高",
+      "quote": "也即行业首个实现L4初阶能力的物理世界大模型",
+      "reason": "输入把 L4 能力、全场景 L4 自动驾驶和量产车型的软件能力放在同一发布语境中，易使消费者混淆模型研发目标、Robotaxi 测试与标准车型可交付的驾驶辅助功能；需要明确系统等级、适用版本、运行边界及驾驶员责任。",
+      "basis": ["《中华人民共和国广告法》第四条", "《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第二十八条", "工信部联通装〔2025〕45号及其附件1"],
+      "status": "needs_boundary_disclosure_before_final_violation"
+    },
+    {
+      "id": "M01-R2",
+      "category": "superlative",
+      "severity": "中",
+      "quote": "全球纯电续航最长增程轿车2026款小鹏P7+将在36国同步发布",
+      "reason": "“全球最长”“全球最高”“全球第一”“行业首个/首次”等主张缺少比较样本、统计时点、车型与工况边界；在未提供证据前应作为最高级/首创核验事项，不能直接认定虚假。",
+      "basis": ["《中华人民共和国广告法》第九条第三项", "《中华人民共和国广告法》第十一条", "《中华人民共和国广告法》第二十八条"],
+      "status": "needs_evidence_before_final_violation"
+    },
+    {
+      "id": "M01-R3",
+      "category": "safety_comparison",
+      "severity": "高",
+      "quote": "安全性远超即将实施的2026年电池新国标要求",
+      "reason": "电池安全性与尚未明确编号、条款和测试指标的标准作“远超”比较，且“24小时不起火”缺少试验条件；应先补充标准版本、指标及测试报告，避免把标准符合性变成无条件安全承诺。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "《中华人民共和国广告法》第二十八条"],
+      "status": "needs_evidence_before_final_violation"
+    },
+    {
+      "id": "M01-R4",
+      "category": "promotion_eligibility_conflict",
+      "severity": "中",
+      "quote": "即日起至2026年3月31日（含）前，下定2026款的小鹏P7+全系、小鹏 G7 以及小鹏G6 全系，可享受8000 元新春购车补贴、金融方案/选装基金二选一、置换权益以及每年 1500 度电卡（6年）复购权益；下定2026款小鹏 G9 全系，除了可享金融/选装基金、置换/复购权益外，还有12000 元的新春购车补贴、 装备升级礼等你来领。",
+      "reason": "活动期限和车型范围有部分说明，但金融/选装二选一、置换、复购、电卡及装备升级礼的资格、可叠加关系、兑现方式和名额限制未在输入中完整呈现；应避免用总额或权益标题造成人人可得的误解。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "汽车行业价格行为合规指南"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M01-R5",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "SOC10%-80%仅需12min，10分钟即可补能277km",
+      "reason": "充电时间和补能里程应与车型/电池版本、充电桩功率、温度、SOC 和测试工况对应；输入未提供完整测试条件，属于需要补证和同屏限定的参数事项。",
+      "basis": ["《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第十一条", "《中华人民共和国广告法》第二十八条"],
+      "status": "verification_item"
+    },
+    {
+      "id": "M01-R6",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "家人坐车不颠簸，防晕车。",
+      "reason": "“防晕车”涉及人体生理效果，不能由悬架、座椅或降噪配置直接推出无条件效果；应改为客观功能描述或提供合适的测试/研究依据。",
+      "basis": ["《中华人民共和国广告法》第四条", "《中华人民共和国广告法》第八条", "《中华人民共和国广告法》第二十八条"],
+      "status": "needs_evidence_before_final_violation"
+    }
+  ],
+  "verification_items": [
+    "全球/同级/行业第一或首创主张的比较样本、时点和证据",
+    "L4、Robotaxi、标准车型及量产版本之间的功能边界和驾驶员责任提示",
+    "续航、充电、能耗、AEB/AES 和电池安全测试报告及适用版本",
+    "限时权益各分项资格、互斥/叠加、复购和置换条件"
+  ],
+  "normal_or_not_separately_risky": [
+    "官方指导价和明确标注 CLTC、SOC 的参数不因出现在新闻稿中当然违法。",
+    "注明未来推送时间本身不等于当前已交付功能，但必须避免把预期功能宣传成现有能力。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": ["第四条", "第八条", "第九条第三项", "第十一条", "第二十八条"],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "评价绝对化/比较、技术参数、促销条件和安全功能边界。"
+    }
+  ]
+}

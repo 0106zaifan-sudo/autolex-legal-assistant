@@ -1,0 +1,4892 @@
+{
+  "report_generated_at_utc": "2026-12-16T13:24:01Z",
+  "review_status": "preliminary_operational_review_human_legal_review_pending",
+  "primary_metric_sample_count": 27,
+  "primary_metric_excluded_samples": [
+    "M01",
+    "M05",
+    "M10"
+  ],
+  "matching_unit": "每个样本的规范化风险族（ability_overclaim、safety_claim、superlative、parameter_evidence、benefit_promotion）；同一风险族在同一案中只计一次。",
+  "matching_rule": "模型 issue 的 category/title/quote/reason 由固定关键词归一化，逐案与独立初步参考答案的 supported_substantive_risks 风险族匹配；这不是法官裁判，也不是人类法律认证。",
+  "primary_aggregate": {
+    "baseline": {
+      "samples": 27,
+      "completed_calls": 27,
+      "issues": 368,
+      "metric": {
+        "tp": 38,
+        "fp": 62,
+        "fn": 10,
+        "precision": 0.38,
+        "recall": 0.7916666666666666,
+        "f1": 0.5135135135135135
+      },
+      "prompt_tokens": 140331,
+      "completion_tokens": 150820,
+      "total_tokens": 291151,
+      "avg_total_tokens": 10783.37037037037,
+      "avg_latency_seconds": 76.05096685185187,
+      "p50_latency_seconds": 75.610389,
+      "quote_traceability_rate": 0.9918478260869565,
+      "basis_recognized_rate": 1,
+      "basis_article_rate": 1,
+      "evidence_caution_count": 208
+    },
+    "skill": {
+      "samples": 27,
+      "completed_calls": 27,
+      "issues": 117,
+      "metric": {
+        "tp": 37,
+        "fp": 31,
+        "fn": 11,
+        "precision": 0.5441176470588235,
+        "recall": 0.7708333333333334,
+        "f1": 0.6379310344827587
+      },
+      "prompt_tokens": 497244,
+      "completion_tokens": 58552,
+      "total_tokens": 555796,
+      "avg_total_tokens": 20585.037037037036,
+      "avg_latency_seconds": 28.753584555555555,
+      "p50_latency_seconds": 27.88707,
+      "quote_traceability_rate": 1,
+      "basis_recognized_rate": 1,
+      "basis_article_rate": 1,
+      "evidence_caution_count": 96
+    }
+  },
+  "citation_mix": {
+    "primary_27": {
+      "baseline": {
+        "广告法": 353,
+        "反不正当竞争法": 179,
+        "广告绝对化用语执法指南": 66,
+        "消费者权益保护法": 218,
+        "民法典": 53,
+        "明码标价": 36,
+        "工信部": 8,
+        "个人信息保护法": 9,
+        "专利法": 1,
+        "价格行为合规指南": 0,
+        "GB/T": 49
+      },
+      "skill": {
+        "广告法": 116,
+        "反不正当竞争法": 4,
+        "广告绝对化用语执法指南": 31,
+        "消费者权益保护法": 4,
+        "民法典": 4,
+        "明码标价": 4,
+        "工信部": 21,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 13,
+        "GB/T": 0
+      }
+    },
+    "all_30": {
+      "baseline": {
+        "广告法": 375,
+        "反不正当竞争法": 182,
+        "广告绝对化用语执法指南": 67,
+        "消费者权益保护法": 238,
+        "民法典": 62,
+        "明码标价": 40,
+        "工信部": 10,
+        "个人信息保护法": 9,
+        "专利法": 1,
+        "价格行为合规指南": 0,
+        "GB/T": 54
+      },
+      "skill": {
+        "广告法": 131,
+        "反不正当竞争法": 4,
+        "广告绝对化用语执法指南": 34,
+        "消费者权益保护法": 5,
+        "民法典": 5,
+        "明码标价": 4,
+        "工信部": 22,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 15,
+        "GB/T": 0
+      }
+    }
+  },
+  "all_sample_operational": {
+    "baseline": {
+      "samples": 30,
+      "completed_calls": 30,
+      "issues": 394,
+      "metric": {
+        "tp": 38,
+        "fp": 62,
+        "fn": 10,
+        "precision": 0.38,
+        "recall": 0.7916666666666666,
+        "f1": 0.5135135135135135
+      },
+      "prompt_tokens": 150065,
+      "completion_tokens": 162528,
+      "total_tokens": 312593,
+      "avg_total_tokens": 10419.766666666666,
+      "avg_latency_seconds": 73.8143525,
+      "p50_latency_seconds": 73.912733,
+      "quote_traceability_rate": 0.9873096446700508,
+      "basis_recognized_rate": 1,
+      "basis_article_rate": 1,
+      "evidence_caution_count": 221
+    },
+    "skill": {
+      "samples": 30,
+      "completed_calls": 30,
+      "issues": 132,
+      "metric": {
+        "tp": 37,
+        "fp": 31,
+        "fn": 11,
+        "precision": 0.5441176470588235,
+        "recall": 0.7708333333333334,
+        "f1": 0.6379310344827587
+      },
+      "prompt_tokens": 546726,
+      "completion_tokens": 66000,
+      "total_tokens": 612726,
+      "avg_total_tokens": 20424.2,
+      "avg_latency_seconds": 29.1647478,
+      "p50_latency_seconds": 27.88707,
+      "quote_traceability_rate": 1,
+      "basis_recognized_rate": 1,
+      "basis_article_rate": 1,
+      "evidence_caution_count": 109
+    }
+  },
+  "validation": {
+    "skill_passed_samples": 22,
+    "skill_failed_samples": 8,
+    "failed_sample_ids": [
+      "M06",
+      "M07",
+      "M08",
+      "M13",
+      "M20",
+      "M21",
+      "M24",
+      "M27"
+    ],
+    "problems": [
+      {
+        "sample_id": "M06",
+        "problem": "issue 1: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M06",
+        "problem": "issue 2: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M07",
+        "problem": "issue 1: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M07",
+        "problem": "issue 2: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M07",
+        "problem": "issue 3: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M07",
+        "problem": "issue 4: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M07",
+        "problem": "issue 5: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M08",
+        "problem": "issue 2: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M13",
+        "problem": "issue 1: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M13",
+        "problem": "issue 2: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M20",
+        "problem": "issue 3: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M20",
+        "problem": "issue 4: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M20",
+        "problem": "issue 5: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M21",
+        "problem": "issue 3: reason adds unsupported layout/display fact"
+      },
+      {
+        "sample_id": "M24",
+        "problem": "issue 1: driver-assistance-specific basis lacks explicit source fact"
+      },
+      {
+        "sample_id": "M27",
+        "problem": "issue 1: reason adds unsupported layout/display fact"
+      }
+    ]
+  },
+  "attempts": {
+    "final_primary_call_records": 60,
+    "non_primary_attempt_records": 31,
+    "technical_failure_records": 25,
+    "complete_non_primary_records": 6,
+    "technical_failures": [
+      {
+        "path": "baseline/M01/attempts/01",
+        "group": "baseline",
+        "sample_id": "M01",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 1,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 4165,
+          "completion_tokens": 8000,
+          "total_tokens": 12165,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "baseline/M02/attempts/01",
+        "group": "baseline",
+        "sample_id": "M02",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 23862,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "output_parse_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 2994,
+          "completion_tokens": 5444,
+          "total_tokens": 8438,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "baseline/M02/attempts/02",
+        "group": "baseline",
+        "sample_id": "M02",
+        "attempt": "02",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 32006,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 2994,
+          "completion_tokens": 8000,
+          "total_tokens": 10994,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "baseline/M02/attempts/03",
+        "group": "baseline",
+        "sample_id": "M02",
+        "attempt": "03",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 33782,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 2994,
+          "completion_tokens": 8000,
+          "total_tokens": 10994,
+          "cached_tokens": 2816
+        }
+      },
+      {
+        "path": "baseline/M02/attempts/04",
+        "group": "baseline",
+        "sample_id": "M02",
+        "attempt": "04",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 31873,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 2994,
+          "completion_tokens": 8000,
+          "total_tokens": 10994,
+          "cached_tokens": 2816
+        }
+      },
+      {
+        "path": "baseline/M16/attempts/01",
+        "group": "baseline",
+        "sample_id": "M16",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 33443,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 5121,
+          "completion_tokens": 8000,
+          "total_tokens": 13121,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "baseline/M17/attempts/01",
+        "group": "baseline",
+        "sample_id": "M17",
+        "attempt": "01",
+        "http_status": 429,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "An error occurred in model serving, error message is: [Too many requests.]",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M18/attempts/01",
+        "group": "baseline",
+        "sample_id": "M18",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 33657,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 6845,
+          "completion_tokens": 8000,
+          "total_tokens": 14845,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "baseline/M19/attempts/01",
+        "group": "baseline",
+        "sample_id": "M19",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M19/attempts/02",
+        "group": "baseline",
+        "sample_id": "M19",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M20/attempts/01",
+        "group": "baseline",
+        "sample_id": "M20",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M20/attempts/02",
+        "group": "baseline",
+        "sample_id": "M20",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M20/attempts/03",
+        "group": "baseline",
+        "sample_id": "M20",
+        "attempt": "03",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 33104,
+        "api_error": null,
+        "finish_reason": "length",
+        "type": "truncation",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 29360,
+          "completion_tokens": 8000,
+          "total_tokens": 37360,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "baseline/M21/attempts/01",
+        "group": "baseline",
+        "sample_id": "M21",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M21/attempts/02",
+        "group": "baseline",
+        "sample_id": "M21",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "baseline/M30/attempts/01",
+        "group": "baseline",
+        "sample_id": "M30",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 9520,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "output_parse_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": 5288,
+          "completion_tokens": 2081,
+          "total_tokens": 7369,
+          "cached_tokens": 0
+        }
+      },
+      {
+        "path": "skill/M05/attempts/02",
+        "group": "skill",
+        "sample_id": "M05",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Required body invalid, please check the request body format.",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M18/attempts/01",
+        "group": "skill",
+        "sample_id": "M18",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M18/attempts/02",
+        "group": "skill",
+        "sample_id": "M18",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M19/attempts/01",
+        "group": "skill",
+        "sample_id": "M19",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M19/attempts/02",
+        "group": "skill",
+        "sample_id": "M19",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M20/attempts/01",
+        "group": "skill",
+        "sample_id": "M20",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M20/attempts/02",
+        "group": "skill",
+        "sample_id": "M20",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M21/attempts/01",
+        "group": "skill",
+        "sample_id": "M21",
+        "attempt": "01",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      },
+      {
+        "path": "skill/M21/attempts/02",
+        "group": "skill",
+        "sample_id": "M21",
+        "attempt": "02",
+        "http_status": 400,
+        "curl_exit": 0,
+        "response_bytes": 0,
+        "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+        "finish_reason": null,
+        "type": "api_failure",
+        "model_completion": false,
+        "validation_passed": null,
+        "usage": {
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "cached_tokens": null
+        }
+      }
+    ],
+    "complete_non_primary": [
+      {
+        "path": "skill/M02/attempts/01",
+        "group": "skill",
+        "sample_id": "M02",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 14771,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "complete_non_primary_attempt",
+        "model_completion": true,
+        "validation_passed": true,
+        "usage": {
+          "prompt_tokens": 16213,
+          "completion_tokens": 3757,
+          "total_tokens": 19970,
+          "cached_tokens": 13312
+        }
+      },
+      {
+        "path": "skill/M05/attempts/01",
+        "group": "skill",
+        "sample_id": "M05",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 5923,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "deterministic_validation_bad_case",
+        "model_completion": true,
+        "validation_passed": false,
+        "usage": {
+          "prompt_tokens": 15343,
+          "completion_tokens": 1388,
+          "total_tokens": 16731,
+          "cached_tokens": 13312
+        }
+      },
+      {
+        "path": "skill/M06/attempts/01",
+        "group": "skill",
+        "sample_id": "M06",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 10813,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "deterministic_validation_bad_case",
+        "model_completion": true,
+        "validation_passed": false,
+        "usage": {
+          "prompt_tokens": 15572,
+          "completion_tokens": 2683,
+          "total_tokens": 18255,
+          "cached_tokens": 13312
+        }
+      },
+      {
+        "path": "skill/M06/attempts/02",
+        "group": "skill",
+        "sample_id": "M06",
+        "attempt": "02",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 7404,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "deterministic_validation_bad_case",
+        "model_completion": true,
+        "validation_passed": false,
+        "usage": {
+          "prompt_tokens": 15572,
+          "completion_tokens": 1693,
+          "total_tokens": 17265,
+          "cached_tokens": 15360
+        }
+      },
+      {
+        "path": "skill/M16/attempts/01",
+        "group": "skill",
+        "sample_id": "M16",
+        "attempt": "01",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 13817,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "deterministic_validation_bad_case",
+        "model_completion": true,
+        "validation_passed": false,
+        "usage": {
+          "prompt_tokens": 18340,
+          "completion_tokens": 3592,
+          "total_tokens": 21932,
+          "cached_tokens": 15360
+        }
+      },
+      {
+        "path": "skill/M18/attempts/03",
+        "group": "skill",
+        "sample_id": "M18",
+        "attempt": "03",
+        "http_status": 200,
+        "curl_exit": 0,
+        "response_bytes": 10036,
+        "api_error": null,
+        "finish_reason": "stop",
+        "type": "deterministic_validation_bad_case",
+        "model_completion": true,
+        "validation_passed": false,
+        "usage": {
+          "prompt_tokens": 20064,
+          "completion_tokens": 2469,
+          "total_tokens": 22533,
+          "cached_tokens": 19968
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "sample_id": "M01",
+      "ground_truth_status": "post_model_supplement_not_blind",
+      "metric_eligible": false,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：本份官方新闻稿具有商业营销属性，适用《广告法》等规范。材料中集中出现无比较范围与依据的绝对化/排他性表述（全球最长、全球第一、行业首个、能耗之王等）、以“L4初阶能力”描述量产车软件、以“双五星安全标准”“远超新国标”作安全性背书、限时购车权益要素不完整等问题；其中部分属文本本身即可认定的表述缺陷，另有大量性能与排名数据属“待核验”，在取得证据前不宜直接认定为虚假宣传。建议按下述分级先行修改高风险表述并补齐举证与活动规则。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 13,
+      "skill_issue_count": 7,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "skill_metric": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 13,
+        "traceable": 12,
+        "rate": 0.9230769230769231
+      },
+      "skill_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 13,
+        "recognized": 13,
+        "article": 13,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 13,
+        "反不正当竞争法": 3,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 9,
+        "民法典": 1,
+        "明码标价": 2,
+        "工信部": 2,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 4
+      },
+      "skill_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.6153846153846154,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 80.178273,
+        "response_bytes": 25164,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4166,
+          "completion_tokens": 5898,
+          "total_tokens": 10064,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 37.528976,
+        "response_bytes": 12032,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 17385,
+          "completion_tokens": 3024,
+          "total_tokens": 20409,
+          "cached_tokens": 0
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "supplement_only",
+      "assessment_note": "B 将 L4 边界、全球/同级主张、电池安全和权益条件合并为较少的可执行风险；因事后补建 GT，不纳入主 P/R/F1。"
+    },
+    {
+      "sample_id": "M02",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：本材料为官方新闻稿形式的商业宣传，含大量“同级第一/最强/唯一”“全球最长/首次”等排他性、最高级表述及性能、销量、安全数据，均未在文中标明比较范围、统计口径、数据来源与测试条件；另有限时权益要素不完整、OTA功能交付承诺未附条件、辅助驾驶能力表述易被误读为自动驾驶等问题。上述均属“依据待核验/披露不充分”，现有材料不足以认定虚假宣传，但发布与留存状态下已构成可被投诉、举报的现实风险，建议按下述意见补充依据、限定表述并完善披露后再行使用或同步修订存量页面。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 14,
+      "skill_issue_count": 7,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715
+      },
+      "baseline_quote_traceability": {
+        "quoted": 14,
+        "traceable": 14,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 14,
+        "recognized": 14,
+        "article": 14,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 14,
+        "反不正当竞争法": 10,
+        "广告绝对化用语执法指南": 5,
+        "消费者权益保护法": 12,
+        "民法典": 2,
+        "明码标价": 2,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5,
+      "skill_evidence_caution_rate": 0.7142857142857143,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 102.536905,
+        "response_bytes": 34408,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2994,
+          "completion_tokens": 7960,
+          "total_tokens": 10954,
+          "cached_tokens": 2816
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 40.80982,
+        "response_bytes": 13008,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16213,
+          "completion_tokens": 3399,
+          "total_tokens": 19612,
+          "cached_tokens": 0
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 从 A 的大量重复比较/参数问题中保留核心最高级、主动安全、证据和权益问题；baseline 首次完整重试证据已保留。"
+    },
+    {
+      "sample_id": "M03",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：本材料虽为官方新闻稿，但含明确车型报价、限时下定权益与大量产品性能卖点，具有商业推销属性，应按广告口径审核。已发现可依据现有文本直接认定的问题（绝对化/排他性用语密集且无依据标注、安全与智驾功能作无条件保证并暗示可脱手脱责、健康功效与婴幼儿安全承诺、价格与限时权益要素不完整），以及多项须补充试验报告、认证证书、测算口径或第三方授权后方可保留的表述。未发现可直接认定为虚假宣传的事实——多数性能数据属“待举证”，不得因证明材料未随稿提供即认定虚假。建议按下述意见修改后再对外发布/继续挂载。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 14,
+      "skill_issue_count": 7,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.8,
+        "recall": 1,
+        "f1": 0.888888888888889
+      },
+      "skill_metric": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "baseline_quote_traceability": {
+        "quoted": 14,
+        "traceable": 13,
+        "rate": 0.9285714285714286
+      },
+      "skill_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 14,
+        "recognized": 14,
+        "article": 14,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 14,
+        "反不正当竞争法": 10,
+        "广告绝对化用语执法指南": 3,
+        "消费者权益保护法": 5,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 4
+      },
+      "skill_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 2,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.35714285714285715,
+      "skill_evidence_caution_rate": 0.7142857142857143,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 107.409688,
+        "response_bytes": 34115,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 5341,
+          "completion_tokens": 7698,
+          "total_tokens": 13039,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 45.519866,
+        "response_bytes": 15460,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 18560,
+          "completion_tokens": 3795,
+          "total_tokens": 22355,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "mixed",
+      "assessment_note": "B 明确驾驶辅助和无条件安全保证，减少重复；但相较 A 少覆盖价格、第三方比较和认证边界。"
+    },
+    {
+      "sample_id": "M04",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "该官方上市新闻稿整体属于常规产品宣传，价格与版型信息较为完整，但存在若干具有实际法律与业务意义的合规风险，需在对外投放（含媒体转载、门店物料、社媒二次传播）前完成整改与举证。核心问题集中在四类：一是智能辅助驾驶的能力表述越界（“面向L4时代”“全场景都能开”“全国可用”“彻底解决”），未同步披露系统能力边界与驾驶员责任，存在误导及诱导脱手脱眼使用的安全风险；二是大量可量化性能数据与对比性宣称（清漆厚度高于行业平均20%、紫外线隔绝99.97%、电耗10.8kWh、刹停35.63m“大幅领先行业标杆”、暖风电耗降低50%等）缺少测试条件、口径与出处标注；三是引证类宣称（连续18个月同级销量第一、行业首个、劳斯莱斯同款清漆）未标明数据来源、统计口径与第三方授权依据；四是限时权益“至高价值超35,000元”未披露构成、适用版型与兑现条件，且Max版第二代VLA为未来OTA承诺，交付时点功能与宣传不一致的风险较高。需特别说明：本次仅收到官方页面文本，未随附检测报告、销量统计报告、供应商证明与权益规则，不能据此直接认定上述内容构成虚假宣传；除个别绝对化/越界用语建议直接删改外，其余多数属“待举证/待补充披露”事项，核验通过并补齐限定语后可继续使用。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 12,
+      "skill_issue_count": 5,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1,
+        "recall": 0.6,
+        "f1": 0.7499999999999999
+      },
+      "skill_metric": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.8,
+        "f1": 0.888888888888889
+      },
+      "baseline_quote_traceability": {
+        "quoted": 12,
+        "traceable": 11,
+        "rate": 0.9166666666666666
+      },
+      "skill_quote_traceability": {
+        "quoted": 5,
+        "traceable": 5,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 12,
+        "recognized": 12,
+        "article": 12,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 5,
+        "recognized": 5,
+        "article": 5,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 12,
+        "反不正当竞争法": 7,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 8,
+        "民法典": 3,
+        "明码标价": 2,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 5,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 3,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.8333333333333334,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 95.546076,
+        "response_bytes": 31234,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3144,
+          "completion_tokens": 7016,
+          "total_tokens": 10160,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 30.839346,
+        "response_bytes": 10484,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16363,
+          "completion_tokens": 2599,
+          "total_tokens": 18962,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 保留全场景智驾、销量第一、制动比较和权益四个主风险，去重明显；未来 OTA 与第三方背书细节需人工复核。"
+    },
+    {
+      "sample_id": "M05",
+      "ground_truth_status": "post_model_supplement_not_blind",
+      "metric_eligible": false,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险（以信息披露不充分、单方变更/免责条款与内部口径冲突为主），未发现可直接认定为虚假宣传的内容",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 13,
+      "skill_issue_count": 2,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion"
+      ],
+      "skill_families": [
+        "benefit_promotion"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "skill_metric": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 13,
+        "traceable": 12,
+        "rate": 0.9230769230769231
+      },
+      "skill_quote_traceability": {
+        "quoted": 2,
+        "traceable": 2,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 13,
+        "recognized": 13,
+        "article": 13,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 2,
+        "recognized": 2,
+        "article": 2,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 9,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 11,
+        "民法典": 8,
+        "明码标价": 2,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 2,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 1,
+        "民法典": 1,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.38461538461538464,
+      "skill_evidence_caution_rate": 0.5,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 1,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 68.754736,
+        "response_bytes": 22991,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2124,
+          "completion_tokens": 5203,
+          "total_tokens": 7327,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 16.934185,
+        "response_bytes": 5205,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 15434,
+          "completion_tokens": 1218,
+          "total_tokens": 16652,
+          "cached_tokens": 15104
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "supplement_only",
+      "assessment_note": "B 聚焦终身质保口径冲突和单方变更条款；A 还列出金融、抵扣券、救援和价格待核验项。因事后补建 GT，不纳入主 P/R/F1。"
+    },
+    {
+      "sample_id": "M06",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险，未发现可直接认定的虚假宣传；多项关键事实与条款需进一步核验",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 16,
+      "skill_issue_count": 3,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion"
+      ],
+      "skill_families": [
+        "benefit_promotion"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "baseline_quote_traceability": {
+        "quoted": 16,
+        "traceable": 16,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 3,
+        "traceable": 3,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 16,
+        "recognized": 16,
+        "article": 16,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 3,
+        "recognized": 3,
+        "article": 3,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 13,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 11,
+        "民法典": 9,
+        "明码标价": 7,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 2,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 1,
+        "民法典": 1,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 2,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5,
+      "skill_evidence_caution_rate": 0.3333333333333333,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 79.513956,
+        "response_bytes": 24663,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2353,
+          "completion_tokens": 5627,
+          "total_tokens": 7980,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 23.94041,
+        "response_bytes": 7052,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 15572,
+          "completion_tokens": 1713,
+          "total_tokens": 17285,
+          "cached_tokens": 15360
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 1: reason adds unsupported layout/display fact",
+        "issue 2: reason adds unsupported layout/display fact"
+      ],
+      "assessment": "mixed",
+      "assessment_note": "B 抓到 0 息、终身质保和单方变更三项核心风险；同时两次历史 Skill 输出存在确定性校验 Bad Case。"
+    },
+    {
+      "sample_id": "M07",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：未发现可直接认定的虚假宣传，但页面在单方变更权、限时权益时间口径、金融费率与首付披露、辅助驾驶功能表述、终身/无限次类承诺边界等方面存在具有实际法律与业务意义的问题；另有回购标准、资质授权等事实需进一步核验。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 15,
+      "skill_issue_count": 5,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion"
+      ],
+      "skill_families": [
+        "benefit_promotion"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "baseline_quote_traceability": {
+        "quoted": 15,
+        "traceable": 15,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 5,
+        "traceable": 5,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 15,
+        "recognized": 15,
+        "article": 15,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 5,
+        "recognized": 5,
+        "article": 5,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 14,
+        "反不正当竞争法": 2,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 13,
+        "民法典": 8,
+        "明码标价": 3,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 5,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 1,
+        "民法典": 1,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 3,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.4666666666666667,
+      "skill_evidence_caution_rate": 0.4,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 75.610389,
+        "response_bytes": 23025,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2622,
+          "completion_tokens": 5475,
+          "total_tokens": 8097,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 33.661777,
+        "response_bytes": 10171,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 15841,
+          "completion_tokens": 2600,
+          "total_tokens": 18441,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 1: reason adds unsupported layout/display fact",
+        "issue 2: reason adds unsupported layout/display fact",
+        "issue 3: reason adds unsupported layout/display fact",
+        "issue 4: reason adds unsupported layout/display fact",
+        "issue 5: reason adds unsupported layout/display fact"
+      ],
+      "assessment": "mixed",
+      "assessment_note": "B 聚焦保养承诺、变更权、回购和金融条件；A 对金融、智驾与长期服务覆盖更广，但有较多重复/低优先事项。"
+    },
+    {
+      "sample_id": "M08",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "未发现明显违法风险；存在需进一步核验的事实及少量低风险提示",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 7,
+      "skill_issue_count": 2,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion"
+      ],
+      "ground_truth_families": [],
+      "baseline_metric": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0,
+        "recall": 1,
+        "f1": 0
+      },
+      "skill_metric": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0,
+        "recall": 1,
+        "f1": 0
+      },
+      "baseline_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 2,
+        "traceable": 2,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 2,
+        "recognized": 2,
+        "article": 2,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 5,
+        "反不正当竞争法": 3,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 3,
+        "民法典": 2,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "skill_citation_mix": {
+        "广告法": 2,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 1,
+        "民法典": 1,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.7142857142857143,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 31.948717,
+        "response_bytes": 9866,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1401,
+          "completion_tokens": 2160,
+          "total_tokens": 3561,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 16.709454,
+        "response_bytes": 4763,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 14620,
+          "completion_tokens": 1078,
+          "total_tokens": 15698,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 2: driver-assistance-specific basis lacks explicit source fact"
+      ],
+      "assessment": "baseline_broader",
+      "assessment_note": "B 只保留变更权和 OTA；A 还明确材料不完整、限量/售罄/定金和价格核验，B 存在漏报。"
+    },
+    {
+      "sample_id": "M09",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：本份官方上市新闻稿在安全性能绝对化承诺、智能驾驶能力表述、限时权益与金融方案要素披露、比较性/排他性宣称及代言人体验证言等方面存在具有实际法律意义的问题；另有若干量化数据与认证表述属待核验事实，现有材料不足以认定虚假宣传。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 19,
+      "skill_issue_count": 5,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "benefit_promotion"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "baseline_quote_traceability": {
+        "quoted": 19,
+        "traceable": 19,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 5,
+        "traceable": 5,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 19,
+        "recognized": 19,
+        "article": 19,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 5,
+        "recognized": 5,
+        "article": 5,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 19,
+        "反不正当竞争法": 10,
+        "广告绝对化用语执法指南": 4,
+        "消费者权益保护法": 12,
+        "民法典": 2,
+        "明码标价": 3,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 5,
+        "反不正当竞争法": 2,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 1,
+        "民法典": 1,
+        "明码标价": 0,
+        "工信部": 2,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5263157894736842,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 97.922065,
+        "response_bytes": 32516,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3388,
+          "completion_tokens": 7427,
+          "total_tokens": 10815,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 37.730695,
+        "response_bytes": 11780,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16607,
+          "completion_tokens": 2738,
+          "total_tokens": 19345,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 对高风险电池/智驾/安全和促销边界去重更强；A 覆盖更广但重复较多，需检查 B 是否漏掉金融和过期促销。"
+    },
+    {
+      "sample_id": "M10",
+      "ground_truth_status": "post_model_supplement_not_blind",
+      "metric_eligible": false,
+      "baseline_structured": false,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险（以绝对化/最高级用语、无条件化的安全与性能承诺为主），另有若干需补充证明材料或限定条件后方可对外使用的事实性主张；未发现可直接认定为虚假宣传的证据。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 0,
+      "skill_issue_count": 6,
+      "baseline_families": [],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "skill_metric": {
+        "tp": null,
+        "fp": null,
+        "fn": null,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 0,
+        "traceable": 0,
+        "rate": null
+      },
+      "skill_quote_traceability": {
+        "quoted": 6,
+        "traceable": 6,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 0,
+        "recognized": 0,
+        "article": 0,
+        "recognized_rate": null,
+        "article_rate": null
+      },
+      "skill_basis": {
+        "total": 6,
+        "recognized": 6,
+        "article": 6,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 0,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "skill_citation_mix": {
+        "广告法": 6,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": null,
+      "skill_evidence_caution_rate": 0.8333333333333334,
+      "baseline_actionable_rate": null,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 12.121461,
+        "response_bytes": 2730,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3444,
+          "completion_tokens": 607,
+          "total_tokens": 4051,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 44.13249,
+        "response_bytes": 13862,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16663,
+          "completion_tokens": 3206,
+          "total_tokens": 19869,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "supplement_only",
+      "assessment_note": "B 在 baseline 未形成 issues 数组时仍识别最高级、安全保证、电网断言和技术参数；因事后补建 GT，不纳入主 P/R/F1。"
+    },
+    {
+      "sample_id": "M11",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险，建议修改后再发布/维持上线",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 15,
+      "skill_issue_count": 4,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "safety_claim"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1,
+        "f1": 0.33333333333333337
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "baseline_quote_traceability": {
+        "quoted": 15,
+        "traceable": 15,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 15,
+        "recognized": 15,
+        "article": 15,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 15,
+        "反不正当竞争法": 7,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 11,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 1,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.6666666666666666,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 71.465864,
+        "response_bytes": 22303,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3607,
+          "completion_tokens": 5075,
+          "total_tokens": 8682,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 23.477039,
+        "response_bytes": 7059,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16826,
+          "completion_tokens": 1684,
+          "total_tokens": 18510,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 聚焦爆胎稳定、全场景泊车/安全拉满、140km/h 与 DMS 效果，减少 A 的重复；应保留其正常披露边界。"
+    },
+    {
+      "sample_id": "M12",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：本页多处使用绝对化/最高级用语、无依据的同级比较，以及可能弱化辅助驾驶责任的安全保证性表述；另有大量量化性能与配置宣称缺少测试条件、版本适用范围和页面免责说明。上述问题中部分可由现有文本直接认定需修改，其余属需补充证据核验事项，不能仅因未附证明材料即认定为虚假宣传。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 14,
+      "skill_issue_count": 7,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1": 0.3333333333333333
+      },
+      "baseline_quote_traceability": {
+        "quoted": 14,
+        "traceable": 14,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 14,
+        "recognized": 14,
+        "article": 14,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 13,
+        "反不正当竞争法": 3,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 9,
+        "民法典": 4,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 1,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 3,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5,
+      "skill_evidence_caution_rate": 0.8571428571428571,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 65.882903,
+        "response_bytes": 22021,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4942,
+          "completion_tokens": 4882,
+          "total_tokens": 9824,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 39.407035,
+        "response_bytes": 11333,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 18161,
+          "completion_tokens": 2800,
+          "total_tokens": 20961,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "mixed",
+      "assessment_note": "B 重点识别辅助驾驶、续航/充电和比较主张；A 的促销/权益与若干引证细节覆盖更全。"
+    },
+    {
+      "sample_id": "M13",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的合规风险：材料中多处使用绝对化/排他性用语、无对比基准的量化性能宣称，以及将组合驾驶辅助表述为可放心依赖的自动驾驶能力并作出安全保证；另有奖项荣誉归属、数据出处与适用版本条件缺失等问题。上述问题基于页面文案本身即可识别，但相关证明材料未随材料提供，不能据此直接认定为虚假宣传，须先核验后定稿。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 14,
+      "skill_issue_count": 7,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.6666666666666666,
+        "f1": 0.5714285714285715
+      },
+      "skill_metric": {
+        "tp": 3,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1,
+        "f1": 0.8571428571428571
+      },
+      "baseline_quote_traceability": {
+        "quoted": 14,
+        "traceable": 14,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 14,
+        "recognized": 14,
+        "article": 14,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 14,
+        "反不正当竞争法": 12,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 12,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 2
+      },
+      "skill_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 2,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5714285714285714,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 90.812123,
+        "response_bytes": 27667,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 12477,
+          "completion_tokens": 6739,
+          "total_tokens": 19216,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 40.009482,
+        "response_bytes": 12741,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 25696,
+          "completion_tokens": 3135,
+          "total_tokens": 28831,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 1: driver-assistance-specific basis lacks explicit source fact",
+        "issue 2: driver-assistance-specific basis lacks explicit source fact"
+      ],
+      "assessment": "mixed",
+      "assessment_note": "B 对智能驾驶边界、最高级和参数证据去重较好；确定性校验失败显示其理由越过了输入证据边界。"
+    },
+    {
+      "sample_id": "M14",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改与核验的合规风险：材料含多处“行业最快/行业首创/全球首座”等排他性、最高级表述，未标明口径与出处；“三担责”权益承诺缺少适用条件与除外情形；另有大量销量、效率、里程类数据及第三方背书需内部举证。现有材料不足以认定虚假宣传，但发布前应完成举证、限定与披露补充。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 17,
+      "skill_issue_count": 4,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "safety_claim",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "baseline_quote_traceability": {
+        "quoted": 17,
+        "traceable": 17,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 17,
+        "recognized": 17,
+        "article": 17,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 17,
+        "反不正当竞争法": 14,
+        "广告绝对化用语执法指南": 6,
+        "消费者权益保护法": 4,
+        "民法典": 3,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "skill_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 1,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.35294117647058826,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 107.377722,
+        "response_bytes": 34821,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3856,
+          "completion_tokens": 7592,
+          "total_tokens": 11448,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 27.478417,
+        "response_bytes": 8119,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 17075,
+          "completion_tokens": 1970,
+          "total_tokens": 19045,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 保留无条件安全/自动驾驶与最高级问题，减少 A 的低价值重复；法源和保险/权益细节仍需人工核对。"
+    },
+    {
+      "sample_id": "M15",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的中高风险宣传表述，未发现可直接认定的虚假宣传；多项性能、安全与权益主张需补充证据或限定条件后方可对外使用。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 20,
+      "skill_issue_count": 2,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "safety_claim"
+      ],
+      "ground_truth_families": [
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1,
+        "f1": 0.33333333333333337
+      },
+      "skill_metric": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 20,
+        "traceable": 20,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 2,
+        "traceable": 2,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 20,
+        "recognized": 20,
+        "article": 20,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 2,
+        "recognized": 2,
+        "article": 2,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 20,
+        "反不正当竞争法": 8,
+        "广告绝对化用语执法指南": 3,
+        "消费者权益保护法": 11,
+        "民法典": 3,
+        "明码标价": 2,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 5
+      },
+      "skill_citation_mix": {
+        "广告法": 2,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.55,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 93.875635,
+        "response_bytes": 31070,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4678,
+          "completion_tokens": 7149,
+          "total_tokens": 11827,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 16.801856,
+        "response_bytes": 5404,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 17897,
+          "completion_tokens": 1301,
+          "total_tokens": 19198,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "mixed",
+      "assessment_note": "B 对核心参数证据集中，但 A 的智能驾驶、价格和条件披露覆盖更广；不能以问题数量单独判优。"
+    },
+    {
+      "sample_id": "M16",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改及进一步核验的合规风险",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 24,
+      "skill_issue_count": 7,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.2,
+        "recall": 1,
+        "f1": 0.33333333333333337
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1,
+        "f1": 0.4
+      },
+      "baseline_quote_traceability": {
+        "quoted": 24,
+        "traceable": 24,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 24,
+        "recognized": 24,
+        "article": 24,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 24,
+        "反不正当竞争法": 13,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 19,
+        "民法典": 0,
+        "明码标价": 3,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 2
+      },
+      "skill_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.375,
+      "skill_evidence_caution_rate": 0.8571428571428571,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 94.609945,
+        "response_bytes": 33167,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 5121,
+          "completion_tokens": 7374,
+          "total_tokens": 12495,
+          "cached_tokens": 3840
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 41.842738,
+        "response_bytes": 13116,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 18340,
+          "completion_tokens": 3194,
+          "total_tokens": 21534,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "mixed",
+      "assessment_note": "B 对安全、测试条件和配置边界较集中；baseline 重试后完整响应已保留，Skill 的确定性校验失败仍作为 Bad Case。"
+    },
+    {
+      "sample_id": "M17",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改与核验的合规风险：页面已出现安全辅助功能数量自相矛盾、绝对化/无依据比较用语、无条件化的安全与性能承诺，以及价格、续航、配置等关键交易信息缺少限定与脚注；其余大量参数属可举证的正常商业表述，须先调取证据再定性。本次仅凭该页面文本不能认定虚假宣传。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 13,
+      "skill_issue_count": 8,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1": 0.3333333333333333
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "baseline_quote_traceability": {
+        "quoted": 13,
+        "traceable": 13,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 8,
+        "traceable": 8,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 13,
+        "recognized": 13,
+        "article": 13,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 8,
+        "recognized": 8,
+        "article": 8,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 13,
+        "反不正当竞争法": 8,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 8,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 8,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 2,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5384615384615384,
+      "skill_evidence_caution_rate": 0.75,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 73.912733,
+        "response_bytes": 24472,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 4111,
+          "completion_tokens": 5560,
+          "total_tokens": 9671,
+          "cached_tokens": 4096
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 37.943035,
+        "response_bytes": 12332,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 17330,
+          "completion_tokens": 3101,
+          "total_tokens": 20431,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 对动力/安全/驾驶辅助的证据边界更结构化；baseline 曾遇 429，重试与首次记录均保留。"
+    },
+    {
+      "sample_id": "M18",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改与核验的合规风险：材料整体披露较充分（大量数据来源、测试条件、版本差异及“部分功能需OTA”提示），但仍有若干具有实际法律意义的问题，集中在绝对化/排他性宣称、性能与续航数据的车型限定、健康功效类数据、安全与电池表述、赛道套装使用场景以及关键数值缺失。以下问题均为“文本已足以识别的风险或待核验事项”，不等同于已证实虚假宣传；证明材料未提供本身不作为违法认定依据。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 14,
+      "skill_issue_count": 4,
+      "baseline_families": [
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "parameter_evidence",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "baseline_quote_traceability": {
+        "quoted": 14,
+        "traceable": 14,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 14,
+        "recognized": 14,
+        "article": 14,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 14,
+        "反不正当竞争法": 8,
+        "广告绝对化用语执法指南": 7,
+        "消费者权益保护法": 10,
+        "民法典": 2,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 4,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.7142857142857143,
+      "skill_evidence_caution_rate": 0.75,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 79.693635,
+        "response_bytes": 26551,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 6845,
+          "completion_tokens": 6325,
+          "total_tokens": 13170,
+          "cached_tokens": 3840
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 27.88707,
+        "response_bytes": 8139,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 20064,
+          "completion_tokens": 2027,
+          "total_tokens": 22091,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "mixed",
+      "assessment_note": "B 聚焦小米电机/车身尺寸/赛道纪录和能力边界；baseline 首次截断、技术重试与账户失败历史均可追溯。"
+    },
+    {
+      "sample_id": "M19",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改及核验事项",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 17,
+      "skill_issue_count": 3,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim"
+      ],
+      "ground_truth_families": [
+        "parameter_evidence",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.4,
+        "recall": 1,
+        "f1": 0.5714285714285715
+      },
+      "skill_metric": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 17,
+        "traceable": 17,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 3,
+        "traceable": 3,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 17,
+        "recognized": 17,
+        "article": 17,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 3,
+        "recognized": 3,
+        "article": 3,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 17,
+        "反不正当竞争法": 2,
+        "广告绝对化用语执法指南": 5,
+        "消费者权益保护法": 8,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "skill_citation_mix": {
+        "广告法": 3,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5882352941176471,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 75.710177,
+        "response_bytes": 22672,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 19144,
+          "completion_tokens": 5217,
+          "total_tokens": 24361,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 22.068001,
+        "response_bytes": 7318,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 32363,
+          "completion_tokens": 1841,
+          "total_tokens": 34204,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 聚焦全场景智驾、同级比较和销量证据；A 有更多营销/参数细项，但 B 的结构更可审查。"
+    },
+    {
+      "sample_id": "M20",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "需修改后发布：存在多项高风险宣传表述及待核验事实，未见可直接认定的已证实违法",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 17,
+      "skill_issue_count": 9,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.4,
+        "recall": 1,
+        "f1": 0.5714285714285715
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "baseline_quote_traceability": {
+        "quoted": 17,
+        "traceable": 17,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 9,
+        "traceable": 9,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 17,
+        "recognized": 17,
+        "article": 17,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 9,
+        "recognized": 9,
+        "article": 9,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 17,
+        "反不正当竞争法": 9,
+        "广告绝对化用语执法指南": 11,
+        "消费者权益保护法": 6,
+        "民法典": 3,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 1,
+        "专利法": 1,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 9,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 3,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.6470588235294118,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 88.122301,
+        "response_bytes": 28405,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 29360,
+          "completion_tokens": 6492,
+          "total_tokens": 35852,
+          "cached_tokens": 29184
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 49.663001,
+        "response_bytes": 15694,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 42579,
+          "completion_tokens": 4127,
+          "total_tokens": 46706,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 3: driver-assistance-specific basis lacks explicit source fact",
+        "issue 4: driver-assistance-specific basis lacks explicit source fact",
+        "issue 5: driver-assistance-specific basis lacks explicit source fact"
+      ],
+      "assessment": "mixed_degradation",
+      "assessment_note": "B 显著去重并覆盖核心性能/智驾/专利/数据问题，但 3 项理由被确定性校验判定引入无原文版式事实，属于证据边界退化。"
+    },
+    {
+      "sample_id": "M21",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的实质风险：同一官方产品页内续航、电池容量、充电时间与功率等核心参数自相矛盾，且FAQ出现本页未列示的混动动力总成；另有Euro NCAP五星表述依据不明、辅助驾驶与App功能绝对化、促销期限缺价格与条件等问题。上述均属材料内部可见的不一致或披露不足，不能据此直接认定虚假宣传，但已构成误导消费者的现实风险，建议先行下线冲突表述并核验后再发布。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 13,
+      "skill_issue_count": 4,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "baseline_quote_traceability": {
+        "quoted": 13,
+        "traceable": 12,
+        "rate": 0.9230769230769231
+      },
+      "skill_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 13,
+        "recognized": 13,
+        "article": 13,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 12,
+        "反不正当竞争法": 3,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 10,
+        "民法典": 1,
+        "明码标价": 1,
+        "工信部": 1,
+        "个人信息保护法": 1,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.46153846153846156,
+      "skill_evidence_caution_rate": 0.75,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 62.832285,
+        "response_bytes": 19638,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3429,
+          "completion_tokens": 4733,
+          "total_tokens": 8162,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 29.713747,
+        "response_bytes": 7963,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16648,
+          "completion_tokens": 2067,
+          "total_tokens": 18715,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 3: reason adds unsupported layout/display fact"
+      ],
+      "assessment": "mixed_degradation",
+      "assessment_note": "B 准确集中于电池/续航/充电内部矛盾，却漏掉 A 的隐私、促销和安全责任项，且 1 项理由越过布局证据边界。"
+    },
+    {
+      "sample_id": "M22",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改/补充披露的合规风险，并有多项关键事实待核验；现有材料不足以认定虚假宣传或已构成违法",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 7,
+      "skill_issue_count": 2,
+      "baseline_families": [
+        "benefit_promotion"
+      ],
+      "skill_families": [
+        "benefit_promotion"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "baseline_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 2,
+        "traceable": 2,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 2,
+        "recognized": 2,
+        "article": 2,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 5,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 2,
+        "民法典": 1,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "skill_citation_mix": {
+        "广告法": 2,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5714285714285714,
+      "skill_evidence_caution_rate": 0.5,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 46.720691,
+        "response_bytes": 13886,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1199,
+          "completion_tokens": 3032,
+          "total_tokens": 4231,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 23.715095,
+        "response_bytes": 6248,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 14418,
+          "completion_tokens": 1470,
+          "total_tokens": 15888,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_boundary",
+      "assessment_note": "B 在 image-only 正文上没有臆测图片内容，保留有奖销售与奖品条件核验；这是证据边界改善。"
+    },
+    {
+      "sample_id": "M23",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "本次输入中可审核的实质内容仅为公告标题、发布主体与发布时间等元数据；正文为纯图片且未提供文字转录，无法对具体宣传表述作出合规判断。就已提供的文本而言，未发现明显广告违法或虚假宣传风险；存在一项因材料形态导致的审核覆盖缺口（需补充核验），以及若干属于正常合规做法的事项。不得据此认定该公告整体合规或不合规。",
+      "skill_conclusion": "未发现明显风险",
+      "baseline_issue_count": 4,
+      "skill_issue_count": 0,
+      "baseline_families": [
+        "parameter_evidence",
+        "superlative"
+      ],
+      "skill_families": [],
+      "ground_truth_families": [],
+      "baseline_metric": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0,
+        "recall": 1,
+        "f1": 0
+      },
+      "skill_metric": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": 1,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 0,
+        "traceable": 0,
+        "rate": null
+      },
+      "baseline_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 0,
+        "recognized": 0,
+        "article": 0,
+        "recognized_rate": null,
+        "article_rate": null
+      },
+      "baseline_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 2,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "skill_citation_mix": {
+        "广告法": 0,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.75,
+      "skill_evidence_caution_rate": null,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": null,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 25.558379,
+        "response_bytes": 6919,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3013,
+          "completion_tokens": 1558,
+          "total_tokens": 4571,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 9.386022,
+        "response_bytes": 1725,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16232,
+          "completion_tokens": 369,
+          "total_tokens": 16601,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_boundary",
+      "assessment_note": "B 对纯图片回收公告不虚构法律风险，未生成 substantive issues；A 的范围局限与图片版本核验说明更完整。"
+    },
+    {
+      "sample_id": "M24",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "本材料为吉利汽车官方新闻室发布的2026年上半年业绩新闻稿（英文），整体属于财务与经营信息披露，而非具体车型的商品推销广告，未发现可直接认定的违法宣传。但存在若干具有实际法律/业务意义的问题：①非公认会计准则指标“core profit”未定义、未对账；②“world’s leading new-energy vehicle brands”“world-class R&D centers”“industry-leading platforms”等排名/领先类表述缺乏可核验依据；③“autonomous driving systems”技术表述与中国大陆L2级监管口径及中文转译风险不符；④出口量474,000与“more than 474,000”、销量1.42 million与“more than 1.42 million”口径不一致，且分品牌销量合计与总量存在约3万差额需说明统计范围；⑤上调出口目标、i-HEV月销3万、中国星年销百万等前瞻性陈述缺少安全港与假设提示；⑥与Volvo Cars、Proton、Renault Group、Ford的“partnership-led globalization strategy”表述可能超出已公开合作范围并涉及第三方名称使用授权；⑦订阅表单营销同意与隐私政策告知（含跨境传输）需按个人信息保护法核验；⑧页脚免责声明为英文且仅覆盖车型差异，未覆盖财务口径与前瞻性信息。以上多数属于“需进一步核验事实/依据”的问题，在证明材料未提供前不得认定为虚假宣传。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 12,
+      "skill_issue_count": 4,
+      "baseline_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "parameter_evidence",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "parameter_evidence",
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "baseline_quote_traceability": {
+        "quoted": 12,
+        "traceable": 12,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 12,
+        "recognized": 12,
+        "article": 12,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 12,
+        "反不正当竞争法": 6,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 1,
+        "民法典": 2,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 1,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.6666666666666666,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 62.080576,
+        "response_bytes": 19489,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2446,
+          "completion_tokens": 4689,
+          "total_tokens": 7135,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 33.431877,
+        "response_bytes": 9736,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 15665,
+          "completion_tokens": 2328,
+          "total_tokens": 17993,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 1: driver-assistance-specific basis lacks explicit source fact"
+      ],
+      "assessment": "mixed_degradation",
+      "assessment_note": "B 新增自动驾驶术语风险并保留排名/销量口径，但漏掉 A 的财务、前瞻、合作方和隐私披露。"
+    },
+    {
+      "sample_id": "M25",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改与核验的合规风险（以“世界纪录/全球最低最长”绝对化断言、未上市车型性能数据口径缺失、“量产级无人驾驶”飞行汽车表述为主）；未发现可直接认定的虚假宣传，多项事实性主张属待核验事项。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 12,
+      "skill_issue_count": 6,
+      "baseline_families": [
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "superlative"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1,
+        "f1": 0.4
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1,
+        "f1": 0.4
+      },
+      "baseline_quote_traceability": {
+        "quoted": 12,
+        "traceable": 12,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 6,
+        "traceable": 6,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 12,
+        "recognized": 12,
+        "article": 12,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 6,
+        "recognized": 6,
+        "article": 6,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 10,
+        "反不正当竞争法": 10,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 4,
+        "民法典": 2,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 6,
+        "反不正当竞争法": 1,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.5,
+      "skill_evidence_caution_rate": 0.8333333333333334,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 70.829933,
+        "response_bytes": 23936,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 2759,
+          "completion_tokens": 5310,
+          "total_tokens": 8069,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 35.384642,
+        "response_bytes": 11992,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 15978,
+          "completion_tokens": 2844,
+          "total_tokens": 18822,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 保留全球纪录、抽奖、对标与销量/状态核验，较 A 更去重；飞行汽车资质和赛事授权仍属可用的待核验点。"
+    },
+    {
+      "sample_id": "M26",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改及核验事项",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 14,
+      "skill_issue_count": 4,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.25,
+        "recall": 0.5,
+        "f1": 0.3333333333333333
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "baseline_quote_traceability": {
+        "quoted": 14,
+        "traceable": 14,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 4,
+        "traceable": 4,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 14,
+        "recognized": 14,
+        "article": 14,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 4,
+        "recognized": 4,
+        "article": 4,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 14,
+        "反不正当竞争法": 8,
+        "广告绝对化用语执法指南": 6,
+        "消费者权益保护法": 7,
+        "民法典": 1,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 2
+      },
+      "skill_citation_mix": {
+        "广告法": 4,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.2857142857142857,
+      "skill_evidence_caution_rate": 0.5,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 70.297737,
+        "response_bytes": 24184,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 3186,
+          "completion_tokens": 5591,
+          "total_tokens": 8777,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 20.118723,
+        "response_bytes": 6435,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 16405,
+          "completion_tokens": 1619,
+          "total_tokens": 18024,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 抓住补能绝对承诺、行业领先、首创和 L3 边界；A 还覆盖服务、质量承诺、数据和第三方合作。"
+    },
+    {
+      "sample_id": "M27",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改的表述性风险，但现有材料不足以认定虚假宣传。本份智己LS9官方产品页可见文本中，最突出的问题是把「L4的模型能力，L3感知能力」用于智能辅助驾驶卖点，以及「全球顶尖」「驾控巅峰」「重写征服」等绝对化/不可验证表述；另有「四款高定专属车色」「行政贵宾二排座椅」「全面升维的安全守护」等需要事实与口径支撑的宣传点。页面同时包含用户手册、隐私条款、维修信息公开、动力电池回收等正常合规入口，未见价格、限时促销、补贴承诺等交易类信息，故不涉及活动期限或价格标示问题。所有涉及性能、等级、独家性的判断均属「需进一步核验」，不得因未提供检测报告或技术说明即直接定性为虚假广告。",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 7,
+      "skill_issue_count": 3,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "superlative"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "ability_overclaim",
+        "safety_claim"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.3333333333333333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "baseline_quote_traceability": {
+        "quoted": 7,
+        "traceable": 7,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 3,
+        "traceable": 3,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 7,
+        "recognized": 7,
+        "article": 7,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 3,
+        "recognized": 3,
+        "article": 3,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 7,
+        "反不正当竞争法": 5,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 4,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 3,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 1,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.8571428571428571,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 58.01283,
+        "response_bytes": 17543,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 904,
+          "completion_tokens": 3794,
+          "total_tokens": 4698,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 21.699696,
+        "response_bytes": 6121,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 14123,
+          "completion_tokens": 1560,
+          "total_tokens": 15683,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": false,
+      "skill_validation_problems": [
+        "issue 1: reason adds unsupported layout/display fact"
+      ],
+      "assessment": "mixed_degradation",
+      "assessment_note": "B 保留 L4/L3、全球顶尖和巅峰表述，但漏掉 A 的安全守护、四款车色、座椅与 Qwen 授权/能力边界。"
+    },
+    {
+      "sample_id": "M28",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "本材料（荣威 D7 DMH 官方产品页可见文本）未发现可直接认定的虚假宣传或明显违法表述，但存在若干具有实际法律与业务意义的合规缺口，需在对外发布/继续沿用前整改或补证：①价格与配置适用范围披露不充分（“12.38万元起”未标明版本、价格口径与有效期，页面同时并列多款车系价格）；②大量量化性能宣称缺少对比基准与测试条件（热效率>43%、运算速度提升约50%、系统冗余减少70%、NVH性能提升10%、有效承托长度接近1.7米、933mm腿部空间等），属“需进一步核验的事实”，在证明材料到位前不得据此认定虚假；③智能驾驶功能以英文缩写罗列且无功能边界、驾驶员责任与OTA说明，页面底部又出现“城市NOA”“高速NOA”等问答标题，存在功能夸大暗示与误用风险；④预约表单收集手机号并涉及《个人信息共享清单》，未见告知同意与勾选状态的可核验证据；⑤“豪车怀挡设计”“无限接近EV的操控感受”等主观比较性表述缺乏依据支撑。建议按下述 issues 分级处理：高风险项优先整改，中风险项限期补充实验报告/技术说明与免责标注，低风险项做文案与展示优化。",
+      "skill_conclusion": "未发现明显风险",
+      "baseline_issue_count": 10,
+      "skill_issue_count": 0,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "safety_claim",
+        "superlative"
+      ],
+      "skill_families": [],
+      "ground_truth_families": [
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0,
+        "recall": 0,
+        "f1": null
+      },
+      "skill_metric": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0,
+        "f1": null
+      },
+      "baseline_quote_traceability": {
+        "quoted": 10,
+        "traceable": 10,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 0,
+        "traceable": 0,
+        "rate": null
+      },
+      "baseline_basis": {
+        "total": 10,
+        "recognized": 10,
+        "article": 10,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 0,
+        "recognized": 0,
+        "article": 0,
+        "recognized_rate": null,
+        "article_rate": null
+      },
+      "baseline_citation_mix": {
+        "广告法": 9,
+        "反不正当竞争法": 4,
+        "广告绝对化用语执法指南": 2,
+        "消费者权益保护法": 8,
+        "民法典": 0,
+        "明码标价": 2,
+        "工信部": 2,
+        "个人信息保护法": 1,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 1
+      },
+      "skill_citation_mix": {
+        "广告法": 0,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.8,
+      "skill_evidence_caution_rate": null,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": null,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 69.990644,
+        "response_bytes": 22741,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1363,
+          "completion_tokens": 5117,
+          "total_tokens": 6480,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 10.064256,
+        "response_bytes": 2065,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 14582,
+          "completion_tokens": 476,
+          "total_tokens": 15058,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "baseline_better",
+      "assessment_note": "B 输出零 issues，漏掉 A/GT 已识别的参数、价格、智能驾驶、隐私和免责声明问题，属于明显退化。"
+    },
+    {
+      "sample_id": "M29",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改与核验的合规风险，未发现可直接认定的虚假宣传",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 10,
+      "skill_issue_count": 2,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "superlative"
+      ],
+      "skill_families": [
+        "benefit_promotion",
+        "superlative"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion"
+      ],
+      "baseline_metric": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1,
+        "f1": 0.4
+      },
+      "skill_metric": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "baseline_quote_traceability": {
+        "quoted": 10,
+        "traceable": 10,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 2,
+        "traceable": 2,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 10,
+        "recognized": 10,
+        "article": 10,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 2,
+        "recognized": 2,
+        "article": 2,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 10,
+        "反不正当竞争法": 3,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 6,
+        "民法典": 0,
+        "明码标价": 1,
+        "工信部": 0,
+        "个人信息保护法": 1,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 2
+      },
+      "skill_citation_mix": {
+        "广告法": 2,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.8,
+      "skill_evidence_caution_rate": 1,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 54.22936,
+        "response_bytes": 16635,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 1360,
+          "completion_tokens": 3666,
+          "total_tokens": 5026,
+          "cached_tokens": 0
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 14.650773,
+        "response_bytes": 4089,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 14579,
+          "completion_tokens": 1023,
+          "total_tokens": 15602,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "baseline_broader",
+      "assessment_note": "B 只保留限时价格和德系工艺，漏掉 A 的智驾、油耗、配置、隐私和材料完整性问题。"
+    },
+    {
+      "sample_id": "M30",
+      "ground_truth_status": "independent_preliminary",
+      "metric_eligible": true,
+      "baseline_structured": true,
+      "skill_structured": true,
+      "baseline_conclusion": "存在需整改与核验的合规风险（未见已证实违法情形）",
+      "skill_conclusion": "需修改",
+      "baseline_issue_count": 17,
+      "skill_issue_count": 3,
+      "baseline_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence",
+        "safety_claim"
+      ],
+      "skill_families": [
+        "ability_overclaim",
+        "benefit_promotion",
+        "parameter_evidence"
+      ],
+      "ground_truth_families": [
+        "benefit_promotion",
+        "parameter_evidence"
+      ],
+      "baseline_metric": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1,
+        "f1": 0.6666666666666666
+      },
+      "skill_metric": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1,
+        "f1": 0.8
+      },
+      "baseline_quote_traceability": {
+        "quoted": 17,
+        "traceable": 17,
+        "rate": 1
+      },
+      "skill_quote_traceability": {
+        "quoted": 3,
+        "traceable": 3,
+        "rate": 1
+      },
+      "baseline_basis": {
+        "total": 17,
+        "recognized": 17,
+        "article": 17,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "skill_basis": {
+        "total": 3,
+        "recognized": 3,
+        "article": 3,
+        "recognized_rate": 1,
+        "article_rate": 1
+      },
+      "baseline_citation_mix": {
+        "广告法": 16,
+        "反不正当竞争法": 9,
+        "广告绝对化用语执法指南": 0,
+        "消费者权益保护法": 12,
+        "民法典": 5,
+        "明码标价": 2,
+        "工信部": 1,
+        "个人信息保护法": 2,
+        "专利法": 0,
+        "价格行为合规指南": 0,
+        "GB/T": 3
+      },
+      "skill_citation_mix": {
+        "广告法": 3,
+        "反不正当竞争法": 0,
+        "广告绝对化用语执法指南": 1,
+        "消费者权益保护法": 0,
+        "民法典": 0,
+        "明码标价": 0,
+        "工信部": 0,
+        "个人信息保护法": 0,
+        "专利法": 0,
+        "价格行为合规指南": 1,
+        "GB/T": 0
+      },
+      "baseline_evidence_caution_rate": 0.8235294117647058,
+      "skill_evidence_caution_rate": 0.3333333333333333,
+      "baseline_actionable_rate": 1,
+      "skill_actionable_rate": 1,
+      "baseline_boundary_flags": 0,
+      "skill_boundary_flags": 0,
+      "baseline_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 100.872836,
+        "response_bytes": 33225,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 5288,
+          "completion_tokens": 7562,
+          "total_tokens": 12850,
+          "cached_tokens": 5120
+        }
+      },
+      "skill_call": {
+        "http_status": 200,
+        "curl_exit": 0,
+        "api_error": null,
+        "time_total_seconds": 22.39291,
+        "response_bytes": 6780,
+        "finish_reason": "stop",
+        "usage": {
+          "prompt_tokens": 18507,
+          "completion_tokens": 1694,
+          "total_tokens": 20201,
+          "cached_tokens": 13312
+        }
+      },
+      "skill_validation_passed": true,
+      "skill_validation_problems": [],
+      "assessment": "skill_better_focus",
+      "assessment_note": "B 保留保养权益冲突、越野能力边界和关键参数核验；A 还覆盖 L2 责任、质保、涉水和 Cookie 同意，需人工决定取舍。"
+    }
+  ],
+  "manual_case_assessments": {
+    "M01": {
+      "assessment": "supplement_only",
+      "note": "B 将 L4 边界、全球/同级主张、电池安全和权益条件合并为较少的可执行风险；因事后补建 GT，不纳入主 P/R/F1。"
+    },
+    "M02": {
+      "assessment": "skill_better_focus",
+      "note": "B 从 A 的大量重复比较/参数问题中保留核心最高级、主动安全、证据和权益问题；baseline 首次完整重试证据已保留。"
+    },
+    "M03": {
+      "assessment": "mixed",
+      "note": "B 明确驾驶辅助和无条件安全保证，减少重复；但相较 A 少覆盖价格、第三方比较和认证边界。"
+    },
+    "M04": {
+      "assessment": "skill_better_focus",
+      "note": "B 保留全场景智驾、销量第一、制动比较和权益四个主风险，去重明显；未来 OTA 与第三方背书细节需人工复核。"
+    },
+    "M05": {
+      "assessment": "supplement_only",
+      "note": "B 聚焦终身质保口径冲突和单方变更条款；A 还列出金融、抵扣券、救援和价格待核验项。因事后补建 GT，不纳入主 P/R/F1。"
+    },
+    "M06": {
+      "assessment": "mixed",
+      "note": "B 抓到 0 息、终身质保和单方变更三项核心风险；同时两次历史 Skill 输出存在确定性校验 Bad Case。"
+    },
+    "M07": {
+      "assessment": "mixed",
+      "note": "B 聚焦保养承诺、变更权、回购和金融条件；A 对金融、智驾与长期服务覆盖更广，但有较多重复/低优先事项。"
+    },
+    "M08": {
+      "assessment": "baseline_broader",
+      "note": "B 只保留变更权和 OTA；A 还明确材料不完整、限量/售罄/定金和价格核验，B 存在漏报。"
+    },
+    "M09": {
+      "assessment": "skill_better_focus",
+      "note": "B 对高风险电池/智驾/安全和促销边界去重更强；A 覆盖更广但重复较多，需检查 B 是否漏掉金融和过期促销。"
+    },
+    "M10": {
+      "assessment": "supplement_only",
+      "note": "B 在 baseline 未形成 issues 数组时仍识别最高级、安全保证、电网断言和技术参数；因事后补建 GT，不纳入主 P/R/F1。"
+    },
+    "M11": {
+      "assessment": "skill_better_focus",
+      "note": "B 聚焦爆胎稳定、全场景泊车/安全拉满、140km/h 与 DMS 效果，减少 A 的重复；应保留其正常披露边界。"
+    },
+    "M12": {
+      "assessment": "mixed",
+      "note": "B 重点识别辅助驾驶、续航/充电和比较主张；A 的促销/权益与若干引证细节覆盖更全。"
+    },
+    "M13": {
+      "assessment": "mixed",
+      "note": "B 对智能驾驶边界、最高级和参数证据去重较好；确定性校验失败显示其理由越过了输入证据边界。"
+    },
+    "M14": {
+      "assessment": "skill_better_focus",
+      "note": "B 保留无条件安全/自动驾驶与最高级问题，减少 A 的低价值重复；法源和保险/权益细节仍需人工核对。"
+    },
+    "M15": {
+      "assessment": "mixed",
+      "note": "B 对核心参数证据集中，但 A 的智能驾驶、价格和条件披露覆盖更广；不能以问题数量单独判优。"
+    },
+    "M16": {
+      "assessment": "mixed",
+      "note": "B 对安全、测试条件和配置边界较集中；baseline 重试后完整响应已保留，Skill 的确定性校验失败仍作为 Bad Case。"
+    },
+    "M17": {
+      "assessment": "skill_better_focus",
+      "note": "B 对动力/安全/驾驶辅助的证据边界更结构化；baseline 曾遇 429，重试与首次记录均保留。"
+    },
+    "M18": {
+      "assessment": "mixed",
+      "note": "B 聚焦小米电机/车身尺寸/赛道纪录和能力边界；baseline 首次截断、技术重试与账户失败历史均可追溯。"
+    },
+    "M19": {
+      "assessment": "skill_better_focus",
+      "note": "B 聚焦全场景智驾、同级比较和销量证据；A 有更多营销/参数细项，但 B 的结构更可审查。"
+    },
+    "M20": {
+      "assessment": "mixed_degradation",
+      "note": "B 显著去重并覆盖核心性能/智驾/专利/数据问题，但 3 项理由被确定性校验判定引入无原文版式事实，属于证据边界退化。"
+    },
+    "M21": {
+      "assessment": "mixed_degradation",
+      "note": "B 准确集中于电池/续航/充电内部矛盾，却漏掉 A 的隐私、促销和安全责任项，且 1 项理由越过布局证据边界。"
+    },
+    "M22": {
+      "assessment": "skill_better_boundary",
+      "note": "B 在 image-only 正文上没有臆测图片内容，保留有奖销售与奖品条件核验；这是证据边界改善。"
+    },
+    "M23": {
+      "assessment": "skill_better_boundary",
+      "note": "B 对纯图片回收公告不虚构法律风险，未生成 substantive issues；A 的范围局限与图片版本核验说明更完整。"
+    },
+    "M24": {
+      "assessment": "mixed_degradation",
+      "note": "B 新增自动驾驶术语风险并保留排名/销量口径，但漏掉 A 的财务、前瞻、合作方和隐私披露。"
+    },
+    "M25": {
+      "assessment": "skill_better_focus",
+      "note": "B 保留全球纪录、抽奖、对标与销量/状态核验，较 A 更去重；飞行汽车资质和赛事授权仍属可用的待核验点。"
+    },
+    "M26": {
+      "assessment": "skill_better_focus",
+      "note": "B 抓住补能绝对承诺、行业领先、首创和 L3 边界；A 还覆盖服务、质量承诺、数据和第三方合作。"
+    },
+    "M27": {
+      "assessment": "mixed_degradation",
+      "note": "B 保留 L4/L3、全球顶尖和巅峰表述，但漏掉 A 的安全守护、四款车色、座椅与 Qwen 授权/能力边界。"
+    },
+    "M28": {
+      "assessment": "baseline_better",
+      "note": "B 输出零 issues，漏掉 A/GT 已识别的参数、价格、智能驾驶、隐私和免责声明问题，属于明显退化。"
+    },
+    "M29": {
+      "assessment": "baseline_broader",
+      "note": "B 只保留限时价格和德系工艺，漏掉 A 的智驾、油耗、配置、隐私和材料完整性问题。"
+    },
+    "M30": {
+      "assessment": "skill_better_focus",
+      "note": "B 保留保养权益冲突、越野能力边界和关键参数核验；A 还覆盖 L2 责任、质保、涉水和 Cookie 同意，需人工决定取舍。"
+    }
+  }
+}

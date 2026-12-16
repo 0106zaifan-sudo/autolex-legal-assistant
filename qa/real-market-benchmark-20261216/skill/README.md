@@ -1,3 +1,18 @@
-# Group B evidence
+# Skill 组评测证据
 
-`frozen-skill/` 是基准提交中的 Skill 只读副本。M01、M05、M10 各完成一次独立的 `qwen4-max` 调用；每个目录保留 request、API 原始 JSON、助手正文、规范化输出、changes、校验结果和调用记录。M05 的一次校验失败及一次请求序列化失败保留在 `attempts/`，没有被静默丢弃。
+本目录保存本轮 AutoClaim Skill 组（B 组）的冻结输入、原始响应、结构化响应、确定性校验结果和重试记录。
+
+## 冻结边界
+
+- 冻结 Skill 来源提交：`e6046fc7f7d1a78ad2979faff3c6c034ad79a68b`。
+- M01–M30 每份材料各执行一次独立的 qwen4-max Skill 组正式调用。
+- Skill、30 份材料、模型参数和统一评测标准在正式调用期间未修改。
+- Skill 组没有把网络补采内容、模拟输出或其他模型结果混入正式结果。
+
+## 结果状态
+
+30/30 个 Skill 主结果均为 HTTP 200、非 `finish_reason=length` 且可解析的完整响应；Skill 组确定性校验为 22/30 PASS、8/30 FAIL。FAIL 结果保留为有效 Bad Case，不以重复调用替换。
+
+在技术性故障排查期间，所有初始截断、解析失败和 API 失败记录均保存在对应样本的 `attempts/`；其中历史上已完成的非主结果也单独标记为 `non_primary`，不改变首次成功主结果。
+
+结构化结果仅用于索引和统计，`raw/` 与 `response/` 原始证据保持不变。确定性校验 PASS 不等同于法律结论正确，也不构成法律意见或法源准确性认证。

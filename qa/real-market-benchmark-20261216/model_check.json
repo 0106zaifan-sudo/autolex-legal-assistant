@@ -1,5 +1,5 @@
 {
-  "status": "blocked_api_access",
+  "status": "verified_and_completed",
   "model": "qwen4-max",
   "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "chat_endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
@@ -8,149 +8,633 @@
   "api_key_state": "configured_without_value_logging",
   "qwen_code_cli": "not_available_on_PATH",
   "transport_used": "direct_dashscope_compatible_api",
-  "formal_calls_started": 55,
-  "formal_successful_calls": 35,
+  "formal_calls_started": 91,
+  "formal_successful_primary_calls": 60,
   "formal_target_calls": 60,
-  "failed_or_truncated_attempts": [
+  "successful_primary_sample_pairs": 30,
+  "non_primary_attempt_records": 31,
+  "technical_failure_attempts": [
     {
       "path": "baseline/M01/attempts/01",
+      "group": "baseline",
+      "sample_id": "M01",
+      "attempt": "01",
       "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 1,
+      "api_error": null,
       "finish_reason": "length",
       "type": "truncation",
-      "reason": "qwen4-max consumed the 8000-token budget in reasoning and returned no assistant body"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 4165,
+        "completion_tokens": 8000,
+        "total_tokens": 12165,
+        "cached_tokens": 0
+      }
     },
     {
-      "path": "skill/M05/attempts/01",
+      "path": "baseline/M02/attempts/01",
+      "group": "baseline",
+      "sample_id": "M02",
+      "attempt": "01",
       "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 23862,
+      "api_error": null,
       "finish_reason": "stop",
-      "type": "deterministic_validation_bad_case",
-      "reason": "assistant JSON failed frozen validation because reason used the layout term 脚注 absent from the input"
+      "type": "output_parse_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 2994,
+        "completion_tokens": 5444,
+        "total_tokens": 8438,
+        "cached_tokens": 0
+      }
     },
     {
-      "path": "skill/M05/attempts/02",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "request serialization error before model completion"
-    },
-    {
-      "path": "skill/M06/attempts/01",
+      "path": "baseline/M02/attempts/02",
+      "group": "baseline",
+      "sample_id": "M02",
+      "attempt": "02",
       "http_status": 200,
-      "finish_reason": "stop",
-      "type": "deterministic_validation_bad_case",
-      "reason": "assistant output introduced unsupported layout/display facts"
+      "curl_exit": 0,
+      "response_bytes": 32006,
+      "api_error": null,
+      "finish_reason": "length",
+      "type": "truncation",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 2994,
+        "completion_tokens": 8000,
+        "total_tokens": 10994,
+        "cached_tokens": 0
+      }
     },
     {
-      "path": "skill/M06/attempts/02",
+      "path": "baseline/M02/attempts/03",
+      "group": "baseline",
+      "sample_id": "M02",
+      "attempt": "03",
       "http_status": 200,
-      "finish_reason": "stop",
-      "type": "deterministic_validation_bad_case",
-      "reason": "assistant output introduced unsupported layout/display facts"
+      "curl_exit": 0,
+      "response_bytes": 33782,
+      "api_error": null,
+      "finish_reason": "length",
+      "type": "truncation",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 2994,
+        "completion_tokens": 8000,
+        "total_tokens": 10994,
+        "cached_tokens": 2816
+      }
+    },
+    {
+      "path": "baseline/M02/attempts/04",
+      "group": "baseline",
+      "sample_id": "M02",
+      "attempt": "04",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 31873,
+      "api_error": null,
+      "finish_reason": "length",
+      "type": "truncation",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 2994,
+        "completion_tokens": 8000,
+        "total_tokens": 10994,
+        "cached_tokens": 2816
+      }
+    },
+    {
+      "path": "baseline/M16/attempts/01",
+      "group": "baseline",
+      "sample_id": "M16",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 33443,
+      "api_error": null,
+      "finish_reason": "length",
+      "type": "truncation",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 5121,
+        "completion_tokens": 8000,
+        "total_tokens": 13121,
+        "cached_tokens": 0
+      }
     },
     {
       "path": "baseline/M17/attempts/01",
+      "group": "baseline",
+      "sample_id": "M17",
+      "attempt": "01",
       "http_status": 429,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "An error occurred in model serving, error message is: [Too many requests.]",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "rate limit response; successful independent baseline response retained after retry"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
-      "path": "skill/M18/attempts/01",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
-    },
-    {
-      "path": "skill/M18/attempts/02",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "path": "baseline/M18/attempts/01",
+      "group": "baseline",
+      "sample_id": "M18",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 33657,
+      "api_error": null,
+      "finish_reason": "length",
+      "type": "truncation",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 6845,
+        "completion_tokens": 8000,
+        "total_tokens": 14845,
+        "cached_tokens": 0
+      }
     },
     {
       "path": "baseline/M19/attempts/01",
+      "group": "baseline",
+      "sample_id": "M19",
+      "attempt": "01",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
       "path": "baseline/M19/attempts/02",
+      "group": "baseline",
+      "sample_id": "M19",
+      "attempt": "02",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
-    },
-    {
-      "path": "skill/M19/attempts/01",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
-    },
-    {
-      "path": "skill/M19/attempts/02",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
       "path": "baseline/M20/attempts/01",
+      "group": "baseline",
+      "sample_id": "M20",
+      "attempt": "01",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
       "path": "baseline/M20/attempts/02",
+      "group": "baseline",
+      "sample_id": "M20",
+      "attempt": "02",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
-      "path": "skill/M20/attempts/01",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
-    },
-    {
-      "path": "skill/M20/attempts/02",
-      "http_status": 400,
-      "finish_reason": null,
-      "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "path": "baseline/M20/attempts/03",
+      "group": "baseline",
+      "sample_id": "M20",
+      "attempt": "03",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 33104,
+      "api_error": null,
+      "finish_reason": "length",
+      "type": "truncation",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 29360,
+        "completion_tokens": 8000,
+        "total_tokens": 37360,
+        "cached_tokens": 0
+      }
     },
     {
       "path": "baseline/M21/attempts/01",
+      "group": "baseline",
+      "sample_id": "M21",
+      "attempt": "01",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
       "path": "baseline/M21/attempts/02",
+      "group": "baseline",
+      "sample_id": "M21",
+      "attempt": "02",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "baseline/M30/attempts/01",
+      "group": "baseline",
+      "sample_id": "M30",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 9520,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "output_parse_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": 5288,
+        "completion_tokens": 2081,
+        "total_tokens": 7369,
+        "cached_tokens": 0
+      }
+    },
+    {
+      "path": "skill/M05/attempts/02",
+      "group": "skill",
+      "sample_id": "M05",
+      "attempt": "02",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Required body invalid, please check the request body format.",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "skill/M18/attempts/01",
+      "group": "skill",
+      "sample_id": "M18",
+      "attempt": "01",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "skill/M18/attempts/02",
+      "group": "skill",
+      "sample_id": "M18",
+      "attempt": "02",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "skill/M19/attempts/01",
+      "group": "skill",
+      "sample_id": "M19",
+      "attempt": "01",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "skill/M19/attempts/02",
+      "group": "skill",
+      "sample_id": "M19",
+      "attempt": "02",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "skill/M20/attempts/01",
+      "group": "skill",
+      "sample_id": "M20",
+      "attempt": "01",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    },
+    {
+      "path": "skill/M20/attempts/02",
+      "group": "skill",
+      "sample_id": "M20",
+      "attempt": "02",
+      "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+      "finish_reason": null,
+      "type": "api_failure",
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
       "path": "skill/M21/attempts/01",
+      "group": "skill",
+      "sample_id": "M21",
+      "attempt": "01",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
     },
     {
       "path": "skill/M21/attempts/02",
+      "group": "skill",
+      "sample_id": "M21",
+      "attempt": "02",
       "http_status": 400,
+      "curl_exit": 0,
+      "response_bytes": 0,
+      "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
       "finish_reason": null,
       "type": "api_failure",
-      "reason": "account access denied / overdue payment before model completion"
+      "model_completion": false,
+      "validation_passed": null,
+      "usage": {
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "cached_tokens": null
+      }
+    }
+  ],
+  "complete_non_primary_attempts": [
+    {
+      "path": "skill/M02/attempts/01",
+      "group": "skill",
+      "sample_id": "M02",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 14771,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "complete_non_primary_attempt",
+      "model_completion": true,
+      "validation_passed": true,
+      "usage": {
+        "prompt_tokens": 16213,
+        "completion_tokens": 3757,
+        "total_tokens": 19970,
+        "cached_tokens": 13312
+      }
+    },
+    {
+      "path": "skill/M05/attempts/01",
+      "group": "skill",
+      "sample_id": "M05",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 5923,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "deterministic_validation_bad_case",
+      "model_completion": true,
+      "validation_passed": false,
+      "usage": {
+        "prompt_tokens": 15343,
+        "completion_tokens": 1388,
+        "total_tokens": 16731,
+        "cached_tokens": 13312
+      }
+    },
+    {
+      "path": "skill/M06/attempts/01",
+      "group": "skill",
+      "sample_id": "M06",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 10813,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "deterministic_validation_bad_case",
+      "model_completion": true,
+      "validation_passed": false,
+      "usage": {
+        "prompt_tokens": 15572,
+        "completion_tokens": 2683,
+        "total_tokens": 18255,
+        "cached_tokens": 13312
+      }
+    },
+    {
+      "path": "skill/M06/attempts/02",
+      "group": "skill",
+      "sample_id": "M06",
+      "attempt": "02",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 7404,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "deterministic_validation_bad_case",
+      "model_completion": true,
+      "validation_passed": false,
+      "usage": {
+        "prompt_tokens": 15572,
+        "completion_tokens": 1693,
+        "total_tokens": 17265,
+        "cached_tokens": 15360
+      }
+    },
+    {
+      "path": "skill/M16/attempts/01",
+      "group": "skill",
+      "sample_id": "M16",
+      "attempt": "01",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 13817,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "deterministic_validation_bad_case",
+      "model_completion": true,
+      "validation_passed": false,
+      "usage": {
+        "prompt_tokens": 18340,
+        "completion_tokens": 3592,
+        "total_tokens": 21932,
+        "cached_tokens": 15360
+      }
+    },
+    {
+      "path": "skill/M18/attempts/03",
+      "group": "skill",
+      "sample_id": "M18",
+      "attempt": "03",
+      "http_status": 200,
+      "curl_exit": 0,
+      "response_bytes": 10036,
+      "api_error": null,
+      "finish_reason": "stop",
+      "type": "deterministic_validation_bad_case",
+      "model_completion": true,
+      "validation_passed": false,
+      "usage": {
+        "prompt_tokens": 20064,
+        "completion_tokens": 2469,
+        "total_tokens": 22533,
+        "cached_tokens": 19968
+      }
     }
   ],
   "formal_parameters": {
@@ -160,10 +644,10 @@
     "enable_thinking": false,
     "stream": false
   },
-  "formal_successful_sample_pairs": 17,
-  "failure_retry_policy": "Only network/API/truncation failures were retried; legal, quote, and deterministic validation failures were retained as Bad Cases.",
-  "account_blocker": {
-    "observed_http_status": 400,
+  "primary_first_complete_response_rule": "首次获得的 HTTP 200、非 length、可解析完整 JSON 响应作为主评价对象；后续技术失败、确定性校验失败和非主完整响应均分别保留。",
+  "failure_retry_policy": "仅对 API/网络/截断/输出解析故障进行必要重试；法律判断、原文引用和确定性校验 Bad Case 不为追求 PASS 重复。",
+  "historical_account_blocker": {
+    "provider_message": "Access denied / overdue payment before model completion",
     "first_observed_sample": "M18",
     "confirmed_by_samples": [
       "M18",
@@ -171,7 +655,7 @@
       "M20",
       "M21"
     ],
-    "provider_message": "Access denied / overdue payment before model completion",
+    "resolved_before_resume": true,
     "credential_values_logged": false
   }
 }

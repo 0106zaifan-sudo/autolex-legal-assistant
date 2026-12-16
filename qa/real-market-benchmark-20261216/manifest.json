@@ -1552,13 +1552,11 @@
     }
   ],
   "blockers": [
-    "Cloud environment restricted egress allowlist currently permits dashscope.aliyuncs.com and presets, not the candidate source domains.",
-    "Representative official URLs returned CONNECT tunnel failed, response 403.",
-    "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
-    "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
+    "历史官方站点采集代理阻塞及百炼账户欠费阻塞均已解除；原始证据和失败记录保留在 collection-blocked.md 与 attempts/。",
+    "当前无活动评测阻塞；法律质量指标仍标注为 independent preliminary，待人工法务复核。"
   ],
-  "last_updated_at_utc": "2026-12-16T13:05:01Z",
-  "resume_note": "30/30 samples have two successful formal calls; 60/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T13:24:01Z",
+  "resume_note": "30/30 samples have two successful primary formal calls; 60/60 primary formal calls succeeded. 31 non-primary attempt records are preserved separately.",
   "formal_ab_calls_target": 60,
   "formal_ab_calls_successful": 60,
   "failed_attempts_recorded": [
@@ -1597,18 +1595,73 @@
   "formal_ab_calls_started": 91,
   "sample_count_official": 30,
   "evaluation_blocker": {
-    "provider": "DashScope compatible API",
-    "model": "qwen4-max",
-    "observed_http_status": 400,
-    "reason": "Access denied, please make sure your account is in good standing; overdue payment message returned before model completion.",
-    "first_observed_sample": "M18",
-    "confirmed_by_samples": [
-      "M18",
-      "M19",
-      "M20",
-      "M21"
-    ],
-    "complete_model_response_obtained": false,
-    "action_required": "Restore the authorized DashScope account or provide an authorized working runtime credential; do not rerun completed samples."
-  }
+    "status": "resolved_historical_blocker",
+    "historical": {
+      "status": "resolved_historical_blocker",
+      "historical": {
+        "status": "resolved_historical_blocker",
+        "historical": {
+          "provider": "DashScope compatible API",
+          "model": "qwen4-max",
+          "observed_http_status": 400,
+          "reason": "Access denied, please make sure your account is in good standing; overdue payment message returned before model completion.",
+          "first_observed_sample": "M18",
+          "confirmed_by_samples": [
+            "M18",
+            "M19",
+            "M20",
+            "M21"
+          ],
+          "complete_model_response_obtained": false,
+          "action_required": "Restore the authorized DashScope account or provide an authorized working runtime credential; do not rerun completed samples."
+        },
+        "account_state_at_resume": "DashScope call returned HTTP 200 for resumed samples; credential values not logged",
+        "active_blocker": false,
+        "resolved_at_utc": "2026-12-16T13:12:14Z"
+      },
+      "account_state_at_resume": "DashScope call returned HTTP 200 for resumed samples; credential values not logged",
+      "active_blocker": false,
+      "resolved_at_utc": "2026-12-16T13:12:57Z"
+    },
+    "account_state_at_resume": "DashScope call returned HTTP 200 for resumed samples; credential values not logged",
+    "active_blocker": false,
+    "resolved_at_utc": "2026-12-16T13:24:01Z"
+  },
+  "evaluation_completed_at_utc": "2026-12-16T13:24:01Z",
+  "non_primary_attempt_records": 31,
+  "non_primary_complete_attempts": [
+    "skill/M02/attempts/01",
+    "skill/M05/attempts/01",
+    "skill/M06/attempts/01",
+    "skill/M06/attempts/02",
+    "skill/M16/attempts/01",
+    "skill/M18/attempts/03"
+  ],
+  "technical_failure_attempts": [
+    "baseline/M01/attempts/01",
+    "baseline/M02/attempts/01",
+    "baseline/M02/attempts/02",
+    "baseline/M02/attempts/03",
+    "baseline/M02/attempts/04",
+    "baseline/M16/attempts/01",
+    "baseline/M17/attempts/01",
+    "baseline/M18/attempts/01",
+    "baseline/M19/attempts/01",
+    "baseline/M19/attempts/02",
+    "baseline/M20/attempts/01",
+    "baseline/M20/attempts/02",
+    "baseline/M20/attempts/03",
+    "baseline/M21/attempts/01",
+    "baseline/M21/attempts/02",
+    "baseline/M30/attempts/01",
+    "skill/M05/attempts/02",
+    "skill/M18/attempts/01",
+    "skill/M18/attempts/02",
+    "skill/M19/attempts/01",
+    "skill/M19/attempts/02",
+    "skill/M20/attempts/01",
+    "skill/M20/attempts/02",
+    "skill/M21/attempts/01",
+    "skill/M21/attempts/02"
+  ]
 }
