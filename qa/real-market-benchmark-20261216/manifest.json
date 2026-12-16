@@ -850,7 +850,7 @@
       "source_url": "https://www.zeekrlife.com/zh-cn/zeekr7x",
       "focus": "终身质保、免费充电",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed_with_failures",
       "excluded_brand_match": [],
       "final_url": "https://www.zeekrlife.com/zh-cn/zeekr7x",
       "publication_date": null,
@@ -877,6 +877,24 @@
         "original_candidate_source_url": "https://www1.xinhuanet.com/auto/20261128/d33ee30f100d4be4955112c875a93138/c.html",
         "reason": "极氪官方产品页为动态壳，正文数据来自官方站点公开 JSON；模型输入为该官方数据文本。",
         "final_official_source_url": "https://www.zeekrlife.com/zh-cn/zeekr7x"
+      },
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 0,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "42e0b82cf1f6e00ffe28b44a0d3f0953ee4dd32ed0f682e2dd793d01760c7a71",
+        "baseline_evidence": "baseline/M19/attempts/02",
+        "skill_evidence": "skill/M19/attempts/02",
+        "skill_validation": null,
+        "failed_attempts_recorded": [
+          "baseline/M19/attempts/01",
+          "baseline/M19/attempts/02",
+          "skill/M19/attempts/01",
+          "skill/M19/attempts/02"
+        ]
       }
     },
     {
@@ -1314,20 +1332,32 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:17:10Z",
+  "last_updated_at_utc": "2026-12-16T12:18:09Z",
   "resume_note": "17/30 samples have two successful formal calls; 35/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
   "formal_ab_calls_successful": 35,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "baseline/M17/attempts/01",
+    "baseline/M19/attempts/01",
+    "baseline/M19/attempts/02",
+    "baseline/M20/attempts/01",
+    "baseline/M20/attempts/02",
+    "baseline/M21/attempts/01",
+    "baseline/M21/attempts/02",
     "skill/M05/attempts/01",
     "skill/M05/attempts/02",
     "skill/M06/attempts/01",
     "skill/M06/attempts/02",
     "skill/M18/attempts/01",
-    "skill/M18/attempts/02"
+    "skill/M18/attempts/02",
+    "skill/M19/attempts/01",
+    "skill/M19/attempts/02",
+    "skill/M20/attempts/01",
+    "skill/M20/attempts/02",
+    "skill/M21/attempts/01",
+    "skill/M21/attempts/02"
   ],
-  "formal_ab_calls_started": 43,
+  "formal_ab_calls_started": 55,
   "sample_count_official": 30
 }
