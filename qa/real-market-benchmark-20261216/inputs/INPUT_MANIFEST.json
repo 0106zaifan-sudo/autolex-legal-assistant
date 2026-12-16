@@ -1,0 +1,26 @@
+{
+  "status": "frozen_partial",
+  "frozen_sample_ids": [
+    "M01",
+    "M05",
+    "M10"
+  ],
+  "common_input_rule": "A and B receive byte-identical input files and the same source metadata; candidate focus is excluded.",
+  "samples": [
+    {
+      "id": "M01",
+      "input": "M01.txt",
+      "source": "../sources/M01/collection.json"
+    },
+    {
+      "id": "M05",
+      "input": "M05.txt",
+      "source": "../sources/M05/collection.json"
+    },
+    {
+      "id": "M10",
+      "input": "M10.txt",
+      "source": "../sources/M10/collection.json"
+    }
+  ]
+}

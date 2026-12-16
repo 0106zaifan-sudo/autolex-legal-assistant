@@ -1,0 +1,35 @@
+{
+  "id": "M10",
+  "brand": "比亚迪",
+  "material": "第二代刀片电池及闪充技术",
+  "source_type": "官方新闻稿",
+  "source_url": "https://www.byd.com/cn/detail617",
+  "final_url": "https://www.byd.com/cn/detail617",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T10:18:43Z",
+  "publication_date": "2026-03-06 10:35:11",
+  "activity_period": null,
+  "date_note": "页面标注“发布于2026-03-06 10:35:11”，正文称发布会于2026年3月5日举行。",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "ca7b79472aba9c8e7703ba4eeabc103f8d363e3f47c86e6e251a6bb27ac30a47",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "250d8f5d5384d46620baf2a2c986459f9bb2c6907b2627e6134be9888fa777a9",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; it does not receive this collection record or candidate focus."
+}

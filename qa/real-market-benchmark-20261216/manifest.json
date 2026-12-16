@@ -6,8 +6,8 @@
   "model_target": "qwen4-max",
   "source_register_status": "candidate_register_with_frozen_samples",
   "sample_count_candidate": 30,
-  "sample_count_frozen": 2,
-  "official_materials_collected": 2,
+  "sample_count_frozen": 3,
+  "official_materials_collected": 3,
   "ab_pairs_completed": 0,
   "nio_exclusion_check": {
     "excluded_brands": [
@@ -166,9 +166,23 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.byd.com/cn/detail617",
       "focus": "SOC、充电、低温条件",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.byd.com/cn/detail617",
+      "publication_date": "2026-03-06 10:35:11",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T10:18:43Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "ca7b79472aba9c8e7703ba4eeabc103f8d363e3f47c86e6e251a6bb27ac30a47",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "250d8f5d5384d46620baf2a2c986459f9bb2c6907b2627e6134be9888fa777a9",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
+      },
+      "collection_note": "页面标注“发布于2026-03-06 10:35:11”，正文称发布会于2026年3月5日举行。"
     },
     {
       "id": "M11",
