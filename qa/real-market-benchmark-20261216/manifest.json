@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 10,
+  "ab_pairs_completed": 11,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -475,7 +475,7 @@
       "source_url": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
       "focus": "交付补偿、产品参数",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
       "publication_date": null,
@@ -490,7 +490,23 @@
         "screenshot": null,
         "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
       },
-      "collection_note": "官方产品页未提供独立发布日期，按未提供记录；页面产品和条件信息作为冻结文本。"
+      "collection_note": "官方产品页未提供独立发布日期，按未提供记录；页面产品和条件信息作为冻结文本。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "8ec0cbf4333126b1cff04ce6f7050d8a5c2fe9bb1c829e90d15abac87125136c",
+        "baseline_evidence": "baseline/M11",
+        "skill_evidence": "skill/M11",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M12",
@@ -1181,10 +1197,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T11:57:40Z",
-  "resume_note": "10/30 samples have two successful formal calls; 20/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T11:59:29Z",
+  "resume_note": "11/30 samples have two successful formal calls; 22/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 20,
+  "formal_ab_calls_successful": 22,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
@@ -1192,6 +1208,6 @@
     "skill/M06/attempts/01",
     "skill/M06/attempts/02"
   ],
-  "formal_ab_calls_started": 25,
+  "formal_ab_calls_started": 27,
   "sample_count_official": 30
 }
