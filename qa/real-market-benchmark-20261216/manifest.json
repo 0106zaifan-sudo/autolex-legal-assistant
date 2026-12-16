@@ -1,13 +1,13 @@
 {
-  "status": "blocked_before_collection",
+  "status": "partial_collection_in_progress",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
   "model_target": "qwen4-max",
-  "source_register_status": "candidate_sources_only_not_collected_or_tested",
+  "source_register_status": "candidate_register_with_frozen_samples",
   "sample_count_candidate": 30,
-  "sample_count_frozen": 0,
-  "official_materials_collected": 0,
+  "sample_count_frozen": 1,
+  "official_materials_collected": 1,
   "ab_pairs_completed": 0,
   "nio_exclusion_check": {
     "excluded_brands": [
@@ -30,9 +30,23 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.xiaopeng.com/news/company_news/5529.html",
       "focus": "续航、技术比较、购车补贴",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.xiaopeng.com/news/company_news/5529.html",
+      "publication_date": "2026-01-08",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T10:18:43Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "f1a477863b5149d8ff4ed9222e1a58cb387ad633f5e998981b562a8e1047f241",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "74ee891cd557d0f1ea9adf07d8d340184d6a640280d248c3bd75c29f91e72938",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
+      },
+      "collection_note": "页面标注“来自小鹏汽车2026/01/08”，正文导语标注2026年1月8日、广州。"
     },
     {
       "id": "M02",
@@ -390,5 +404,7 @@
     "Representative official URLs returned CONNECT tunnel failed, response 403.",
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
-  ]
+  ],
+  "last_updated_at_utc": "2026-12-16T10:18:43Z",
+  "resume_note": "Previous collection-blocked record is historical. M01, M05 and M10 were collected from their official URLs and frozen; remaining samples are not yet collected."
 }

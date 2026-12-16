@@ -1,0 +1,35 @@
+{
+  "id": "M01",
+  "brand": "小鹏汽车",
+  "material": "2026小鹏全球新品发布会上市多款新车",
+  "source_type": "官方新闻稿",
+  "source_url": "https://www.xiaopeng.com/news/company_news/5529.html",
+  "final_url": "https://www.xiaopeng.com/news/company_news/5529.html",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T10:18:43Z",
+  "publication_date": "2026-01-08",
+  "activity_period": null,
+  "date_note": "页面标注“来自小鹏汽车2026/01/08”，正文导语标注2026年1月8日、广州。",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "f1a477863b5149d8ff4ed9222e1a58cb387ad633f5e998981b562a8e1047f241",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "74ee891cd557d0f1ea9adf07d8d340184d6a640280d248c3bd75c29f91e72938",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; it does not receive this collection record or candidate focus."
+}
