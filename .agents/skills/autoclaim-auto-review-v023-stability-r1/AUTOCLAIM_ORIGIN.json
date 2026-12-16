@@ -7,6 +7,6 @@
   "legal_quality_fix": "2026-12-17",
   "source_version": "autoclaim-auto-review-v023@0.2.3",
   "candidate_only": true,
-  "base_recovery_commit": "01c97d8ae07b76cebfaeeb629a3754a850d29d29",
+  "base_recovery_commit": "f0ba3d2a15c6721ae355b3e574095b1e9b21a6aa",
   "license": "Apache-2.0"
 }

@@ -1,11 +1,11 @@
 {
   "lock_schema": "autoclaim-v023-stability-r1-lock-1",
-  "locked_at_utc": "2026-12-16T14:59:52Z",
+  "locked_at_utc": "2026-12-16T15:01:23Z",
   "status": "locked_before_account_recovery_model_calls",
   "candidate_version": "0.2.3-stability-r1",
-  "candidate_hash": "7aea20f6c3e48d2c4f1476641851d10ca9d8a09718dd6e3e6c106bbda2a3c749",
+  "candidate_hash": "35639e618dc567c710db2fdd063665c4f103de8b0bf26a703f0fdd3b0d71f3af",
   "candidate_file_sha256": {
-    ".agents/skills/autoclaim-auto-review-v023-stability-r1/AUTOCLAIM_ORIGIN.json": "493a46b228ee749955ff6d0a90cfd67924f31d2cf66629b8eac3425a6cff6ed7",
+    ".agents/skills/autoclaim-auto-review-v023-stability-r1/AUTOCLAIM_ORIGIN.json": "a9358ddc480487ec7c68cc99b44737634009a9d14ee9f5a9fddf3997461c7cf7",
     ".agents/skills/autoclaim-auto-review-v023-stability-r1/CHANGELOG.md": "735c3186deff2ed7bf976b71af59f033e02f9ab438f8911b82b3fecfbe5d6876",
     ".agents/skills/autoclaim-auto-review-v023-stability-r1/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
     ".agents/skills/autoclaim-auto-review-v023-stability-r1/PROMPT_RUNTIME.md": "7785d04e8fa3c4cf05f86d810e87efea8ce901777183a1d9f4b243ead317e519",
