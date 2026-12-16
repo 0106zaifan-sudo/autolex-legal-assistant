@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 3,
   "official_materials_collected": 3,
-  "ab_pairs_completed": 2,
+  "ab_pairs_completed": 3,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -204,7 +204,7 @@
       "source_url": "https://www.byd.com/cn/detail617",
       "focus": "SOC、充电、低温条件",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.byd.com/cn/detail617",
       "publication_date": "2026-03-06 10:35:11",
@@ -219,7 +219,23 @@
         "screenshot": null,
         "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
       },
-      "collection_note": "页面标注“发布于2026-03-06 10:35:11”，正文称发布会于2026年3月5日举行。"
+      "collection_note": "页面标注“发布于2026-03-06 10:35:11”，正文称发布会于2026年3月5日举行。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "357f8f0f279ac002216e2aed6f8341379a5546dfb86a9b2abceb1e8675e9ae01",
+        "baseline_evidence": "baseline/M10",
+        "skill_evidence": "skill/M10",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M11",
@@ -470,14 +486,14 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T10:40:43Z",
+  "last_updated_at_utc": "2026-12-16T10:42:30Z",
   "resume_note": "M01, M05 and M10 are frozen. Their six independent A/B calls are the pilot target; remaining 27 candidate records are not yet collected or tested.",
   "formal_ab_calls_target": 6,
-  "formal_ab_calls_successful": 4,
+  "formal_ab_calls_successful": 6,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
     "skill/M05/attempts/02"
   ],
-  "formal_ab_calls_started": 7
+  "formal_ab_calls_started": 9
 }
