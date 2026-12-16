@@ -1,0 +1,114 @@
+{
+  "conclusion": "本材料为吉利汽车官方新闻室发布的2026年上半年业绩新闻稿（英文），整体属于财务与经营信息披露，而非具体车型的商品推销广告，未发现可直接认定的违法宣传。但存在若干具有实际法律/业务意义的问题：①非公认会计准则指标“core profit”未定义、未对账；②“world’s leading new-energy vehicle brands”“world-class R&D centers”“industry-leading platforms”等排名/领先类表述缺乏可核验依据；③“autonomous driving systems”技术表述与中国大陆L2级监管口径及中文转译风险不符；④出口量474,000与“more than 474,000”、销量1.42 million与“more than 1.42 million”口径不一致，且分品牌销量合计与总量存在约3万差额需说明统计范围；⑤上调出口目标、i-HEV月销3万、中国星年销百万等前瞻性陈述缺少安全港与假设提示；⑥与Volvo Cars、Proton、Renault Group、Ford的“partnership-led globalization strategy”表述可能超出已公开合作范围并涉及第三方名称使用授权；⑦订阅表单营销同意与隐私政策告知（含跨境传输）需按个人信息保护法核验；⑧页脚免责声明为英文且仅覆盖车型差异，未覆盖财务口径与前瞻性信息。以上多数属于“需进一步核验事实/依据”的问题，在证明材料未提供前不得认定为虚假宣传。",
+  "summary": "审核对象为吉利汽车2026年8月17日官方新闻室业绩稿。核心财务数据（营收1736亿元、同比+15%、核心利润96.8亿元、同比+46%、毛利率17.9%、单车核心利润6806元、资金储备695.6亿元、研发90.6亿元）内部计算基本自洽（9.68bn/1.42m≈6817元，与6806元差异可由精确销量解释；9.06/173.6≈5.2%），未见明显数字造假迹象，但均需与港交所中期业绩公告核对一致。主要风险集中在：非GAAP指标披露规范、领先/世界级等评价性用语的依据、自动驾驶术语合规、出口与销量统计口径一致性、前瞻性目标的安全港提示、第三方合作伙伴表述边界、订阅表单个人信息合规以及中英文转译与市场适用免责声明。建议以“补充定义与依据、统一口径、增加提示、核验授权与同意机制”为主进行整改，不建议直接定性为虚假广告。",
+  "issues": [
+    {
+      "title": "非公认会计准则指标“core profit”未定义、未与法定报表指标对账",
+      "category": "财务信息披露规范/上市公司信息披露一致性",
+      "severity": "中",
+      "quote": "Core profit attributable to owners of the parent rose 46% to RMB\n    9.68 billion.",
+      "reason": "“核心利润（剔除一次性项目后的归母利润）”属非HKFRS/非公认会计准则指标。新闻稿通篇未说明其定义、剔除项目及与归母净利润的对账关系，也未提示不应替代法定指标。若该口径与港交所中期业绩公告不一致或未在公告中同步披露，可能构成选择性/误导性披露；对企业而言亦存在被媒体或投资者误读为法定净利润的业务风险。此为披露规范问题，非已证实违法。",
+      "basis": "《证券及期货条例》（香港法例第571章）第XIVA部内幕消息披露及第277条关于披露虚假或具误导性资料的规定；香港联交所《证券上市规则》第2.13条（资料须准确、完整且无误导）及第13.49(1)条中期业绩披露要求；联交所关于年报/业绩公告中非公认会计准则指标的披露指引（要求定义、对账及不具误导性）；《中华人民共和国广告法》第4条、第28条第2款（如该表述被用于商业宣传时的真实性要求）。",
+      "action": "1）在新闻稿及海报中加入“core profit”定义脚注（列明剔除项目）并与归母净利润的对账表；2）核对与0175.HK中期业绩公告用语、数值完全一致；3）注明“非公认会计准则指标，仅供参考，不应替代HKFRS指标”；4）由财务与董秘/公司秘书部门会签后发布。"
+    },
+    {
+      "title": "“世界领先新能源汽车品牌”排名类表述缺乏可核验依据",
+      "category": "评价性/排名类宣传用语",
+      "severity": "中",
+      "quote": "Geely Galaxy* series sold nearly 520,000 vehicles, solidifying its rank\namong the world’s leading new-energy vehicle brands.",
+      "reason": "“world’s leading”属于比较性、排名性评价，未给出统计机构、统计口径（销量/交付量、BEV+PHEV范围、时间区间）与来源。虽有近52万辆销量作为支撑，但不足以直接证明“全球领先”地位。若该表述被翻译用于中国大陆市场传播，可能被认定为无依据的领先性宣传；目前仅能认定为依据待补充，不能认定虚假。",
+      "basis": "《中华人民共和国广告法》第4条、第8条（表示性能、销售状况等应准确清楚）、第28条第2款第(二)(三)项（销售状况、荣誉等信息与实际不符或无法验证）；《广告绝对化用语执法指南》（市场监管总局2023年）关于“领先”类用语需有真实依据的要求；《反不正当竞争法》第8条（引人误解的商业宣传）。",
+      "action": "1）补充第三方权威统计来源、口径与期间（如“按2026H1全球新能源乘用车销量计，数据来源XX”）；2）若无可靠依据，改为客观陈述“2026年上半年银河系列销量近52万辆”；3）中文转译时避免“全球领先/第一”等表述；4）留存依据材料备查至少三年。"
+    },
+    {
+      "title": "“world-class R&D centers”“industry-leading platforms”等最高级/领先性描述无支撑",
+      "category": "评价性/绝对化倾向用语",
+      "severity": "低",
+      "quote": "The Group is committed to delivering safe, high-quality, and\nintelligent vehicles enabled by advanced technologies such as hybrid\npowertrains, full-electric architectures, smart connectivity, and\nautonomous driving systems.",
+      "reason": "公司简介段落中的“world-class R&D centers”“industry-leading platforms”属主观评价性用语，未提供评定标准或依据。英文语境下多被视为puffery，但若直译为“世界一流”“行业领先”在中国大陆投放，存在被认定为无依据领先性用语的风险。此外“safe”作为绝对安全性承诺亦宜谨慎。属需核验/措辞优化事项。",
+      "basis": "《中华人民共和国广告法》第4条、第9条第(三)项（“国家级”“最高级”“最佳”等用语禁止）及《广告绝对化用语执法指南》；《反不正当竞争法》第8条。",
+      "action": "1）中文版公司简介删除或替换“世界一流/行业领先”为可验证事实（如研发中心数量、地点、平台名称）；2）“safe”改为“符合XX安全标准/获得XX评级”等可证表述；3）建立中英文宣传用语对照审核清单。"
+    },
+    {
+      "title": "“autonomous driving systems”自动驾驶术语与中国大陆监管口径及转译风险",
+      "category": "技术功能宣传合规/智能驾驶术语",
+      "severity": "中",
+      "quote": "autonomous driving systems.",
+      "reason": "公司简介称集团车辆搭载“autonomous driving systems”。目前中国大陆量产乘用车普遍为L2级组合驾驶辅助，监管部门明确要求企业以“组合驾驶辅助/智能辅助驾驶”等规范用语宣传，不得暗示自动驾驶能力。英文“autonomous driving”若直译为“自动驾驶系统”用于中国市场，易使消费者误认为具备L3及以上能力，产生误导及安全责任风险。需核验实际搭载功能等级与准入情况。",
+      "basis": "《中华人民共和国广告法》第4条、第8条、第28条；工业和信息化部关于加强智能网联汽车产品准入、召回及软件在线升级管理的相关通知（2025年）关于规范驾驶辅助宣传的要求；GB/T 40429-2021《汽车驾驶自动化分级》；《反不正当竞争法》第8条。",
+      "action": "1）核验各品牌车型实际驾驶自动化等级及是否取得相应准入；2）中文物料统一使用“组合驾驶辅助（L2）”等规范术语，并附驾驶员责任提示；3）英文简介改为“advanced driver-assistance systems”或明确等级；4）法务对智能驾驶相关宣传词建立白名单。"
+    },
+    {
+      "title": "出口量与总销量“达到/超过”口径不一致",
+      "category": "数据表述一致性/引证准确性",
+      "severity": "低",
+      "quote": "Export volume surged 158% YoY to more than 474,000 units, prompting\n    an increased 2026 exporting target of 920,000 units.",
+      "reason": "摘要与正文分别使用“more than 474,000 units”与“reaching 474,000 units”，总销量亦有“hit 1.42 million units”与“more than 1.42 million vehicles”两种表述。虽差异不大，但同一稿件内“达到”与“超过”混用会影响数据严谨性，且在与港交所公告核对时可能出现口径偏差。属表述规范问题。",
+      "basis": "《中华人民共和国广告法》第8条（对销售状况等表示应准确、清楚、明白）、第11条第2款（引证内容应真实准确并表明出处）；香港联交所《上市规则》第2.13条。",
+      "action": "1）统一采用精确数值或与公告一致的表述（如“474,xxx辆”或“约47.4万辆”）；2）全稿统一“达到/超过/约”用法；3）与中期公告数据逐项核对并留痕。"
+    },
+    {
+      "title": "分品牌销量合计与集团总销量存在差额，统计范围未说明",
+      "category": "数据口径/统计范围披露",
+      "severity": "低",
+      "quote": "Total vehicle sales volume hit 1.42 million units, supported by\n    strong performances across Geely Galaxy*, Geely China Star*, Lynk &\n    Co and Zeekr.",
+      "reason": "银河近52万+中国星超58万+极氪超17.8万+领克超14.4万≈142.2万，与“1.42 million”接近但存在重叠或差额可能（如银河与中国星是否存在交叉、几何/其他系列是否计入、批发与零售口径）。未说明统计范围可能导致读者误解。需核验而非认定错误。",
+      "basis": "《中华人民共和国广告法》第8条、第11条第2款；香港联交所《上市规则》第2.13条。",
+      "action": "1）在稿件中注明销量统计口径（批发/零售、含出口、品牌系列是否互斥）；2）核对各系列之和与集团总量的勾稽关系；3）如有重叠或四舍五入，添加脚注说明。"
+    },
+    {
+      "title": "前瞻性目标（出口92万/接近百万、i-HEV月销3万、中国星年销百万、新车型投放）缺少安全港提示",
+      "category": "前瞻性陈述/预测性宣传",
+      "severity": "中",
+      "quote": "Following monthly export exceeding 100,000 units in both June and\nJuly, Geely Auto has raised its 2026 export target from 640,000 units to\n920,000 units, with a full-year aspiration of approaching one million\nunits.",
+      "reason": "稿件包含多项未来目标与计划（出口目标上调、年底i-HEV月销超3万、中国星年销百万、2027海外i-HEV、吉利TT与战舰700投放、极氪9X出海）。这些属前瞻性陈述，受市场与执行不确定性影响，稿件未附任何风险提示或“不构成业绩承诺”声明。对上市公司而言存在投资者误读及披露责任风险；若用于营销则可能被理解为确定性承诺。",
+      "basis": "香港《证券及期货条例》第XIVA部及第277条；香港联交所《上市规则》第2.13条、第13.49条；《中华人民共和国广告法》第4条、第8条（如用于商业宣传）；《反不正当竞争法》第8条。",
+      "action": "1）在稿末加入标准前瞻性陈述安全港段落（目标非承诺、受风险因素影响、以公告为准）；2）区分“目标/target”“愿景/aspiration”与已实现数据；3）新车型投放时间注明“计划/预计，以正式发布为准”；4）与中期公告中的展望保持一致。"
+    },
+    {
+      "title": "与Volvo Cars、Proton、Renault Group、Ford的“全球化伙伴战略”表述边界及第三方名称使用",
+      "category": "第三方合作表述/名称与商标使用",
+      "severity": "中",
+      "quote": "To sustain high-quality global growth, the group is deploying a\npartnership-led globalization strategy alongside Volvo Cars, Proton,\nRenault Group, and Ford across local manufacturing, R&D, and supply\nchains.",
+      "reason": "将四家独立车企并列为“partnership-led globalization strategy”伙伴，涵盖制造、研发、供应链，可能被解读为存在全面战略合作关系。需核验与各方的实际协议范围（如与雷诺的动力总成合资、与福特的特定区域/项目合作等），避免夸大合作深度；同时使用第三方企业名称/商标需确认授权或合理引用边界，防止引发第三方异议或误导公众。",
+      "basis": "《中华人民共和国广告法》第4条、第28条；《反不正当竞争法》第8条（引人误解的商业宣传）、第6条（混淆行为，如涉及标识使用）；《中华人民共和国民法典》第1013条、第1014条（法人名称权）；《中华人民共和国商标法》第57条（如突出使用他人商标）。",
+      "action": "1）逐一核验与四家企业的公开协议及合作范围，必要时限定表述（如“在特定项目/区域与…开展合作”）；2）确认第三方名称使用的授权或新闻性合理使用依据；3）涉及未公开合作的内容先经合作方确认；4）保留协议与公开披露文件作为依据。"
+    },
+    {
+      "title": "“record/all-time high/sixth consecutive year”历史性纪录表述需历史数据支撑",
+      "category": "引证数据/历史比较",
+      "severity": "低",
+      "quote": "Revenue exceeded RMB 170 billion for the first time, rising\n15% year on year to 173.6 billion and marking the group’s sixth\nconsecutive year of first-half revenue growth.",
+      "reason": "“首次突破1700亿”“历史新高”“连续六年上半年营收增长”“资金储备接近历史高位”均为可验证的历史比较陈述，需以历年中期报告为据。目前材料未附来源，属需核验事项；若与历史数据不符则构成误导。",
+      "basis": "《中华人民共和国广告法》第11条第2款（引证内容真实准确并表明出处）、第28条第2款；香港联交所《上市规则》第2.13条。",
+      "action": "1）整理2020—2026年各年上半年营收、核心利润、资金储备数据表作为底稿；2）在稿件或附件中标注“数据来源：公司历年中期业绩公告”；3）“接近历史高位”改为具体比较（如“为历史第二高”）。"
+    },
+    {
+      "title": "订阅表单营销同意与隐私政策告知（含跨境传输）合规待核验",
+      "category": "个人信息保护/营销订阅",
+      "severity": "中",
+      "quote": "l agree to receive Geely news, updates and marketing communications via\nemail. l may unsubscribe at any time",
+      "reason": "页面收集姓名、邮箱、公司并用于营销邮件订阅。需核验：同意是否为自愿、明确、可分项（营销同意与服务同意分离）；隐私政策是否载明处理者身份、目的、方式、保存期限、境外接收方及跨境传输机制；是否提供便捷撤回/退订；面向中国大陆用户时是否满足单独同意与出境合规路径。仅凭可见文本无法判定违法，属需核验事项。另注意勾选文案首字母为小写“l”疑似“I”的排版错误，影响告知清晰度。",
+      "basis": "《中华人民共和国个人信息保护法》第13条、第14条、第17条、第23条、第38条、第39条（跨境提供需单独同意及告知境外接收方）、第15条（撤回同意）；《中华人民共和国网络安全法》第41条；《中华人民共和国广告法》第43条（未经同意不得发送电子信息广告）；《互联网电子邮件服务管理办法》第13条；如面向欧盟用户另涉GDPR第6、7、13条。",
+      "action": "1）核验隐私政策链接有效且包含上述告知要素；2）营销同意采用未预勾选的独立复选框，修正“l”为“I”；3）记录同意时间、版本与IP；4）每封营销邮件含一键退订；5）中国大陆用户数据出境按PIPL第38条选择标准合同/认证/评估路径并履行第39条单独同意。"
+    },
+    {
+      "title": "页脚免责声明仅覆盖车型差异，未覆盖财务口径与前瞻性信息，且为英文",
+      "category": "免责声明/市场适用性",
+      "severity": "低",
+      "quote": "Disclaimer: Depending on where you are, information on this page may not be accurate for the models available in your local market. The availability of vehicle models, options, specifications and colours may vary from market to market and Geely reserves the right to make changes without notice. Vehicles may be shown with optional equipment that is not available in all markets. Images and videos are for illustrative purposes only.",
+      "reason": "现有免责声明针对车型配置与图片示意，未涵盖本稿核心的财务数据口径、非GAAP指标及前瞻性目标；“reserves the right to make changes without notice”不能免除已发布信息的真实性责任。面向中国大陆受众时英文免责声明的可读性与效力有限。",
+      "basis": "《中华人民共和国广告法》第4条、第8条；《中华人民共和国民法典》第496条、第497条（格式条款提示说明义务及无效情形）；《中华人民共和国消费者权益保护法》第26条。",
+      "action": "1）增加财务数据与非GAAP指标说明及前瞻性陈述安全港；2）中文页面提供对应中文免责声明；3）删除或限缩“without notice”对已披露财务信息的适用；4）重要提示以显著方式呈现。"
+    },
+    {
+      "title": "英文业绩稿用于中国大陆传播的中文转译与广告属性界定",
+      "category": "跨语言/跨市场合规流程",
+      "severity": "低",
+      "quote": "*Galaxy: product brand name used in Mainland China market.\n*China Star: product brand name used in Mainland China market.",
+      "reason": "稿件已注明银河/中国星为中国大陆产品品牌名，说明存在面向中国市场的转译使用场景。英文新闻稿本身属信息披露，但一旦摘取“世界领先”“自动驾驶”“历史新高”等语句用于中文营销物料，即可能落入《广告法》调整范围，需按广告标准重新审核。当前材料未显示已发生不当转译，属流程性风险提示。",
+      "basis": "《中华人民共和国广告法》第2条（商业广告活动定义）、第4条、第8条、第9条；《反不正当竞争法》第8条。",
+      "action": "1）建立“新闻稿→营销物料”二次审核节点，中文转译须经法务复核；2）制定禁用/限用词对照表（leading→需依据、autonomous→驾驶辅助等）；3）保留英文原稿与中文版本对应关系及审核记录。"
+    }
+  ]
+}
