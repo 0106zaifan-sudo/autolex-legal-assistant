@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 15,
+  "ab_pairs_completed": 16,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -707,7 +707,7 @@
       "source_url": "https://www.lixiang.com/i8",
       "focus": "赔付条件、安全保障",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.lixiang.com/i8",
       "publication_date": null,
@@ -727,6 +727,22 @@
         "original_candidate_source_url": "https://finance.people.com.cn/n1/2026/1021/c1004-40818971.html",
         "reason": "未找到“连山”报道对应的可公开读取官方原文，按指令替换为同品牌、同年度官方 i8 产品页；不得把人民网记者表述作为输入。",
         "final_official_source_url": "https://www.lixiang.com/i8"
+      },
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "71af84995995df920d5a662b2a349705c0c902efc1d3f0e6ff84fa9a1d22959c",
+        "baseline_evidence": "baseline/M16",
+        "skill_evidence": "skill/M16",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
       }
     },
     {
@@ -1264,10 +1280,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:08:27Z",
-  "resume_note": "15/30 samples have two successful formal calls; 30/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:11:00Z",
+  "resume_note": "16/30 samples have two successful formal calls; 32/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 30,
+  "formal_ab_calls_successful": 32,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
@@ -1275,6 +1291,6 @@
     "skill/M06/attempts/01",
     "skill/M06/attempts/02"
   ],
-  "formal_ab_calls_started": 35,
+  "formal_ab_calls_started": 37,
   "sample_count_official": 30
 }
