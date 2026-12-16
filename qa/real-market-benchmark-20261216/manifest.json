@@ -1,5 +1,5 @@
 {
-  "status": "evaluation_in_progress",
+  "status": "blocked_api_access",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
@@ -1011,7 +1011,7 @@
       "source_url": "https://www.deepal.com.cn/policy?id=2065323313814773762",
       "focus": "辅助驾驶、权益",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.deepal.com.cn/policy?id=2065323313814773762",
       "publication_date": "2026-06-15",
@@ -1052,7 +1052,8 @@
         "original_candidate_source_url": "https://www3.xinhuanet.com/auto/20260930/c6172e7c4dbe4cbb8a1ebb6870f2a316/c.html",
         "reason": "未将新华网关于 S07 的记者表述作为输入；改用深蓝官方资讯详情页中的 2026 年营销公告。",
         "final_official_source_url": "https://www.deepal.com.cn/policy?id=2065323313814773762"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M23",
@@ -1063,7 +1064,7 @@
       "source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
       "focus": "价格、技术宣传",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
       "publication_date": "2026-05-13",
@@ -1152,7 +1153,8 @@
         "original_candidate_source_url": "https://app.xinhuanet.com/news/article.html?articleId=202611288c2f81d68cbd4a2db7b5838964878f4b",
         "reason": "未将新华网客户端转载的 L07 表述作为输入；改用深蓝官方公告，形成同品牌、同年度、可复核的官方材料。",
         "final_official_source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M24",
@@ -1163,7 +1165,7 @@
       "source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
       "focus": "辅助驾驶、置换条件",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
       "publication_date": "2026-08-17",
@@ -1183,7 +1185,8 @@
         "original_candidate_source_url": "https://www3.xinhuanet.com/auto/20260529/4d41ca71873a40129d337fe748322e6a/c.html",
         "reason": "未将新华网关于星愿的记者表述作为企业宣传；改用吉利官方新闻室 2026 年新闻稿。",
         "final_official_source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M25",
@@ -1194,7 +1197,7 @@
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
       "focus": "油耗、续航世界纪录",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
       "publication_date": "2026-04-24",
@@ -1209,7 +1212,8 @@
         "screenshot": null,
         "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
       },
-      "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。"
+      "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。",
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M26",
@@ -1220,7 +1224,7 @@
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19203",
       "focus": "销量、技术与产品宣传",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19203",
       "publication_date": "2026-11-27",
@@ -1235,7 +1239,8 @@
         "screenshot": null,
         "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
       },
-      "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。"
+      "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。",
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M27",
@@ -1246,7 +1251,7 @@
       "source_url": "https://www.immotors.com",
       "focus": "配置、线控底盘、权益",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.immotors.com/website/ls9_detail",
       "publication_date": null,
@@ -1266,7 +1271,8 @@
         "original_candidate_source_url": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65619.shtml",
         "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。",
         "final_official_source_url": "https://www.immotors.com"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M28",
@@ -1277,7 +1283,7 @@
       "source_url": "https://www.roewe.com.cn/vehicles/d7-dmh/",
       "focus": "技术、权益价格",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.roewe.com.cn/vehicles/d7-dmh/",
       "publication_date": null,
@@ -1297,7 +1303,8 @@
         "original_candidate_source_url": "https://www.saicmotor.com/m/xwzx/xwk/2026/65824.shtml",
         "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 D7 DMH 产品页，保留替换关系。",
         "final_official_source_url": "https://www.roewe.com.cn/vehicles/d7-dmh/"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M29",
@@ -1308,7 +1315,7 @@
       "source_url": "https://www.roewe.com.cn/vehicles/i6/",
       "focus": "置换、零息、终身质保",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.roewe.com.cn/vehicles/i6/",
       "publication_date": null,
@@ -1328,7 +1335,8 @@
         "original_candidate_source_url": "https://www.saicmotor.com/chinese/xwzx/mtbd/2026/63835.shtml",
         "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 i6 产品页，保留替换关系。",
         "final_official_source_url": "https://www.roewe.com.cn/vehicles/i6/"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     },
     {
       "id": "M30",
@@ -1339,7 +1347,7 @@
       "source_url": "https://www.haval.com.cn/dgpch/",
       "focus": "换新价、金融及质保",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "blocked_api_access",
       "excluded_brand_match": [],
       "final_url": "https://www.haval.com.cn/dgpch/",
       "publication_date": null,
@@ -1359,7 +1367,8 @@
         "original_candidate_source_url": "https://www.xinhuanet.com/auto/20260930/3f98d36465804bd482b505a182029fdf/c.html",
         "reason": "未将新华网对大狗 HEV 的记者表述作为企业宣传；改用长城哈弗官方大狗 PLUS 插混版产品页。",
         "final_official_source_url": "https://www.haval.com.cn/dgpch/"
-      }
+      },
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
     }
   ],
   "blockers": [
@@ -1368,8 +1377,8 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:18:16Z",
-  "resume_note": "17/30 samples have two successful formal calls; 35/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:19:34Z",
+  "resume_note": "17 samples have two successful formal calls; M18 has one successful call plus preserved API failures; M19-M21 have preserved API failures; M22-M30 are frozen but blocked before model completion. No mock or substituted model result was created.",
   "formal_ab_calls_target": 60,
   "formal_ab_calls_successful": 35,
   "failed_attempts_recorded": [
@@ -1395,5 +1404,20 @@
     "skill/M21/attempts/02"
   ],
   "formal_ab_calls_started": 55,
-  "sample_count_official": 30
+  "sample_count_official": 30,
+  "evaluation_blocker": {
+    "provider": "DashScope compatible API",
+    "model": "qwen4-max",
+    "observed_http_status": 400,
+    "reason": "Access denied, please make sure your account is in good standing; overdue payment message returned before model completion.",
+    "first_observed_sample": "M18",
+    "confirmed_by_samples": [
+      "M18",
+      "M19",
+      "M20",
+      "M21"
+    ],
+    "complete_model_response_obtained": false,
+    "action_required": "Restore the authorized DashScope account or provide an authorized working runtime credential; do not rerun completed samples."
+  }
 }
