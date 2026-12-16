@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 21,
+  "ab_pairs_completed": 24,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -1030,7 +1030,7 @@
       "source_url": "https://www.deepal.com.cn/policy?id=2065323313814773762",
       "focus": "辅助驾驶、权益",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.deepal.com.cn/policy?id=2065323313814773762",
       "publication_date": "2026-06-15",
@@ -1072,7 +1072,23 @@
         "reason": "未将新华网关于 S07 的记者表述作为输入；改用深蓝官方资讯详情页中的 2026 年营销公告。",
         "final_official_source_url": "https://www.deepal.com.cn/policy?id=2065323313814773762"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "11acf81c348a1c383091081eecd1abfe799c51f4cca32abe03eda9c7e90a37ea",
+        "baseline_evidence": "baseline/M22",
+        "skill_evidence": "skill/M22",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M23",
@@ -1083,7 +1099,7 @@
       "source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
       "focus": "价格、技术宣传",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
       "publication_date": "2026-05-13",
@@ -1173,7 +1189,23 @@
         "reason": "未将新华网客户端转载的 L07 表述作为输入；改用深蓝官方公告，形成同品牌、同年度、可复核的官方材料。",
         "final_official_source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "659256ec61d9cd1a68fe14e70f94d9acfe65e4f6fa8710e52ec29ad1aa87c91e",
+        "baseline_evidence": "baseline/M23",
+        "skill_evidence": "skill/M23",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M24",
@@ -1184,7 +1216,7 @@
       "source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
       "focus": "辅助驾驶、置换条件",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
       "publication_date": "2026-08-17",
@@ -1205,7 +1237,25 @@
         "reason": "未将新华网关于星愿的记者表述作为企业宣传；改用吉利官方新闻室 2026 年新闻稿。",
         "final_official_source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "e0371dd7e8801d8c81225a80b5e9f027e5bcd4f2e5435c37383d5a720e7f6755",
+        "baseline_evidence": "baseline/M24",
+        "skill_evidence": "skill/M24",
+        "skill_validation": {
+          "passed": false,
+          "problems": [
+            "issue 1: driver-assistance-specific basis lacks explicit source fact"
+          ]
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M25",
@@ -1396,10 +1446,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:44:10Z",
-  "resume_note": "21/30 samples have two successful formal calls; 42/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:46:25Z",
+  "resume_note": "24/30 samples have two successful formal calls; 48/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 42,
+  "formal_ab_calls_successful": 48,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "baseline/M17/attempts/01",
@@ -1423,7 +1473,7 @@
     "skill/M21/attempts/01",
     "skill/M21/attempts/02"
   ],
-  "formal_ab_calls_started": 63,
+  "formal_ab_calls_started": 69,
   "sample_count_official": 30,
   "evaluation_blocker": {
     "provider": "DashScope compatible API",
