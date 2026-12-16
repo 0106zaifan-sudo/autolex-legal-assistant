@@ -6,8 +6,8 @@
   "model_target": "qwen4-max",
   "source_register_status": "candidate_register_with_frozen_samples",
   "sample_count_candidate": 30,
-  "sample_count_frozen": 1,
-  "official_materials_collected": 1,
+  "sample_count_frozen": 2,
+  "official_materials_collected": 2,
   "ab_pairs_completed": 0,
   "nio_exclusion_check": {
     "excluded_brands": [
@@ -92,9 +92,23 @@
       "source_type": "官方权益页面",
       "source_url": "https://www.avatr.com/rights",
       "focus": "权益条件及期限",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.avatr.com/rights",
+      "publication_date": null,
+      "activity_period": "2026-11-25至2026-12-31",
+      "collected_at_utc": "2026-12-16T10:18:43Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "13861f48742e0ef864cda09aa61ec15391d8a175a0dc00a1fa62ca32604e6541",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "dd91c538a2cbd2f3eb8ddf5e43458d875620f1f3dd2bf49ae073d17a705b7fba",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
+      },
+      "collection_note": "页面显示权益有效期间；页面正文未给出独立发布日期，不能将权益期间当作发布日期。"
     },
     {
       "id": "M06",
