@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 24,
+  "ab_pairs_completed": 27,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -1266,7 +1266,7 @@
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
       "focus": "油耗、续航世界纪录",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
       "publication_date": "2026-04-24",
@@ -1282,7 +1282,23 @@
         "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
       },
       "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。",
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "264944c5e2e73443d24d96cb4829457a52b7ea72848e21e73e91c2342ad364fe",
+        "baseline_evidence": "baseline/M25",
+        "skill_evidence": "skill/M25",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M26",
@@ -1293,7 +1309,7 @@
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19203",
       "focus": "销量、技术与产品宣传",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19203",
       "publication_date": "2026-11-27",
@@ -1309,7 +1325,23 @@
         "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
       },
       "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。",
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "752db6fc7ecde40252da566842dbee6cf7cd1e1a376ea13b88f647bf380649f9",
+        "baseline_evidence": "baseline/M26",
+        "skill_evidence": "skill/M26",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M27",
@@ -1320,7 +1352,7 @@
       "source_url": "https://www.immotors.com",
       "focus": "配置、线控底盘、权益",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.immotors.com/website/ls9_detail",
       "publication_date": null,
@@ -1341,7 +1373,25 @@
         "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。",
         "final_official_source_url": "https://www.immotors.com"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "1fbc7848b716280d85557350ac4a5cdeb076057c363f525900ffb36514bb18b2",
+        "baseline_evidence": "baseline/M27",
+        "skill_evidence": "skill/M27",
+        "skill_validation": {
+          "passed": false,
+          "problems": [
+            "issue 1: reason adds unsupported layout/display fact"
+          ]
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M28",
@@ -1446,10 +1496,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:46:25Z",
-  "resume_note": "24/30 samples have two successful formal calls; 48/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:48:43Z",
+  "resume_note": "27/30 samples have two successful formal calls; 54/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 48,
+  "formal_ab_calls_successful": 54,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "baseline/M17/attempts/01",
@@ -1473,7 +1523,7 @@
     "skill/M21/attempts/01",
     "skill/M21/attempts/02"
   ],
-  "formal_ab_calls_started": 69,
+  "formal_ab_calls_started": 75,
   "sample_count_official": 30,
   "evaluation_blocker": {
     "provider": "DashScope compatible API",
