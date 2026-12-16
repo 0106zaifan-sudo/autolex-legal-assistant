@@ -15,7 +15,8 @@ run_group() {
     local rc=$?
     local good=0
     if [ -f "$run_dir/call.json" ]; then
-      if jq -e '(.http_status == 200 and .curl_exit == 0 and (.assistant_response_bytes // 0) > 0 and .api_error == null)' "$run_dir/call.json" >/dev/null 2>&1; then
+      if jq -e '(.http_status == 200 and .curl_exit == 0 and (.assistant_response_bytes // 0) > 0 and .api_error == null)' "$run_dir/call.json" >/dev/null 2>&1 &&
+        jq -e '((.choices[0].finish_reason // "stop") != "length")' "$run_dir/raw.json" >/dev/null 2>&1; then
         good=1
       fi
     fi
