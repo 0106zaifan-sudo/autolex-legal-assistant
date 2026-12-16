@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 8,
+  "ab_pairs_completed": 9,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -347,7 +347,7 @@
       "source_url": "https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=",
       "focus": "价格及限时权益",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=",
       "publication_date": "2026-04-22",
@@ -362,7 +362,25 @@
         "screenshot": null,
         "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
       },
-      "collection_note": "官方新闻详情页；页面日期按页面标注记录。"
+      "collection_note": "官方新闻详情页；页面日期按页面标注记录。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "36971e6bbc0f11efac79c1b6f8d6d20f9f0421565bfcf0ad04ca99dced98f3c3",
+        "baseline_evidence": "baseline/M08",
+        "skill_evidence": "skill/M08",
+        "skill_validation": {
+          "passed": false,
+          "problems": [
+            "issue 2: driver-assistance-specific basis lacks explicit source fact"
+          ]
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M09",
@@ -1147,10 +1165,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T11:54:12Z",
-  "resume_note": "8/30 samples have two successful formal calls; 16/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T11:55:14Z",
+  "resume_note": "9/30 samples have two successful formal calls; 18/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 16,
+  "formal_ab_calls_successful": 18,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
@@ -1158,6 +1176,6 @@
     "skill/M06/attempts/01",
     "skill/M06/attempts/02"
   ],
-  "formal_ab_calls_started": 21,
+  "formal_ab_calls_started": 23,
   "sample_count_official": 30
 }
