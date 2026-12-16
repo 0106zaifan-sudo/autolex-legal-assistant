@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 6,
   "official_materials_collected": 6,
-  "ab_pairs_completed": 5,
+  "ab_pairs_completed": 6,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -159,7 +159,7 @@
       "source_url": "https://www.xiaopeng.com/news/company_news/5551.html",
       "focus": "车型价格及限时权益",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.xiaopeng.com/news/company_news/5551.html",
       "publication_date": "2026-04-03",
@@ -179,6 +179,22 @@
         "original_candidate_source_url": "https://www.xinhuanet.com/auto/20260403/02d7105be2c34232b6afd5096c4b0c9b/c.html",
         "reason": "已从新华网线索追溯到小鹏官方 5551 号新闻稿；模型只接收官方页。",
         "final_official_source_url": "https://www.xiaopeng.com/news/company_news/5551.html"
+      },
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "4def626864e7f70a70ae551d705925953d4c6d4dfe185217b8e38eca6ea0d92e",
+        "baseline_evidence": "baseline/M04",
+        "skill_evidence": "skill/M04",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
       }
     },
     {
@@ -565,15 +581,15 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T11:25:00Z",
-  "resume_note": "5/30 samples have two successful formal calls; 10/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T11:27:29Z",
+  "resume_note": "6/30 samples have two successful formal calls; 12/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 10,
+  "formal_ab_calls_successful": 12,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
     "skill/M05/attempts/02"
   ],
-  "formal_ab_calls_started": 13,
+  "formal_ab_calls_started": 15,
   "sample_count_official": 6
 }

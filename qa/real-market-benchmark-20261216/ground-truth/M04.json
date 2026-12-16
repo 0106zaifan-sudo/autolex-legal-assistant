@@ -1,0 +1,20 @@
+{
+  "sample_id": "M04",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "原新华网页面仅作追溯线索；参考答案和模型输入均依据小鹏官方 5551 号新闻稿。",
+  "supported_substantive_risks": [
+    {"id":"M04-R1","category":"benefit_terms_conflict","severity":"中","quote":"限时送至高价值超35,000元权益","reason":"权益金额和截止日有宣传，但页面摘录未在同一表述中完整展示资格、组成及可叠加条件；应核对官方权益细则，不能直接认定为虚假。","basis":["《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条","《中华人民共和国消费者权益保护法》第八条"],"status":"verification_item"},
+    {"id":"M04-R2","category":"superlative","severity":"中","quote":"已连续18个月稳居10-20万纯电轿车销量第一","reason":"属于带时间、价格区间、能源类型和车型类别的排名宣称，需核验统计口径、数据来源和截至日期。","basis":["《中华人民共和国广告法》第九条第三项","《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条"],"status":"needs_evidence_before_final_violation"},
+    {"id":"M04-R3","category":"safety_comparison","severity":"中","quote":"35.63m百公里刹停距离，大幅领先行业标杆","reason":"数值和“领先行业标杆”均依赖测试条件、对比对象和样本；输入未提供完整比较证据，应作为待核验的比较宣传。","basis":["《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条","《中华人民共和国反不正当竞争法》第八条"],"status":"verification_item"},
+    {"id":"M04-R4","category":"ability_overclaim","severity":"中","quote":"搭载小鹏第二代VLA，这是一套面向L4时代的物理世界模型，不仅安心丝滑，全场景都能开，而且像老司机一样高效","reason":"涉及智能辅助驾驶能力，存在把技术定位或体验性描述理解为全场景自动驾驶的风险；应明确系统级别、适用条件及驾驶员责任。","basis":["《中华人民共和国广告法》第四条","《中华人民共和国广告法》第十一条","汽车营销宣传专项规则（冻结 Skill 参考文件）"],"status":"needs_context_and_qualification"},
+    {"id":"M04-R5","category":"verified_parameter_conflict","severity":"中","quote":"电池安全提前达到2026新国标要求","reason":"这是对法律/强制性标准符合性的时间性表述，需核对具体标准、实施时间、车型版本和检测依据；不能只因新闻稿未附检测报告就认定虚假。","basis":["《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条"],"status":"verification_item"}
+  ],
+  "verification_items": ["35,000元权益礼包组成、条件、截止日及不同版本适用关系","连续18个月销量第一的统计机构、市场范围和车型排除口径","640km CLTC、10.8kWh/100km以及冬季降耗50%的测试条件","第二代 VLA、1500/750 TOPS、全场景辅助驾驶和冰雪 AES 的功能边界","2026 新国标的具体标准名称、实施日期和检测报告"],
+  "normal_or_not_separately_risky": ["官方指导价和分车型续航数值在条件完整、可核验时是正常产品信息","“为年轻而生”“颜值双在线”等一般性审美/定位表述不单独作为实质风险"],
+  "legal_bases": [
+    {"name":"中华人民共和国广告法","articles":["第四条","第九条第三项","第十一条","第二十八条"],"url":"https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm","application":"排名、比较、参数、标准符合性和智能驾驶能力宣传。"},
+    {"name":"中华人民共和国反不正当竞争法","articles":["第八条"],"url":"https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm","application":"商品性能、销售状况和用户评价的比较或引人误解宣传。"}
+  ]
+}
