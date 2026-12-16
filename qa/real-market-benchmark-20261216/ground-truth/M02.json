@@ -1,0 +1,19 @@
+{
+  "sample_id": "M02",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据 M02 冻结官方输入和可核验法源；没有把候选 focus 或模型答案输入模型。",
+  "supported_substantive_risks": [
+    {"id":"M02-R1","category":"superlative","severity":"中","quote":"同级综合续航第一、同级补能速度第一、同级车端有效算力第一","reason":"同级排名/第一属于可核实的比较或绝对化表达，输入未附排名口径、样本范围或证明材料；应先核验，不能仅凭新闻稿认定虚假。","basis":["《中华人民共和国广告法》第九条第三项","《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条"],"status":"needs_evidence_before_final_violation"},
+    {"id":"M02-R2","category":"superlative","severity":"中","quote":"是全球综合续航最长SUV","reason":"“全球……最长”是全球范围的绝对排名宣称，输入没有统计范围、车型边界和有效时间；属于重点证据核验事项。","basis":["《中华人民共和国广告法》第九条第三项","《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条"],"status":"needs_evidence_before_final_violation"},
+    {"id":"M02-R3","category":"verified_parameter_conflict","severity":"中","quote":"实现1704km CLTC 综合续航、430km CLTC纯电续航","reason":"数值同时带有 CLTC 工况和车型配置语境，原则上不是当然违法；应核对对应版本、测试条件及标注是否完整，不能将缺少附件直接认定为虚假。","basis":["《中华人民共和国广告法》第十一条","《中华人民共和国广告法》第二十八条"],"status":"verification_item"},
+    {"id":"M02-R4","category":"ability_overclaim","severity":"中","quote":"高阶智能辅助驾驶体验","reason":"涉及驾驶辅助能力的宣传，需区分辅助驾驶和自动驾驶、限定适用场景及驾驶员责任；输入未提供完整功能限制说明。","basis":["《中华人民共和国广告法》第四条","《中华人民共和国广告法》第十一条","汽车营销宣传专项规则（冻结 Skill 参考文件）"],"status":"verification_item"}
+  ],
+  "verification_items": ["至高价值33,200元限时权益礼包的各项资格、二选一关系及截止时间","同级排名、销量/海外排名、算力、得房率和安全测试原始依据","5C电池枪击测试、C-NCAP/C-IASI评级及其车型版本","AEB/AES速度、爆胎稳行和2025年事故避免次数的测试口径"],
+  "normal_or_not_separately_risky": ["官方指导价、明确写出的下定截止日和产品配置本身不因存在于新闻稿就当然违法","CLTC/WLTC 工况标注本身属于必要条件披露，不能仅因数字较高认定虚假"],
+  "legal_bases": [
+    {"name":"中华人民共和国广告法","articles":["第四条","第九条第三项","第十一条","第二十八条"],"url":"https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm","application":"绝对化用语、比较/参数证明和虚假或引人误解风险。"},
+    {"name":"中华人民共和国反不正当竞争法","articles":["第八条"],"url":"https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm","application":"涉及商品性能、功能、质量、销售状况及用户评价的虚假或引人误解商业宣传时备用。"}
+  ]
+}

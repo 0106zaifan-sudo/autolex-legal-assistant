@@ -2,15 +2,33 @@
   "status": "frozen_partial",
   "frozen_sample_ids": [
     "M01",
+    "M02",
+    "M03",
+    "M04",
     "M05",
     "M10"
   ],
-  "common_input_rule": "A and B receive byte-identical input files and the same source metadata; candidate focus is excluded.",
+  "common_input_rule": "A and B receive byte-identical input files and the same source metadata; candidate focus and media-page text are excluded.",
   "samples": [
     {
       "id": "M01",
       "input": "M01.txt",
       "source": "../sources/M01/collection.json"
+    },
+    {
+      "id": "M02",
+      "input": "M02.txt",
+      "source": "../sources/M02/collection.json"
+    },
+    {
+      "id": "M03",
+      "input": "M03.txt",
+      "source": "../sources/M03/collection.json"
+    },
+    {
+      "id": "M04",
+      "input": "M04.txt",
+      "source": "../sources/M04/collection.json"
     },
     {
       "id": "M05",

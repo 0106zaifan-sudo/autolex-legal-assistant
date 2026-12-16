@@ -1,14 +1,14 @@
 {
-  "status": "pilot_in_progress",
+  "status": "evaluation_in_progress",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
   "model_target": "qwen4-max",
   "source_register_status": "candidate_register_with_frozen_samples",
   "sample_count_candidate": 30,
-  "sample_count_frozen": 3,
-  "official_materials_collected": 3,
-  "ab_pairs_completed": 3,
+  "sample_count_frozen": 6,
+  "official_materials_collected": 6,
+  "ab_pairs_completed": 4,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -74,9 +74,39 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.xiaopeng.com/news/company_news/5541.html",
       "focus": "同级排名、权益条件",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "completed",
+      "excluded_brand_match": [],
+      "final_url": "https://www.xiaopeng.com/news/company_news/5541.html",
+      "publication_date": "2026-03-06",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:12:33Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "d7212cfbb37e967152fa549b1e0d02f9c8f2dfa00a3d5910d77009d5dd392a8e",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "08c5104fa6bd2f34dca53199e0359bf4cc39c8ab64cb8a514b50426394282aae",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "媒体候选页被官方 5541 号新闻稿替代；官方页正文和标题对应 G6 超级增程上市。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "55d652f7571b72e89104bd5b585cd7827bc119b804de690ae741204f6aadcd43",
+        "baseline_evidence": "baseline/M02",
+        "skill_evidence": "skill/M02",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M03",
@@ -86,21 +116,54 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.xiaopeng.com/news/company_news/5563.html",
       "focus": "比较宣传、配置、购车权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.xiaopeng.com/news/company_news/5563.html",
+      "publication_date": "2026-05-20",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:12:33Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "bf662fc5c2ef4c51f5d20fd5fd960df979288b266abd3a3b596a74bf175833a3",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "f9a4817362c8e4a74ad1d9fefa74d35e08b979e814c722e7e34a5af9a4edfa4f",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "官方 5563 号新闻稿；页面正文对应 GX 正式上市和限时权益。"
     },
     {
       "id": "M04",
       "brand": "小鹏",
       "material": "2026款MONA M03上市",
       "date_hint": "2026-04-03",
-      "source_type": "媒体线索",
-      "source_url": "https://www.xinhuanet.com/auto/20260403/02d7105be2c34232b6afd5096c4b0c9b/c.html",
+      "source_type": "官方新闻稿（媒体线索已追溯）",
+      "source_url": "https://www.xiaopeng.com/news/company_news/5551.html",
       "focus": "车型价格及限时权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.xiaopeng.com/news/company_news/5551.html",
+      "publication_date": "2026-04-03",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:12:33Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "75f649bbb7cb8062b018ee03101a68f34a56d5c81a7b90dea55ce7a22c5633e7",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "5efd60b8480921209c447d967e4932d1e85c8bd12212eb8278e9a8f019d1c9fa",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "已从新华网线索追溯到小鹏官方 5551 号新闻稿；模型只接收官方页。",
+      "replacement": {
+        "original_candidate_source_url": "https://www.xinhuanet.com/auto/20260403/02d7105be2c34232b6afd5096c4b0c9b/c.html",
+        "reason": "已从新华网线索追溯到小鹏官方 5551 号新闻稿；模型只接收官方页。",
+        "final_official_source_url": "https://www.xiaopeng.com/news/company_news/5551.html"
+      }
     },
     {
       "id": "M05",
@@ -486,14 +549,15 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T10:42:30Z",
-  "resume_note": "M01, M05 and M10 are frozen. Their six independent A/B calls are the pilot target; remaining 27 candidate records are not yet collected or tested.",
-  "formal_ab_calls_target": 6,
-  "formal_ab_calls_successful": 6,
+  "last_updated_at_utc": "2026-12-16T11:21:58Z",
+  "resume_note": "4/30 samples have two successful formal calls; 8/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "formal_ab_calls_target": 60,
+  "formal_ab_calls_successful": 8,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "skill/M05/attempts/01",
     "skill/M05/attempts/02"
   ],
-  "formal_ab_calls_started": 9
+  "formal_ab_calls_started": 11,
+  "sample_count_official": 6
 }

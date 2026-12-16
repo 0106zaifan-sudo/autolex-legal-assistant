@@ -1,0 +1,36 @@
+{
+  "id": "M02",
+  "brand": "小鹏",
+  "material": "G6超级增程上市",
+  "source_type": "官方新闻稿",
+  "source_url": "https://www.xiaopeng.com/news/company_news/5541.html",
+  "final_url": "https://www.xiaopeng.com/news/company_news/5541.html",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:12:33Z",
+  "publication_date": "2026-03-06",
+  "activity_period": null,
+  "date_note": "媒体候选页被官方 5541 号新闻稿替代；官方页正文和标题对应 G6 超级增程上市。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "d7212cfbb37e967152fa549b1e0d02f9c8f2dfa00a3d5910d77009d5dd392a8e",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "08c5104fa6bd2f34dca53199e0359bf4cc39c8ab64cb8a514b50426394282aae",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}
