@@ -1,0 +1,19 @@
+{
+  "sample_id": "M21",
+  "group": "skill",
+  "model": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "independent_stateless_request": true,
+  "started_at_utc": "2026-12-16T12:17:53Z",
+  "ended_at_utc": "2026-12-16T12:17:55Z",
+  "http_status": 400,
+  "curl_exit": 0,
+  "time_total_seconds": 2.126990,
+  "raw_response_file": "raw.json",
+  "raw_response_sha256": "a17c4d639621ff78d287b93133dc37b355b9e1b224de85e2cde689305300d2af",
+  "assistant_response_file": "response.txt",
+  "assistant_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "assistant_response_bytes": 0,
+  "api_error": "Access denied, please make sure your account is in good standing. For details, see: https://help.aliyun.com/zh/model-studio/error-code#overdue-payment",
+  "credential_logging": "disabled"
+}
