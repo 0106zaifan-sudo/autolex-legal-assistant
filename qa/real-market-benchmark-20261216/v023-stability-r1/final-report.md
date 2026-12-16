@@ -70,4 +70,4 @@ python3 qa/run_v023_calls.py --version v023-lite --samples M13 M24 M28 --concurr
 
 命令不会打印或记录 API Key；调用结果必须立即提交到 `v023-stability-r1/representative/`，然后停止，不自动开展大规模评测。
 
-候选锁定详情与 45 个候选文件哈希见 `candidate-hashes.json`；当前候选哈希为 `7aea20f6c3e48d2c4f1476641851d10ca9d8a09718dd6e3e6c106bbda2a3c749`。
+候选锁定详情与 45 个候选文件哈希见 `candidate-hashes.json`；当前候选哈希为 `35639e618dc567c710db2fdd063665c4f103de8b0bf26a703f0fdd3b0d71f3af`。
