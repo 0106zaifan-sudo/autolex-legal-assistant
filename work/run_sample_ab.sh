@@ -22,12 +22,31 @@ run_group() {
     done
   fi
   while [ "$retry" -le 2 ]; do
+    if [ -f "$run_dir/call.json" ] || [ -f "$run_dir/raw.json" ] || [ -f "$run_dir/response.txt" ]; then
+      if [ -f "$run_dir/call.json" ] &&
+        jq -e '(.http_status == 200 and .curl_exit == 0 and (.assistant_response_bytes // 0) > 0 and .api_error == null)' "$run_dir/call.json" >/dev/null 2>&1 &&
+        jq -e '((.choices[0].finish_reason // "stop") != "length")' "$run_dir/raw.json" >/dev/null 2>&1 &&
+        jq -e 'type == "object"' "$run_dir/response.txt" >/dev/null 2>&1; then
+        return 0
+      fi
+      while [ -e "$run_dir/attempts/$(printf '%02d' "$formal_attempt")" ]; do
+        formal_attempt=$((formal_attempt + 1))
+      done
+      local stale_dir="$run_dir/attempts/$(printf '%02d' "$formal_attempt")"
+      mkdir -p "$stale_dir"
+      for file in raw.json response.txt call.json; do
+        if [ -f "$run_dir/$file" ]; then mv "$run_dir/$file" "$stale_dir/$file"; fi
+      done
+      echo "$sample_id $group pre-existing incomplete result archived under attempts/$(printf '%02d' "$formal_attempt")" >>"$log"
+      formal_attempt=$((formal_attempt + 1))
+    fi
     bash /workspace/autoclaim-real-market-eval-20261216/work/run_qwen_call.sh "$sample_id" "$group" >>"$log" 2>&1
     local rc=$?
     local good=0
     if [ -f "$run_dir/call.json" ]; then
       if jq -e '(.http_status == 200 and .curl_exit == 0 and (.assistant_response_bytes // 0) > 0 and .api_error == null)' "$run_dir/call.json" >/dev/null 2>&1 &&
-        jq -e '((.choices[0].finish_reason // "stop") != "length")' "$run_dir/raw.json" >/dev/null 2>&1; then
+        jq -e '((.choices[0].finish_reason // "stop") != "length")' "$run_dir/raw.json" >/dev/null 2>&1 &&
+        jq -e 'type == "object"' "$run_dir/response.txt" >/dev/null 2>&1; then
         good=1
       fi
     fi

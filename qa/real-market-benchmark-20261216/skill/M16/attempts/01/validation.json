@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "problems": [
+    "issue 4: reason adds unsupported layout/display fact",
+    "issue 5: reason adds unsupported layout/display fact",
+    "issue 6: reason adds unsupported layout/display fact"
+  ]
+}
