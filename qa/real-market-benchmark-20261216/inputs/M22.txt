@@ -1,0 +1,28 @@
+AutoClaim real-market benchmark frozen input: M22
+Brand: 深蓝
+Material: 深蓝官方营销公告：葡萄牙队进1球送车
+Source type: 官方资讯详情（媒体线索已替换）
+Official source URL: https://www.deepal.com.cn/policy?id=2065323313814773762
+Final URL: https://www.deepal.com.cn/policy?id=2065323313814773762
+Publication date: 2026-06-15
+Activity period: 不适用
+Date note: 未将新华网关于 S07 的记者表述作为输入；改用深蓝官方资讯详情页中的 2026 年营销公告。
+Collected at (UTC): 2026-12-16T11:34:48Z
+Official HTML snapshot SHA-256: 41ba878fcaf60ccd632fe899ded078152a0fe7288797bb950bf090d961c0735d
+Visible-text snapshot SHA-256: 0bbfe423deeda0f2f55de7c3f37efc92d6b6192effb7b6b684eebf078146f83a
+Excluded-brand check: no NIO-group brand match in the collected material.
+
+BEGIN OFFICIAL PAGE VISIBLE TEXT
+
+Official article API metadata (official Deepal endpoint)
+API endpoint: https://app-api.deepal.com.cn/appapi/v1/m_app/article/2065323313814773762
+Article ID: 2065323313814773762
+Title: 官方公告升级 | 葡萄牙队进1球 深蓝送1车
+Publish time: 2026-06-15 17:58:00
+Author: 深蓝汽车
+Article content format: official image-only body; the original API JSON and every referenced official image are retained below.
+Content HTML from API: <style>img{vertical-align:top}</style><p style="padding-top:0px;padding-bottom:0px;"><img src="https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg" alt="" data-href="" style="width:100%;height:auto"/></p>
+Official image files:
+images/image-01.jpg | SHA-256 f1c731a26a272d12e8870bdb44d5df7300f35681238d90e383d43554d5e288d2 | https://files.deepal.com.cn/operate/materialImgs/2005476769730994178/202606/1F500641FFC057885F871D13FAA750AD.jpg
+images/image-02.jpg | SHA-256 d6eea7d802125d9eb1685c73c7d8e55f41ec26d74a6240ba19f61988d3177760 | https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg
+Image text was not transcribed into the model input because no Chinese OCR capability is installed; no image claims are inferred from absent transcription.

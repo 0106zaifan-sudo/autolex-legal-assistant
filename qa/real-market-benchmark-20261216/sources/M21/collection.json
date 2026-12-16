@@ -1,0 +1,38 @@
+{
+  "id": "M21",
+  "brand": "零跑",
+  "material": "B10官方产品页（替换材料）",
+  "source_type": "官方产品页（媒体线索已替换）",
+  "source_url": "https://www.leapmotor.net/models/b10",
+  "final_url": "https://www.leapmotor.net/models/b10",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:41:44Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "未找到 D19 对应可公开读取的官方原文；按指令改用零跑官方 B10 产品页，保留替换关系，不把新华网表述作为企业宣传。",
+  "candidate_source_url": "https://www1.xinhuanet.com/auto/20260421/0ad9a0d951fd453c920aba2d0a34ed0c/c.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "168f0b1646d511814afc6a3bb05fba7c46123351330681669764462f27585063",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "12320dfcb316ba9c73a3def5cbe21584e75d7b4864b5445ecd2f5d39fcc2b504",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained."
+}

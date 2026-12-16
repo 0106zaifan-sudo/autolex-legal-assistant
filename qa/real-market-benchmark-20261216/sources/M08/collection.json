@@ -1,0 +1,36 @@
+{
+  "id": "M08",
+  "brand": "阿维塔",
+  "material": "06T上市",
+  "source_type": "官方新闻稿",
+  "source_url": "https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=",
+  "final_url": "https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:28:24Z",
+  "publication_date": "2026-04-22",
+  "activity_period": null,
+  "date_note": "官方新闻详情页；页面日期按页面标注记录。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "d77310263234dcc8d6a88d64fabca0fe06703769eabbcb19c3b2473a29f70858",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "848c7a41a4709d703f49eb8ac47310815a734abb5b2cac2be8b39cd930034a15",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

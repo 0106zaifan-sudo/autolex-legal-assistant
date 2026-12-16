@@ -1,0 +1,83 @@
+AutoClaim real-market benchmark frozen input: M27
+Brand: 上汽
+Material: 智己官方产品宣传（替换材料）
+Source type: 上汽旗下品牌官方产品页（原官网不可达）
+Official source URL: https://www.immotors.com
+Final URL: https://www.immotors.com/website/ls9_detail
+Publication date: 未提供
+Activity period: 不适用
+Date note: 上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。
+Collected at (UTC): 2026-12-16T11:43:12Z
+Official HTML snapshot SHA-256: f3d572677023946d8333c25ac6a945973bb5782d239f228b7d3e505bba85c34d
+Visible-text snapshot SHA-256: c06e1bd6d6f47ce62aa4e8bbb63b6f29591fc90b51349056136faf104a7fc073
+Excluded-brand check: no NIO-group brand match in the collected material.
+
+BEGIN OFFICIAL PAGE VISIBLE TEXT
+
+智己LS9
+智己LS8
+智己LS6
+智己L6
+智己LS7
+智己L7
+IM Care
+用户权益
+体验中心
+IM 智己
+预约试驾
+登录/注册
+中文
+购车咨询
+400-100-7777
+合作伙伴招募
+Contact us
+
+预约试驾
+立即预订
+不彰自显的旗舰设计
+蕴势于外 磅礴自生
+四款高定专属车色
+两款内饰颜色
+驾控巅峰 重写征服
+都市出行 优雅从容
+全面升维的安全守护
+IM AD ZETA 智能辅助驾驶
+L4的模型能力，L3感知能力
+IM Claw 龙虾智能体
+全球顶尖开源大模型Qwen赋能
+超级大屏 超级震撼
+优雅入座 从容舒享
+全新设计「行政贵宾二排座椅」
+查看更多
+
+关于智己
+
+资讯中心
+加入我们
+智己汽车APP
+IM Link
+
+信息公开
+
+用户手册
+隐私条款
+用户协议
+信息公开
+备案信息
+
+其他
+
+动力电池回收
+维修信息公开
+公务版
+
+联系我们
+
+咨询热线：400-100-7777
+
+地址：中国（上海）自由贸易试验区祥科路268号3层301室
+
+沪公网安备 31011502017153号中国工商沪ICP备2021006348号-1
+
+版权所有©智己汽车科技有限公司
+中文

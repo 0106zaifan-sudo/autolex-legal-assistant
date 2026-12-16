@@ -1,0 +1,1006 @@
+000000
+
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A9%C2%A6%C2%96%C3%A5%C2%B1%C2%8F%C3%AF%C2%BC%C2%89_1-d152b72abb715648bbdd60f7686f532b.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052360-4f506c124a19c8c52523c85acc53fa28.png?x-oss-process=image/format,webp
+极氪8X
+超级电混高性能旗舰SUV
+
+theme-1
+预约试驾
+/consult
+GMY_Z012_01
+theme-2
+即刻预定
+GMY_Z012_01
+2
+anchor zeekr8x-anchor-1
+性能旗舰美学
+阅历天地 自在随心
+Powerful Elegance
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC1%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-27532e12653612bce63cb480a9f60c7a.png?x-oss-process=image/format,webp
+
+p1080
+top:0.4166666666666667rem
+padding-top: 0;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052547-008bfb174e55de26af4d939b383c3be8.png?x-oss-process=image/format,webp
+
+黄金车身比例
+0.618
+color:#FFF4E2;
+color:#FFF4E2;
+轮轴比
+1:4
+color:#FFF4E2;
+color:#FFF4E2;
+
+<div style='color: #FFF4E2 !important;'>飞流聚势 形于前</div>
+
+white
+background: #EBE8E3
+position: absolute;z-index: 1;
+一体式直瀑格栅
+灵感源自宫殿台基，彰显磅礴气势
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052550-d7832bfd9f91deefafa213bdebcc9251.png?x-oss-process=image/format,webp
+双核随速AGS
+10万mm²智能呼吸格栅，高效散热与极致低风阻
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052558-466f95eb1c25684e83e4d170046f2faf.png?x-oss-process=image/format,webp
+一体式驭风前机盖
+两侧导流槽降低风阻，视觉重心下移，轮廓更紧致
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052364-491b3f83dc4e988aba43c43fe840560d.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>百川入海 汇于侧</div>
+
+white
+background: #EBE8E3
+position: absolute;z-index: 1;
+湾流车顶线
+自后向前，由粗变细，如强劲湾流，塑造流动姿态
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052365-4fb744b867774d6f9c2b0dc3280ab61c.png?x-oss-process=image/format,webp
+浪涌肩线
+自尾灯向前流转，轻拂过B柱，如浪花翻涌，勾勒车窗悬浮之美
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052365-4fb744b867774d6f9c2b0dc3280ab61c.png?x-oss-process=image/format,webp
+峡湾涌动腰线
+坚韧棱线如北欧峡湾，蓄势奔涌，静若平湖时，又尽显俊美风光
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052365-4fb744b867774d6f9c2b0dc3280ab61c.png?x-oss-process=image/format,webp
+零面差镜面车门
+玻璃与门框平齐，如无缝镜面，兼顾美观与低风阻
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052365-4fb744b867774d6f9c2b0dc3280ab61c.png?x-oss-process=image/format,webp
+智电双保险门把手
+智能开闭更便捷，机械保险更安全
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052365-4fb744b867774d6f9c2b0dc3280ab61c.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>澎湃内蕴 彰于后</div>
+
+white
+
+position: absolute;z-index: 1;
+宽体低趴尾部设计
+1.12宽高比，成就高性能车的低趴姿态，仅一道背影，澎湃动感已呼之欲出
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052366-79e756b36685d545dcb034053b4f7fd0.png?x-oss-process=image/format,webp
+
+星芒律动，光亦有灵
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052367-bfcdac1015fb7306f95841d2cf65537d.png?x-oss-process=image/format,webp
+
+浩瀚星钻矩阵大灯
+
+background: #F5F6F7;
+宽幅灯带，演绎天地平行美学<br>灯面嵌入25,368个钻石型面<br>迎光漫反射，如星河璀璨
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052368-37ad1b08c9dc4bc22bd59b1a6bd832b5.png?x-oss-process=image/format,webp
+
+海岸线贯穿尾灯
+
+background: #F5F6F7;
+尾灯以54,894个钻石型面，汇聚成波光海岸<br>630nm超红光技术，恶劣天气依然清晰可见
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052369-a9b9ee2893245bc3f062f613be6e61ce.png?x-oss-process=image/format,webp
+
+光语智能高清投影大灯
+
+background: #F5F6F7;
+不仅照亮方向，更懂得沟通<br>2.4m光毯，宽车身亦能安然穿行
+
+长空万彩 凝于色
+
+background:#F5F6F7;
+* 素材仅供参考，请以实际交付为准
+查看 360° 外观，去选配
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1728698680355/icon-f0c97f3035c89bf341f0492c6b42038f.png?x-oss-process=image/format,webp
+/toReserve?modelInfoId=11&modelYearCode=GMY_Z012_01
+
+https://zeekrlife-oss.zeekrlife.com/frontend/zeekrlife-official-pc/image/zeekr8x/modelCar/2026/normal
+云珀红
+撷取日落时最浓烈的火烧云景象，自然的壮美在琥珀般光泽中娓娓道来
+red
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-2bc35b869b1237d7b117db8591942f3f.png?x-oss-process=image/format,webp
+月海灰
+源于月球表面的静海，空间馈赠的深邃底色
+darkGrey
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-1-752295c33c2da7cc9657a9dc491d6733.png?x-oss-process=image/format,webp
+玄武灰
+熔岩般的流动质感，历经淬炼，沉淀为冷静的流光
+lightGrey
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-2-e144555eb27e0d7e78d8feadb5a6f768.png?x-oss-process=image/format,webp
+极夜黑
+取宇宙静谧之力，淬车身优雅光影
+black_new
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A7%C2%8E%C2%9B%C3%A7%C2%91%C2%99%C3%A9%C2%BB%C2%91-d062457cdad9859b20249af9cee383db.png?x-oss-process=image/format,webp
+极昼白
+采极地永昼之光，凝车身优雅型面
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-3-738d6876853f99ccfa4f4f85c9d5a819.png?x-oss-process=image/format,webp
+2
+anchor zeekr8x-anchor-2
+
+有温度的豪华
+Human Touch
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC1%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-27532e12653612bce63cb480a9f60c7a.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>天地入怀，自成一境</div>
+
+<div style='color: #FFF4E2 !important;'>*数据基于极氪8X五座车型</div>
+
+p1080
+top:0.4166666666666667rem
+padding-top: 0;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052566-b707c6cf32926da9a9e8d499a1fc7ef0.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A5%C2%A4%C2%A9%C3%A5%C2%9C%C2%B0%C3%A5%C2%85%C2%A5%C3%A6%C2%80%C2%80%C3%AF%C2%BC%C2%8C%C3%A8%C2%87%C2%AA%C3%A6%C2%88%C2%90%C3%A4%C2%B8%C2%80%C3%A5%C2%A2%C2%83%C3%AF%C2%BC%C2%89-6ae51c7db3efbef448a5b1cf82f5e8b9.mp4
+
+舱内空间
+5.93㎡
+color:#FFF4E2;
+color:#FFF4E2;
+人均空间
+>1.18㎡
+color:#FFF4E2;
+color:#FFF4E2;
+穹宇双景天幕
+0.91㎡
+color:#FFF4E2;
+color:#FFF4E2;
+
+一见倾心 指触生温
+
+* 素材仅供参考，请以实际交付为准
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A5%C2%86%C2%85%C3%A5%C2%AE%C2%B9%C3%A5%C2%8C%C2%BA-1-de5c6ff061a221dd50b0689e079cd8d2.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%85%C2%8D%C3%A8%C2%89%C2%B2%C3%A7%C2%8E%C2%AF-%C3%A9%C2%80%C2%89%C3%A4%C2%B8%C2%AD-dd2b87d68702fb09cea08aa6e7435027.png?x-oss-process=image/format,webp
+白黑
+懂得留白的豪华，空间有了呼吸的韵律
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A5%C2%86%C2%85%C3%A5%C2%AE%C2%B9%C3%A5%C2%8C%C2%BA-2-4a01f9a2a9f8e3b6dc582b503f98d9eb.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%85%C2%8D%C3%A8%C2%89%C2%B2%C3%A7%C2%8E%C2%AF-%C3%A9%C2%BB%C2%98%C3%A8%C2%AE%C2%A4-e7fa19630292577c6818486b7e145a3d.png?x-oss-process=image/format,webp
+棕黑
+如阅历深厚的绅士，赋予空间可被触摸的信任感
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A5%C2%86%C2%85%C3%A5%C2%AE%C2%B9%C3%A5%C2%8C%C2%BA-3-62d1d07026c1777ca4154ee668406266.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%85%C2%8D%C3%A8%C2%89%C2%B2%C3%A7%C2%8E%C2%AF-%C3%A9%C2%BB%C2%98%C3%A8%C2%AE%C2%A4-bddbc5cb0484d074bdd996973a130cb0.png?x-oss-process=image/format,webp
+赤影红
+热烈而深邃，如赤兔驰骋的余韵，让影随心动
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A5%C2%86%C2%85%C3%A5%C2%AE%C2%B9%C3%A5%C2%8C%C2%BA-4-fad027f882638154cd671e1be441f23c.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%85%C2%8D%C3%A8%C2%89%C2%B2%C3%A7%C2%8E%C2%AF-%C3%A9%C2%BB%C2%98%C3%A8%C2%AE%C2%A4-1-516e8552e08d20f85cc5b2e6ff5a648d.png?x-oss-process=image/format,webp
+纯黑
+黑夜里无风的海，沉静却给人力量
+
+大而有序，藏而不露
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-71e25d6841bb072025e3975e876dcd31.png?x-oss-process=image/format,webp
+
+color:#FFF4E2
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-42a7f9961d6f794b1cfe8d561b718b7c.png?x-oss-process=image/format,webp
+
+color:#FFF4E2
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-d292bebe5013e142f667619ef3a23578.png?x-oss-process=image/format,webp
+
+color:#FFF4E2
+
+驭享双全，皆为佳境
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052373-75ed7074c2e794930f6128b227265b4e.png?x-oss-process=image/format,webp
+
+环抱式驭控前排
+
+background: #F5F6F7;
+环抱式驭控座舱
+<div style='color:#00000059;'>以驾驶者为中心，环绕式布局营造出人与车之间精准的驭控关系</div>
+长续航椅王
+<div style='color:#00000059;'>主驾座椅靠背主动侧翼支撑：0.1s极速响应，1.5s内充气完成<br>前排坐垫腿托延展：50mm最大调节行程</div>
+跃层式座舱布局
+<div style='color:#00000059;'>驾驶平台、仪表、中控契合驾驶者的真正需求，抬手即用</div>
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-f41b16287853260cc7f1631b0f1c6a94.png?x-oss-process=image/format,webp
+
+豪华MPV级二排
+
+比同级更阔 坐享舒展的自由
+
+background: #F5F6F7;
+grid-template-columns: repeat(2, auto);
+自在伸展，腿部也阔绰
+<div style='color:#00000059;'>999mm后排腿部空间，267mm后排膝部空间</div>
+双桌板设计
+<div style='color:#00000059;'>书桌餐桌工作桌，最大可承重15kg</div>
+150mm最大滑动行程
+<div style='color:#00000059;'>给家人爱与舒适，全都触手可及</div>
+迎宾模式
+<div style='color:#00000059;'>后排便利上下车</div>
+
+舒享云端头等舱
+
+padding-bottom:0
+
+伊姆斯躺椅
+
+<div style='color: #FFF4E2 !important;'>*数据基于极氪8X五座车型</div>
+
+color: #FFF4E2;padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%201739331903-17ccabdc9f1d903ded37c5ffeb6640e7.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A8%C2%88%C2%92%C3%A4%C2%BA%C2%AB%C3%A4%C2%BA%C2%91%C3%A7%C2%AB%C2%AF%C3%A5%C2%A4%C2%B4%C3%A7%C2%AD%C2%89%C3%A8%C2%88%C2%B1%C3%AF%C2%BC%C2%89-b46a78c4df0b182befc85652c4fc16d5.mp4
+
+最大靠背角度
+137°
+color:#FFF4E2;
+color:#FFF4E2;
+四向电动腿托+两向电动脚踏
+90°
+color:#FFF4E2;
+color:#FFF4E2;
+最大滑动行程
+150mm
+color:#FFF4E2;
+color:#FFF4E2;
+
+white
+height: 0.6875rem;min-height: 0.6875rem;padding-top: 0;padding-bottom: 0.625rem;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Frame%201739331875%20(1)-948c0503b72ffb0e8baa56446fde3ced.png?x-oss-process=image/format,webp
+
+入座见豪华
+
+padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052375-9441733d3a937b07f48dbc03a1614d41.png?x-oss-process=image/format,webp
+Nappa真皮座椅
+座椅坐垫9层填充结构，靠背8层结构支撑
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Mask%20group-ed4318c5a08c5cc2c04f38ea233ed51e.png?x-oss-process=image/format,webp
+座椅豪华舒适功能
+支持电动调节/通风/加热/按摩/记忆功能，SPA级22点位敲击揉捏按摩<br>3维施力深度按摩，每一下都深入肌肉底层，最长按摩行程，揉捏腰臀，释放压力，缓解疲劳
+
+氛围见豪华
+
+background: #F5F6F7;
+Naim殿堂之声音响系统
+峰值功率3868W，还原20-40000Hz超宽频域覆盖<br>沉浸7.1.4.8系统布局，29个顶级扬声器，“M”型专利钛振膜
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052376-c7bc21b88352bea767fc2375710f5bd5.png?x-oss-process=image/format,webp
+1680万色剧院光影氛围灯
+多层次智慧氛围灯支持256色光谱深度调校
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-2076a2d1e36e6b03fffd1b793cc8f33d.png?x-oss-process=image/format,webp
+三温区双层流空调
+三区独立控制，双层流新风系统，上层外循环驾驶不犯困，下层内循环腿部更温暖
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-e9b645bfc87b44f9a19b6628b0b59683.png?x-oss-process=image/format,webp
+
+细节见豪华
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052379-d0ff8efb1375a903b1d651efcb177b13.png?x-oss-process=image/format,webp
+蝴蝶桥式中央扶手
+手臂有支点，驾控更精准
+color:#FFF4E2
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052380-37620d6549b4a2b3c6590bab64f02c56.png?x-oss-process=image/format,webp
+物理按键
+重要功能，盲操可达
+color:#FFF4E2
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052381-e5cee15fa425416f985ba8471d60b2ce.png?x-oss-process=image/format,webp
+北欧天然真木饰板
+虬结白栓木，20小时匠人手工打磨
+color:#FFF4E2
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052383-697aeba1f3d0c40ef834b274146769f2.png?x-oss-process=image/format,webp
+晶钻粼纹按钮
+0.2mm倒角，每次旋转都极致丝滑
+color:#FFF4E2
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052382-ceeb312310c96acb5f0aae3a6ff3f8d9.png?x-oss-process=image/format,webp
+星辉钻彩灯环
+8颗钻石灯珠，不点亮也璀璨
+color:#FFF4E2
+2
+anchor zeekr8x-anchor-3
+
+SEP浩瀚超级电混
+自在驰骋 无惧高远
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+全栈900V混动高压架构
+动力强 充电快 能耗低
+
+margin-bottom:0.125rem;color: #FFF4E2;padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052384-a6deba32f8f1f8ca0b4aaeae1b66feb1.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A5%C2%85%C2%A8%C3%A6%C2%A0%C2%88900V%C3%A6%C2%B7%C2%B7%C3%A5%C2%8A%C2%A8%C3%A9%C2%AB%C2%98%C3%A5%C2%8E%C2%8B%C3%A6%C2%9E%C2%B6%C3%A6%C2%9E%C2%84%C3%AF%C2%BC%C2%89-5bca6c430dd1e6c4fc72df4ebccb8a1e.mp4
+
+padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052460-72bf963037d452e45516aacc5d75ca83.png?x-oss-process=image/format,webp
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052461-b47fd0e07f0d3e53b2878df4e09c977c.png?x-oss-process=image/format,webp
+
+三擎十二模
+雷霆万钧 驭于心
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052387-049fba3cf2c0a552afd93542d83dc798.png?x-oss-process=image/format,webp
+
+高性能电驱系统
+
+background: #F5F6F7;
+3.7s
+零百加速最快
+660kW
+最大功率
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052389-e1b027ffa7d1220067e4f03475fb4718.png?x-oss-process=image/format,webp
+
+2.0T超级电混专用发动机
+
+true
+background: #F5F6F7;
+205 kW
+峰值功率
+46%+
+综合热效率
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052388-87c6ee3624f4161600f519f76244e5e1.png?x-oss-process=image/format,webp
+
+145kW 增程发电机
+
+background: #F5F6F7;
+发电快，系统效率高达92%<br>馈电满电零百加速仅差0.2s
+
+AI智慧能源管理
+
+background: #EBE8E3;
+预测能量管理，智能能耗规划
+12种动力模式自动切换，节油率3%~7%
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052390-132a17e53bac4e9af7fdef82fdd5b1c8.png?x-oss-process=image/format,webp
+
+全域热管理系统
+
+十源热泵
+余热利用率高达95%
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A5%C2%85%C2%A8%C3%A5%C2%9F%C2%9F%C3%A7%C2%83%C2%AD%C3%A7%C2%AE%C2%A1%C3%A7%C2%90%C2%86%C3%A7%C2%B3%C2%BB%C3%A7%C2%BB%C2%9F%C3%AF%C2%BC%C2%89-721b249fdabf743241cb6f5c43118389.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052391-65682c7ece9f6f1c91d4b89f562d4c84.png?x-oss-process=image/format,webp
+混动最宽温域
+-40℃至50℃全温域环境极寒秒升温、高温不掉链、高速不衰减
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A5%C2%85%C2%A8%C3%A5%C2%9F%C2%9F%C3%A7%C2%83%C2%AD%C3%A7%C2%AE%C2%A1%C3%A7%C2%90%C2%86%C3%A7%C2%B3%C2%BB%C3%A7%C2%BB%C2%9F%C3%AF%C2%BC%C2%89-721b249fdabf743241cb6f5c43118389.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052391-65682c7ece9f6f1c91d4b89f562d4c84.png?x-oss-process=image/format,webp
+电驱油液分离技术专利
+油液解耦，低温续航提升，高温高效散热
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A5%C2%85%C2%A8%C3%A5%C2%9F%C2%9F%C3%A7%C2%83%C2%AD%C3%A7%C2%AE%C2%A1%C3%A7%C2%90%C2%86%C3%A7%C2%B3%C2%BB%C3%A7%C2%BB%C2%9F%C3%AF%C2%BC%C2%89-721b249fdabf743241cb6f5c43118389.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052391-65682c7ece9f6f1c91d4b89f562d4c84.png?x-oss-process=image/format,webp
+2
+
+浩瀚AI数字底盘
+ 驾乘双绝，一马平川
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+硬件超级装备
+响应智慧全面，调校顶级突破
+
+padding-bottom:0;
+闭式双腔空气悬架
+80mm最大调节行程
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052393-984fe9f27545063d74525c65ad1dc83b.png?x-oss-process=image/format,webp
+双阀CCD电磁减振器
+压缩、回弹独立控制，较单阀CCD阻尼带宽提升2-3倍
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052392-c15a9e20bfc91eb8073c98369ba4356b.png?x-oss-process=image/format,webp
+主动稳定杆
+0.2s瞬态响应，1400N·m平衡扭矩，高速过弯接近零侧倾
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052394-46694f8a2fbc0780937009613097f7ac.png?x-oss-process=image/format,webp
+高性能制动套装
+Brembo®四活塞橙色卡钳，100-0km/h制动距离35m*
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052395-3bde4d765eee3716da025336f1499005.png?x-oss-process=image/format,webp
+
+*数据源自工程实测，或因场地、天气、路况、电量、轮胎尺寸、载重等测试因素不同而有所差异
+text-align: left;padding-top:0.25rem;padding-bottom:0.625rem;
+
+定海智能中枢
+
+white
+padding-top:0;color:#FFF4E2;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052396-53ccd763d8f33edfff811d69fe1e5640.png?x-oss-process=image/format,webp
+
+background:#F5F6F7;
+padding: 0.10416666666666667rem 0.6927083333333334rem 0 0.953125rem ;
+content33w
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052459-53bc215e5868fb84686a6ed19e9cf4e8.png?x-oss-process=image/format,webp
+
+全地形驾驶模式
+
+height: 3.958333333rem;
+width: 6.171875rem;height: 3.958333333rem;
+5种常规模式
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-6d3cf8c0771a7b7e88c1325b185e4ac9.png?x-oss-process=image/format,webp
+舒适
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-1-1726001f464a3f7010d1fa3e0e9df1f1.png?x-oss-process=image/format,webp
+经济
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-2-eda9ec46dccf75b51b636fd8ba15711d.png?x-oss-process=image/format,webp
+运动
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%201739332442-e1548293e55ca26e130d71477b7c6db3.png?x-oss-process=image/format,webp
+运动+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A4%C2%B8%C2%AA%C3%A6%C2%80%C2%A7%C3%A5%C2%8C%C2%96%201-aa7d5f37f248c29ad84d11ce318bbc91.png?x-oss-process=image/format,webp
+个性化
+8种特殊路面模式
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-3-2e42042ba0d83fa7f1fae09d9efbe852.png?x-oss-process=image/format,webp
+草地/碎石
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-4-f2d38a46970ffd4e337b4f37607b1773.png?x-oss-process=image/format,webp
+浅雪
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-5-9189c33680239f55333eab4edab9214b.png?x-oss-process=image/format,webp
+深雪
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-6-119f66991998c4542a1376e0f666aeb1.png?x-oss-process=image/format,webp
+泥地
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-7-d11bfe209da379b24adee86222776573.png?x-oss-process=image/format,webp
+沙地
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-8-d854ee6d1d1635b25dba6ed06bc5418d.png?x-oss-process=image/format,webp
+攀岩
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-9-6ff498828db6680683c008760df9c0d8.png?x-oss-process=image/format,webp
+山路
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%B6%C2%89%C3%A6%C2%B0%C2%B4%C3%A6%C2%B1%C2%A1%C3%A6%C2%9F%C2%93%C3%A6%C2%BA%C2%90%201-4ce922ee56be4c2044e18295ef3e7b47.png?x-oss-process=image/format,webp
+涉水
+
+padding-top:0;background:#F5F6F7;
+智能防横风控制
+11级风区，150km/h速度安全通过车身偏移小于1m
+height:2.34375rem
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%A8%C2%AA%C3%A9%C2%A3%C2%8E%C3%AF%C2%BC%C2%88PC%C3%AF%C2%BC%C2%89-54d565750417a0620fb03e014dfc0f72.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-22117c5526b2f4527ef559abec51cb70.png?x-oss-process=image/format,webp
+全场景爆胎控制
+140km/h对开路面单侧双轮爆胎定海中枢可在0.2s内精准定位爆胎位置并及时制动干预
+height:2.34375rem
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A7%C2%88%C2%86%C3%A8%C2%83%C2%8E%C3%A8%C2%A7%C2%86%C3%A9%C2%A2%C2%91-b505b02bba0eef31dff726be60303f93.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%201739331960-6e4bcea84a071d49d327dd6e8d683c71.png?x-oss-process=image/format,webp
+蠕行模式
+车辆能在2-12km/h范围内自动维持设定车速
+height:2.34375rem
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%A0%C2%95%C3%A8%C2%A1%C2%8C_1-aabab26aad2bf877b1e1c5a701172eda.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%201739331959-3446d6adb6cc48dce9b2ecf13beb4a74.png?x-oss-process=image/format,webp
+一键调平
+可实现前后、左右车身倾斜调平，最大行程80mm
+height:2.34375rem
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A4%C2%B8%C2%80%C3%A9%C2%94%C2%AE%C3%A8%C2%B0%C2%83%C3%A5%C2%B9%C2%B3-6d9ebad947c9761642128b4f80ed821f.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%201739331961-b4fa1d1a82f5d117587e72d53c5e13a0.png?x-oss-process=image/format,webp
+2
+anchor zeekr8x-anchor-4
+
+极氪全域安全
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>浩瀚安全盔甲</div>
+<div style='color: #FFF4E2 !important;'>安全旗舰，顶级守护</div>
+
+white
+
+position: absolute;z-index: 1;
+一体式双门环+双金箍棒
+通过一体式压铸，将A柱与B柱的2000MPa热成型钢与门槛、车顶侧边梁等关键受力部分整合为完整的环形结构
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A6%C2%B5%C2%A9%C3%A7%C2%80%C2%9A%C3%A5%C2%AE%C2%89%C3%A5%C2%85%C2%A8%C3%A7%C2%9B%C2%94%C3%A7%C2%94%C2%B2%C3%AF%C2%BC%C2%89-0a90b11802c1e0ef09a1f4c801a7b78e.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052556-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+第三代纤晶 一体式压铸后端铝车身
+通过7200吨压铸机一体压铸成型，更高的集成度，减轻车重，车身刚度大幅提升<br>形变量减少16%，保护车内人员安全
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A6%C2%B5%C2%A9%C3%A7%C2%80%C2%9A%C3%A5%C2%AE%C2%89%C3%A5%C2%85%C2%A8%C3%A7%C2%9B%C2%94%C3%A7%C2%94%C2%B2%C3%AF%C2%BC%C2%89-0a90b11802c1e0ef09a1f4c801a7b78e.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052556-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+第三吸能盒
+精准设计了第三吸能盒，可使防火墙在碰撞时形变量降低20%以上<br>有效减少前围侵入量40mm，避免发动机对乘员舱冲击
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A6%C2%B5%C2%A9%C3%A7%C2%80%C2%9A%C3%A5%C2%AE%C2%89%C3%A5%C2%85%C2%A8%C3%A7%C2%9B%C2%94%C3%A7%C2%94%C2%B2%C3%AF%C2%BC%C2%89-0a90b11802c1e0ef09a1f4c801a7b78e.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052556-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+防撞击阻止块
+通过数万次仿真实验，研判副车架在碰撞时的运动轨迹，通过防撞击阻止块帮助其死死咬住车身<br>避免对油箱产生挤压，减少漏油起火隐患发生
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A8%C2%B1%C2%AA%C3%A5%C2%8D%C2%8E%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A6%C2%B5%C2%A9%C3%A7%C2%80%C2%9A%C3%A5%C2%AE%C2%89%C3%A5%C2%85%C2%A8%C3%A7%C2%9B%C2%94%C3%A7%C2%94%C2%B2%C3%AF%C2%BC%C2%89-0a90b11802c1e0ef09a1f4c801a7b78e.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052556-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+
+padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052697-214cd8c9d5f7dcbf0411d386305ff1ad.png?x-oss-process=image/format,webp
+height:2.3802083333333335rem
+“985”物理防护
+“9层侧碰防护+8层底部防护+5层顶部支撑”构建立体堡垒<br>层层叠护，将电芯牢牢包裹，带来最大程度的物理防护
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052696-09c7f6c222fb6bb414e28e4ef59e5cbe.png?x-oss-process=image/format,webp
+height:2.3802083333333335rem
+同侧热电分离技术
+电芯内部的排气通道和导电巴片采用隔离设计<br>从源头切断热失控电芯与其他电芯的链式反应的可能，有效保障电池安全
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Mask%20group-1-9ff3416918eedd4a03cd29928f35563e.png?x-oss-process=image/format,webp
+height:2.3802083333333335rem
+十宫格门槛防撞梁
+门槛位置的十宫格设计，从航空母舰的水密隔舱中汲取灵感<br>受到撞击时可层层缓冲卸力，减少对电池包的直接冲击
+
+预判安全，无感守护
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-19978cb6cc68d281f1b78fc2b7290247.png?x-oss-process=image/format,webp
+
+AEB前向碰撞紧急制动
+
+background: #F5F6F7;
+最高130公里/小时刹停
+最高40公里/小时十字路口转弯场景刹停
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-d8f3d0478defdb7f0a4892d4c65aa893.png?x-oss-process=image/format,webp
+
+G-AES通用障碍物自动紧急转向
+
+true
+background: #F5F6F7;
+最高130公里/小时连续自动避让，触发AES的同时不抑制AEB，边刹边让
+支持白天、黑夜、强逆光、雾天等全天候场景
+
+2
+
+AI沉浸智能座舱
+豪华硬件，智享无界
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>智能交互座舱</div>
+<div style='color: #FFF4E2 !important;'>双高通骁龙8295座舱芯片</div>
+
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052402-eb4fa522ea2c2ff849878541e69dde7b.png?x-oss-process=image/format,webp
+
+position: absolute;z-index: 1;
+
+七屏交互
+手机与车机构成完整交互生态
+
+background: #F5F6F7
+16英寸3.5K OLED双联屏
+屏占比高达 88.4%，超薄边框，3.5K超高分辨率，超越顶级专业显示器的色彩表现
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052406-193cfd67b29c8ad9e011170f3fb278d9.png?x-oss-process=image/format,webp
+
+17英寸3K OLED吸顶屏
+3K高清分辨率，200000:1 屏幕对比度，画质更清晰、细腻，屏幕角度91度~107度支持5档可<br>调，打造最舒服、最健康的观看体验
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052407-7e16e8b88866e248f4e48fb89f3907e6.png?x-oss-process=image/format,webp
+
+8英寸Mini-LED多功能智慧屏
+采用铝硅玻璃加3A镀膜，视觉效果更加清晰细腻，通过多功能智慧屏直接调节座椅功能、遮阳<br>帘、氛围灯等，方便快捷
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052403-f91639fa0f08f7730cb4570688960e91.png?x-oss-process=image/format,webp
+
+44英寸AR-HUD
+44英寸超大成像面积，虚像亮度高达20000nit，成像色彩更加细腻艳丽，无论烈日下、隧道中<br>或是雨雪天气，各种环境显示清晰可见
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052404-50d742a0e24be4f30eccc1eb65f553dd.png?x-oss-process=image/format,webp
+
+13.02英寸 高清仪表屏
+弦月造型，亮度800nit，强光下依然清晰可见，采用三区布局，清晰直观
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052405-32c65e7383ca34a2823e7155a867ccaa.png?x-oss-process=image/format,webp
+
+2
+
+AI智慧生命体
+超强感知，超智领航
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>超级Eva智慧生命体</div>
+
+white
+
+position: absolute;z-index: 1;
+超会聊
+活人感十足的的聊天伙伴，懂情绪、会接梗
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-b19efd1e65d5d3cfe64abedcc5576d54.png?x-oss-process=image/format,webp
+很懂路
+深度导航，懂记忆会规划，能参谋的出行管家
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-b19efd1e65d5d3cfe64abedcc5576d54.png?x-oss-process=image/format,webp
+看得见
+拥有“智慧之眼”，能识别车外人物特征、风景特征、天气情况，预知出行，安全可靠
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-b19efd1e65d5d3cfe64abedcc5576d54.png?x-oss-process=image/format,webp
+
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-ff7df306ba3171ad4f6bf9354103070e.png?x-oss-process=image/format,webp
+
+padding-top:0
+position: absolute;z-index: 1;
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-4bc47b6630bc71a60e6532c3edc1cf82.png?x-oss-process=image/format,webp
+
+position: absolute;z-index: 1;
+
+padding-top:0;background:#F5F6F7;
+无图园区漫游
+首次进入即可直接实现园区漫游找出口、寻车位等功能
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%97%C2%A0%C3%A5%C2%9B%C2%BE%C3%A5%C2%9B%C2%AD%C3%A5%C2%8C%C2%BA%C3%A6%C2%BC%C2%AB%C3%A6%C2%B8%C2%B8%C3%AF%C2%BC%C2%88PC%C3%AF%C2%BC%C2%89-0d7ab8b694627580f389e18d100c5e84.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-044656559f7e1399c7e408807f413271.png?x-oss-process=image/format,webp
+隔空手势召唤泊出
+无需掏出手机，可直接召唤车辆从车位自动驶出至用户指定方向
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%89%C2%8B%C3%A5%C2%8A%C2%BF%C3%A5%C2%8F%C2%AC%C3%A5%C2%94%C2%A4%C3%AF%C2%BC%C2%88PC%C3%AF%C2%BC%C2%89-fe073e47fcd524b05cf7ebf74f61b810.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-c1729b27b95dd7bb31262e342cbf0863.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-823d7559b04561186987f47da45291d4.png?x-oss-process=image/format,webp
+black
+
+white
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052480-7d6abe0df769e319de1f1005d9a4d29d.png?x-oss-process=image/format,webp
+极氪8X  曜影
+超级电混巅峰性能旗舰SUV
+
+theme-1
+预约试驾
+/consult
+GMY_Z012_01
+theme-2
+即刻预定
+GMY_Z012_01
+2
+anchor zeekr8x-anchor-1
+性能旗舰美学
+性能锋芒 旗舰掌控
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC1%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-27532e12653612bce63cb480a9f60c7a.png?x-oss-process=image/format,webp
+
+p1080
+top:0.4166666666666667rem
+padding-top: 0;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052513-f787876762544babbc3a1e78e0f250b5.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>高性能姿态</div>
+<div style='color: #FFF4E2 !important;'>影由速生，疾驰掠影</div>
+
+white
+
+position: absolute;z-index: 1;
+曜影格栅
+阵列线条交织，于静止中蕴蓄迸发之力，于静默中激发凌厉的运动之势
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052482-00977ad48564ceec5792ee52b02e5b23.png?x-oss-process=image/format,webp
+碳纤维凌风套件
+前唇与尾部嵌入碳纤维空气动力学组件，性能图腾，驭风而行
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052523-5a90f01351cd693b679e3e3616b28b7c.png?x-oss-process=image/format,webp
+主动尾翼
+迎风开启，创造持续下压力，于高速中演绎与气流共舞的优雅
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052483-bbe5a968b0c4988d361a2ab4bcd4252f.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>驭风进阶</div>
+<div style='color: #FFF4E2 !important;'>激擎外观 锋芒毕现</div>
+
+white
+
+position: absolute;z-index: 1;
+315宽胎
+前275后315，倍耐力前窄后宽鸳鸯胎，提供强大抓地力
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052484-3c8330c7fe7da664b0eaaf77d760a2ed.png?x-oss-process=image/format,webp
+尾部扰流器
+为性能而生的凌厉造型，让车尾的运动感拉满，更带来气流下压，提升行驶抓地力
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052484-3c8330c7fe7da664b0eaaf77d760a2ed.png?x-oss-process=image/format,webp
+猎影回复反射器
+锐利线条折射出层次分明的猎爪光效，于疾驰中勾勒出极具辨识度的运动背影
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052484-3c8330c7fe7da664b0eaaf77d760a2ed.png?x-oss-process=image/format,webp
+
+性能本色 锋芒劲显
+
+background:#F5F6F7;
+* 素材仅供参考，请以实际交付为准
+查看 360° 外观，去选配
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1728698680355/icon-f0c97f3035c89bf341f0492c6b42038f.png?x-oss-process=image/format,webp
+/toReserve?modelInfoId=11&modelYearCode=GMY_Z012_01
+
+https://zeekrlife-oss.zeekrlife.com/frontend/zeekrlife-official-pc/image/zeekr8x/modelCar/2026/shadow
+哑光星际灰
+如星光沉入大地，在静默中积蓄穿越寰宇的力量
+grey
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-ef40ba1a8297fc3550cefbb980e63b6e.png?x-oss-process=image/format,webp
+猎空蓝
+云层之上，追逐天际线的流光，最终与苍穹同色
+blue
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-1-cd54246b0beab2590a21136bba14b75e.png?x-oss-process=image/format,webp
+极夜黑
+取宇宙静谧之力，淬车身优雅光影
+black
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A9%C2%92%C2%A2%C3%A7%C2%90%C2%B4%C3%A6%C2%BC%C2%86%C3%A9%C2%BB%C2%91%C3%A8%C2%89%C2%B2%C3%A8%C2%BF%C2%90%C3%A5%C2%8A%C2%A8%C3%A7%C2%BB%C2%84%C3%A4%C2%BB%C2%B6-2-69082cc8f905805187dbbb0801c3e7b2.png?x-oss-process=image/format,webp
+2
+anchor zeekr8x-anchor-2
+
+可触及的高性能场域
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC1%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-27532e12653612bce63cb480a9f60c7a.png?x-oss-process=image/format,webp
+
+* 素材仅供参考，请以实际交付为准
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A5%C2%86%C2%85%C3%A9%C2%A5%C2%B0%C3%AF%C2%BC%C2%88%C3%A7%C2%99%C2%BD%C3%AF%C2%BC%C2%89-c2868f7b30a3b33650b39ab22d4c1dce.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052289-650d527648c5fe5f79c54269833265d1.png?x-oss-process=image/format,webp
+黑橙
+夜幕中破晓天际的第一道光，唤醒你对驾驶的渴望
+
+高性能座舱
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052487-70cdf73403bb1f3217442616eb52f492.png?x-oss-process=image/format,webp
+
+一体式运动座椅
+
+background: #F5F6F7;
+前排一体式运动座椅，采用Alcantara+NAPPA真皮拼接，配合主动侧翼支撑，在激烈驾驶中提供更好支撑
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052488-03f89ed2b2db9da1272f335169e996bc.png?x-oss-process=image/format,webp
+
+曜影专属运动方向盘
+
+background: #F5F6F7;
+方向盘搭载Boost按键，20s内持续保持超强性能增幅，顶级赛道驾驶体验顷刻实现
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A5%C2%9B%C2%BE%C3%A7%C2%89%C2%87-c445f80c132e16fe1d4d0820fb4ae73b.png?x-oss-process=image/format,webp
+
+碳纤维饰板
+
+background: #F5F6F7;
+瞬间拉满座舱运动氛围，质感凌厉更具战斗气息
+
+殿堂声学 驾驭共鸣
+
+background: #F5F6F7;
+Naim殿堂之声音响系统
+峰值功率3868W，还原20-40000Hz超宽频域覆盖<br>沉浸7.1.4.8系统布局，29个顶级扬声器，“M”型专利钛振膜
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052376-7ed4b58623ac88212f2fee3581c199d9.png?x-oss-process=image/format,webp
+RNC主动降噪技术
+实时监测路噪，通过音响进行补偿，降低座舱噪音
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052376-7ed4b58623ac88212f2fee3581c199d9.png?x-oss-process=image/format,webp
+2
+anchor zeekr8x-anchor-3
+
+SEP浩瀚超级电混
+全速域从容掌控
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+高性能兆瓦电驱系统
+旗舰之上 澎湃性能
+*数据源自工程实测，可能会因场地、天气、路况、电量、轮胎尺寸、载重等测试因素不同而有所差异，仅供参考
+
+p1080
+top:0.4166666666666667rem
+padding-top: 0;color: #FFF4E2;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052492-ae4894203e745226ccf12b9ab06e6904.png?x-oss-process=image/format,webp
+
+0-100km/h加速时间*
+2.96s
+color:#FFF4E2;
+color:#FFF4E2;
+最大马力
+超1400Ps
+color:#FFF4E2;
+color:#FFF4E2;
+峰值功率
+1030kW
+color:#FFF4E2;
+color:#FFF4E2;
+
+全栈900V混动高压架构
+动力强 充电快 能耗低
+
+margin-bottom:0.125rem;color: #FFF4E2;padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052493-8ae79401d96b7d82677f5e3ae0257969.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%9B%C2%9C%C3%A5%C2%BD%C2%B1%C3%A7%C2%89%C2%88%C3%AF%C2%BC%C2%88%C3%A5%C2%85%C2%A8%C3%A6%C2%A0%C2%88900V%C3%A6%C2%B7%C2%B7%C3%A5%C2%8A%C2%A8%C3%A9%C2%AB%C2%98%C3%A5%C2%8E%C2%8B%C3%A6%C2%9E%C2%B6%C3%A6%C2%9E%C2%84%C3%AF%C2%BC%C2%89-5bca6c430dd1e6c4fc72df4ebccb8a1e.mp4
+
+padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052494-0ead23992309c64dd6b70053774b4c58.png?x-oss-process=image/format,webp
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052495-d642ef7dfd77e8d129792b51a360f999.png?x-oss-process=image/format,webp
+
+动静皆旗舰
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052496-a11a7f0ff91411dd837f5e2dccb1ffc2.png?x-oss-process=image/format,webp
+
+Brembo®六活塞橙色卡钳
+
+background: #F5F6F7;
+100-0km/h制动距离34.4m*
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052497-72820242f8ea03a99c1b6465e6ab173c.png?x-oss-process=image/format,webp
+
+超大尺寸打孔通风制动盘
+
+true
+background: #F5F6F7;
+前41.2cm/后36.4cm直径，持续散热
+
+2
+
+浩瀚AI数字底盘
+全域征服，皆为坦途
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+闭式双腔空气悬架
+80mm最大调节行程
+
+margin-bottom:0.125rem;color: #FFF4E2;padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052498-957ccc830c1a33dd9feb19881be553e3.png?x-oss-process=image/format,webp
+
+padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052499-e8d4731fdcddea831a5586d0ceb830b0.png?x-oss-process=image/format,webp
+双阀CCD电磁减振器
+压缩、回弹独立控制，较单阀CCD阻尼带宽提升2-3倍
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Mask%20group-d9be773b611caba4523b9f3ea363c9ce.png?x-oss-process=image/format,webp
+主动稳定杆
+0.2s瞬态响应，1400N·m平衡扭矩，高速过弯接近零侧倾
+
+定海智能中枢
+
+white
+padding-top:0;color:#FFF4E2;
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052583-1e86a043e57cf75b5ef809a0e74d858a.png?x-oss-process=image/format,webp
+
+background:#F5F6F7;
+padding: 0.10416666666666667rem 0.6927083333333334rem 0 0.953125rem ;
+content33w
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052500-a46507d03fda3b9a2128808cd642e365.png?x-oss-process=image/format,webp
+
+全地形驾驶模式
+
+height: 3.958333333rem;
+width: 6.171875rem;height: 3.958333333rem;
+5种常规模式
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-6d3cf8c0771a7b7e88c1325b185e4ac9.png?x-oss-process=image/format,webp
+舒适
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-1-1726001f464a3f7010d1fa3e0e9df1f1.png?x-oss-process=image/format,webp
+经济
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-2-eda9ec46dccf75b51b636fd8ba15711d.png?x-oss-process=image/format,webp
+运动
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%201739332442-e1548293e55ca26e130d71477b7c6db3.png?x-oss-process=image/format,webp
+运动+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A4%C2%B8%C2%AA%C3%A6%C2%80%C2%A7%C3%A5%C2%8C%C2%96%201-aa7d5f37f248c29ad84d11ce318bbc91.png?x-oss-process=image/format,webp
+个性化
+8种特殊路面模式
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-3-2e42042ba0d83fa7f1fae09d9efbe852.png?x-oss-process=image/format,webp
+草地/碎石
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-4-f2d38a46970ffd4e337b4f37607b1773.png?x-oss-process=image/format,webp
+浅雪
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-5-9189c33680239f55333eab4edab9214b.png?x-oss-process=image/format,webp
+深雪
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-6-119f66991998c4542a1376e0f666aeb1.png?x-oss-process=image/format,webp
+泥地
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-7-d11bfe209da379b24adee86222776573.png?x-oss-process=image/format,webp
+沙地
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-8-d854ee6d1d1635b25dba6ed06bc5418d.png?x-oss-process=image/format,webp
+攀岩
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A5%C2%9B%C2%BE%C3%A6%C2%A0%C2%87-9-6ff498828db6680683c008760df9c0d8.png?x-oss-process=image/format,webp
+山路
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%B6%C2%89%C3%A6%C2%B0%C2%B4%C3%A6%C2%B1%C2%A1%C3%A6%C2%9F%C2%93%C3%A6%C2%BA%C2%90%201-4ce922ee56be4c2044e18295ef3e7b47.png?x-oss-process=image/format,webp
+涉水
+2
+anchor zeekr8x-anchor-4
+
+极氪全域安全
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>浩瀚安全盔甲</div>
+<div style='color: #FFF4E2 !important;'>安全旗舰，顶级守护</div>
+
+white
+
+position: absolute;z-index: 1;
+一体式双门环+双金箍棒
+通过一体式压铸，将A柱与B柱的2000MPa热成型钢与门槛、车顶侧边梁等关键受力部分整合为完整的环形结构
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/5e099fd4e6c951277721cadbb4a58800-51d3ff23a17436a06bcb274f65e8c4a0.mov
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052562-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+第三代纤晶 一体式压铸后端铝车身
+通过7200吨压铸机一体压铸成型，更高的集成度，减轻车重，车身刚度大幅提升<br>形变量减少16%，保护车内人员安全
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/5e099fd4e6c951277721cadbb4a58800-51d3ff23a17436a06bcb274f65e8c4a0.mov
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052562-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+第三吸能盒
+精准设计了第三吸能盒，可使防火墙在碰撞时形变量降低20%以上<br>有效减少前围侵入量40mm，避免发动机对乘员舱冲击
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/5e099fd4e6c951277721cadbb4a58800-51d3ff23a17436a06bcb274f65e8c4a0.mov
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052562-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+防撞击阻止块
+通过数万次仿真实验，研判副车架在碰撞时的运动轨迹，通过防撞击阻止块帮助其死死咬住车身<br>避免对油箱产生挤压，减少漏油起火隐患发生
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/5e099fd4e6c951277721cadbb4a58800-51d3ff23a17436a06bcb274f65e8c4a0.mov
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052562-82f39b98f03f76be47d8f3be756348c9.png?x-oss-process=image/format,webp
+
+padding-top:0
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052697-214cd8c9d5f7dcbf0411d386305ff1ad.png?x-oss-process=image/format,webp
+height:2.3802083333333335rem
+“985”物理防护
+“9层侧碰防护+8层底部防护+5层顶部支撑”构建立体堡垒<br>层层叠护，将电芯牢牢包裹，带来最大程度的物理防护
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052696-09c7f6c222fb6bb414e28e4ef59e5cbe.png?x-oss-process=image/format,webp
+height:2.3802083333333335rem
+同侧热电分离技术
+电芯内部的排气通道和导电巴片采用隔离设计<br>从源头切断热失控电芯与其他电芯的链式反应的可能，有效保障电池安全
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Mask%20group-1-9ff3416918eedd4a03cd29928f35563e.png?x-oss-process=image/format,webp
+height:2.3802083333333335rem
+十宫格门槛防撞梁
+门槛位置的十宫格设计，从航空母舰的水密隔舱中汲取灵感<br>受到撞击时可层层缓冲卸力，减少对电池包的直接冲击
+
+预判安全，无感守护
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-5889f0670a9919350750c55235bf7c19.png?x-oss-process=image/format,webp
+
+AEB前向碰撞紧急制动
+
+background: #F5F6F7;
+最高130公里/小时刹停
+最高40公里/小时十字路口转弯场景刹停
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-dabba98b682cd7462c22bbb8a2fd88a7.png?x-oss-process=image/format,webp
+
+G-AES通用障碍物自动紧急转向
+
+true
+background: #F5F6F7;
+最高130公里/小时连续自动避让，触发AES的同时不抑制AEB，边刹边让
+支持白天、黑夜、强逆光、雾天等全天候场景
+
+2
+
+AI沉浸智能座舱
+豪华硬件，智享无界
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>智能交互座舱</div>
+<div style='color: #FFF4E2 !important;'>双高通骁龙8295座舱芯片</div>
+
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052402-eb4fa522ea2c2ff849878541e69dde7b.png?x-oss-process=image/format,webp
+
+position: absolute;z-index: 1;
+
+<div style='color: #FFF4E2 !important;'>红外夜视系统</div>
+<div style='color: #FFF4E2 !important;'>全天候增强感知 | 沉浸式视觉呈现 | AI预警辅助</div>
+
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/Group%202090052507-f5747d750caaef5063f738d77c6c2aeb.png?x-oss-process=image/format,webp
+
+position: absolute;z-index: 1;
+2
+
+AI智慧生命体
+超强感知，超智领航
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1745306191548/%C3%A7%C2%AC%C2%AC2%C3%A4%C2%B8%C2%AA%C3%A7%C2%AB%C2%A0%C3%A8%C2%8A%C2%82-9893c4b4a6e31b4d8282392726abb794.png?x-oss-process=image/format,webp
+
+<div style='color: #FFF4E2 !important;'>超级Eva智慧生命体</div>
+
+white
+
+position: absolute;z-index: 1;
+超会聊
+活人感十足的的聊天伙伴，懂情绪、会接梗
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-b19efd1e65d5d3cfe64abedcc5576d54.png?x-oss-process=image/format,webp
+很懂路
+深度导航，懂记忆会规划，能参谋的出行管家
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-b19efd1e65d5d3cfe64abedcc5576d54.png?x-oss-process=image/format,webp
+看得见
+拥有“智慧之眼”，能识别车外人物特征、风景特征、天气情况，预知出行，安全可靠
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-b19efd1e65d5d3cfe64abedcc5576d54.png?x-oss-process=image/format,webp
+
+white
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-197d69a2177eaa458b27484d6e5f252e.png?x-oss-process=image/format,webp
+
+position: absolute;z-index: 1;
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-4bc47b6630bc71a60e6532c3edc1cf82.png?x-oss-process=image/format,webp
+
+position: absolute;z-index: 1;
+
+padding-top:0;background:#F5F6F7;
+无图园区漫游
+首次进入即可直接实现园区漫游找出口、寻车位等功能
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%97%C2%A0%C3%A5%C2%9B%C2%BE%C3%A5%C2%9B%C2%AD%C3%A5%C2%8C%C2%BA%C3%A6%C2%BC%C2%AB%C3%A6%C2%B8%C2%B8%C3%AF%C2%BC%C2%88PC%C3%AF%C2%BC%C2%89-0d7ab8b694627580f389e18d100c5e84.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-044656559f7e1399c7e408807f413271.png?x-oss-process=image/format,webp
+隔空手势召唤泊出
+无需掏出手机，可直接召唤车辆从车位自动驶出至用户指定方向
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/%C3%A6%C2%89%C2%8B%C3%A5%C2%8A%C2%BF%C3%A5%C2%8F%C2%AC%C3%A5%C2%94%C2%A4%C3%AF%C2%BC%C2%88PC%C3%AF%C2%BC%C2%89-fe073e47fcd524b05cf7ebf74f61b810.mp4
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-c1729b27b95dd7bb31262e342cbf0863.png?x-oss-process=image/format,webp
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-823d7559b04561186987f47da45291d4.png?x-oss-process=image/format,webp
+black
+white
+
+https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/figma-8da8165104cbc9c76c0f5c7f496322c2.png?x-oss-process=image/format,webp
+
+极氪8X  曜影
+超级电混巅峰性能旗舰SUV
+theme-1
+了解更多
+/zeekr8x
+GMY_Z012_01
+极氪8X
+超级电混高性能旗舰SUV
+theme-1
+了解更多
+/zeekr8x
+GMY_Z012_01

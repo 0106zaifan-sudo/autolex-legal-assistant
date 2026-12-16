@@ -1,0 +1,38 @@
+{
+  "id": "M16",
+  "brand": "理想",
+  "material": "理想i8官方产品页（替换材料）",
+  "source_type": "官方产品页（媒体线索已替换）",
+  "source_url": "https://www.lixiang.com/i8",
+  "final_url": "https://www.lixiang.com/i8",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:30:52Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "未找到“连山”报道对应的可公开读取官方原文，按指令替换为同品牌、同年度官方 i8 产品页；不得把人民网记者表述作为输入。",
+  "candidate_source_url": "https://finance.people.com.cn/n1/2026/1021/c1004-40818971.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "6887a1ffd415841a2446b621384c2810b07a264907126717584a2e3a373e92c0",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "f012714f3b7c0dbbe24772aff34caee79f1888aabbbf6d7ee252a5a1143815bb",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained."
+}

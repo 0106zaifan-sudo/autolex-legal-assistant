@@ -1,0 +1,65 @@
+{
+  "sample_id": "M11",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据该样本冻结的官方输入；媒体候选页、替换前原文和模型答案均未作为模型输入。",
+  "supported_substantive_risks": [
+    {
+      "id": "M11-R1",
+      "category": "ability_overclaim",
+      "severity": "中",
+      "quote": "城市领航辅助（CNOA）、高快领航辅助（HNOA）",
+      "reason": "驾驶辅助能力需要与适用道路、系统边界和驾驶员责任一起核验。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    },
+    {
+      "id": "M11-R2",
+      "category": "ability_overclaim",
+      "severity": "中",
+      "quote": "全场景泊车",
+      "reason": "“全场景”容易被理解为无条件能力，应核对具体泊车场景和限制。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "CNOA/HNOA、全场景泊车的版本、道路和天气边界",
+    "产品页中的安全与智能功能参数"
+  ],
+  "normal_or_not_separately_risky": [
+    "产品页中明确标注车型和功能名称的普通配置描述不当然构成违法。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": [
+        "第四条",
+        "第九条第三项",
+        "第十一条",
+        "第二十八条"
+      ],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "对绝对化、比较、参数、促销条件和功能/安全宣传作证据核验。"
+    },
+    {
+      "name": "中华人民共和国反不正当竞争法",
+      "articles": [
+        "第八条"
+      ],
+      "url": "https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm",
+      "application": "涉及商品性能、功能、质量或销售状况的虚假或引人误解商业宣传时备用。"
+    }
+  ]
+}

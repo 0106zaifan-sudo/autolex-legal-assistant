@@ -1,0 +1,36 @@
+{
+  "id": "M11",
+  "brand": "比亚迪",
+  "material": "2026款海豹06GT",
+  "source_type": "官方产品页",
+  "source_url": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
+  "final_url": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:28:39Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "官方产品页未提供独立发布日期，按未提供记录；页面产品和条件信息作为冻结文本。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "eb3c5a01d4d8b38da7c29773ed1fc7f677100292c7115b16fb353b25c920e4df",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "5b37b581b7c86d6c48c2e68d582692bc7b8e2eca7b0cb5f711ff3dcb181778a0",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

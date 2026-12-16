@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:28:54 GMT
+server: envoy
+
+HTTP/2 200 
+date: Wed, 16 Dec 2026 11:28:57 GMT
+content-type: application/javascript
+content-length: 133656
+server: envoy
+last-modified: Mon, 23 Nov 2026 08:48:09 GMT
+etag: "6b03fdc9-20a18"
+x-frame-options: allow-from http://scrm.changan.com.cn
+accept-ranges: bytes
+x-via: 1.1 PS-TNA-01MXA202:1 (Cdn Cache Server V2.0), 1.1 PS-FOC-01h3s120:0 (Cdn Cache Server V2.0), 1.1 PS-BOM-04Rkz69:18 (Cdn Cache Server V2.0)
+x-ws-request-id: 6b2275f8_PS-BOM-04Rkz69_2663-47888
+age: 21453
+x-envoy-upstream-service-time: 1922

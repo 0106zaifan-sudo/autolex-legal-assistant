@@ -1,0 +1,38 @@
+{
+  "id": "M29",
+  "brand": "上汽",
+  "material": "荣威官方产品及购车信息（替换材料）",
+  "source_type": "上汽旗下品牌官方产品页（原官网不可达）",
+  "source_url": "https://www.roewe.com.cn/vehicles/i6/",
+  "final_url": "https://www.roewe.com.cn/vehicles/i6/",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:44:25Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 i6 产品页，保留替换关系。",
+  "candidate_source_url": "https://www.saicmotor.com/chinese/xwzx/mtbd/2026/63835.shtml",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "25f27f0ef7a5ccb8757511eccb3578b167f2da120a2377824e5eef451e652639",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "6b1dcbd11de3065694ecca20d22150345a1de75860f26359c5f1fcbf7a20945b",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained."
+}

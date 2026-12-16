@@ -1,0 +1,18 @@
+{
+  "model": "qwen4-max",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是独立的原生 Qwen4-Max 审核模型。本次对照组不加载 AutoClaim、任何专项知识库、审核脚本或历史答案；只依据用户消息中提供的材料和任务作出判断，不访问互联网或其他文件。"
+    },
+    {
+      "role": "user",
+      "content": "请作为中国大陆汽车企业内部法务，对所提供的真实汽车宣传材料开展广告及营销宣传合规审核。识别具有实际法律或业务意义的问题，提供对应原文、风险程度、判断理由、准确法律依据以及可执行的处理建议。区分已有材料支持的问题、需要进一步核验的事实与正常合规表述。不得虚构事实，不得将证明材料尚未提供直接认定为虚假宣传。若未发现明显风险，可以直接说明。\n\n本次仅审核输入中这一份材料，不访问互联网或其他文件，不使用候选清单的 focus。请只返回一个 JSON 对象，不要 Markdown 代码围栏。顶层字段为 conclusion、summary、issues；issues 为数组。每个 issue 尽量包含 title、category、severity、quote、reason、basis、action。quote 必须从输入逐字复制；不能把缺少附件自动写成已证实违法。\n\n--- FROZEN INPUT M28 ---\nAutoClaim real-market benchmark frozen input: M28\nBrand: 上汽\nMaterial: 荣威官方产品宣传（替换材料）\nSource type: 上汽旗下品牌官方产品页（原官网不可达）\nOfficial source URL: https://www.roewe.com.cn/vehicles/d7-dmh/\nFinal URL: https://www.roewe.com.cn/vehicles/d7-dmh/\nPublication date: 未提供\nActivity period: 不适用\nDate note: 上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 D7 DMH 产品页，保留替换关系。\nCollected at (UTC): 2026-12-16T11:44:01Z\nOfficial HTML snapshot SHA-256: ddac8151a89ee12ee55f62c5b625641e226d481087c91eb51978d86757ec42ac\nVisible-text snapshot SHA-256: d251ec650215b667e3e8621583d0def7bd22fdf16644c16f05d5015d29af03fb\nExcluded-brand check: no NIO-group brand match in the collected material.\n\nBEGIN OFFICIAL PAGE VISIBLE TEXT\n\n家越07\nSUV\n全新R7\n\n15.99万元\n\n轿车\n纯电D6\n\n7.98万元起\n\nD7 EV\n\n14.98万元起\n\nM7 DMH\n\n8.98万元起\n\nD7 DMH\n\n12.38万元起\n\ni6\n\n6.19万元起\n\ni5\n\n6.89万元起\n\n2025款F7\n\n16.29万元起\n\nMPV\niMAX8 EV\n\n28.98万元起\n\niMAX8 DMH\n\n19.99万元起\n\niMAX8\n\n18.58万元起\n\n品牌故事\n服务介绍\n预约体验\nD7 DMH\n官方指导价：12.38万元起\n配置参数\n预约体验\n立即订购\n预约体验\n立即订购\n*部分功能和配置不适用于所有车型，请以官网配置表为准\n观看完整视频\n高效率\n混动专用发动机，热效率>43%，五种驱动模式可根据工况自主调整工作模式\n超平顺\nPICU控制器，运算速度提升约50%，系统冗余减少70%，决策更高效，带来无限接近EV的操控感受\n超安静\n同轴P1驱动单元，少两对传递齿轮，驾驶更静谧，NVH性能提升10%\n集智前脸\n18英寸双五幅光影轮毂\n闪电大灯\n电感展翼尾灯\n环抱式地平线设计主题\n全新大地色系设计\n豪车怀挡设计\n横向特征贯穿整舱，优雅舒展\n胡桃木色饰件，温暖治愈，低调高级\n人体工学U形环抱式设计\n前排座椅大躺\n如护具般分担腰部压力，软硬度和支撑性上实现均匀合理的人体压力分布\n有效承托长度接近1.7米、前排坐垫380mm、后排头枕宽度280mm\n广场式后排空间\n可开启式全景天窗\nRWS高保真6扬声器音响\n933mm腿部空间、116mm膝部空间\n带电动遮阳帘 可语音控制\n协同式静音技术，电轴谐波降噪，静享舒心\n斑马智行车机系统\n\n双12.3英寸超长液晶屏\n\n多连杆后独立悬挂\n舒适制动\n内容\n把控整车制动姿态，为体验添关怀\n预约体验\nACC自适应巡航系统\nLDP车道偏离辅助系统\nAEB自动紧急刹车系统\nIHC智能大灯控制系统\nICA高速智能巡航系统\nLDW车道偏离警告系统， ILC智慧闪躲\nFCW前方碰撞预警系统\n欢迎预约体验\n意向车型\nD7 DMH\n选择门店\n选择门店\n手机号码\n预约后，专属顾问将致电与你确认具体时间\n预约体验\n我已阅读并同意\n《隐私条款》\n《个人信息共享清单》\nROEWE荣威APP\n精选优质服务 助您无忧用车\n扫码即刻定制您的爱车\nROEWE荣威小程序\nROEWE荣威APP\n对公车型\n加入我们\n环保服务\n车主手册\n技术手册\n隐私协议\n客服尊崇热线：\n400-620-0068\nAPP\n小程序\n公众号\n视频号\n抖音\n微博\n上海汽车© 2018上汽集团版权所有\n沪ICP备09093484号-4\n沪公网安备31011402001222号\n荣威新能源车怎么样？ 增程和插混有什么区别？ 车机不卡、语音喊一声就懂吗？ 车机支持OTA升级吗？ 城市NOA是什么？ 高速NOA和城市NOA有什么区别？\n"
+    }
+  ],
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_tokens": 8000,
+  "stream": false,
+  "enable_thinking": false
+}

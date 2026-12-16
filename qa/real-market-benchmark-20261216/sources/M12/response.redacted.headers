@@ -1,0 +1,30 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:28:46 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html; charset=utf-8
+vary: Accept-Encoding
+strict-transport-security: max-age=5184000
+date: Wed, 16 Dec 2026 11:28:49 GMT
+cache-control: max-age=300,stale-while-revalidate=86400,stale-if-error=86400
+access-control-allow-origin: *
+access-control-allow-methods: *
+access-control-max-age: 5
+access-control-expose-headers: *
+access-control-allow-headers: *
+via: ens-cache25.l2sg7[741,740,200-0,M], ens-cache34.l2sg7[743,0], ens-cache11.sg13[744,744,200-0,M], ens-cache22.sg13[749,0]
+ali-swift-global-savetime: 1797420529
+x-cache: MISS TCP_MISS dirn:-2:-2
+x-swift-savetime: Wed, 16 Dec 2026 11:28:49 GMT
+x-swift-cachetime: 2592000
+latitude: 37.090240
+longitude: -95.712891
+city: xx
+province: xx
+orig: eu
+cloudfront-viewer-country: US
+timing-allow-origin: *
+eagleid: a3b552aa17974205288427703e
+x-envoy-upstream-service-time: 2356

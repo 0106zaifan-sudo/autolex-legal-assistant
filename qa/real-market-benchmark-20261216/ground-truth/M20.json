@@ -1,0 +1,65 @@
+{
+  "sample_id": "M20",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据该样本冻结的官方输入；媒体候选页、替换前原文和模型答案均未作为模型输入。",
+  "supported_substantive_risks": [
+    {
+      "id": "M20-R1",
+      "category": "ability_overclaim",
+      "severity": "中",
+      "quote": "超级电混高性能旗舰SUV",
+      "reason": "旗舰和高性能属于定位性表达，需核对其具体参数和比较语境。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    },
+    {
+      "id": "M20-R2",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "预测能量管理，智能能耗规划",
+      "reason": "能耗管理功能应核对实际功能、适用条件和宣传范围。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "8X动力、电池、能耗和充电参数",
+    "“素材仅供参考”脚注是否覆盖对应图片和参数"
+  ],
+  "normal_or_not_separately_risky": [
+    "产品设计和体验性文案不因使用“旗舰”一词就当然违法；关键在于是否叠加未经证明的具体功效。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": [
+        "第四条",
+        "第九条第三项",
+        "第十一条",
+        "第二十八条"
+      ],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "对绝对化、比较、参数、促销条件和功能/安全宣传作证据核验。"
+    },
+    {
+      "name": "中华人民共和国反不正当竞争法",
+      "articles": [
+        "第八条"
+      ],
+      "url": "https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm",
+      "application": "涉及商品性能、功能、质量或销售状况的虚假或引人误解商业宣传时备用。"
+    }
+  ]
+}

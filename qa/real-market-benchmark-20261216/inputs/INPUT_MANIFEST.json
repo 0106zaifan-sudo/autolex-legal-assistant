@@ -6,7 +6,31 @@
     "M03",
     "M04",
     "M05",
-    "M10"
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24",
+    "M25",
+    "M26",
+    "M27",
+    "M28",
+    "M29",
+    "M30"
   ],
   "common_input_rule": "A and B receive byte-identical input files and the same source metadata; candidate focus and media-page text are excluded.",
   "samples": [
@@ -36,9 +60,129 @@
       "source": "../sources/M05/collection.json"
     },
     {
+      "id": "M06",
+      "input": "M06.txt",
+      "source": "../sources/M06/collection.json"
+    },
+    {
+      "id": "M07",
+      "input": "M07.txt",
+      "source": "../sources/M07/collection.json"
+    },
+    {
+      "id": "M08",
+      "input": "M08.txt",
+      "source": "../sources/M08/collection.json"
+    },
+    {
+      "id": "M09",
+      "input": "M09.txt",
+      "source": "../sources/M09/collection.json"
+    },
+    {
       "id": "M10",
       "input": "M10.txt",
       "source": "../sources/M10/collection.json"
+    },
+    {
+      "id": "M11",
+      "input": "M11.txt",
+      "source": "../sources/M11/collection.json"
+    },
+    {
+      "id": "M12",
+      "input": "M12.txt",
+      "source": "../sources/M12/collection.json"
+    },
+    {
+      "id": "M13",
+      "input": "M13.txt",
+      "source": "../sources/M13/collection.json"
+    },
+    {
+      "id": "M14",
+      "input": "M14.txt",
+      "source": "../sources/M14/collection.json"
+    },
+    {
+      "id": "M15",
+      "input": "M15.txt",
+      "source": "../sources/M15/collection.json"
+    },
+    {
+      "id": "M16",
+      "input": "M16.txt",
+      "source": "../sources/M16/collection.json"
+    },
+    {
+      "id": "M17",
+      "input": "M17.txt",
+      "source": "../sources/M17/collection.json"
+    },
+    {
+      "id": "M18",
+      "input": "M18.txt",
+      "source": "../sources/M18/collection.json"
+    },
+    {
+      "id": "M19",
+      "input": "M19.txt",
+      "source": "../sources/M19/collection.json"
+    },
+    {
+      "id": "M20",
+      "input": "M20.txt",
+      "source": "../sources/M20/collection.json"
+    },
+    {
+      "id": "M21",
+      "input": "M21.txt",
+      "source": "../sources/M21/collection.json"
+    },
+    {
+      "id": "M22",
+      "input": "M22.txt",
+      "source": "../sources/M22/collection.json"
+    },
+    {
+      "id": "M23",
+      "input": "M23.txt",
+      "source": "../sources/M23/collection.json"
+    },
+    {
+      "id": "M24",
+      "input": "M24.txt",
+      "source": "../sources/M24/collection.json"
+    },
+    {
+      "id": "M25",
+      "input": "M25.txt",
+      "source": "../sources/M25/collection.json"
+    },
+    {
+      "id": "M26",
+      "input": "M26.txt",
+      "source": "../sources/M26/collection.json"
+    },
+    {
+      "id": "M27",
+      "input": "M27.txt",
+      "source": "../sources/M27/collection.json"
+    },
+    {
+      "id": "M28",
+      "input": "M28.txt",
+      "source": "../sources/M28/collection.json"
+    },
+    {
+      "id": "M29",
+      "input": "M29.txt",
+      "source": "../sources/M29/collection.json"
+    },
+    {
+      "id": "M30",
+      "input": "M30.txt",
+      "source": "../sources/M30/collection.json"
     }
   ]
 }

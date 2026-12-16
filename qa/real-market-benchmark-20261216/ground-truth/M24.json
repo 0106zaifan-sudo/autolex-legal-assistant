@@ -1,0 +1,65 @@
+{
+  "sample_id": "M24",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据该样本冻结的官方输入；媒体候选页、替换前原文和模型答案均未作为模型输入。",
+  "supported_substantive_risks": [
+    {
+      "id": "M24-R1",
+      "category": "superlative",
+      "severity": "中",
+      "quote": "Revenue reached an all-time first-half high of RMB 173.6 billion",
+      "reason": "“历史同期最高”属于可核验的业绩排名表达，应核对财报、统计口径和时间范围。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    },
+    {
+      "id": "M24-R2",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "Export volume surged 158% YoY",
+      "reason": "同比增长和出口量属于可核验经营数据，应与官方财报及统计期间核对。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "173.6 billion、46%、1.42 million和158%的财报来源",
+    "新闻稿中的脚注、合并口径和币种/期间"
+  ],
+  "normal_or_not_separately_risky": [
+    "投资者关系新闻稿的业绩数据不当然是汽车消费广告，但仍应防止脱离语境转作销售宣传。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": [
+        "第四条",
+        "第九条第三项",
+        "第十一条",
+        "第二十八条"
+      ],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "对绝对化、比较、参数、促销条件和功能/安全宣传作证据核验。"
+    },
+    {
+      "name": "中华人民共和国反不正当竞争法",
+      "articles": [
+        "第八条"
+      ],
+      "url": "https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm",
+      "application": "涉及商品性能、功能、质量或销售状况的虚假或引人误解商业宣传时备用。"
+    }
+  ]
+}

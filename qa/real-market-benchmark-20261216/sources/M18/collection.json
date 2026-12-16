@@ -1,0 +1,36 @@
+{
+  "id": "M18",
+  "brand": "小米",
+  "material": "YU7官方产品页（替换材料）",
+  "source_type": "官方产品页（媒体转载线索已替换）",
+  "source_url": "https://www.xiaomiev.com/yu7",
+  "final_url": "https://www.xiaomiev.com/yu7",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:29:08Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "未将新浪转载的问答文字视为企业原文；按指令替换为同品牌、同年度官方 YU7 产品页。",
+  "candidate_source_url": "https://finance.sina.com.cn/roll/2026-03-01/doc-inhpnwmn5992688.shtml",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "0459d6d7a91edb334fcaa3456bf5606a2052e1da8df4fd4c71b105ed9fb70a9f",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "a64a65218fe16f55cf0cd3eb0f9172114081f3fb272edf6ffed4bbf825bdb04e",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

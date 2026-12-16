@@ -1,0 +1,36 @@
+{
+  "id": "M17",
+  "brand": "小米",
+  "material": "新一代SU7官方产品页",
+  "source_type": "官方产品页（媒体线索已替换）",
+  "source_url": "https://www.xiaomiev.com/su7",
+  "final_url": "https://www.xiaomiev.com/su7",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:29:08Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "媒体上市报道改用小米汽车官方新一代 SU7 产品页。",
+  "candidate_source_url": "https://finance.sina.com.cn/roll/2026-03-19/doc-inhrpwvt7329496.shtml",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "ad2b4031b84a7103a4016048092802552609067ebf4e09aca61a753807c527e5",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "64e8c5c9bf4ad474670bbdf1d27a82a1586740d65f73547bba2ec05144be5f8b",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

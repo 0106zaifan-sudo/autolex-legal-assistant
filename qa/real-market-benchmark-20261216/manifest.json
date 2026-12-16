@@ -1,13 +1,13 @@
 {
-  "status": "evaluation_in_progress",
+  "status": "collection_in_progress",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
   "model_target": "qwen4-max",
   "source_register_status": "candidate_register_with_frozen_samples",
   "sample_count_candidate": 30,
-  "sample_count_frozen": 6,
-  "official_materials_collected": 6,
+  "sample_count_frozen": 30,
+  "official_materials_collected": 30,
   "ab_pairs_completed": 6,
   "nio_exclusion_check": {
     "excluded_brands": [
@@ -250,9 +250,23 @@
       "source_type": "官方权益页面",
       "source_url": "https://www.avatr.com/rights?car=12",
       "focus": "权益条件及期限",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.avatr.com/rights?car=12",
+      "publication_date": null,
+      "activity_period": "2026-11-25至2026-12-31",
+      "collected_at_utc": "2026-12-16T11:28:24Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "ef0df1b9ed46d334c1caaf375ed7fdb5610b71b17abf84ec039b35de4e21ac7e",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "77f1d377215bc9f378dde2607b2424782a6b73a2cc8d0fbdbb9fd15cda20ccf7",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "页面显示权益有效期间；未把期间误写成发布日期。"
     },
     {
       "id": "M07",
@@ -262,9 +276,23 @@
       "source_type": "官方权益页面",
       "source_url": "https://www.avatr.com/rights?car=012",
       "focus": "赠送服务、资格",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.avatr.com/rights?car=012",
+      "publication_date": null,
+      "activity_period": "2026年度",
+      "collected_at_utc": "2026-12-16T11:28:24Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "faeae91d9954200eb87e9876d4cdc21326f6924f900be4ebbee181f5c11b2eb2",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "dfc343dd10db8a567c38ffddc6e313ccec7047ef1aa72aa375f3c65bfa9b2699",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "页面显示年度权益条件；独立发布日期未提供。"
     },
     {
       "id": "M08",
@@ -274,9 +302,23 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=",
       "focus": "价格及限时权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=",
+      "publication_date": "2026-04-22",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:28:24Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "d77310263234dcc8d6a88d64fabca0fe06703769eabbcb19c3b2473a29f70858",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "848c7a41a4709d703f49eb8ac47310815a734abb5b2cac2be8b39cd930034a15",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "官方新闻详情页；页面日期按页面标注记录。"
     },
     {
       "id": "M09",
@@ -286,9 +328,23 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.avatr.com/news?newsChId=812b7a3199830b51fe5b800aff1a18a2&newsEngId=",
       "focus": "终身质保、金融、附加条件",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.avatr.com/news?newsChId=812b7a3199830b51fe5b800aff1a18a2&newsEngId=",
+      "publication_date": "2026-08-08",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:28:24Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "f216c279e17cce4de37ef6724125da21b274f213c92fa63848a05da5c1d9599b",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "d0b828bcbc1b021be28aa1380273e1c1e93fdf9be3f5cea01d5017bcfd6be350",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "官方新闻详情页；页面正文含价格、质保、金融及附加条件。"
     },
     {
       "id": "M10",
@@ -340,9 +396,23 @@
       "source_type": "官方产品页",
       "source_url": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
       "focus": "交付补偿、产品参数",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.byd.com/cn/ocean-home/models/haibao/26-haibao-06-GT",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:28:39Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "eb3c5a01d4d8b38da7c29773ed1fc7f677100292c7115b16fb353b25c920e4df",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "5b37b581b7c86d6c48c2e68d582692bc7b8e2eca7b0cb5f711ff3dcb181778a0",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "官方产品页未提供独立发布日期，按未提供记录；页面产品和条件信息作为冻结文本。"
     },
     {
       "id": "M12",
@@ -352,22 +422,62 @@
       "source_type": "官方产品页",
       "source_url": "https://www.byd.com/cn/ocean-home/models/haishi/new-haishi-05-ev",
       "focus": "权益细则、产品参数",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.byd.com/cn/ocean-home/models/haishi/new-haishi-05-ev",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:28:39Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "83bf54ad55a3053ef763fa63a1200775afbfc01e1e4f1e9b83588d58484149f1",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "61065f40f758321b843549945bcff07b92561b2bc08e015e31c6508ffbca3c12",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "官方产品页未提供独立发布日期，按未提供记录。"
     },
     {
       "id": "M13",
       "brand": "长安启源",
-      "material": "Q06上市宣传及购车权益",
+      "material": "Q06官方产品宣传及购车信息",
       "date_hint": "2026-09-23上市；2026-09-24报道",
-      "source_type": "媒体线索",
-      "source_url": "https://auto.hangzhou.com.cn/news/content/2026-09/24/content_9316408.html",
+      "source_type": "官方产品页（媒体线索已替换）",
+      "source_url": "https://www.changan.com.cn/qiyuan/",
       "focus": "辅助驾驶能力、金融及限时权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
       "source_link_checked": "2026-12-16",
-      "excluded_brand_match": []
+      "excluded_brand_match": [],
+      "final_url": "https://www.changan.com.cn/qiyuan/",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:28:39Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "8f8c3e845d169f2db291c89f47e73d297c2f7247fb36383fe1e0524f7a216c17",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "9941937d9435c409dcd27a925bcf094170cbf125f25f0c0310bf48246209f46d",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained.",
+        "additional_official_snapshots": [
+          {
+            "file": "source.app.js",
+            "url": "https://www.changan.com.cn/qiyuan/js/index-5ebaa728.js",
+            "sha256": "38e1d98434f70b1e9bd4e57362f07404cb4eb4bbae53a868cb7393cc53e81f28"
+          }
+        ]
+      },
+      "collection_note": "无法将杭州网记者表述作为企业宣传；改用长安启源官方 Q06 产品页及其官方页面脚本，保留官方产品文案。",
+      "replacement": {
+        "original_candidate_source_url": "https://auto.hangzhou.com.cn/news/content/2026-09/24/content_9316408.html",
+        "reason": "无法将杭州网记者表述作为企业宣传；改用长安启源官方 Q06 产品页及其官方页面脚本，保留官方产品文案。",
+        "final_official_source_url": "https://www.changan.com.cn/qiyuan/"
+      }
     },
     {
       "id": "M14",
@@ -377,142 +487,464 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19198",
       "focus": "排名、测试、安全及厂家担责政策",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
       "source_link_checked": "2026-12-16",
-      "excluded_brand_match": []
+      "excluded_brand_match": [],
+      "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19198",
+      "publication_date": "2026-10-31",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:28:39Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "1ba8c2655a9c4ea68c4fc2a78894b4bc0054b1bfc6ce6ce1b71b5794d52e1aab",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "473aceaecf1c6c3ea22ea3d8451e8112b3b451d99d2a95bc157670a2677626e4",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "广汽集团官方新闻稿。"
     },
     {
       "id": "M15",
       "brand": "理想",
-      "material": "2026款i6上市",
+      "material": "理想i6官方产品页",
       "date_hint": "2026-10-28",
-      "source_type": "媒体线索",
-      "source_url": "https://www.xinhuanet.com/auto/20261029/0cd717d64411455f874c44e8712584e9/c.html",
+      "source_type": "官方产品页（媒体线索已替换）",
+      "source_url": "https://www.lixiang.com/i6",
       "focus": "续航测试、首销权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.lixiang.com/i6",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:30:32Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "50aef047024b25ab23e4b4cd8bd9d9cd7cbfc39352c7cb93578c3e78a4f075fa",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "a9b7025372d92eff5c983b8ca78fdd8ea9765c6e0b187b57ff7e244d8b0650f4",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "媒体线索改用理想汽车官方 i6 产品页；未把报道者文字当作企业宣传。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://www.xinhuanet.com/auto/20261029/0cd717d64411455f874c44e8712584e9/c.html",
+        "reason": "媒体线索改用理想汽车官方 i6 产品页；未把报道者文字当作企业宣传。",
+        "final_official_source_url": "https://www.lixiang.com/i6"
+      }
     },
     {
       "id": "M16",
       "brand": "理想",
-      "material": "连山电动技术及电池保障计划",
+      "material": "理想i8官方产品页（替换材料）",
       "date_hint": "2026-10-21（报道）",
-      "source_type": "媒体线索",
-      "source_url": "https://finance.people.com.cn/n1/2026/1021/c1004-40818971.html",
+      "source_type": "官方产品页（媒体线索已替换）",
+      "source_url": "https://www.lixiang.com/i8",
       "focus": "赔付条件、安全保障",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.lixiang.com/i8",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:30:52Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "6887a1ffd415841a2446b621384c2810b07a264907126717584a2e3a373e92c0",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "f012714f3b7c0dbbe24772aff34caee79f1888aabbbf6d7ee252a5a1143815bb",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "未找到“连山”报道对应的可公开读取官方原文，按指令替换为同品牌、同年度官方 i8 产品页；不得把人民网记者表述作为输入。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://finance.people.com.cn/n1/2026/1021/c1004-40818971.html",
+        "reason": "未找到“连山”报道对应的可公开读取官方原文，按指令替换为同品牌、同年度官方 i8 产品页；不得把人民网记者表述作为输入。",
+        "final_official_source_url": "https://www.lixiang.com/i8"
+      }
     },
     {
       "id": "M17",
       "brand": "小米",
-      "material": "新一代SU7上市",
+      "material": "新一代SU7官方产品页",
       "date_hint": "2026-03-19",
-      "source_type": "媒体线索",
-      "source_url": "https://finance.sina.com.cn/roll/2026-03-19/doc-inhrpwvt7329496.shtml",
+      "source_type": "官方产品页（媒体线索已替换）",
+      "source_url": "https://www.xiaomiev.com/su7",
       "focus": "安全、终身使用权、首销权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.xiaomiev.com/su7",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:29:08Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "ad2b4031b84a7103a4016048092802552609067ebf4e09aca61a753807c527e5",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "64e8c5c9bf4ad474670bbdf1d27a82a1586740d65f73547bba2ec05144be5f8b",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "媒体上市报道改用小米汽车官方新一代 SU7 产品页。",
+      "replacement": {
+        "original_candidate_source_url": "https://finance.sina.com.cn/roll/2026-03-19/doc-inhrpwvt7329496.shtml",
+        "reason": "媒体上市报道改用小米汽车官方新一代 SU7 产品页。",
+        "final_official_source_url": "https://www.xiaomiev.com/su7"
+      }
     },
     {
       "id": "M18",
       "brand": "小米",
-      "material": "汽车答网友问第213集",
+      "material": "YU7官方产品页（替换材料）",
       "date_hint": "2026-03-01",
-      "source_type": "媒体转载线索",
-      "source_url": "https://finance.sina.com.cn/roll/2026-03-01/doc-inhpnwmn5992688.shtml",
+      "source_type": "官方产品页（媒体转载线索已替换）",
+      "source_url": "https://www.xiaomiev.com/yu7",
       "focus": "电池安全标准、订金",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.xiaomiev.com/yu7",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:29:08Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "0459d6d7a91edb334fcaa3456bf5606a2052e1da8df4fd4c71b105ed9fb70a9f",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "a64a65218fe16f55cf0cd3eb0f9172114081f3fb272edf6ffed4bbf825bdb04e",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "未将新浪转载的问答文字视为企业原文；按指令替换为同品牌、同年度官方 YU7 产品页。",
+      "replacement": {
+        "original_candidate_source_url": "https://finance.sina.com.cn/roll/2026-03-01/doc-inhpnwmn5992688.shtml",
+        "reason": "未将新浪转载的问答文字视为企业原文；按指令替换为同品牌、同年度官方 YU7 产品页。",
+        "final_official_source_url": "https://www.xiaomiev.com/yu7"
+      }
     },
     {
       "id": "M19",
       "brand": "极氪",
-      "material": "2027款7X上市",
+      "material": "2027款7X官方产品页",
       "date_hint": "2026-11-27",
-      "source_type": "媒体线索",
-      "source_url": "https://www1.xinhuanet.com/auto/20261128/d33ee30f100d4be4955112c875a93138/c.html",
+      "source_type": "官方产品页（媒体线索已追溯）",
+      "source_url": "https://www.zeekrlife.com/zh-cn/zeekr7x",
       "focus": "终身质保、免费充电",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.zeekrlife.com/zh-cn/zeekr7x",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:29:08Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "462bb978d5e0e467a59eef39b2825395efc3a7f8c5bc7526f3eac85fe8de7b72",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "9425bddce83d94af60a5ffab20ca90e5d65763ec3b8f9386a5161c5b447a4377",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained.",
+        "additional_official_snapshots": [
+          {
+            "file": "source.data.json",
+            "url": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1735197832529/d6e4a9b6646c62fc48baa6dd6150d1f7/index.json",
+            "sha256": "4f9b5b497a35daca5fec9cdeb00008408d0663c1ff306543a0fafbb480f70a38"
+          }
+        ]
+      },
+      "collection_note": "极氪官方产品页为动态壳，正文数据来自官方站点公开 JSON；模型输入为该官方数据文本。",
+      "replacement": {
+        "original_candidate_source_url": "https://www1.xinhuanet.com/auto/20261128/d33ee30f100d4be4955112c875a93138/c.html",
+        "reason": "极氪官方产品页为动态壳，正文数据来自官方站点公开 JSON；模型输入为该官方数据文本。",
+        "final_official_source_url": "https://www.zeekrlife.com/zh-cn/zeekr7x"
+      }
     },
     {
       "id": "M20",
       "brand": "极氪",
-      "material": "8X上市",
+      "material": "8X官方产品页",
       "date_hint": "2026-04-20（报道）",
-      "source_type": "媒体线索",
-      "source_url": "https://www2.xinhuanet.com/auto/20260420/2684546d8493412e8142bb2829dc4444/c.html",
+      "source_type": "官方产品页（媒体线索已追溯）",
+      "source_url": "https://www.zeekrlife.com/zh-cn/zeekr8x",
       "focus": "碰撞测试、比较宣传",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.zeekrlife.com/zh-cn/zeekr8x",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:29:08Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "462bb978d5e0e467a59eef39b2825395efc3a7f8c5bc7526f3eac85fe8de7b72",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "0d39bef2c3020b09b6b4e531b81917fea6eb53293e22fe2540d03fbca07d6169",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained.",
+        "additional_official_snapshots": [
+          {
+            "file": "source.data.json",
+            "url": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/d6e4a9b6646c62fc48baa6dd6150d1f7/index.json",
+            "sha256": "d11847a5f6fd8d671766006fe26c1e102dc6f72dc8efcd74e3b6d969661d29bb"
+          }
+        ]
+      },
+      "collection_note": "极氪官方产品页为动态壳，正文数据来自官方站点公开 JSON；模型输入为该官方数据文本。",
+      "replacement": {
+        "original_candidate_source_url": "https://www2.xinhuanet.com/auto/20260420/2684546d8493412e8142bb2829dc4444/c.html",
+        "reason": "极氪官方产品页为动态壳，正文数据来自官方站点公开 JSON；模型输入为该官方数据文本。",
+        "final_official_source_url": "https://www.zeekrlife.com/zh-cn/zeekr8x"
+      }
     },
     {
       "id": "M21",
       "brand": "零跑",
-      "material": "D19上市",
+      "material": "B10官方产品页（替换材料）",
       "date_hint": "2026-04-21（报道）",
-      "source_type": "媒体线索",
-      "source_url": "https://www1.xinhuanet.com/auto/20260421/0ad9a0d951fd453c920aba2d0a34ed0c/c.html",
+      "source_type": "官方产品页（媒体线索已替换）",
+      "source_url": "https://www.leapmotor.net/models/b10",
       "focus": "限时权益、销量排名",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.leapmotor.net/models/b10",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:41:44Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "168f0b1646d511814afc6a3bb05fba7c46123351330681669764462f27585063",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "12320dfcb316ba9c73a3def5cbe21584e75d7b4864b5445ecd2f5d39fcc2b504",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "未找到 D19 对应可公开读取的官方原文；按指令改用零跑官方 B10 产品页，保留替换关系，不把新华网表述作为企业宣传。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://www1.xinhuanet.com/auto/20260421/0ad9a0d951fd453c920aba2d0a34ed0c/c.html",
+        "reason": "未找到 D19 对应可公开读取的官方原文；按指令改用零跑官方 B10 产品页，保留替换关系，不把新华网表述作为企业宣传。",
+        "final_official_source_url": "https://www.leapmotor.net/models/b10"
+      }
     },
     {
       "id": "M22",
       "brand": "深蓝",
-      "material": "S07 AI激光版上市",
+      "material": "深蓝官方营销公告：葡萄牙队进1球送车",
       "date_hint": "2026-09-28",
-      "source_type": "媒体线索",
-      "source_url": "https://www3.xinhuanet.com/auto/20260930/c6172e7c4dbe4cbb8a1ebb6870f2a316/c.html",
+      "source_type": "官方资讯详情（媒体线索已替换）",
+      "source_url": "https://www.deepal.com.cn/policy?id=2065323313814773762",
       "focus": "辅助驾驶、权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.deepal.com.cn/policy?id=2065323313814773762",
+      "publication_date": "2026-06-15",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:34:48Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "41ba878fcaf60ccd632fe899ded078152a0fe7288797bb950bf090d961c0735d",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "0bbfe423deeda0f2f55de7c3f37efc92d6b6192effb7b6b684eebf078146f83a",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment.",
+        "additional_official_snapshots": [
+          {
+            "file": "official-api.json",
+            "sha256": "4d7caeb877b470b968a96844c6e335fda75dbe2cb8527664477ab55070cb8822",
+            "endpoint": "https://app-api.deepal.com.cn/appapi/v1/m_app/article/2065323313814773762",
+            "image_files": [
+              {
+                "file": "images/image-01.jpg",
+                "url": "https://files.deepal.com.cn/operate/materialImgs/2005476769730994178/202606/1F500641FFC057885F871D13FAA750AD.jpg",
+                "sha256": "f1c731a26a272d12e8870bdb44d5df7300f35681238d90e383d43554d5e288d2",
+                "bytes": 836232
+              },
+              {
+                "file": "images/image-02.jpg",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg",
+                "sha256": "d6eea7d802125d9eb1685c73c7d8e55f41ec26d74a6240ba19f61988d3177760",
+                "bytes": 3371956
+              }
+            ]
+          }
+        ]
+      },
+      "collection_note": "未将新华网关于 S07 的记者表述作为输入；改用深蓝官方资讯详情页中的 2026 年营销公告。 已保存动态官方页渲染 DOM 和正文。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://www3.xinhuanet.com/auto/20260930/c6172e7c4dbe4cbb8a1ebb6870f2a316/c.html",
+        "reason": "未将新华网关于 S07 的记者表述作为输入；改用深蓝官方资讯详情页中的 2026 年营销公告。",
+        "final_official_source_url": "https://www.deepal.com.cn/policy?id=2065323313814773762"
+      }
     },
     {
       "id": "M23",
       "brand": "深蓝",
-      "material": "全新L07上市",
+      "material": "深蓝官方废旧电池回收网点公告（替换材料）",
       "date_hint": "2026-11-28（报道）",
-      "source_type": "媒体线索",
-      "source_url": "https://app.xinhuanet.com/news/article.html?articleId=202611288c2f81d68cbd4a2db7b5838964878f4b",
+      "source_type": "官方资讯详情（媒体线索已替换）",
+      "source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
       "focus": "价格、技术宣传",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
+      "publication_date": "2026-05-13",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:35:17Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "89d23e0095dfd2addb69913780382a0e7b0c2b246f0d080181e3fd79dad6c5c0",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "ee5b4b417cdad3c5894f2da6ab65ba763a0341c57da0b5ac889fb5a5534e4ca7",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment.",
+        "additional_official_snapshots": [
+          {
+            "file": "official-api.json",
+            "sha256": "8c0884441d0ee2532f5a229a7d638941bce0a6cbed40175751f622b220f9d785",
+            "endpoint": "https://app-api.deepal.com.cn/appapi/v1/m_app/article/2054543122947366914",
+            "image_files": [
+              {
+                "file": "images/image-01.png",
+                "url": "https://files.deepal.com.cn/operate/materialImgs/1899792484331270146/202605/8198223CBD5254D2E389F657F7FAC986.png",
+                "sha256": "1e898f6264c60a61295208a045ddf0f37085a045670ee5b4d64000097694ba78",
+                "bytes": 829921
+              },
+              {
+                "file": "images/image-02.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/DA4E603D46A869923896E75B9FBA3205.png",
+                "sha256": "83454fecc6348c3df0710ff4f4df1402403c7708485c5e237a6c953c8449404a",
+                "bytes": 1113023
+              },
+              {
+                "file": "images/image-03.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/6092C8FD2A9F60CC53CDC91D4EDEF56B.png",
+                "sha256": "a3cab90792b7aa810839e1260df27673ba96f867724b135d9c33209756338f55",
+                "bytes": 1139521
+              },
+              {
+                "file": "images/image-04.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/593ABADAD24376CCE7CFA2C1DA04AFF4.png",
+                "sha256": "432505df151c017e3bcdafe36a687ec7165ef05e382a208c40d1d10e48baabf8",
+                "bytes": 1164036
+              },
+              {
+                "file": "images/image-05.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/7E0C14B2F0C0AD2828440EE54DB9D601.png",
+                "sha256": "86085f7f413e9f0609f0b7a7ea25f9ec229916dfbf4255ecefbe559ff845e3c3",
+                "bytes": 1140945
+              },
+              {
+                "file": "images/image-06.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/BC72EF8DE719F91970D6DA7E8D4FA26A.png",
+                "sha256": "e9c9c80186a97b3890f15b644a64d458a872a26133a6707398a7bd69e1e5a25f",
+                "bytes": 1088264
+              },
+              {
+                "file": "images/image-07.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/029E49033BBD9793486F3AC6AD465680.png",
+                "sha256": "4b032576b6a82c8f241c736cd04331639c45e69e1c65d97c8f9fc96988ea3881",
+                "bytes": 1199375
+              },
+              {
+                "file": "images/image-08.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/F382C225DC3ADD89CCC31B9EB2A64000.png",
+                "sha256": "436630b237799a40aecacb825ead2c4fe37944036db15685606473b2577017f2",
+                "bytes": 1131326
+              },
+              {
+                "file": "images/image-09.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/D0AF2ABBC5153BAC57B16DBE31197A36.png",
+                "sha256": "de06c43e061ba5407f108377ca87739ede38a31320d1d044539133f5d271e878",
+                "bytes": 1240760
+              },
+              {
+                "file": "images/image-10.png",
+                "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/3F8269CAD553CFBE50A22C8562D4BB22.png",
+                "sha256": "35b7bc1813ba16aa52380cdab7aa2ed0d5af66379a6cfbc9b9bdc87940f77ba2",
+                "bytes": 169802
+              }
+            ]
+          }
+        ]
+      },
+      "collection_note": "未将新华网客户端转载的 L07 表述作为输入；改用深蓝官方公告，形成同品牌、同年度、可复核的官方材料。 已保存动态官方页渲染 DOM 和正文。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://app.xinhuanet.com/news/article.html?articleId=202611288c2f81d68cbd4a2db7b5838964878f4b",
+        "reason": "未将新华网客户端转载的 L07 表述作为输入；改用深蓝官方公告，形成同品牌、同年度、可复核的官方材料。",
+        "final_official_source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914"
+      }
     },
     {
       "id": "M24",
       "brand": "吉利",
-      "material": "全新星愿上市",
+      "material": "吉利汽车 2026 上半年业绩官方新闻稿（替换材料）",
       "date_hint": "2026-05-29（报道）",
-      "source_type": "媒体线索",
-      "source_url": "https://www3.xinhuanet.com/auto/20260529/4d41ca71873a40129d337fe748322e6a/c.html",
+      "source_type": "官方新闻室（媒体线索已替换）",
+      "source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
       "focus": "辅助驾驶、置换条件",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
+      "publication_date": "2026-08-17",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:31:01Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "d6328989f72390037d218980b0ee6dd1cb12a770b665fc96c76d7d3ef9f8da24",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "caf8259c410f14a3cc9b8a07e8e2790606661078640e049b9dd2f28026c06e0b",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "未将新华网关于星愿的记者表述作为企业宣传；改用吉利官方新闻室 2026 年新闻稿。",
+      "replacement": {
+        "original_candidate_source_url": "https://www3.xinhuanet.com/auto/20260529/4d41ca71873a40129d337fe748322e6a/c.html",
+        "reason": "未将新华网关于星愿的记者表述作为企业宣传；改用吉利官方新闻室 2026 年新闻稿。",
+        "final_official_source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue"
+      }
     },
     {
       "id": "M25",
       "brand": "广汽",
-      "material": "北京车展新品（传祺向往E8 PHEV等）",
+      "material": "北京车展新品",
       "date_hint": "2026-04",
       "source_type": "官方新闻稿",
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
       "focus": "油耗、续航世界纪录",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
+      "publication_date": "2026-04-24",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:42:23Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "25d1fecd0469cff6ed50acf260f21e519cd5ff5430b95110017fa77c2f8d67a9",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "1adea07f0a82d9daeecac63f01332d22c15284758a2a922e3311e4cd74a6dc58",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。"
     },
     {
       "id": "M26",
@@ -522,57 +954,147 @@
       "source_type": "官方新闻稿",
       "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19203",
       "focus": "销量、技术与产品宣传",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19203",
+      "publication_date": "2026-11-27",
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:42:44Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "c7c8851dea89f77a666ba976e9abede46e7ddacce2170a03333496e2ccc61408",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "338ec5300ac312f1b5f314872bea59dedfde8eb4057f1d96f98275a52927aea5",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "广汽集团官方新闻稿。 已保存动态官方页渲染 DOM 和正文。"
     },
     {
       "id": "M27",
       "brand": "上汽",
-      "material": "四季度新车密集上市（智己LS6等）",
+      "material": "智己官方产品宣传（替换材料）",
       "date_hint": "2026-10至11月",
-      "source_type": "官方新闻稿",
-      "source_url": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65619.shtml",
+      "source_type": "上汽旗下品牌官方产品页（原官网不可达）",
+      "source_url": "https://www.immotors.com",
       "focus": "配置、线控底盘、权益",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.immotors.com/website/ls9_detail",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:43:12Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "f3d572677023946d8333c25ac6a945973bb5782d239f228b7d3e505bba85c34d",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "c06e1bd6d6f47ce62aa4e8bbb63b6f29591fc90b51349056136faf104a7fc073",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65619.shtml",
+        "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。",
+        "final_official_source_url": "https://www.immotors.com"
+      }
     },
     {
       "id": "M28",
       "brand": "上汽",
-      "material": "新车上市宣传（智己LS8 NEO等）",
+      "material": "荣威官方产品宣传（替换材料）",
       "date_hint": "2026-11-13",
-      "source_type": "官方新闻稿",
-      "source_url": "https://www.saicmotor.com/m/xwzx/xwk/2026/65824.shtml",
+      "source_type": "上汽旗下品牌官方产品页（原官网不可达）",
+      "source_url": "https://www.roewe.com.cn/vehicles/d7-dmh/",
       "focus": "技术、权益价格",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.roewe.com.cn/vehicles/d7-dmh/",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:44:01Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "ddac8151a89ee12ee55f62c5b625641e226d481087c91eb51978d86757ec42ac",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "d251ec650215b667e3e8621583d0def7bd22fdf16644c16f05d5015d29af03fb",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 D7 DMH 产品页，保留替换关系。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://www.saicmotor.com/m/xwzx/xwk/2026/65824.shtml",
+        "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 D7 DMH 产品页，保留替换关系。",
+        "final_official_source_url": "https://www.roewe.com.cn/vehicles/d7-dmh/"
+      }
     },
     {
       "id": "M29",
       "brand": "上汽",
-      "material": "2026新春欢乐购",
+      "material": "荣威官方产品及购车信息（替换材料）",
       "date_hint": "2026年春节前",
-      "source_type": "官网媒体报道栏目",
-      "source_url": "https://www.saicmotor.com/chinese/xwzx/mtbd/2026/63835.shtml",
+      "source_type": "上汽旗下品牌官方产品页（原官网不可达）",
+      "source_url": "https://www.roewe.com.cn/vehicles/i6/",
       "focus": "置换、零息、终身质保",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.roewe.com.cn/vehicles/i6/",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:44:25Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "25f27f0ef7a5ccb8757511eccb3578b167f2da120a2377824e5eef451e652639",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "6b1dcbd11de3065694ecca20d22150345a1de75860f26359c5f1fcbf7a20945b",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+      },
+      "collection_note": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 i6 产品页，保留替换关系。 已保存动态官方页渲染 DOM 和正文。",
+      "replacement": {
+        "original_candidate_source_url": "https://www.saicmotor.com/chinese/xwzx/mtbd/2026/63835.shtml",
+        "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 i6 产品页，保留替换关系。",
+        "final_official_source_url": "https://www.roewe.com.cn/vehicles/i6/"
+      }
     },
     {
       "id": "M30",
       "brand": "长城",
-      "material": "大狗HEV混动版上市",
+      "material": "长城大狗PLUS插混版官方产品页（替换材料）",
       "date_hint": "2026-09-28",
-      "source_type": "媒体线索",
-      "source_url": "https://www.xinhuanet.com/auto/20260930/3f98d36465804bd482b505a182029fdf/c.html",
+      "source_type": "官方产品页（媒体线索已替换）",
+      "source_url": "https://www.haval.com.cn/dgpch/",
       "focus": "换新价、金融及质保",
-      "collection_status": "blocked_network_not_collected",
-      "test_status": "not_run",
-      "excluded_brand_match": []
+      "collection_status": "frozen",
+      "test_status": "pending_ab",
+      "excluded_brand_match": [],
+      "final_url": "https://www.haval.com.cn/dgpch/",
+      "publication_date": null,
+      "activity_period": null,
+      "collected_at_utc": "2026-12-16T11:40:01Z",
+      "source_snapshot": {
+        "raw_html": "source.html",
+        "raw_html_sha256": "4b06c186831037782a3a6e1ada86976bbef72101234ec2028d03e1b36848eba7",
+        "visible_text": "source.txt",
+        "visible_text_sha256": "4c9fa2faaf188317c60e20a820eda938dd9e333e2a2906027842a5cc8b6aefaf",
+        "response_headers": "response.redacted.headers",
+        "screenshot": null,
+        "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+      },
+      "collection_note": "未将新华网对大狗 HEV 的记者表述作为企业宣传；改用长城哈弗官方大狗 PLUS 插混版产品页。",
+      "replacement": {
+        "original_candidate_source_url": "https://www.xinhuanet.com/auto/20260930/3f98d36465804bd482b505a182029fdf/c.html",
+        "reason": "未将新华网对大狗 HEV 的记者表述作为企业宣传；改用长城哈弗官方大狗 PLUS 插混版产品页。",
+        "final_official_source_url": "https://www.haval.com.cn/dgpch/"
+      }
     }
   ],
   "blockers": [
@@ -581,8 +1103,8 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T11:27:29Z",
-  "resume_note": "6/30 samples have two successful formal calls; 12/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T11:44:25Z",
+  "resume_note": "M01/M05/M10 pilot completed; 30/30 official materials are frozen, with remaining candidates being collected and tested sequentially.",
   "formal_ab_calls_target": 60,
   "formal_ab_calls_successful": 12,
   "failed_attempts_recorded": [

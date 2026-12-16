@@ -1,0 +1,36 @@
+{
+  "id": "M30",
+  "brand": "长城",
+  "material": "长城大狗PLUS插混版官方产品页（替换材料）",
+  "source_type": "官方产品页（媒体线索已替换）",
+  "source_url": "https://www.haval.com.cn/dgpch/",
+  "final_url": "https://www.haval.com.cn/dgpch/",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:40:01Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "未将新华网对大狗 HEV 的记者表述作为企业宣传；改用长城哈弗官方大狗 PLUS 插混版产品页。",
+  "candidate_source_url": "https://www.xinhuanet.com/auto/20260930/3f98d36465804bd482b505a182029fdf/c.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "4b06c186831037782a3a6e1ada86976bbef72101234ec2028d03e1b36848eba7",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "4c9fa2faaf188317c60e20a820eda938dd9e333e2a2906027842a5cc8b6aefaf",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "M24",
+  "brand": "吉利",
+  "material": "吉利汽车 2026 上半年业绩官方新闻稿（替换材料）",
+  "source_type": "官方新闻室（媒体线索已替换）",
+  "source_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
+  "final_url": "https://newsroom.geely.com/geely-auto-record-h1-2026-revenue",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:31:01Z",
+  "publication_date": "2026-08-17",
+  "activity_period": null,
+  "date_note": "未将新华网关于星愿的记者表述作为企业宣传；改用吉利官方新闻室 2026 年新闻稿。",
+  "candidate_source_url": "https://www3.xinhuanet.com/auto/20260529/4d41ca71873a40129d337fe748322e6a/c.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "d6328989f72390037d218980b0ee6dd1cb12a770b665fc96c76d7d3ef9f8da24",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "caf8259c410f14a3cc9b8a07e8e2790606661078640e049b9dd2f28026c06e0b",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

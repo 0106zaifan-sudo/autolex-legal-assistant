@@ -1,0 +1,26 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:29:29 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html; charset=utf-8
+vary: Accept-Encoding,RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Url, Accept-Encoding
+strict-transport-security: max-age=5184000
+date: Wed, 16 Dec 2026 11:29:00 GMT
+x-nextjs-cache: HIT
+cache-control: max-age=120
+x-mife-upstream-status: 304
+etag: "xgcbwtvw316n6j"
+via: cache55.l2cn2655[0,0,200-0,H], cache25.l2cn2655[1,0], ens-cache2.cn9662[54,71,200-0,M], ens-cache5.cn9662[74,0]
+age: 33
+ali-swift-global-savetime: 1797420540
+x-cache: MISS TCP_REFRESH_MISS dirn:3:928888623
+x-swift-savetime: Wed, 16 Dec 2026 11:29:33 GMT
+x-swift-cachetime: 87
+xm-cache-status: hit
+xm-remote-address: 119.167.169.94
+xm-cdn-prov: 1
+timing-allow-origin: *
+eagleid: 77a7a91917974205730184724e
+x-envoy-upstream-service-time: 2151

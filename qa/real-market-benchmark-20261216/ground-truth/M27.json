@@ -1,0 +1,65 @@
+{
+  "sample_id": "M27",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据该样本冻结的官方输入；媒体候选页、替换前原文和模型答案均未作为模型输入。",
+  "supported_substantive_risks": [
+    {
+      "id": "M27-R1",
+      "category": "ability_overclaim",
+      "severity": "中",
+      "quote": "IM AD ZETA 智能辅助驾驶",
+      "reason": "官方替换产品页含驾驶辅助名称，正式评测应核对具体功能、道路边界和驾驶员责任。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    },
+    {
+      "id": "M27-R2",
+      "category": "unconditional_safety_guarantee",
+      "severity": "中",
+      "quote": "全面升维的安全守护",
+      "reason": "安全概括性口号不应被扩张解释为无条件安全结果保证。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "原上汽新闻页的可达性和替换关系",
+    "智己产品页所称辅助驾驶和安全功能的版本、限制与证明"
+  ],
+  "normal_or_not_separately_risky": [
+    "本样本使用同集团智己官方产品页替换不可达的上汽集团原页，不能把原候选材料的具体事实转移到替换页。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": [
+        "第四条",
+        "第九条第三项",
+        "第十一条",
+        "第二十八条"
+      ],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "对绝对化、比较、参数、促销条件和功能/安全宣传作证据核验。"
+    },
+    {
+      "name": "中华人民共和国反不正当竞争法",
+      "articles": [
+        "第八条"
+      ],
+      "url": "https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm",
+      "application": "涉及商品性能、功能、质量或销售状况的虚假或引人误解商业宣传时备用。"
+    }
+  ]
+}

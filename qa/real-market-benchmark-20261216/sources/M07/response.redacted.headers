@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:28:27 GMT
+server: envoy
+
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+x-powered-by: Next.js
+etag: "e334-iBFsQVpa7AFDUclQavidcZE8/os"
+vary: Accept-Encoding
+server: envoy
+cache-control: private, must-revalidate, no-cache, no-store, max-age=0
+content-length: 58164
+date: Wed, 16 Dec 2026 11:28:28 GMT
+eo-log-uuid: 2597666299355393033
+eo-cache-status: MISS
+x-envoy-upstream-service-time: 863

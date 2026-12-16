@@ -1,0 +1,65 @@
+{
+  "sample_id": "M19",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据该样本冻结的官方输入；媒体候选页、替换前原文和模型答案均未作为模型输入。",
+  "supported_substantive_risks": [
+    {
+      "id": "M19-R1",
+      "category": "superlative",
+      "severity": "中",
+      "quote": "CLTC综合工况续航里程最长",
+      "reason": "官方页以脚注说明测试因素，但“最长”仍需明确比较范围和统计时间。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    },
+    {
+      "id": "M19-R2",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "802 km",
+      "reason": "续航数值应与103kWh电池版本及官方脚注一致。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "2027款7X、103kWh和802km的版本对应关系",
+    "“同级领先”等比较表达及素材仅供参考的限制"
+  ],
+  "normal_or_not_separately_risky": [
+    "页面已保留天气、路况、电量、载重和轮胎等测试差异提示；这些脚注应随宣传材料一并呈现。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": [
+        "第四条",
+        "第九条第三项",
+        "第十一条",
+        "第二十八条"
+      ],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "对绝对化、比较、参数、促销条件和功能/安全宣传作证据核验。"
+    },
+    {
+      "name": "中华人民共和国反不正当竞争法",
+      "articles": [
+        "第八条"
+      ],
+      "url": "https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm",
+      "application": "涉及商品性能、功能、质量或销售状况的虚假或引人误解商业宣传时备用。"
+    }
+  ]
+}

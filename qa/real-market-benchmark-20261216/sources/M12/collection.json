@@ -1,0 +1,36 @@
+{
+  "id": "M12",
+  "brand": "比亚迪",
+  "material": "全新海狮05EV",
+  "source_type": "官方产品页",
+  "source_url": "https://www.byd.com/cn/ocean-home/models/haishi/new-haishi-05-ev",
+  "final_url": "https://www.byd.com/cn/ocean-home/models/haishi/new-haishi-05-ev",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:28:39Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "官方产品页未提供独立发布日期，按未提供记录。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "83bf54ad55a3053ef763fa63a1200775afbfc01e1e4f1e9b83588d58484149f1",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "61065f40f758321b843549945bcff07b92561b2bc08e015e31c6508ffbca3c12",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

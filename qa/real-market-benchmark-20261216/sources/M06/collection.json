@@ -1,0 +1,36 @@
+{
+  "id": "M06",
+  "brand": "阿维塔",
+  "material": "12限时购车权益",
+  "source_type": "官方权益页面",
+  "source_url": "https://www.avatr.com/rights?car=12",
+  "final_url": "https://www.avatr.com/rights?car=12",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:28:24Z",
+  "publication_date": null,
+  "activity_period": "2026-11-25至2026-12-31",
+  "date_note": "页面显示权益有效期间；未把期间误写成发布日期。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "ef0df1b9ed46d334c1caaf375ed7fdb5610b71b17abf84ec039b35de4e21ac7e",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "77f1d377215bc9f378dde2607b2424782a6b73a2cc8d0fbdbb9fd15cda20ccf7",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

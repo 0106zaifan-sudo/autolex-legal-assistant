@@ -1,0 +1,38 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:40:01 GMT
+server: envoy
+
+HTTP/2 301 
+date: Wed, 16 Dec 2026 11:40:02 GMT
+content-type: text/html
+content-length: 169
+location: https://www.immotors.com/website
+access-control-allow-origin: *
+access-control-allow-headers: X-Requested-With
+access-control-allow-methods: GET,POST,OPTIONS
+strict-transport-security: max-age=31536000
+x-envoy-upstream-service-time: 1465
+server: envoy
+
+HTTP/2 302 
+date: Wed, 16 Dec 2026 11:40:03 GMT
+location: /website/ls9_detail
+strict-transport-security: max-age=31536000
+x-envoy-upstream-service-time: 474
+server: envoy
+
+HTTP/2 200 
+date: Wed, 16 Dec 2026 11:40:03 GMT
+content-type: text/html; charset=utf-8
+content-length: 99971
+x-dns-prefetch-control: on
+access-control-allow-credentials: true
+access-control-allow-origin: *
+access-control-allow-methods: GET,OPTIONS,PATCH,DELETE,POST,PUT
+access-control-allow-headers: X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version
+etag: "18683-Gc3Zzyb6UHiXdjKHQXHGettxP/0"
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+vary: Accept-Encoding
+strict-transport-security: max-age=31536000
+x-envoy-upstream-service-time: 717
+server: envoy

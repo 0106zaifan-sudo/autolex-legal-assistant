@@ -1,0 +1,23 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:40:05 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html; charset=utf-8
+content-length: 958704
+accept-ranges: bytes
+age: 52
+etag: "6b1bc70c-ea0f0"
+last-modified: Fri, 11 Dec 2026 09:49:00 GMT
+orl-via: cache.n156-059-120-165.bdcdn-inmaa
+vary: Accept-Encoding
+x-bdsa-cache-status: HIT
+x-dsa-origin-status: 200
+date: Wed, 16 Dec 2026 11:40:06 GMT
+via: n156-059-120-166.bdcdn-inmaa.ToB
+x-request-ip: 90.96.186.31
+x-dsa-trace-id: 179742120641d0971daf81381d16fd642ef1c9a2cf
+server-timing: cdn-cache;desc=HIT, origin;dur=0, edge;dur=2
+x-kfc-resptime: 1797421156-52
+x-envoy-upstream-service-time: 642

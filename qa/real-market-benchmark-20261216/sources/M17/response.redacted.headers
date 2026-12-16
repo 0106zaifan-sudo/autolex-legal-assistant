@@ -1,0 +1,27 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:29:24 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html; charset=utf-8
+content-length: 271825
+age: 0
+cache-control: max-age=120
+content-encoding: identity
+etag: "12zkqo74dt75ntc"
+vary: Accept-Encoding, Next-Router-Prefetch, Next-Router-State-Tree, Next-Url, Rsc,Accept-Encoding
+via: cache26.czmp,cache12.hazhengzhou-cm1811
+x-bdcdn-cache-status: TCP_MISS,TCP_HIT
+x-mife-upstream-status: 304
+x-nextjs-cache: HIT
+x-request-id: 0eea53aeb81f34960c7efd292a615d79
+x-request-ip: 90.96.186.32
+x-response-cache: parent_hit
+x-response-cinfo: 90.96.186.32
+x-tt-trace-tag: id=5
+date: Wed, 16 Dec 2026 11:29:27 GMT
+xm-cdn-prov: 15
+xm-remote-address: 111.6.249.231
+xm-cache-status: hit
+x-envoy-upstream-service-time: 2747

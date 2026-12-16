@@ -1,0 +1,38 @@
+{
+  "id": "M27",
+  "brand": "上汽",
+  "material": "智己官方产品宣传（替换材料）",
+  "source_type": "上汽旗下品牌官方产品页（原官网不可达）",
+  "source_url": "https://www.immotors.com",
+  "final_url": "https://www.immotors.com/website/ls9_detail",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:43:12Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。",
+  "candidate_source_url": "https://www.saicmotor.com/chinese/xwzx/xwk/2026/65619.shtml",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "f3d572677023946d8333c25ac6a945973bb5782d239f228b7d3e505bba85c34d",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "c06e1bd6d6f47ce62aa4e8bbb63b6f29591fc90b51349056136faf104a7fc073",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained."
+}

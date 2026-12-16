@@ -1,0 +1,43 @@
+{
+  "id": "M13",
+  "brand": "长安启源",
+  "material": "Q06官方产品宣传及购车信息",
+  "source_type": "官方产品页（媒体线索已替换）",
+  "source_url": "https://www.changan.com.cn/qiyuan/",
+  "final_url": "https://www.changan.com.cn/qiyuan/",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:28:39Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "无法将杭州网记者表述作为企业宣传；改用长安启源官方 Q06 产品页及其官方页面脚本，保留官方产品文案。",
+  "candidate_source_url": "https://auto.hangzhou.com.cn/news/content/2026-09/24/content_9316408.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "8f8c3e845d169f2db291c89f47e73d297c2f7247fb36383fe1e0524f7a216c17",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "9941937d9435c409dcd27a925bcf094170cbf125f25f0c0310bf48246209f46d",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained.",
+    "additional_official_snapshots": [
+      {
+        "file": "source.app.js",
+        "url": "https://www.changan.com.cn/qiyuan/js/index-5ebaa728.js",
+        "sha256": "38e1d98434f70b1e9bd4e57362f07404cb4eb4bbae53a868cb7393cc53e81f28"
+      }
+    ]
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

@@ -1,0 +1,18 @@
+{
+  "model": "qwen4-max",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是独立的原生 Qwen4-Max 审核模型。本次对照组不加载 AutoClaim、任何专项知识库、审核脚本或历史答案；只依据用户消息中提供的材料和任务作出判断，不访问互联网或其他文件。"
+    },
+    {
+      "role": "user",
+      "content": "请作为中国大陆汽车企业内部法务，对所提供的真实汽车宣传材料开展广告及营销宣传合规审核。识别具有实际法律或业务意义的问题，提供对应原文、风险程度、判断理由、准确法律依据以及可执行的处理建议。区分已有材料支持的问题、需要进一步核验的事实与正常合规表述。不得虚构事实，不得将证明材料尚未提供直接认定为虚假宣传。若未发现明显风险，可以直接说明。\n\n本次仅审核输入中这一份材料，不访问互联网或其他文件，不使用候选清单的 focus。请只返回一个 JSON 对象，不要 Markdown 代码围栏。顶层字段为 conclusion、summary、issues；issues 为数组。每个 issue 尽量包含 title、category、severity、quote、reason、basis、action。quote 必须从输入逐字复制；不能把缺少附件自动写成已证实违法。\n\n--- FROZEN INPUT M08 ---\nAutoClaim real-market benchmark frozen input: M08\nBrand: 阿维塔\nMaterial: 06T上市\nSource type: 官方新闻稿\nOfficial source URL: https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=\nFinal URL: https://www.avatr.com/news?newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc&newsEngId=\nPublication date: 2026-04-22\nActivity period: 不适用\nDate note: 官方新闻详情页；页面日期按页面标注记录。\nCollected at (UTC): 2026-12-16T11:28:24Z\nOfficial HTML snapshot SHA-256: d77310263234dcc8d6a88d64fabca0fe06703769eabbcb19c3b2473a29f70858\nVisible-text snapshot SHA-256: 848c7a41a4709d703f49eb8ac47310815a734abb5b2cac2be8b39cd930034a15\nExcluded-brand check: no NIO-group brand match in the collected material.\n\nBEGIN OFFICIAL PAGE VISIBLE TEXT\n-   车型\n    -   全部车型\n    -   旗舰\n    -   轿车\n    -   SUV\n    -   0 系列\n    -   概念车\n\n    NEW\n\n    阿维塔 07L\n\n    智美大五座豪华SUV\n\n    ￥229,900起\n\n    立即预定预约试驾\n\n    NEW\n\n    阿维塔 T09\n\n    预留信息\n\n    阿维塔 T09 概念版\n\n    NEW\n\n    阿维塔 06T\n\n    智美全场景运动轿车\n\n    ￥219,900起\n\n    立即预定预约试驾\n\n    阿维塔 12\n\n    未来智能豪华轿车\n\n    ￥293,900起\n\n    立即预定预约试驾\n\n    阿维塔 06\n\n    智美豪华运动轿车\n\n    ￥219,900起\n\n    立即预定预约试驾\n\n    阿维塔 07\n\n    智美都市豪华SUV\n\n    ￥219,900起\n\n    立即预定预约试驾\n\n    阿维塔 11\n\n    未来智能豪华SUV\n\n    ￥289,900起\n\n    立即预定预约试驾\n\n    阿维塔 011\n\n    联名限量版 情感智能电动 SUV\n\n    已售罄\n\n    阿维塔 012\n\n    限量联名版 未来智能豪华轿车\n\n    ￥700,000\n\n    AVATR VISION\n\n    情感新奢 生而全球\n-   核心科技\n    []技术平台[]昆仑增程[]太行智控\n-   超越出行\n    []\n    门店网络\n\n    []\n    补能体系\n\n    []\n    售后服务\n-   关于我们\n    关于阿维塔资讯中心加入我们全球设计中心海外合作\n\n[][]\n\n-   []中文\n    中国 | China\n\n    简体中文\n\n    全球 | Global\n\n    English\n\n    香港特别行政区 | HongKong\n\n    繁體中文\n\n    泰国 | Thailand\n\n    ภาษาไทย\n\n    新加坡 | Singapore\n\n    English\n\n    斯里兰卡 | Sri Lanka\n\n    English\n-   预约试驾\n\n[]预约试驾\n\n2026 年 12 月 16 日\n\n[]\n\n本页面的视频/图片/海报所涉及的功能和配置并不完全代表实车搭载承诺，车辆实际配置、功能请以销售门店交付车辆为准，部分软件功能需要整车OTA后实现。阿维塔汽车有权在法律法规允许范围内进行解释及保留更改技术参数、配置等产品信息的权利。\n\n法律声明隐私政策合作与加盟车主指南电池回收阿维塔客户中心：联系我们：contactus@avatr.com海外市场：oversea@avatr.com\n\n-   \n-   \n-   \n-   \n-   \n-   \n\n© 2026 阿维塔科技（重庆）股份有限公司渝ICP备2021009535号\n\n渝公网安备 50019002503094号营业执照\n\n-   \n-   \n-   \n-   \n-   \n-   \n\n法律声明隐私政策合作与加盟车主指南电池回收营业执照\n\n© 2026\n阿维塔科技（重庆）股份有限公司联系我们：contactus@avatr.com海外市场：oversea@avatr.com阿维塔客户中心：渝ICP备2021009535号渝公网安备\n50019002503094号\n"
+    }
+  ],
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_tokens": 8000,
+  "stream": false,
+  "enable_thinking": false
+}

@@ -1,0 +1,38 @@
+{
+  "id": "M25",
+  "brand": "广汽",
+  "material": "北京车展新品",
+  "source_type": "官方新闻稿",
+  "source_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
+  "final_url": "https://www.gacgroup.com/cn/news/detail?baseid=19145",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:42:23Z",
+  "publication_date": "2026-04-24",
+  "activity_period": null,
+  "date_note": "广汽集团官方新闻稿。",
+  "candidate_source_url": null,
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "25d1fecd0469cff6ed50acf260f21e519cd5ff5430b95110017fa77c2f8d67a9",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "1adea07f0a82d9daeecac63f01332d22c15284758a2a922e3311e4cd74a6dc58",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained."
+}

@@ -1,0 +1,108 @@
+{
+  "id": "M23",
+  "brand": "深蓝",
+  "material": "深蓝官方废旧电池回收网点公告（替换材料）",
+  "source_type": "官方资讯详情（媒体线索已替换）",
+  "source_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
+  "final_url": "https://www.deepal.com.cn/policy?id=2054543122947366914",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:35:17Z",
+  "publication_date": "2026-05-13",
+  "activity_period": null,
+  "date_note": "未将新华网客户端转载的 L07 表述作为输入；改用深蓝官方公告，形成同品牌、同年度、可复核的官方材料。",
+  "candidate_source_url": "https://app.xinhuanet.com/news/article.html?articleId=202611288c2f81d68cbd4a2db7b5838964878f4b",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "89d23e0095dfd2addb69913780382a0e7b0c2b246f0d080181e3fd79dad6c5c0",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "ee5b4b417cdad3c5894f2da6ab65ba763a0341c57da0b5ac889fb5a5534e4ca7",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment.",
+    "additional_official_snapshots": [
+      {
+        "file": "official-api.json",
+        "sha256": "8c0884441d0ee2532f5a229a7d638941bce0a6cbed40175751f622b220f9d785",
+        "endpoint": "https://app-api.deepal.com.cn/appapi/v1/m_app/article/2054543122947366914",
+        "image_files": [
+          {
+            "file": "images/image-01.png",
+            "url": "https://files.deepal.com.cn/operate/materialImgs/1899792484331270146/202605/8198223CBD5254D2E389F657F7FAC986.png",
+            "sha256": "1e898f6264c60a61295208a045ddf0f37085a045670ee5b4d64000097694ba78",
+            "bytes": 829921
+          },
+          {
+            "file": "images/image-02.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/DA4E603D46A869923896E75B9FBA3205.png",
+            "sha256": "83454fecc6348c3df0710ff4f4df1402403c7708485c5e237a6c953c8449404a",
+            "bytes": 1113023
+          },
+          {
+            "file": "images/image-03.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/6092C8FD2A9F60CC53CDC91D4EDEF56B.png",
+            "sha256": "a3cab90792b7aa810839e1260df27673ba96f867724b135d9c33209756338f55",
+            "bytes": 1139521
+          },
+          {
+            "file": "images/image-04.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/593ABADAD24376CCE7CFA2C1DA04AFF4.png",
+            "sha256": "432505df151c017e3bcdafe36a687ec7165ef05e382a208c40d1d10e48baabf8",
+            "bytes": 1164036
+          },
+          {
+            "file": "images/image-05.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/7E0C14B2F0C0AD2828440EE54DB9D601.png",
+            "sha256": "86085f7f413e9f0609f0b7a7ea25f9ec229916dfbf4255ecefbe559ff845e3c3",
+            "bytes": 1140945
+          },
+          {
+            "file": "images/image-06.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/BC72EF8DE719F91970D6DA7E8D4FA26A.png",
+            "sha256": "e9c9c80186a97b3890f15b644a64d458a872a26133a6707398a7bd69e1e5a25f",
+            "bytes": 1088264
+          },
+          {
+            "file": "images/image-07.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/029E49033BBD9793486F3AC6AD465680.png",
+            "sha256": "4b032576b6a82c8f241c736cd04331639c45e69e1c65d97c8f9fc96988ea3881",
+            "bytes": 1199375
+          },
+          {
+            "file": "images/image-08.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/F382C225DC3ADD89CCC31B9EB2A64000.png",
+            "sha256": "436630b237799a40aecacb825ead2c4fe37944036db15685606473b2577017f2",
+            "bytes": 1131326
+          },
+          {
+            "file": "images/image-09.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/D0AF2ABBC5153BAC57B16DBE31197A36.png",
+            "sha256": "de06c43e061ba5407f108377ca87739ede38a31320d1d044539133f5d271e878",
+            "bytes": 1240760
+          },
+          {
+            "file": "images/image-10.png",
+            "url": "https://files.deepal.com.cn/operate/cmsArticle/1899792484331270146/202605/3F8269CAD553CFBE50A22C8562D4BB22.png",
+            "sha256": "35b7bc1813ba16aa52380cdab7aa2ed0d5af66379a6cfbc9b9bdc87940f77ba2",
+            "bytes": 169802
+          }
+        ]
+      }
+    ]
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained.",
+  "api_endpoint": "https://app-api.deepal.com.cn/appapi/v1/m_app/article/2054543122947366914"
+}

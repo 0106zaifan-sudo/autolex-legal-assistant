@@ -1,0 +1,65 @@
+{
+  "sample_id": "M16",
+  "review_status": "independent_preliminary",
+  "blind_review_status": "pre_model_blind",
+  "human_legal_review": "not_yet_completed",
+  "scope_note": "参考答案只依据该样本冻结的官方输入；媒体候选页、替换前原文和模型答案均未作为模型输入。",
+  "supported_substantive_risks": [
+    {
+      "id": "M16-R1",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "充电10分钟，\n续航500公里。",
+      "reason": "补能速度和续航是可核验的组合参数，应核对电池版本、测试条件和“实际充电效率”限定。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    },
+    {
+      "id": "M16-R2",
+      "category": "verified_parameter_conflict",
+      "severity": "中",
+      "quote": "三元锂5C超充电池",
+      "reason": "电池技术和充电能力应与具体车型版本及配置表核对。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "status": "verification_item"
+    }
+  ],
+  "verification_items": [
+    "10分钟500公里、15分钟充满的测试条件",
+    "i8后驱版/四驱版电池、后视镜和选配说明"
+  ],
+  "normal_or_not_separately_risky": [
+    "页面已提示实际配置以官方配置表为准；该提示不能替代对重点数值的版本核验。"
+  ],
+  "legal_bases": [
+    {
+      "name": "中华人民共和国广告法",
+      "articles": [
+        "第四条",
+        "第九条第三项",
+        "第十一条",
+        "第二十八条"
+      ],
+      "url": "https://www.gov.cn/guoqing/2021-10/29/content_5654681.htm",
+      "application": "对绝对化、比较、参数、促销条件和功能/安全宣传作证据核验。"
+    },
+    {
+      "name": "中华人民共和国反不正当竞争法",
+      "articles": [
+        "第八条"
+      ],
+      "url": "https://www.gov.cn/xinwen/2017-11/05/content_5237324.htm",
+      "application": "涉及商品性能、功能、质量或销售状况的虚假或引人误解商业宣传时备用。"
+    }
+  ]
+}

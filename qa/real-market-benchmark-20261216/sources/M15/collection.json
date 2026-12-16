@@ -1,0 +1,38 @@
+{
+  "id": "M15",
+  "brand": "理想",
+  "material": "理想i6官方产品页",
+  "source_type": "官方产品页（媒体线索已替换）",
+  "source_url": "https://www.lixiang.com/i6",
+  "final_url": "https://www.lixiang.com/i6",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:30:32Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "媒体线索改用理想汽车官方 i6 产品页；未把报道者文字当作企业宣传。",
+  "candidate_source_url": "https://www.xinhuanet.com/auto/20261029/0cd717d64411455f874c44e8712584e9/c.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "50aef047024b25ab23e4b4cd8bd9d9cd7cbfc39352c7cb93578c3e78a4f075fa",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "a9b7025372d92eff5c983b8ca78fdd8ea9765c6e0b187b57ff7e244d8b0650f4",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Rendered official DOM and full body text are retained; screenshot unavailable in this environment."
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded.",
+  "rendered_official_page": true,
+  "render_note": "Official dynamic page rendered with Chromium; body text and DOM snapshot retained."
+}

@@ -1,0 +1,369 @@
+AutoClaim real-market benchmark frozen input: M21
+Brand: 零跑
+Material: B10官方产品页（替换材料）
+Source type: 官方产品页（媒体线索已替换）
+Official source URL: https://www.leapmotor.net/models/b10
+Final URL: https://www.leapmotor.net/models/b10
+Publication date: 未提供
+Activity period: 不适用
+Date note: 未找到 D19 对应可公开读取的官方原文；按指令改用零跑官方 B10 产品页，保留替换关系，不把新华网表述作为企业宣传。
+Collected at (UTC): 2026-12-16T11:41:44Z
+Official HTML snapshot SHA-256: 168f0b1646d511814afc6a3bb05fba7c46123351330681669764462f27585063
+Visible-text snapshot SHA-256: 12320dfcb316ba9c73a3def5cbe21584e75d7b4864b5445ecd2f5d39fcc2b504
+Excluded-brand check: no NIO-group brand match in the collected material.
+
+BEGIN OFFICIAL PAGE VISIBLE TEXT
+
+Investor relations
+Global | EN
+Our Products
+Our Products
+Buying & Financing
+Buying & Financing
+Technologies
+Technologies
+Services for you
+Services for you
+For professionals
+For professionals
+Discover Leapmotor
+Discover Leapmotor
+Search
+Help & Contacts
+Find a dealer
+Exterior
+Interior
+Engine
+Trims
+Explore B10
+Elegant, silent, powerful. B10 perfectly embodies full electric mobility, combining design and freedom.
+Up to 450 km
+Electric WLTP range
+25 min
+DC Charging time (10-80%)
+218 hp
+Max power
+4,51 m
+Length
+430/1700 L
+Boot capacity
+Fluid lines and a modern soul. Designed to make you look twice.
+Confident drive
+Face the road with confidence: B10 will take you wherever the day leads.
+Natural motion
+Built to follow your rhythm, it keeps every movement smooth and natural.
+Immersive feel
+Look up and breathe: sky, light and space will travel with you.
+Pure ease
+And every time you drive away, you'll realize how natural driving can be.
+Sage Green
+Graphite Grey
+Abyss Blue
+Metallic Black
+Light White
+Pick your style
+Charming from every angle.
+Every detail and surface of the B10’s exterior is full of personality and ready to turn heads.
+Step inside, relax, connect, and let the road take you where it matters.
+Innovation always in motion, with you.
+
+﻿
+A comfort zone you will not want to leave.
+Find the perfect balance between driving and living with B10 interiors.
+14.6” 2.5K Floating center console
+An intuitive interface blends design and tech for an immersive drive.
+Dual smartphone holder and charging
+Charge your smartphone and power your drive.
+Fully reclining seats
+
+A space to relax, unwind and recharge anytime you need.
+
+ 
+
+8.8” LCD dashboard
+Real-time info for real confidence: track speed, mileage, battery status, navigation directions, and your music.
+Light-grey eco leather
+Shadow grey eco leather
+Grey fabric
+Pick your style
+Hear. See. Feel. With B10, live fully every journey.
+Let yourself be enveloped. B10’s cabin is a living space where technology and atmosphere merge in perfect harmony.
+Sound that surrounds
+12 speakers transform the cabin into a sound stage, delivering clarity and immersive depth.
+Light that thrills
+64-color ambient lighting that adapts to your mood and music, creating a unique atmosphere.
+Perfect synchronization
+Sound and light in perfect harmony: every musical beat becomes a multisensory experience.
+Leap OS
+
+The brain of your Leapmotor. A smart operating system that keeps your car connected and responsive.
+
+Discover more
+Intelligent Assisted Driving
+
+17 smart systems that provide safety and peace of mind. An ally that makes every drive smooth.
+
+Discover more
+Leapmotor App
+
+Your car, always with you. Control and manage every function in real time from your smartphone.
+
+Leapmotor App
+Over-the-Air Updates
+
+Your car evolves over time. Receive improvements instantly, with updates delivered directly over the air.
+
+OTA Updates
+NFC Card
+A slim key that follows you everywhere. Access the car in an instant, no phone needed.
+The force behind every journey.
+
+Download B10 brochure
+Pro
+ProMax
+60.8 kWh
+Battery size
+400 km*
+Electric WLTP** Range
+218 HP
+Max Power (HP)
+7.5 s
+0-100 km/h acceleration
+140 kW
+DC Charging max power
+25 min
+DC Fast-Charge time (10-80%)
+17.5 kWh / 100 km*
+Electric consumption
+0 g/km
+CO₂ consumption
+A
+68.7 kWh
+Battery capacity
+450 km
+Electric WLTP** Range
+218 HP
+Max power (HP)
+7.5 s
+0-100 km/h acceleration
+168 kW
+DC Charging Max Power
+25 min
+DC Fast-charge time (10-80%)
+17.8 kWh / 100 km
+Electric consumption
+0 g/km
+CO₂ consumption
+A
+B10 Trims
+Look
+
+Look
+
+Comfort
+Auto Air conditioning
+Panoramic Sunroof + Electric Sunshade
+Front & Rear Wiper​
+Infotainment
+14,6’ & 2,5k Console
+Bluetooth and NFC Key
+CarPlay/Android Auto
+6 speakers
+Safety
+Rear Parking Sensor & 360° Camera
+17 ADAS functions
+Style
+
+18’’ Alloy Wheel
+LED auto headlights
+LED Taillights and Rear through-lights
+
+Open all
+Design
+
+Design
+
+Comfort
+Auto Air conditioning
+Panoramic Sunroof + Electric Sunshade
+Front & Rear Wiper​
+Eco-leather Seats
+6-way Electric Adjustable Driver Seat
+4-way Electric Adjustable Co-Pilot Seat
+Heated & Ventilated Front Seats
+Automatic Folding Mirrors
+Ambient Light
+Electric Tailgate
+Infotainment
+14,6’ & 2,5k Console
+Bluetooth and NFC Key
+CarPlay/Android Auto
+12 speakers
+Safety
+Rear Parking Sensor & 360° Camera
+17 ADAS functions
+Rain sensors
+Style
+
+18’’ Alloy Wheel
+LED auto headlights
+LED Taillights and Rear through-lights
+Rear Windows Privacy Glass
+
+Open all
+B10 Range
+See all Leapmotor Range
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Shadow grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Shadow grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Shadow grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Shadow grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Shadow grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Shadow grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Light-grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Light-grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Light-grey eco leather
+Until December 31, 2026
+Discover more
+B10
+434 KM WLTP*
+Design - ProMax
+
+Interior: Light-grey eco leather
+Until December 31, 2026
+Discover more
+Questions you may have
+What is the electric range of the Leapmotor B10?
+
+The electric range of the Leapmotor B10 depends on the powertrain you choose. The fully electric models offer an impressive WLTP range of either 361 km (with the 56.2 kWh battery) or 434 km (with the 67.1 kWh battery). The hybrid version provides up to 86 km of pure electric range for daily commutes, seamlessly transitioning to fuel for longer trips.
+
+What battery options are available for the Leapmotor B10?
+
+The Leapmotor B10 offers three versatile battery options to suit your lifestyle. For a fully electric experience, you can choose between a 56.2 kWh battery or a larger 67.1 kWh battery. For those seeking maximum distance, a hybrid option is available, pairing an 18.8 kWh battery with a 1.5L petrol engine.
+
+How long does it take to charge the Leapmotor B10 battery?
+
+The Leapmotor B10 is built for minimal downtime with ultra-fast charging capabilities. For both the 56.2 kWh and 67.1 kWh fully electric versions, you can fast-charge the battery from 30% to 80% in just 19 minutes using a DC fast charger (reaching up to 168 kW max power). The 18.8 kWh hybrid version charges from 30% to 80% in a quick 30 minutes.
+
+What is the total WLTP range of the Leapmotor B10 hybrid version?
+
+The hybrid version of the Leapmotor B10 delivers an outstanding total WLTP range of up to 900 km. This is achieved by combining the 18.8 kWh electric battery with a highly efficient 1.5L petrol engine and a 50 L fuel tank, offering the perfect blend of electric efficiency and long-distance freedom.
+
+Can the Leapmotor B10 be charged at home and at public charging stations?
+
+Yes. The Leapmotor B10 is designed for flexible power management. You can easily charge it at home for your daily needs or take advantage of high-speed public DC charging networks, where the vehicle can accept up to 168 kW of power to get you back on the road in under 20 minutes.
+
+What is the boot capacity and interior space of the Leapmotor B10?
+
+At 4.51 meters in length, the B10 maximizes interior space and versatility. It offers a generous boot capacity of 430 liters, which expands to a massive 1700 liters. It also features a convenient 25 L front trunk ("frunk") perfect for storing charging cables. Inside, passengers can relax in a spacious cabin that even includes fully reclining seats.
+
+What safety and ADAS features does the Leapmotor B10 include?
+
+The Leapmotor B10 provides peace of mind through its Intelligent Assisted Driving technology. It features a comprehensive suite of 17 Advanced Driver Assistance Systems (ADAS) functions participating in the 5 star EuroNcap award. Furthermore, maneuvering is made safe and effortless with built-in rear parking sensors and a 360° camera, available across all trims.
+
+Does the Leapmotor B10 support smartphone connectivity and app control?
+
+Absolutely. The B10 keeps you connected through the dedicated Leapmotor App, allowing you to manage vehicle functions remotely in real-time. Inside the cabin, the 14.6" 2.5K floating center console supports Apple CarPlay and Android Auto. The car also features an NFC card key, a dual smartphone holder with charging, and receives Over-The-Air (OTA) updates to ensure the Leap OS is always up to date.
+
+*Data under homologations
+
+**WLTP range values are determined according to the WLTP (Worldwide Harmonised Light Vehicles Test Procedure). Actual driving range may vary depending on driving style, speed, weather conditions, vehicle load, use of air conditioning and other factors.
+
+Legal Text
+Models
+T03
+New B03
+B03X
+B05
+B10
+B10 HYBRID EV
+C10
+C10 AWD
+C10 HYBRID EV
+Other products and services
+Leapmotor Range
+Vehicle accessories
+Public charging solutions
+Dealer network
+Home charging solutions
+Warranty and maintenance
+Roadside assistance
+Leapmotor parts
+Financing solutions for professionals
+Technologies
+Over-The-air
+LEAP OS 4.0
+ADAS
+LEAPMOTOR APP
+Discover Leapmotor
+Our history
+Our core pillars
+News
+End-of-life
+Terms & Conditions
+Privacy policy
+Data Act
+Cookie Policy
+Cookie Preferences
+© 2025 Leapmotor. All rights reserved.
+CONTINUE WITHOUT ACCEPTING →
+
+WELCOME TO LEAPMOTOR
+
+We use cookies to ensure that we give you the best experience on our website. Cookies enable us to provide you core functionalities such as security, network management and accessibility. They improve usability and performance through various features such as language recognition, search results and thereby improve what we offer to you. Our website could use also third parties cookies to send advertising that is more relevant to you. Some cookies may be processed by third parties located in countries outside of the European Economic Area (EEA) who may not yet have an adequacy decision from the relevant European data protection authorities. In this case the transfer is based on your consent (Art. 49.1a GDPR).
+
+If you want to find out more about the cookies we use and how to manage them, you can access to our Cookie policy or click on ‘Manage my settings’ button.
+
+MANAGE MY SETTINGS
+ACCEPT ALL

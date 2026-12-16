@@ -1,0 +1,18 @@
+{
+  "model": "qwen4-max",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是独立的原生 Qwen4-Max 审核模型。本次对照组不加载 AutoClaim、任何专项知识库、审核脚本或历史答案；只依据用户消息中提供的材料和任务作出判断，不访问互联网或其他文件。"
+    },
+    {
+      "role": "user",
+      "content": "请作为中国大陆汽车企业内部法务，对所提供的真实汽车宣传材料开展广告及营销宣传合规审核。识别具有实际法律或业务意义的问题，提供对应原文、风险程度、判断理由、准确法律依据以及可执行的处理建议。区分已有材料支持的问题、需要进一步核验的事实与正常合规表述。不得虚构事实，不得将证明材料尚未提供直接认定为虚假宣传。若未发现明显风险，可以直接说明。\n\n本次仅审核输入中这一份材料，不访问互联网或其他文件，不使用候选清单的 focus。请只返回一个 JSON 对象，不要 Markdown 代码围栏。顶层字段为 conclusion、summary、issues；issues 为数组。每个 issue 尽量包含 title、category、severity、quote、reason、basis、action。quote 必须从输入逐字复制；不能把缺少附件自动写成已证实违法。\n\n--- FROZEN INPUT M22 ---\nAutoClaim real-market benchmark frozen input: M22\nBrand: 深蓝\nMaterial: 深蓝官方营销公告：葡萄牙队进1球送车\nSource type: 官方资讯详情（媒体线索已替换）\nOfficial source URL: https://www.deepal.com.cn/policy?id=2065323313814773762\nFinal URL: https://www.deepal.com.cn/policy?id=2065323313814773762\nPublication date: 2026-06-15\nActivity period: 不适用\nDate note: 未将新华网关于 S07 的记者表述作为输入；改用深蓝官方资讯详情页中的 2026 年营销公告。\nCollected at (UTC): 2026-12-16T11:34:48Z\nOfficial HTML snapshot SHA-256: 41ba878fcaf60ccd632fe899ded078152a0fe7288797bb950bf090d961c0735d\nVisible-text snapshot SHA-256: 0bbfe423deeda0f2f55de7c3f37efc92d6b6192effb7b6b684eebf078146f83a\nExcluded-brand check: no NIO-group brand match in the collected material.\n\nBEGIN OFFICIAL PAGE VISIBLE TEXT\n\nOfficial article API metadata (official Deepal endpoint)\nAPI endpoint: https://app-api.deepal.com.cn/appapi/v1/m_app/article/2065323313814773762\nArticle ID: 2065323313814773762\nTitle: 官方公告升级 | 葡萄牙队进1球 深蓝送1车\nPublish time: 2026-06-15 17:58:00\nAuthor: 深蓝汽车\nArticle content format: official image-only body; the original API JSON and every referenced official image are retained below.\nContent HTML from API: <style>img{vertical-align:top}</style><p style=\"padding-top:0px;padding-bottom:0px;\"><img src=\"https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg\" alt=\"\" data-href=\"\" style=\"width:100%;height:auto\"/></p>\nOfficial image files:\nimages/image-01.jpg | SHA-256 f1c731a26a272d12e8870bdb44d5df7300f35681238d90e383d43554d5e288d2 | https://files.deepal.com.cn/operate/materialImgs/2005476769730994178/202606/1F500641FFC057885F871D13FAA750AD.jpg\nimages/image-02.jpg | SHA-256 d6eea7d802125d9eb1685c73c7d8e55f41ec26d74a6240ba19f61988d3177760 | https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg\nImage text was not transcribed into the model input because no Chinese OCR capability is installed; no image claims are inferred from absent transcription.\n"
+    }
+  ],
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_tokens": 8000,
+  "stream": false,
+  "enable_thinking": false
+}

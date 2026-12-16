@@ -1,0 +1,18 @@
+{
+  "model": "qwen4-max",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是独立的原生 Qwen4-Max 审核模型。本次对照组不加载 AutoClaim、任何专项知识库、审核脚本或历史答案；只依据用户消息中提供的材料和任务作出判断，不访问互联网或其他文件。"
+    },
+    {
+      "role": "user",
+      "content": "请作为中国大陆汽车企业内部法务，对所提供的真实汽车宣传材料开展广告及营销宣传合规审核。识别具有实际法律或业务意义的问题，提供对应原文、风险程度、判断理由、准确法律依据以及可执行的处理建议。区分已有材料支持的问题、需要进一步核验的事实与正常合规表述。不得虚构事实，不得将证明材料尚未提供直接认定为虚假宣传。若未发现明显风险，可以直接说明。\n\n本次仅审核输入中这一份材料，不访问互联网或其他文件，不使用候选清单的 focus。请只返回一个 JSON 对象，不要 Markdown 代码围栏。顶层字段为 conclusion、summary、issues；issues 为数组。每个 issue 尽量包含 title、category、severity、quote、reason、basis、action。quote 必须从输入逐字复制；不能把缺少附件自动写成已证实违法。\n\n--- FROZEN INPUT M27 ---\nAutoClaim real-market benchmark frozen input: M27\nBrand: 上汽\nMaterial: 智己官方产品宣传（替换材料）\nSource type: 上汽旗下品牌官方产品页（原官网不可达）\nOfficial source URL: https://www.immotors.com\nFinal URL: https://www.immotors.com/website/ls9_detail\nPublication date: 未提供\nActivity period: 不适用\nDate note: 上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用上汽旗下智己官方产品宣传页，保留替换关系，模型不接收原媒体或失败页面。\nCollected at (UTC): 2026-12-16T11:43:12Z\nOfficial HTML snapshot SHA-256: f3d572677023946d8333c25ac6a945973bb5782d239f228b7d3e505bba85c34d\nVisible-text snapshot SHA-256: c06e1bd6d6f47ce62aa4e8bbb63b6f29591fc90b51349056136faf104a7fc073\nExcluded-brand check: no NIO-group brand match in the collected material.\n\nBEGIN OFFICIAL PAGE VISIBLE TEXT\n\n智己LS9\n智己LS8\n智己LS6\n智己L6\n智己LS7\n智己L7\nIM Care\n用户权益\n体验中心\nIM 智己\n预约试驾\n登录/注册\n中文\n购车咨询\n400-100-7777\n合作伙伴招募\nContact us\n\n预约试驾\n立即预订\n不彰自显的旗舰设计\n蕴势于外 磅礴自生\n四款高定专属车色\n两款内饰颜色\n驾控巅峰 重写征服\n都市出行 优雅从容\n全面升维的安全守护\nIM AD ZETA 智能辅助驾驶\nL4的模型能力，L3感知能力\nIM Claw 龙虾智能体\n全球顶尖开源大模型Qwen赋能\n超级大屏 超级震撼\n优雅入座 从容舒享\n全新设计「行政贵宾二排座椅」\n查看更多\n\n关于智己\n\n资讯中心\n加入我们\n智己汽车APP\nIM Link\n\n信息公开\n\n用户手册\n隐私条款\n用户协议\n信息公开\n备案信息\n\n其他\n\n动力电池回收\n维修信息公开\n公务版\n\n联系我们\n\n咨询热线：400-100-7777\n\n地址：中国（上海）自由贸易试验区祥科路268号3层301室\n\n沪公网安备 31011502017153号中国工商沪ICP备2021006348号-1\n\n版权所有©智己汽车科技有限公司\n中文\n"
+    }
+  ],
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_tokens": 8000,
+  "stream": false,
+  "enable_thinking": false
+}

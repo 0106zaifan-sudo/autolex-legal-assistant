@@ -1,0 +1,12 @@
+Official article API metadata (official Deepal endpoint)
+API endpoint: https://app-api.deepal.com.cn/appapi/v1/m_app/article/2065323313814773762
+Article ID: 2065323313814773762
+Title: 官方公告升级 | 葡萄牙队进1球 深蓝送1车
+Publish time: 2026-06-15 17:58:00
+Author: 深蓝汽车
+Article content format: official image-only body; the original API JSON and every referenced official image are retained below.
+Content HTML from API: <style>img{vertical-align:top}</style><p style="padding-top:0px;padding-bottom:0px;"><img src="https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg" alt="" data-href="" style="width:100%;height:auto"/></p>
+Official image files:
+images/image-01.jpg | SHA-256 f1c731a26a272d12e8870bdb44d5df7300f35681238d90e383d43554d5e288d2 | https://files.deepal.com.cn/operate/materialImgs/2005476769730994178/202606/1F500641FFC057885F871D13FAA750AD.jpg
+images/image-02.jpg | SHA-256 d6eea7d802125d9eb1685c73c7d8e55f41ec26d74a6240ba19f61988d3177760 | https://files.deepal.com.cn/operate/cmsArticle/2005476769730994178/202606/AECF96748846F60483E2FCE2371950CB.jpg
+Image text was not transcribed into the model input because no Chinese OCR capability is installed; no image claims are inferred from absent transcription.

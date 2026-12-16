@@ -1,0 +1,43 @@
+{
+  "id": "M20",
+  "brand": "极氪",
+  "material": "8X官方产品页",
+  "source_type": "官方产品页（媒体线索已追溯）",
+  "source_url": "https://www.zeekrlife.com/zh-cn/zeekr8x",
+  "final_url": "https://www.zeekrlife.com/zh-cn/zeekr8x",
+  "http_status": 200,
+  "collected_at_utc": "2026-12-16T11:29:08Z",
+  "publication_date": null,
+  "activity_period": null,
+  "date_note": "极氪官方产品页为动态壳，正文数据来自官方站点公开 JSON；模型输入为该官方数据文本。",
+  "candidate_source_url": "https://www2.xinhuanet.com/auto/20260420/2684546d8493412e8142bb2829dc4444/c.html",
+  "excluded_brand_check": {
+    "excluded_brands": [
+      "蔚来",
+      "NIO",
+      "乐道",
+      "ONVO",
+      "萤火虫",
+      "firefly"
+    ],
+    "matches": []
+  },
+  "snapshot": {
+    "raw_html": "source.html",
+    "raw_html_sha256": "462bb978d5e0e467a59eef39b2825395efc3a7f8c5bc7526f3eac85fe8de7b72",
+    "visible_text": "source.txt",
+    "visible_text_sha256": "0d39bef2c3020b09b6b4e531b81917fea6eb53293e22fe2540d03fbca07d6169",
+    "response_headers": "response.redacted.headers",
+    "screenshot": null,
+    "screenshot_note": "Chromium screenshot was not required for the text-only dynamic/API snapshots; official HTML and referenced official data bundle are retained.",
+    "additional_official_snapshots": [
+      {
+        "file": "source.data.json",
+        "url": "https://zeekrlife-oss.zeekrlife.com/frontend/atom/atom_json/JSON-1773019692940/d6e4a9b6646c62fc48baa6dd6150d1f7/index.json",
+        "sha256": "d11847a5f6fd8d671766006fe26c1e102dc6f72dc8efcd74e3b6d969661d29bb"
+      }
+    ]
+  },
+  "collection_status": "frozen",
+  "model_access": "The model receives only the matching frozen input; candidate focus and media-page text are excluded."
+}

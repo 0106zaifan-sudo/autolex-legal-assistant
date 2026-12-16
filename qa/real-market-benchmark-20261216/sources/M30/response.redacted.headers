@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:40:20 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html
+content-length: 2035193
+access-control-allow-credentials: true
+access-control-allow-headers: DNT,X-Mx-ReqToken,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization
+access-control-allow-methods: GET, POST, PUT, DELETE, OPTIONS
+access-control-allow-origin: *
+age: 1837
+content-encoding: identity
+vary: Accept-Encoding
+via: pic09.jhmp03,pic01.hbxtcu02
+x-bdcdn-cache-status: TCP_MISS,TCP_HIT
+x-request-id: 5bc96f465176bcbc0911dee7554f3cc8
+x-request-ip: 90.96.186.30
+x-response-cache: parent_hit
+x-response-cinfo: 90.96.186.30
+x-tt-trace-tag: id=5
+date: Wed, 16 Dec 2026 11:40:22 GMT
+x-envoy-upstream-service-time: 1403

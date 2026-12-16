@@ -1,0 +1,24 @@
+HTTP/1.1 200 OK
+date: Wed, 16 Dec 2026 11:29:17 GMT
+server: envoy
+
+HTTP/2 200 
+date: Wed, 16 Dec 2026 11:29:23 GMT
+content-type: text/html; charset=utf-8
+content-length: 141421
+server: envoy
+x-dns-prefetch-control: off
+strict-transport-security: max-age=15552000; includeSubDomains
+x-download-options: noopen
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+cache-control: max-age=5
+x-life-unique-id: 3d74c5b3187e916823db36189c7d78422200
+alt-svc: h3=":443"; ma=86400
+x-ccdn-origin-time: 618
+via: EA-SGP-EDGE7-CACHE13[2765],EA-SGP-EDGE7-CACHE10[858,TCP_MISS,2764],EA-SGP-GLOBAL1-CACHE11[621],EA-SGP-GLOBAL1-CACHE8[618,TCP_MISS,620]
+x-hcs-proxy-type: 0
+x-ccdn-cachettl: 0
+age: 1
+accept-ranges: bytes
+x-envoy-upstream-service-time: 4158
