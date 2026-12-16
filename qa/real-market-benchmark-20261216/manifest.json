@@ -1,5 +1,5 @@
 {
-  "status": "evaluation_in_progress",
+  "status": "completed",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 27,
+  "ab_pairs_completed": 30,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -1402,7 +1402,7 @@
       "source_url": "https://www.roewe.com.cn/vehicles/d7-dmh/",
       "focus": "技术、权益价格",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.roewe.com.cn/vehicles/d7-dmh/",
       "publication_date": null,
@@ -1423,7 +1423,23 @@
         "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 D7 DMH 产品页，保留替换关系。",
         "final_official_source_url": "https://www.roewe.com.cn/vehicles/d7-dmh/"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "edf2029295d2f873b17c03aa0185164b2d87c9d15d6341409121284f9ebe20ac",
+        "baseline_evidence": "baseline/M28",
+        "skill_evidence": "skill/M28",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M29",
@@ -1434,7 +1450,7 @@
       "source_url": "https://www.roewe.com.cn/vehicles/i6/",
       "focus": "置换、零息、终身质保",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.roewe.com.cn/vehicles/i6/",
       "publication_date": null,
@@ -1455,7 +1471,23 @@
         "reason": "上汽集团官网原页连续返回 HTTP 502，无法形成可复核快照；按指令改用同集团荣威官方 i6 产品页，保留替换关系。",
         "final_official_source_url": "https://www.roewe.com.cn/vehicles/i6/"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "f7fecd0b3d8ea00b83747a545d40babf21f7ddacbf7223399fda557cd2faa486",
+        "baseline_evidence": "baseline/M29",
+        "skill_evidence": "skill/M29",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     },
     {
       "id": "M30",
@@ -1466,7 +1498,7 @@
       "source_url": "https://www.haval.com.cn/dgpch/",
       "focus": "换新价、金融及质保",
       "collection_status": "frozen",
-      "test_status": "blocked_api_access",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.haval.com.cn/dgpch/",
       "publication_date": null,
@@ -1487,7 +1519,23 @@
         "reason": "未将新华网对大狗 HEV 的记者表述作为企业宣传；改用长城哈弗官方大狗 PLUS 插混版产品页。",
         "final_official_source_url": "https://www.haval.com.cn/dgpch/"
       },
-      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted."
+      "evaluation_blocker": "DashScope returned HTTP 400 account access denied / overdue payment before a complete model response; no result was substituted.",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "19a690b6601adc857a2c1d6f2d1c561c96f6f00f7d62b4b60c9c130fb4d0fa7e",
+        "baseline_evidence": "baseline/M30",
+        "skill_evidence": "skill/M30",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": []
+      }
     }
   ],
   "blockers": [
@@ -1496,10 +1544,10 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:48:43Z",
-  "resume_note": "27/30 samples have two successful formal calls; 54/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:50:30Z",
+  "resume_note": "30/30 samples have two successful formal calls; 60/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 54,
+  "formal_ab_calls_successful": 60,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
     "baseline/M17/attempts/01",
@@ -1523,7 +1571,7 @@
     "skill/M21/attempts/01",
     "skill/M21/attempts/02"
   ],
-  "formal_ab_calls_started": 75,
+  "formal_ab_calls_started": 81,
   "sample_count_official": 30,
   "evaluation_blocker": {
     "provider": "DashScope compatible API",
