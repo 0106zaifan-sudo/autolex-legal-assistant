@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 3,
   "official_materials_collected": 3,
-  "ab_pairs_completed": 1,
+  "ab_pairs_completed": 2,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -111,7 +111,7 @@
       "source_url": "https://www.avatr.com/rights",
       "focus": "权益条件及期限",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.avatr.com/rights",
       "publication_date": null,
@@ -126,7 +126,26 @@
         "screenshot": null,
         "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
       },
-      "collection_note": "页面显示权益有效期间；页面正文未给出独立发布日期，不能将权益期间当作发布日期。"
+      "collection_note": "页面显示权益有效期间；页面正文未给出独立发布日期，不能将权益期间当作发布日期。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "B-skill",
+          "A-baseline"
+        ],
+        "input_sha256": "a67ab7475f0f66974f04ff3d6ac9d83faa6edd3ac884d4b195e369d538f74883",
+        "baseline_evidence": "baseline/M05",
+        "skill_evidence": "skill/M05",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": [
+          "skill/M05/attempts/01",
+          "skill/M05/attempts/02"
+        ]
+      }
     },
     {
       "id": "M06",
@@ -451,12 +470,14 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T10:35:45Z",
+  "last_updated_at_utc": "2026-12-16T10:40:43Z",
   "resume_note": "M01, M05 and M10 are frozen. Their six independent A/B calls are the pilot target; remaining 27 candidate records are not yet collected or tested.",
   "formal_ab_calls_target": 6,
-  "formal_ab_calls_successful": 2,
+  "formal_ab_calls_successful": 4,
   "failed_attempts_recorded": [
-    "baseline/M01/attempts/01"
+    "baseline/M01/attempts/01",
+    "skill/M05/attempts/01",
+    "skill/M05/attempts/02"
   ],
-  "formal_ab_calls_started": 3
+  "formal_ab_calls_started": 7
 }

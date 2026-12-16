@@ -1,0 +1,20 @@
+{
+  "sample_id": "M05",
+  "group": "skill",
+  "model": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "independent_stateless_request": true,
+  "started_at_utc": "2026-12-16T10:37:19Z",
+  "ended_at_utc": "2026-12-16T10:37:21Z",
+  "http_status": 400,
+  "curl_exit": 0,
+  "time_total_seconds": 1.244149,
+  "raw_response_file": "raw.json",
+  "raw_response_sha256": "a7f6a4adb606a6a0487bc61cf1b23f18c0ccdeb5709d1bd1010b479bb9b17168",
+  "assistant_response_file": "response.txt",
+  "assistant_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4959911b7852b855",
+  "assistant_response_bytes": 0,
+  "api_error": "Required body invalid, please check the request body format.",
+  "failure_class": "request_serialization_error_before_model_completion",
+  "credential_logging": "disabled"
+}

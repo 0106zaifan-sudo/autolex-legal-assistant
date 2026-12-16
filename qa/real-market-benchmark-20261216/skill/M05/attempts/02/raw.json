@@ -1,0 +1,9 @@
+{
+  "error": {
+    "message": "Required body invalid, please check the request body format.",
+    "type": "invalid_request_error",
+    "param": null,
+    "code": null
+  },
+  "request_id": "a3668f19-c948-9130-a758-a2d711444dc6"
+}
