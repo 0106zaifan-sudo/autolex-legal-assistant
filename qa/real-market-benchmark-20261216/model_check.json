@@ -1,0 +1,7 @@
+{
+  "model": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "model_id_verified": true,
+  "api_key_state": "configured_without_value_logging",
+  "formal_calls_started": false
+}

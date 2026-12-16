@@ -1,0 +1,12 @@
+{
+  "policy": "restricted",
+  "allowed_hosts_observed": ["dashscope.aliyuncs.com"],
+  "checks": [
+    {"host": "www.xiaopeng.com", "result": "CONNECT tunnel failed, response 403"},
+    {"host": "www.avatr.com", "result": "CONNECT tunnel failed, response 403"},
+    {"host": "www.byd.com", "result": "CONNECT tunnel failed, response 403"},
+    {"host": "www.saicmotor.com", "result": "CONNECT tunnel failed, response 403"}
+  ],
+  "official_material_collection_started": false,
+  "formal_ab_calls_started": false
+}

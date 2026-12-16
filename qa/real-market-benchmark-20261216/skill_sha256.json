@@ -1,0 +1,156 @@
+{
+  "source_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
+  "file_count": 30,
+  "files": [
+    {
+      "path": "AUTOCLAIM_ORIGIN.json",
+      "sha256": "34c3f5b761a8c0f1b83d9fbf8652a4c2e17aa7038195f0eeb51f273958aa1d01",
+      "size_bytes": 669
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "size_bytes": 11357
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "fba649cfa4917a4c1cbfcebe64398865106ee0304b8b0e441005c5dad7f04c14",
+      "size_bytes": 10941
+    },
+    {
+      "path": "references/00-广告定性.md",
+      "sha256": "116acd231761b8a55c856a16e1a6b629ef137048656a32f56f1840c0b31d5c92",
+      "size_bytes": 840
+    },
+    {
+      "path": "references/01-广告形式合规.md",
+      "sha256": "ce58d3dc1f5ee1e4c67dcc225a4f73e8b7386b0e54d0dbdeb576ebd80b16fd44",
+      "size_bytes": 593
+    },
+    {
+      "path": "references/02-政治与公共价值.md",
+      "sha256": "367d562934002bb8655a2e35460dd60dac1291207de3d866371d89ac0c7e4834",
+      "size_bytes": 439
+    },
+    {
+      "path": "references/03-虚假与误导.md",
+      "sha256": "5ffc4fa79b09a02d0c1b0b1821f6e56aa683b74607cab441c7d53f5db4188b21",
+      "size_bytes": 1345
+    },
+    {
+      "path": "references/04-绝对化用语.md",
+      "sha256": "32956bc7bdc842c79916a9cb3578e392c95b1ed79333f5e50f60e9b91576e6bb",
+      "size_bytes": 677
+    },
+    {
+      "path": "references/05-格式条款与消费者权益.md",
+      "sha256": "66a6a794448fadf15874d233e69c71345d71858f5fb3634f2d87036cfe62fac1",
+      "size_bytes": 494
+    },
+    {
+      "path": "references/06-不正当竞争.md",
+      "sha256": "f06aa24ba7397d3d9f98f968bee38072c8eca9672429e927e9e857b9f5596974",
+      "size_bytes": 2923
+    },
+    {
+      "path": "references/07-房地产广告.md",
+      "sha256": "647c9ab873b357acd7ccc9b22e05da016ec8bf325b43eafac5a8f914b02041ac",
+      "size_bytes": 1816
+    },
+    {
+      "path": "references/08-食品广告.md",
+      "sha256": "654b711724d9f126e964e69d41b52eec728ac9cf795884d2fb2ffb0bedc6d417",
+      "size_bytes": 2677
+    },
+    {
+      "path": "references/09-医疗广告.md",
+      "sha256": "8802cee4947a3b9d5dd2fc127dd0e18acb6bbe54ad8eb4639355f5f642d2fd21",
+      "size_bytes": 933
+    },
+    {
+      "path": "references/10-药品广告.md",
+      "sha256": "6ec12155c7af55305be7b8bdb90e5465399c04bbb692ce00736ad55c59a95353",
+      "size_bytes": 1119
+    },
+    {
+      "path": "references/11-医疗器械广告.md",
+      "sha256": "0fb7f36b26e704442960a38156083be8dc9b5d2f2927a6e41b6cc27615019043",
+      "size_bytes": 882
+    },
+    {
+      "path": "references/12-农药广告.md",
+      "sha256": "4a340547a198d2fa05d17608f6cd7d6c2722075119c510b19b57392486890937",
+      "size_bytes": 825
+    },
+    {
+      "path": "references/13-兽药广告.md",
+      "sha256": "1e666d3a85be8ddcce150103902611eefd5361e78289aa9769862614a1ab0531",
+      "size_bytes": 1142
+    },
+    {
+      "path": "references/14-促销有奖销售.md",
+      "sha256": "3c7cbe0838ecffd219481ea617c11692ab1aa5bb8cc81633fc54a69b5ddf6cca",
+      "size_bytes": 2181
+    },
+    {
+      "path": "references/15-互联网广告.md",
+      "sha256": "07be1af1b4c1ccfcf654f02a3a4271f61315a4c7c14c992542adcb0b53507289",
+      "size_bytes": 4025
+    },
+    {
+      "path": "references/16-代言与推荐.md",
+      "sha256": "203ead2685ebe3c0d2172e7a3de5c9836cf79c867b371fac8a78101941264c72",
+      "size_bytes": 252
+    },
+    {
+      "path": "references/17-商标与专利.md",
+      "sha256": "637cd31bb456c25ca6c59b2f74f57ac78dc204b413926ce56629480904ef235c",
+      "size_bytes": 1151
+    },
+    {
+      "path": "references/18-教育培训与投资招商.md",
+      "sha256": "a4ec65a26d9c4dfef73854a8e1106524c39224e62d4e593e6993439a20ddbc8e",
+      "size_bytes": 1482
+    },
+    {
+      "path": "references/19-公益广告与特殊规定.md",
+      "sha256": "bf39229c2f887a3b8fc17b92af7eaf22ebcdd645d94ee561f1f33dee748d093b",
+      "size_bytes": 3244
+    },
+    {
+      "path": "references/20-广告行为与管理责任.md",
+      "sha256": "6ae16391066a9a675f1b67b29e9937b126e78b085b991b742952a8db6612dc81",
+      "size_bytes": 859
+    },
+    {
+      "path": "references/21-汽车营销专项.md",
+      "sha256": "9d8bcc87c16bfae8a9f3ecf2a871b022f349e9f58a5b22d9e8e87e238dd4194d",
+      "size_bytes": 16522
+    },
+    {
+      "path": "references/22-汽车广告审查去重与输出.md",
+      "sha256": "41bea5ce14529acd0d1e85121153ccafa328d448212ceb3c78a7ab921c6742c2",
+      "size_bytes": 7161
+    },
+    {
+      "path": "references/23-跨模型输出适配.md",
+      "sha256": "d1b7ecaa1c2f71d1624d318ee4ff7e19790956f853e4ff183830b8b474eb63f8",
+      "size_bytes": 8418
+    },
+    {
+      "path": "scripts/generate_report.js",
+      "sha256": "91eec9a285a9df936d048ef8739f1624747f5ca90c0a8922f6ad3dcde5bbed25",
+      "size_bytes": 10872
+    },
+    {
+      "path": "scripts/normalize_output.py",
+      "sha256": "e50fe45a19a67d669beb3dd34baa4479c89815e95d10a6639bafe779c31051f2",
+      "size_bytes": 6538
+    },
+    {
+      "path": "scripts/validate_output.py",
+      "sha256": "f50fdaef1825f82ec22cf4d1c2d14adfaf82bdec11e185c36dfb8d92ba1b18a7",
+      "size_bytes": 5684
+    }
+  ]
+}
