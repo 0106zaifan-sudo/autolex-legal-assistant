@@ -1,0 +1,19 @@
+{
+  "sample_id": "M17",
+  "group": "baseline",
+  "model": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "independent_stateless_request": true,
+  "started_at_utc": "2026-12-16T12:11:12Z",
+  "ended_at_utc": "2026-12-16T12:12:14Z",
+  "http_status": 429,
+  "curl_exit": 0,
+  "time_total_seconds": 62.600715,
+  "raw_response_file": "raw.json",
+  "raw_response_sha256": "6fe809a6b7667dea8ff245c30d18e3cd0d2c190f750f1d459bde47bc83fb5c28",
+  "assistant_response_file": "response.txt",
+  "assistant_response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "assistant_response_bytes": 0,
+  "api_error": "An error occurred in model serving, error message is: [Too many requests.]",
+  "credential_logging": "disabled"
+}

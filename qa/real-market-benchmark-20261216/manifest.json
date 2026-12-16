@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 30,
   "official_materials_collected": 30,
-  "ab_pairs_completed": 16,
+  "ab_pairs_completed": 17,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -754,7 +754,7 @@
       "source_url": "https://www.xiaomiev.com/su7",
       "focus": "安全、终身使用权、首销权益",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.xiaomiev.com/su7",
       "publication_date": null,
@@ -774,6 +774,24 @@
         "original_candidate_source_url": "https://finance.sina.com.cn/roll/2026-03-19/doc-inhrpwvt7329496.shtml",
         "reason": "媒体上市报道改用小米汽车官方新一代 SU7 产品页。",
         "final_official_source_url": "https://www.xiaomiev.com/su7"
+      },
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "426822fa6aabc832d6a7f95a94976a00c3eeda86630be38146aef115cab1e8b1",
+        "baseline_evidence": "baseline/M17",
+        "skill_evidence": "skill/M17",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": [
+          "baseline/M17/attempts/01"
+        ]
       }
     },
     {
@@ -1280,17 +1298,18 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T12:11:00Z",
-  "resume_note": "16/30 samples have two successful formal calls; 32/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
+  "last_updated_at_utc": "2026-12-16T12:14:07Z",
+  "resume_note": "17/30 samples have two successful formal calls; 34/60 formal calls succeeded. Remaining samples still require official collection and independent A/B calls.",
   "formal_ab_calls_target": 60,
-  "formal_ab_calls_successful": 32,
+  "formal_ab_calls_successful": 34,
   "failed_attempts_recorded": [
     "baseline/M01/attempts/01",
+    "baseline/M17/attempts/01",
     "skill/M05/attempts/01",
     "skill/M05/attempts/02",
     "skill/M06/attempts/01",
     "skill/M06/attempts/02"
   ],
-  "formal_ab_calls_started": 37,
+  "formal_ab_calls_started": 40,
   "sample_count_official": 30
 }
