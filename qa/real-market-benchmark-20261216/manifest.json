@@ -1,5 +1,5 @@
 {
-  "status": "partial_collection_in_progress",
+  "status": "pilot_in_progress",
   "benchmark_commit": "e6046fc7f7d1a78ad2979faff3c6c034ad79a68b",
   "benchmark_branch": "fix/autoclaim-v022-legal-quality-20261214",
   "evaluation_branch": "eval/autoclaim-real-market-20261216",
@@ -8,7 +8,7 @@
   "sample_count_candidate": 30,
   "sample_count_frozen": 3,
   "official_materials_collected": 3,
-  "ab_pairs_completed": 0,
+  "ab_pairs_completed": 1,
   "nio_exclusion_check": {
     "excluded_brands": [
       "蔚来",
@@ -31,7 +31,7 @@
       "source_url": "https://www.xiaopeng.com/news/company_news/5529.html",
       "focus": "续航、技术比较、购车补贴",
       "collection_status": "frozen",
-      "test_status": "pending_ab",
+      "test_status": "completed",
       "excluded_brand_match": [],
       "final_url": "https://www.xiaopeng.com/news/company_news/5529.html",
       "publication_date": "2026-01-08",
@@ -46,7 +46,25 @@
         "screenshot": null,
         "screenshot_note": "Chromium headless capture was unavailable in this environment; raw HTML and full visible-text snapshot are retained."
       },
-      "collection_note": "页面标注“来自小鹏汽车2026/01/08”，正文导语标注2026年1月8日、广州。"
+      "collection_note": "页面标注“来自小鹏汽车2026/01/08”，正文导语标注2026年1月8日、广州。",
+      "ab_pair": {
+        "independent_calls": 2,
+        "successful_calls": 2,
+        "call_order": [
+          "A-baseline",
+          "B-skill"
+        ],
+        "input_sha256": "8b8c84271829ee7a0bc423b28c8f9710ca64f3db82edff8578a70890b415de80",
+        "baseline_evidence": "baseline/M01",
+        "skill_evidence": "skill/M01",
+        "skill_validation": {
+          "passed": true,
+          "problems": []
+        },
+        "failed_attempts_recorded": [
+          "baseline/M01/attempts/01"
+        ]
+      }
     },
     {
       "id": "M02",
@@ -433,6 +451,12 @@
     "Candidate JSON explicitly states sources are pending and not collected; it contains no complete ad text, footnotes, terms, or snapshots.",
     "Formal A/B model calls were not started; no metrics or legal accuracy claims are made."
   ],
-  "last_updated_at_utc": "2026-12-16T10:18:43Z",
-  "resume_note": "Previous collection-blocked record is historical. M01, M05 and M10 were collected from their official URLs and frozen; remaining samples are not yet collected."
+  "last_updated_at_utc": "2026-12-16T10:35:45Z",
+  "resume_note": "M01, M05 and M10 are frozen. Their six independent A/B calls are the pilot target; remaining 27 candidate records are not yet collected or tested.",
+  "formal_ab_calls_target": 6,
+  "formal_ab_calls_successful": 2,
+  "failed_attempts_recorded": [
+    "baseline/M01/attempts/01"
+  ],
+  "formal_ab_calls_started": 3
 }

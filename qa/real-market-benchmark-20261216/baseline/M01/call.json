@@ -1,0 +1,19 @@
+{
+  "sample_id": "M01",
+  "group": "baseline",
+  "model": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "independent_stateless_request": true,
+  "started_at_utc": "2026-12-16T10:32:29Z",
+  "ended_at_utc": "2026-12-16T10:33:49Z",
+  "http_status": 200,
+  "curl_exit": 0,
+  "time_total_seconds": 80.178273,
+  "raw_response_file": "raw.json",
+  "raw_response_sha256": "762c8621127e3933e7f70edd36e8a46035b339c7d1ce06f6129fb2543ac1c6c3",
+  "assistant_response_file": "response.txt",
+  "assistant_response_sha256": "759dc2a7704e19faba5b170d3982726558a880730b33b0a929b7efdcd1730d7d",
+  "assistant_response_bytes": 25164,
+  "api_error": null,
+  "credential_logging": "disabled"
+}

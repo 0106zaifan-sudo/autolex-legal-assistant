@@ -1,7 +1,29 @@
 {
+  "status": "verified_and_running",
   "model": "qwen4-max",
   "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "chat_endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
   "model_id_verified": true,
+  "models_endpoint_http_status": 200,
   "api_key_state": "configured_without_value_logging",
-  "formal_calls_started": false
+  "qwen_code_cli": "not_available_on_PATH",
+  "transport_used": "direct_dashscope_compatible_api",
+  "formal_calls_started": true,
+  "formal_successful_calls": 2,
+  "formal_target_calls": 6,
+  "failed_or_truncated_attempts": [
+    {
+      "path": "baseline/M01/attempts/01",
+      "http_status": 200,
+      "finish_reason": "length",
+      "reason": "qwen4-max consumed the 8000-token budget in reasoning and returned no assistant body"
+    }
+  ],
+  "formal_parameters": {
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_tokens": 8000,
+    "enable_thinking": false,
+    "stream": false
+  }
 }
