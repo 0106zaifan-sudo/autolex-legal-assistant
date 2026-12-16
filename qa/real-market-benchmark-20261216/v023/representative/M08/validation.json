@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "problems": [
+    "verification_items 1: reason adds unsupported layout/display fact (页脚)",
+    "verification_items 1: verification item must preserve conditional/evidence language",
+    "verification_items 5: reason adds unsupported layout/display fact (页脚)",
+    "verification_items 6: reason adds unsupported layout/display fact (页脚)",
+    "dimension_review 1: not_applicable must explain why the dimension is not applicable",
+    "dimension_review 2: not_applicable must explain why the dimension is not applicable",
+    "result item CI-01 is not referenced by dimension_review",
+    "result item VR-06 is not referenced by dimension_review",
+    "result item SR-01 is not referenced by dimension_review",
+    "result item CI-02 is not referenced by dimension_review",
+    "issues 3: reason adds unsupported layout/display fact (页脚)",
+    "issues 7: reason adds unsupported layout/display fact (页脚)",
+    "issues 8: reason adds unsupported layout/display fact (页脚)"
+  ]
+}

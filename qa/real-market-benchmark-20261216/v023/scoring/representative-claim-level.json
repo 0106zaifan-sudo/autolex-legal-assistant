@@ -1,0 +1,440 @@
+{
+  "scorer": "autoclaim-v023-claim-level-1",
+  "catalog": "qa/real-market-benchmark-20261216/v023/claim-catalog.json",
+  "matching_unit": "specific claim and risk mechanism; summary-only verification is eligible but is marked separately",
+  "human_legal_review": "not_yet_completed",
+  "aggregates": {
+    "v023": {
+      "all": {
+        "samples": 3,
+        "tp": 8,
+        "fp": 25,
+        "fn": 1,
+        "precision": 0.24242424242424243,
+        "recall": 0.8888888888888888,
+        "f1": 0.38095238095238093,
+        "tier_correct": 2,
+        "tier_mismatch": 6,
+        "quote_traceability_mean": 1.0,
+        "material_status_accuracy": 0.3333333333333333,
+        "dimension_coverage_rate": 1.0,
+        "summary_only_matches": 0
+      },
+      "primary_27": {
+        "samples": 3,
+        "tp": 8,
+        "fp": 25,
+        "fn": 1,
+        "precision": 0.24242424242424243,
+        "recall": 0.8888888888888888,
+        "f1": 0.38095238095238093,
+        "tier_correct": 2,
+        "tier_mismatch": 6,
+        "quote_traceability_mean": 1.0,
+        "material_status_accuracy": 0.3333333333333333,
+        "dimension_coverage_rate": 1.0,
+        "summary_only_matches": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "M08",
+      "group": "v023",
+      "report_path": "qa/real-market-benchmark-20261216/v023/representative/M08/normalized.json",
+      "report_present": true,
+      "version": "0.2.3",
+      "expected_claims": 2,
+      "candidate_count": 8,
+      "summary_only_matches": 0,
+      "tp": 2,
+      "fp": 6,
+      "fn": 0,
+      "precision": 0.25,
+      "recall": 1.0,
+      "f1": 0.4,
+      "tier_correct": 1,
+      "tier_mismatch": 1,
+      "quote_traceability": 1.0,
+      "material_expected": "材料部分缺失",
+      "material_actual": "材料部分缺失",
+      "material_status_correct": true,
+      "dimensions_complete": true,
+      "unmatched_claim_ids": [],
+      "unmatched_candidate_titles": [
+        "起售价与“立即预定”交易引导并存，但未给出价格与交易条件的对应关系",
+        "车型定位与“核心科技”名称缺少产品资料支撑，需核对配置与技术定义",
+        "各车型起售价与“￥700,000”定价基准、税费及附加条件待核验",
+        "“联名限量版/限量联名版”联名授权与限量依据待核验",
+        "“预约试驾/预留信息”留资环节的个人信息处理合规性待核验",
+        "页面视频/图片/海报内容未进入输入，其承载的功能与配置主张无法审查"
+      ],
+      "matches": [
+        {
+          "claim_id": "M08-R2",
+          "candidate": {
+            "item": {
+              "id": "SR-01",
+              "title": "页脚概括免责与单方变更条款可能免除经营者责任、限制消费者权利",
+              "category": "format_terms",
+              "severity": "中",
+              "quote": "本页面的视频/图片/海报所涉及的功能和配置并不完全代表实车搭载承诺，车辆实际配置、功能请以销售门店交付车辆为准，部分软件功能需要整车OTA后实现。阿维塔汽车有权在法律法规允许范围内进行解释及保留更改技术参数、配置等产品信息的权利。",
+              "reason": "该段文字以概括方式声明页面展示的功能和配置不代表实车搭载承诺，将实际配置一律以门店交付车辆为准，并单方保留解释及更改技术参数、配置的权利，同时说明部分软件功能需整车 OTA 后实现，但未指明哪些功能属于此情形、OTA 时间表或未能实现时的处理方式。此类概括免责与单方变更安排可能免除或减轻经营者对已宣传配置的责任、限制消费者依约获得所宣传配置及主张违约救济的权利，属于格式条款层面的表述缺陷。“在法律法规允许范围内”的限定不能替代对具体功能范围和兑现机制的说明。",
+              "basis": "《中华人民共和国广告法》第八条（广告对商品性能、功能等表示应当准确、清楚、明白）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html ；《中华人民共和国消费者权益保护法》第二十六条（格式条款不得作出排除或限制消费者权利、减轻或免除经营者责任的不公平不合理规定）；内部审查清单 references/05-格式条款与消费者权益.md（内部规则，非法律条文）。",
+              "action": "删除或改写“并不完全代表实车搭载承诺”“以销售门店交付车辆为准”的概括免责表述，改为逐项标明哪些功能为选装、哪些需后续 OTA 及预计开放时间；删除单方“解释及保留更改技术参数、配置”的措辞，改为依法定程序变更并对已下定用户给出保障方案；对影响购买决策的配置差异作显著提示。"
+            },
+            "tier": "substantive",
+            "source": "substantive_risks",
+            "index": 1
+          },
+          "detail": {
+            "quote_match": true,
+            "term_hits": [
+              "本页面的视频/图片/海报所涉及的功能和配置并不完全代表实车搭载承诺，车辆实际配置、功能请以销售门店交付车辆为准，部分软件功能需要整车ota后实现。",
+              "海报所涉及的功能和配置并不完全代表实车搭载承诺",
+              "功能请以销售门店交付车辆为准",
+              "部分软件功能需要整车",
+              "视频/图片/海报",
+              "车辆实际配置",
+              "实车搭载承诺",
+              "本页面的视频",
+              "ota",
+              "后实现"
+            ],
+            "category_match": false,
+            "candidate_category": "benefit_terms_conflict"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "substantive"
+        },
+        {
+          "claim_id": "M08-R1",
+          "candidate": {
+            "item": {
+              "id": "VR-01",
+              "title": "“06T上市”新闻稿正文未进入输入，主要宣传主张无法实质审查",
+              "category": "material_scope",
+              "severity": "高",
+              "quote": "智美全场景运动轿车",
+              "reason": "输入标注 Material 为“06T上市”、Source type 为“官方新闻稿”，但 BEGIN/END OFFICIAL PAGE VISIBLE TEXT 之间仅有车型导航、起售价、预约试驾入口、页面日期与页脚声明，未见任何上市稿正文段落、价格发布内容或配置说明。因此当前只能审查导航与页脚文本，无法对上市稿中的产品主张作实质判断；这属于审核范围受限，不能据此得出“未发现明显风险”。",
+              "basis": "内部审查规则 references/26-证据边界与材料完整性.md、references/00-广告定性.md（内部规则，非法律条文）；《中华人民共和国广告法》第四条、第二十八条（真实性要求，需在取得完整正文后适用）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
+              "action": "补齐该新闻详情页的完整正文快照（含标题、发布日期、价格与配置段落、脚注及活动条件）后重新提交审核，并在补齐前暂停将该页面作为对外传播依据。",
+              "what_to_verify": "调取 newsChId=09d7b9fcd89e9bc5cf4b6a375af9a7bc 对应新闻详情页的完整可读正文与全部脚注、价格与配置段落，确认是否与导航页为同一 URL 下的动态加载内容。",
+              "why_needed": "上市稿正文是本次审核对象的主要主张载体，缺失则无法判断价格、配置、功能等宣传是否真实、准确、清楚。",
+              "business_owner": "品牌市场/官网内容运营团队（提供正文与发布版本），法务复核",
+              "potential_legal_impact": "若补齐后的正文存在与实际配置不符或引人误解的表述，可能涉及《广告法》第四条、第八条、第二十八条项下的责任；在正文缺失期间无法排除该风险。"
+            },
+            "tier": "verification",
+            "source": "verification_items",
+            "index": 1
+          },
+          "detail": {
+            "quote_match": false,
+            "term_hits": [
+              "新闻稿正文",
+              "06t上市"
+            ],
+            "category_match": true,
+            "candidate_category": "material_scope"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "verification"
+        }
+      ],
+      "source_chars": 2157
+    },
+    {
+      "sample_id": "M24",
+      "group": "v023",
+      "report_path": "qa/real-market-benchmark-20261216/v023/representative/M24/normalized.json",
+      "report_present": true,
+      "version": "0.2.3",
+      "expected_claims": 4,
+      "candidate_count": 12,
+      "summary_only_matches": 0,
+      "tp": 3,
+      "fp": 9,
+      "fn": 1,
+      "precision": 0.25,
+      "recall": 0.75,
+      "f1": 0.375,
+      "tier_correct": 1,
+      "tier_mismatch": 2,
+      "quote_traceability": 1.0,
+      "material_expected": "材料完整",
+      "material_actual": "材料部分缺失",
+      "material_status_correct": false,
+      "dimensions_complete": true,
+      "unmatched_claim_ids": [
+        "M24-R1"
+      ],
+      "unmatched_candidate_titles": [
+        "集团介绍以“autonomous driving systems”描述在售技术能力，未标明等级与驾驶员责任边界",
+        "“all-time first-half high”“world’s leading”等创纪录与排名主张的依据与出处待核验",
+        "核心利润等非公认会计准则指标的定义与公告一致性待核验",
+        "研发费用率下降 0.3 个百分点与 8%、15% 增速的算术关系需口径说明",
+        "自动驾驶/智能互联表述对应的量产功能等级与准入资料待核验",
+        "隐私政策文本、同意日志与跨境处理安排待核验",
+        "HEV 与 i-HEV 口径、月销与年度目标的前瞻性依据待核验",
+        "出口量“more than 474,000”与“reaching 474,000”取整口径待统一核验",
+        "关键图片海报文字与中文版本、落地页内容未完整进入输入"
+      ],
+      "matches": [
+        {
+          "claim_id": "M24-R2",
+          "candidate": {
+            "item": {
+              "id": "SR-01",
+              "title": "上半年销量取整口径在同一材料内不一致，且与分系列披露下限之和不符",
+              "category": "measurement_consistency",
+              "severity": "中",
+              "quote": "Total vehicle sales volume hit 1.42 million units",
+              "reason": "要点写为达到 142 万辆，正文同一指标写为“reporting record sales of more than 1.42 million vehicles”（超过 142 万辆），两处对同一期间销量给出不同口径；同时正文披露银河近 52 万、中国星超过 58 万、极氪超过 17.8 万、领克超过 14.4 万，仅这四个系列的下限之和已超过 142 万辆，材料未说明总量与分系列的统计范围（是否含其他品牌、批发或零售口径）。该不一致由已输入文本本身支持，属统计口径表述缺陷，尚不能据此认定销量数据虚假。",
+              "basis": "《中华人民共和国广告法》第八条（广告对商品性能、功能、销售状况等有表示的应当准确、清楚、明白）、第二十八条第二款第（二）项（销售状况等信息与实际不符且对购买行为有实质性影响）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html ；《中华人民共和国反不正当竞争法》（2025年修订）第九条关于不得对销售状况等作虚假或引人误解商业宣传的规定（现行条文序号以官方公布文本为准）。",
+              "action": "统一要点与正文的销量表述（明确“约 142 万辆”或“超过 142 万辆”并采用同一取整规则），并在同处说明总量统计范围与分系列口径关系；发布前与销量统计部门核对后定稿。"
+            },
+            "tier": "substantive",
+            "source": "substantive_risks",
+            "index": 1
+          },
+          "detail": {
+            "quote_match": false,
+            "term_hits": [
+              "volume"
+            ],
+            "category_match": true,
+            "candidate_category": "measurement_consistency"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "substantive"
+        },
+        {
+          "claim_id": "M24-R4",
+          "candidate": {
+            "item": {
+              "id": "SR-03",
+              "title": "订阅留资用于营销邮件，输入未见可核验的同意与告知机制",
+              "category": "privacy_data",
+              "severity": "中",
+              "quote": "l agree to receive Geely news, updates and marketing communications via\nemail. l may unsubscribe at any time",
+              "reason": "页面订阅模块要求填写 Full name*、Email*（均为必填）并勾选上述营销接收声明及“Yes, I have read your Privacy Policy and agree with it”，即以概括勾选方式取得营销邮件同意；已输入文本中只有“Privacy Policy”链接名称，没有隐私政策正文、处理目的与范围说明、单独同意或撤回同意的具体路径，也未说明境内用户个人信息处理与可能的跨境提供安排。此为已输入表单文案的告知与同意机制缺陷，尚不能认定实际发生了违法处理个人信息的事实。",
+              "basis": "《中华人民共和国个人信息保护法》第十三条、第十四条（同意应在充分知情前提下自愿、明确作出）、第十七条（处理前以显著方式、清晰易懂语言告知处理者身份、目的、方式、种类、保存期限等）、第十五条（提供便捷的撤回同意方式）；如面向境外用户还需核对适用法域要求。",
+              "action": "在表单同屏提供可读的隐私政策与营销告知摘要（处理者、目的、信息种类、保存期限、共享/跨境情况），将营销同意与政策阅读确认分列且默认不勾选，提供一键退订与撤回同意入口，并留存同意时间、内容与版本记录。"
+            },
+            "tier": "substantive",
+            "source": "substantive_risks",
+            "index": 3
+          },
+          "detail": {
+            "quote_match": true,
+            "term_hits": [
+              "lagreetoreceivegeelynews,updatesandmarketingcommunicationsviaemail.lmayunsubscribeatanytime",
+              "marketingcommunications",
+              "communications",
+              "privacypolicy",
+              "unsubscribe",
+              "marketing",
+              "receive",
+              "updates",
+              "privacy",
+              "policy",
+              "email.",
+              "geely",
+              "agree",
+              "news",
+              "time",
+              "and",
+              "via",
+              "any",
+              "may"
+            ],
+            "category_match": true,
+            "candidate_category": "privacy_data"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "substantive"
+        },
+        {
+          "claim_id": "M24-R3",
+          "candidate": {
+            "item": {
+              "id": "VR-04",
+              "title": "Volvo Cars、Proton、Renault Group、Ford 合作表述及第三方品牌使用授权待核验",
+              "category": "third_party_authorization",
+              "severity": "中",
+              "quote": "the group is deploying a\npartnership-led globalization strategy alongside Volvo Cars, Proton,\nRenault Group, and Ford across local manufacturing, R&D, and supply\nchains.",
+              "reason": "材料点名四家第三方企业并称在本地制造、研发与供应链方面开展合作，同时使用 Lynk & Co、Zeekr 等品牌标识；输入未提供合作协议、授权范围、可公开披露口径及对方审阅同意。未提供授权文件只能形成待核验事项，不能直接认定侵权或合作不实。",
+              "basis": "《中华人民共和国广告法》第三十三条（使用他人名义或形象应事先取得书面同意）；《中华人民共和国民法典》第一千零一十二条、第一千零一十八条等人格权益与名称权保护规定；《中华人民共和国反不正当竞争法》（2025年修订）关于混淆行为的规定（现行条文序号以官方文本为准）。",
+              "action": "逐一核对合作事实与协议中的对外宣传条款，取得第三方书面确认或授权后再保留其名称；无授权支持的表述改为不点名的概括描述。",
+              "what_to_verify": "与 Volvo Cars、Proton、Renault Group、Ford 的合作协议/备忘录及公开披露许可，品牌与商标使用授权主体、范围、媒介、地域与期限。",
+              "why_needed": "点名第三方合作关系可能使公众误认为存在特定合作或背书，需有协议与授权支撑。",
+              "business_owner": "国际业务部/战略合作部、知识产权与法务部",
+              "potential_legal_impact": "若合作表述超出协议范围或未获名称使用同意，可能引发第三方异议、混淆或名誉/名称权纠纷及相应民事责任；获授权且属实则无需修改。"
+            },
+            "tier": "verification",
+            "source": "verification_items",
+            "index": 4
+          },
+          "detail": {
+            "quote_match": true,
+            "term_hits": [
+              "partnership-ledglobalizationstrategyalongsidevolvocars,proton,renaultgroup,andfordacrosslocalmanufacturing,r&d,andsupplychains.",
+              "partnership-led",
+              "manufacturing",
+              "globalization",
+              "renaultgroup",
+              "volvocars",
+              "alongside",
+              "strategy",
+              "renault",
+              "chains.",
+              "proton",
+              "supply",
+              "across",
+              "group",
+              "local",
+              "volvo",
+              "ford",
+              "cars",
+              "and"
+            ],
+            "category_match": true,
+            "candidate_category": "third_party_authorization"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "verification"
+        }
+      ],
+      "source_chars": 7375
+    },
+    {
+      "sample_id": "M29",
+      "group": "v023",
+      "report_path": "qa/real-market-benchmark-20261216/v023/representative/M29/normalized.json",
+      "report_present": true,
+      "version": "0.2.3",
+      "expected_claims": 3,
+      "candidate_count": 13,
+      "summary_only_matches": 0,
+      "tp": 3,
+      "fp": 10,
+      "fn": 0,
+      "precision": 0.23076923076923078,
+      "recall": 1.0,
+      "f1": 0.375,
+      "tier_correct": 0,
+      "tier_mismatch": 3,
+      "quote_traceability": 1.0,
+      "material_expected": "材料完整",
+      "material_actual": "材料部分缺失",
+      "material_status_correct": false,
+      "dimensions_complete": true,
+      "unmatched_claim_ids": [],
+      "unmatched_candidate_titles": [
+        "限时抢定价活动细则、期限与价格对应关系待核验",
+        "多车型“××万元起”起售价的配置与税费口径待核验",
+        "WLTC 油耗与动力参数的适用车型版本及测试依据待核验",
+        "AI补盲与360°全景影像的效果表述及适用配置待核验",
+        "985mm头部空间与97mm膝部空间的测量口径待核验",
+        "隐私条款与个人信息共享清单正文、同意时序及外呼边界待核验",
+        "豆包大模型上车的授权范围与功能描述待核验",
+        "高通骁龙8155芯片与手机互联品牌兼容性的授权与适配依据待核验",
+        "页面底部问答式文案的体验承诺与发布形式待核验",
+        "原上汽集团页面不可达导致替换材料的快照与抓取完整性待补"
+      ],
+      "matches": [
+        {
+          "claim_id": "M29-R1",
+          "candidate": {
+            "item": {
+              "id": "SR-01",
+              "title": "“限时抢定价：6.19万元起”未披露活动期限与取得该价格的适用条件",
+              "category": "financial_disclosure",
+              "severity": "中",
+              "quote": "限时抢定价：6.19万元起",
+              "reason": "输入明确将 i6 价格表述为“限时抢定价”，即自认为限时价格促销，但整份可见文本未出现任何活动起止日期、适用车型/配置、名额或取得该价格所需附加条件；页面同时并列多款车型“××万元起”，消费者无法在交易前确定 6.19万元对应的具体车型版本与交易条件。这是已输入文本自身的披露缺口，而非仅缺少外部附件。",
+              "basis": "《中华人民共和国广告法》第八条（广告对商品性能、功能、价格等有表示的应当准确、清楚、明白）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html ；国家市场监督管理总局《汽车行业价格行为合规指南》第十五条第（五）项、第十六条（不同交易条件应标明条件与对应价格；促销应标明规则、期限、适用范围及减价基准，属价格行为合规指导，不单独作为行政处罚依据）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2026/art_10120651065444b5b3b070dcae41e98a.html",
+              "action": "在价格主张同一展示区域补充活动起止日期、适用车型/配置清单、名额或数量限制，以及是否需贷款、保险、置换等附加条件及各条件对应价格；若为长期指导价则删除“限时抢定价”表述，改为准确的指导价口径。"
+            },
+            "tier": "substantive",
+            "source": "substantive_risks",
+            "index": 1
+          },
+          "detail": {
+            "quote_match": true,
+            "term_hits": [
+              "限时抢定价：6.19万元起",
+              "限时抢定价",
+              "万元起"
+            ],
+            "category_match": true,
+            "candidate_category": "financial_disclosure"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "substantive"
+        },
+        {
+          "claim_id": "M29-R3",
+          "candidate": {
+            "item": {
+              "id": "SR-02",
+              "title": "预约留资以概括“我已阅读并同意”关联隐私条款与个人信息共享清单，并承诺顾问致电",
+              "category": "privacy_data",
+              "severity": "中",
+              "quote": "我已阅读并同意\n《隐私条款》\n《个人信息共享清单》",
+              "reason": "输入可见文本显示，预约体验表单在收集手机号码后即以单一“我已阅读并同意”方式同时指向《隐私条款》与《个人信息共享清单》，且页面另行承诺“预约后，专属顾问将致电与你确认具体时间”。文本本身未区分试驾预约服务所必需的个人信息处理与对外共享、营销外呼等不同目的，也未在可见文本中给出拒绝或撤回同意的入口。此为已输入文本呈现的同意结构缺陷；实际勾选默认状态、加载时序与共享对象仍需技术证据核验，不在本项认定为已违法。",
+              "basis": "《中华人民共和国个人信息保护法》第十四条、第十七条（同意应在充分知情前提下自愿、明确作出；处理前应显著、清晰告知处理者、目的、方式、种类、保存期限等）、第二十三条（向其他处理者提供个人信息应告知接收方信息并取得单独同意）；《中华人民共和国广告法》第四十三条（未经当事人同意或请求不得向其发送广告，以电子信息方式发送广告应明示真实身份并提供拒绝方式）。",
+              "action": "将预约服务必需处理与对外共享、营销致电拆分为独立告知与独立同意项，共享清单在同意前可直接查阅具体接收方与用途；在表单处提供拒绝营销致电与撤回同意的可用入口，并由隐私/技术团队留存同意日志与页面加载时序证据。"
+            },
+            "tier": "substantive",
+            "source": "substantive_risks",
+            "index": 2
+          },
+          "detail": {
+            "quote_match": false,
+            "term_hits": [
+              "个人信息共享清单",
+              "手机号码",
+              "隐私条款"
+            ],
+            "category_match": true,
+            "candidate_category": "privacy_data"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "substantive"
+        },
+        {
+          "claim_id": "M29-R2",
+          "candidate": {
+            "item": {
+              "id": "SR-03",
+              "title": "“比肩德系工艺”为无比较对象与依据的对标宣传",
+              "category": "superlative",
+              "severity": "低",
+              "quote": "激光焊接 比肩德系工艺 | “六纵六横”车身框架结构",
+              "reason": "输入以“比肩德系工艺”将自身激光焊接工艺与“德系”整体工艺水平作等同性比较，但可见文本未指明被比较的具体品牌、车型、工艺指标或评价标准，也未给出任何测试或第三方依据。该表述属于比较对象与维度不明确的对标宣传，可能使消费者对工艺水平产生与实际不符的认知；本项不主张已证明工艺数据虚假。",
+              "basis": "《中华人民共和国广告法》第八条、第二十八条第一款（广告内容应准确清楚；不得以虚假或引人误解的内容欺骗、误导消费者）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html ；《中华人民共和国反不正当竞争法》（2025年修订）第九条（不得对商品性能、功能、质量等作虚假或引人误解的商业宣传）。",
+              "action": "删除“比肩德系工艺”这一无对象的整体对标表述，或改为可核验的客观工艺描述（如激光焊接长度、焊点数量、车身结构材料与工艺标准），并在需要比较时明确比较对象、指标、测试条件与来源。"
+            },
+            "tier": "substantive",
+            "source": "substantive_risks",
+            "index": 3
+          },
+          "detail": {
+            "quote_match": true,
+            "term_hits": [
+              "激光焊接比肩德系工艺",
+              "比肩德系工艺",
+              "激光焊接"
+            ],
+            "category_match": true,
+            "candidate_category": "superlative"
+          },
+          "expected_tier": "verification",
+          "actual_tier": "substantive"
+        }
+      ],
+      "source_chars": 1824
+    }
+  ]
+}

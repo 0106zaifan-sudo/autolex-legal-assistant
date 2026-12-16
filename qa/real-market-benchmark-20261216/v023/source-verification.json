@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-12-16T13:54:45Z",
+  "purpose": "Targeted reachability check for legal sources used by the V0.2.3 rule set; HTTP status is not treated as legal validity.",
+  "results": [
+    {
+      "source": "中华人民共和国广告法",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
+      "observed_http_status_without_user_agent": 403,
+      "observed_http_status_with_user_agent": "000 (CONNECT tunnel response 403)",
+      "interpretation": "official host access was blocked in this environment; retained as the V0.2.2 official source and not treated as a successful content revalidation"
+    },
+    {
+      "source": "2025年修订反不正当竞争法官方说明",
+      "url": "https://ipc.court.gov.cn/zh-cn/news/view-6249.html",
+      "observed_http_status_without_user_agent": 404,
+      "observed_http_status_with_user_agent": 200,
+      "interpretation": "official Supreme People's Court IP Court page was reachable with a browser user agent; current-law wording must still be checked against the page content before formal legal advice"
+    },
+    {
+      "source": "工信部联通装〔2025〕45号通知",
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2025/art_1f663dddc5ee4754bb833586b2bf0853.html",
+      "observed_http_status_without_user_agent": 403,
+      "observed_http_status_with_user_agent": 200,
+      "interpretation": "official MIIT notice page was reachable with a browser user agent"
+    },
+    {
+      "source": "2025年45号通知附件1官方PDF",
+      "url": "https://wap.miit.gov.cn/cms_files/filemanager/1226211233/attach/20252/705d5b16071e4ae0a8da6209ba9596cf.pdf",
+      "observed_http_status_without_user_agent": 403,
+      "observed_http_status_with_user_agent": "000 (CONNECT tunnel response 502)",
+      "interpretation": "PDF download was not revalidated in this environment; the rule only uses the attachment when a positive driver-assistance fact exists"
+    },
+    {
+      "source": "汽车行业价格行为合规指南",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2026/art_10120651065444b5b3b070dcae41e98a.html",
+      "observed_http_status_without_user_agent": 403,
+      "observed_http_status_with_user_agent": "000 (CONNECT tunnel response 502)",
+      "interpretation": "official SAMR host access was blocked in this environment; the document remains a guidance source and not an independent penalty provision"
+    },
+    {
+      "source": "明码标价和禁止价格欺诈规定（市场监管总局令第56号）",
+      "url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jls/art/2023/art_72865dc294a14432aff931038b02c210.html",
+      "observed_http_status_without_user_agent": 403,
+      "observed_http_status_with_user_agent": "000 (CONNECT tunnel response 403)",
+      "interpretation": "official SAMR host access was blocked in this environment; no new legal conclusion is based solely on this reachability result"
+    }
+  ]
+}

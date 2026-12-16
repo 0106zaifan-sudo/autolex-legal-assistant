@@ -1,0 +1,34 @@
+{
+  "sample_id": "M06",
+  "group": "v023",
+  "model": "qwen4-max",
+  "endpoint": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+  "independent_stateless_request": true,
+  "started_at_utc": "2026-12-16T14:10:47Z",
+  "ended_at_utc": "2026-12-16T14:11:49Z",
+  "http_status": 200,
+  "curl_exit": 0,
+  "time_total_seconds": 62.042573,
+  "elapsed_seconds": 62.059367392999775,
+  "formal_attempt": 2,
+  "raw_response_file": "raw.json",
+  "raw_response_sha256": "3854f812f97b67737aee55ecb64087602f7b4368ac1039a3c8d9a9218a33e530",
+  "raw_response_bytes": 32564,
+  "assistant_response_file": "response.txt",
+  "assistant_response_sha256": "2eaa156402931b830f5fa3c7f0e209a7caf7c366a92e71e21dac98a9da4588ee",
+  "assistant_response_bytes": 31161,
+  "finish_reason": "length",
+  "api_error": null,
+  "credential_logging": "disabled",
+  "request_sha256": "af8157e9943a90ec5205fc5f9f3970c486a62af04aac080e2990d9e42affdd7f",
+  "usage": {
+    "prompt_tokens": 17115,
+    "total_tokens": 25115,
+    "completion_tokens": 8000,
+    "prompt_tokens_details": {
+      "cached_tokens": 16896,
+      "text_tokens": 17115
+    },
+    "completion_tokens_details": {}
+  }
+}

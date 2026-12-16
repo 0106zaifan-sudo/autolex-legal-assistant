@@ -1,0 +1,10 @@
+{
+  "upstream_name": "ad-compliance-review",
+  "upstream_commit": "3094afd0b68aba332febae333fb5599c19e5ff49",
+  "adaptation": "在 v0.2.2 的汽车专项、法源边界、结构校验和去重基础上，增加实质风险/证据待核验/正常表述三级输出、材料完整性状态、七维覆盖复核、否定语义与逐问题驾驶辅助法源门槛、数值一致性辅助核验、第三方/金融/隐私条件触发和向后兼容的 Word 输出适配；原版 references 00-20 保持不改",
+  "skill_name": "autoclaim-auto-review-v023",
+  "version": "0.2.3",
+  "legal_quality_fix": "2026-12-16",
+  "base_recovery_commit": "01c97d8ae07b76cebfaeeb629a3754a850d29d29",
+  "license": "Apache-2.0"
+}

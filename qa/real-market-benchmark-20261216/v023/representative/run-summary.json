@@ -1,0 +1,24 @@
+{
+  "version": "v023",
+  "stage": "B_representative",
+  "target_samples": ["M05", "M06", "M07", "M08", "M13", "M15", "M19", "M20", "M21", "M24", "M28", "M29"],
+  "call_metadata_count": 41,
+  "complete_responses": 3,
+  "truncated_attempts": 25,
+  "api_error_attempts": 13,
+  "results": [
+    {"sample_id": "M05", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 200, "latest_finish_reason": "length"},
+    {"sample_id": "M06", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 200, "latest_finish_reason": "length"},
+    {"sample_id": "M07", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 200, "latest_finish_reason": "length"},
+    {"sample_id": "M08", "status": "completed_but_validation_failed", "call_metadata_count": 1, "latest_http_status": 200, "latest_finish_reason": "stop", "validation_passed": false},
+    {"sample_id": "M13", "status": "technical_failure", "call_metadata_count": 5, "latest_http_status": 400, "failure_class": "api_error_overdue_payment"},
+    {"sample_id": "M15", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 400, "failure_class": "api_error_overdue_payment"},
+    {"sample_id": "M19", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 400, "failure_class": "api_error_overdue_payment"},
+    {"sample_id": "M20", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 400, "failure_class": "api_error_overdue_payment"},
+    {"sample_id": "M21", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 400, "failure_class": "api_error_overdue_payment"},
+    {"sample_id": "M24", "status": "completed_but_validation_failed", "call_metadata_count": 2, "latest_http_status": 200, "latest_finish_reason": "stop", "validation_passed": false},
+    {"sample_id": "M28", "status": "technical_failure", "call_metadata_count": 4, "latest_http_status": 400, "failure_class": "api_error_overdue_payment"},
+    {"sample_id": "M29", "status": "completed_but_validation_failed", "call_metadata_count": 1, "latest_http_status": 200, "latest_finish_reason": "stop", "validation_passed": false}
+  ],
+  "note": "All attempts are retained under each sample's attempts/ directory. Complete responses were not repeated because legal/quality validation failures are formal Bad Cases, not technical failures."
+}

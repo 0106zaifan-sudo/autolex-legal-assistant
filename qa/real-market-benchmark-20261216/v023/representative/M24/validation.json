@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "problems": [
+    "verification_items 3: verification item must preserve conditional/evidence language",
+    "verification_items 6: verification item must preserve conditional/evidence language",
+    "verification_items 7: verification item must preserve conditional/evidence language",
+    "verification_items 8: verification item must preserve conditional/evidence language",
+    "verification_items 9: quote is not an exact non-empty source substring",
+    "result item VR-09 is not referenced by dimension_review",
+    "result item SR-01 is not referenced by dimension_review",
+    "result item CI-02 is not referenced by dimension_review",
+    "result item VR-08 is not referenced by dimension_review",
+    "result item CI-01 is not referenced by dimension_review",
+    "issues 12: quote is not an exact non-empty source substring"
+  ]
+}

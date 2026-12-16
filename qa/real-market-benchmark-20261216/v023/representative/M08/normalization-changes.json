@@ -1,0 +1,21 @@
+[
+  "substantive_risks[1].id: canonicalized to SR-01",
+  "substantive_risks[2].id: canonicalized to SR-02",
+  "verification_items[1].id: canonicalized to VR-01",
+  "verification_items[2].id: canonicalized to VR-02",
+  "verification_items[3].id: canonicalized to VR-03",
+  "verification_items[4].id: canonicalized to VR-04",
+  "verification_items[5].id: canonicalized to VR-05",
+  "verification_items[6].id: canonicalized to VR-06",
+  "compliant_items[1].id: canonicalized to CI-01",
+  "compliant_items[2].id: canonicalized to CI-02",
+  "numeric_checks[1].id: canonicalized to NC-01",
+  "numeric_checks[2].id: canonicalized to NC-02",
+  "numeric_checks[3].id: canonicalized to NC-03",
+  "dimension_review[3].item_ids: updated after canonical ID mapping",
+  "dimension_review[4].item_ids: updated after canonical ID mapping",
+  "dimension_review[5].item_ids: updated after canonical ID mapping",
+  "dimension_review[6].item_ids: updated after canonical ID mapping",
+  "dimension_review[7].item_ids: updated after canonical ID mapping",
+  "issues: rebuilt backward-compatible projection from substantive_risks and verification_items"
+]

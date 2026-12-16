@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "problems": [
+    "verification_items 7: reason adds unsupported layout/display fact (页面底部)",
+    "verification_items 10: verification item must preserve conditional/evidence language",
+    "result item VR-09 is not referenced by dimension_review",
+    "result item CI-01 is not referenced by dimension_review",
+    "result item CI-02 is not referenced by dimension_review",
+    "result item VR-10 is not referenced by dimension_review",
+    "result item CI-03 is not referenced by dimension_review",
+    "issues 10: reason adds unsupported layout/display fact (页面底部)"
+  ]
+}

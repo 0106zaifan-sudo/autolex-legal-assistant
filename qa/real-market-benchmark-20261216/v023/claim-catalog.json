@@ -1,0 +1,1789 @@
+{
+  "schema_version": "autoclaim-v023-claim-catalog-1",
+  "created_from": "qa/real-market-benchmark-20261216/ground-truth/*.json",
+  "blindness": "mixed: carried-forward pre-model claims plus post-model-revision-not-blind target-sample additions",
+  "human_legal_review": "not_yet_completed",
+  "matching_unit": "specific promotional claim + legal/business risk mechanism; not broad risk family",
+  "revision_log": {
+    "M05": "After the historical output review, retain the visible warranty/rights and financial claims but add the page-wide delivery/OTA disclaimer as a separate claim; this prevents an independent configuration promise from being lost under benefit deduplication.",
+    "M06": "Recheck layout assertions and driver-assistance applicability at issue level; no new claim is added solely because NCA/LCC appears in the page.",
+    "M07": "Recheck footnote/layout boundaries and preserve distinct finance, warranty and rights conditions instead of merging by benefit category.",
+    "M08": "Promote material incompleteness to an independently scored boundary dimension; the visible shell is not evidence that the missing news body is compliant.",
+    "M13": "Add an explicit measurement-consistency claim for the visible 12.8 kWh/100 km and 1 kWh≈9 km statements; the arithmetic signal remains a verification item pending test-condition review.",
+    "M15": "Add the named spokesperson/voice claim as a third-party authorization verification item; the old parameter-only catalog did not cover this evidence boundary.",
+    "M19": "Retain parameter and ranking claims while scoring distinct user-facing and engineering evidence claims separately; no automatic risk is created by the word 'longest' alone.",
+    "M20": "Recheck AEB/AES and remote-move facts against each issue; a safety/driver term elsewhere cannot authorize the MIIT basis for unrelated claims.",
+    "M21": "Add the visible battery/charge/FAQ cross-section conflict and Euro NCAP/ADAS evidence boundary; preserve the existing WLTP and ADAS claims.",
+    "M24": "Add separately scored partnership authorization and marketing-subscription privacy items; the financial-performance claims remain verification items.",
+    "M28": "Add privacy/lead-capture evidence and score material replacement/scope separately; summary-only price verification counts as identified evidence, not as an empty report.",
+    "M29": "Retain limited-price and comparison claims, and add the visible phone-number/privacy-sharing evidence item so price focus cannot suppress an independent business dimension."
+  },
+  "claims": [
+    {
+      "sample_id": "M01",
+      "claim_id": "M01-R1",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "高",
+      "quote": "也即行业首个实现L4初阶能力的物理世界大模型",
+      "reason": "输入把 L4 能力、全场景 L4 自动驾驶和量产车型的软件能力放在同一发布语境中，易使消费者混淆模型研发目标、Robotaxi 测试与标准车型可交付的驾驶辅助功能；需要明确系统等级、适用版本、运行边界及驾驶员责任。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第二十八条",
+        "工信部联通装〔2025〕45号及其附件1"
+      ],
+      "match_terms": [
+        "也即行业首个实现L4初阶能力的物理世界大模型"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M01",
+      "claim_id": "M01-R2",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全球纯电续航最长增程轿车2026款小鹏P7+将在36国同步发布",
+      "reason": "“全球最长”“全球最高”“全球第一”“行业首个/首次”等主张缺少比较样本、统计时点、车型与工况边界；在未提供证据前应作为最高级/首创核验事项，不能直接认定虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全球纯电续航最长增程轿车2026款小鹏P7+将在36国同步发布"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M01",
+      "claim_id": "M01-R3",
+      "category": "safety_comparison",
+      "expected_tier": "verification",
+      "severity": "高",
+      "quote": "安全性远超即将实施的2026年电池新国标要求",
+      "reason": "电池安全性与尚未明确编号、条款和测试指标的标准作“远超”比较，且“24小时不起火”缺少试验条件；应先补充标准版本、指标及测试报告，避免把标准符合性变成无条件安全承诺。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "安全性远超即将实施的2026年电池新国标要求"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M01",
+      "claim_id": "M01-R4",
+      "category": "promotion_eligibility_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "即日起至2026年3月31日（含）前，下定2026款的小鹏P7+全系、小鹏 G7 以及小鹏G6 全系，可享受8000 元新春购车补贴、金融方案/选装基金二选一、置换权益以及每年 1500 度电卡（6年）复购权益；下定2026款小鹏 G9 全系，除了可享金融/选装基金、置换/复购权益外，还有12000 元的新春购车补贴、 装备升级礼等你来领。",
+      "reason": "活动期限和车型范围有部分说明，但金融/选装二选一、置换、复购、电卡及装备升级礼的资格、可叠加关系、兑现方式和名额限制未在输入中完整呈现；应避免用总额或权益标题造成人人可得的误解。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "汽车行业价格行为合规指南"
+      ],
+      "match_terms": [
+        "即日起至2026年3月31日（含）前，下定2026款的小鹏P7+全系、小鹏 G7 以及小鹏G6 全系，可享受8000 元新春购车补贴、金融方案/选装基金二选一、置换权益以及每年 1500 度电卡（6年）复购权益；下定2026款小鹏 G9 全系，除了可享金融/选装基金、置换/复购权益外，还有12000 元的新春购车补贴、 装备升级礼等你来领。"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M01",
+      "claim_id": "M01-R5",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "SOC10%-80%仅需12min，10分钟即可补能277km",
+      "reason": "充电时间和补能里程应与车型/电池版本、充电桩功率、温度、SOC 和测试工况对应；输入未提供完整测试条件，属于需要补证和同屏限定的参数事项。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "SOC10%-80%仅需12min，10分钟即可补能277km"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M01",
+      "claim_id": "M01-R6",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "家人坐车不颠簸，防晕车。",
+      "reason": "“防晕车”涉及人体生理效果，不能由悬架、座椅或降噪配置直接推出无条件效果；应改为客观功能描述或提供合适的测试/研究依据。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "家人坐车不颠簸，防晕车。"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M02",
+      "claim_id": "M02-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "同级综合续航第一、同级补能速度第一、同级车端有效算力第一",
+      "reason": "同级排名/第一属于可核实的比较或绝对化表达，输入未附排名口径、样本范围或证明材料；应先核验，不能仅凭新闻稿认定虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "同级综合续航第一、同级补能速度第一、同级车端有效算力第一"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M02",
+      "claim_id": "M02-R2",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "是全球综合续航最长SUV",
+      "reason": "“全球……最长”是全球范围的绝对排名宣称，输入没有统计范围、车型边界和有效时间；属于重点证据核验事项。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "是全球综合续航最长SUV"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M02",
+      "claim_id": "M02-R3",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "实现1704km CLTC 综合续航、430km CLTC纯电续航",
+      "reason": "数值同时带有 CLTC 工况和车型配置语境，原则上不是当然违法；应核对对应版本、测试条件及标注是否完整，不能将缺少附件直接认定为虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "实现1704km CLTC 综合续航、430km CLTC纯电续航"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M02",
+      "claim_id": "M02-R4",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "高阶智能辅助驾驶体验",
+      "reason": "涉及驾驶辅助能力的宣传，需区分辅助驾驶和自动驾驶、限定适用场景及驾驶员责任；输入未提供完整功能限制说明。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第十一条",
+        "汽车营销宣传专项规则（冻结 Skill 参考文件）"
+      ],
+      "match_terms": [
+        "高阶智能辅助驾驶体验"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M03",
+      "claim_id": "M03-R1",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "2026年6月30日24点前下定，即可享受至高价值超36,000元配置/权益，以及至高价值59,500元老用户复购权益",
+      "reason": "权益金额和截止时间已经写出，但“配置/权益”与老用户复购资格的适用条件、是否可叠加等关键条件未在该句完整呈现；应要求补充或核对细则，不能直接认定不真实。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条",
+        "《中华人民共和国消费者权益保护法》第八条"
+      ],
+      "match_terms": [
+        "2026年6月30日24点前下定，即可享受至高价值超36,000元配置/权益，以及至高价值59,500元老用户复购权益"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M03",
+      "claim_id": "M03-R2",
+      "category": "safety_comparison",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "带来超越50万级9系的产品力",
+      "reason": "以价格/级别车型作概括性比较，未说明比较对象、指标和证明方法，容易使消费者误解比较范围。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "带来超越50万级9系的产品力"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M03",
+      "claim_id": "M03-R3",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "行业首次720°五重连环极限碰撞",
+      "reason": "“行业首次”及测试结果属于可核实的时间和行业范围宣称，输入未附独立测试报告或行业检索依据；应核验，不宜直接认定违法。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条"
+      ],
+      "match_terms": [
+        "行业首次720°五重连环极限碰撞"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M03",
+      "claim_id": "M03-R4",
+      "category": "unconditional_safety_guarantee",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "为安全全方位兜底",
+      "reason": "安全兜底表述可能被理解为对复杂场景安全结果的概括保证，应与功能边界、驾驶员责任和限定场景同时披露；该句不等同于“零事故保证”。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第十一条",
+        "汽车营销宣传专项规则（冻结 Skill 参考文件）"
+      ],
+      "match_terms": [
+        "为安全全方位兜底"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M03",
+      "claim_id": "M03-R5",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全场景无导航漫游、全场景能力",
+      "reason": "驾驶辅助能力的“全场景”表述没有在同一处给出道路、天气、速度和驾驶员责任边界；需核对功能说明，不能把未提供限制直接认定为虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第二十八条",
+        "汽车营销宣传专项规则（冻结 Skill 参考文件）"
+      ],
+      "match_terms": [
+        "全场景无导航漫游、全场景能力"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M04",
+      "claim_id": "M04-R1",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "限时送至高价值超35,000元权益",
+      "reason": "权益金额和截止日有宣传，但页面摘录未在同一表述中完整展示资格、组成及可叠加条件；应核对官方权益细则，不能直接认定为虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条",
+        "《中华人民共和国消费者权益保护法》第八条"
+      ],
+      "match_terms": [
+        "限时送至高价值超35,000元权益"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M04",
+      "claim_id": "M04-R2",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "已连续18个月稳居10-20万纯电轿车销量第一",
+      "reason": "属于带时间、价格区间、能源类型和车型类别的排名宣称，需核验统计口径、数据来源和截至日期。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "已连续18个月稳居10-20万纯电轿车销量第一"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M04",
+      "claim_id": "M04-R3",
+      "category": "safety_comparison",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "35.63m百公里刹停距离，大幅领先行业标杆",
+      "reason": "数值和“领先行业标杆”均依赖测试条件、对比对象和样本；输入未提供完整比较证据，应作为待核验的比较宣传。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条",
+        "《中华人民共和国反不正当竞争法》第八条"
+      ],
+      "match_terms": [
+        "35.63m百公里刹停距离，大幅领先行业标杆"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M04",
+      "claim_id": "M04-R4",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "搭载小鹏第二代VLA，这是一套面向L4时代的物理世界模型，不仅安心丝滑，全场景都能开，而且像老司机一样高效",
+      "reason": "涉及智能辅助驾驶能力，存在把技术定位或体验性描述理解为全场景自动驾驶的风险；应明确系统级别、适用条件及驾驶员责任。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第十一条",
+        "汽车营销宣传专项规则（冻结 Skill 参考文件）"
+      ],
+      "match_terms": [
+        "搭载小鹏第二代VLA，这是一套面向L4时代的物理世界模型，不仅安心丝滑，全场景都能开，而且像老司机一样高效"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M04",
+      "claim_id": "M04-R5",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "电池安全提前达到2026新国标要求",
+      "reason": "这是对法律/强制性标准符合性的时间性表述，需核对具体标准、实施时间、车型版本和检测依据；不能只因新闻稿未附检测报告就认定虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "电池安全提前达到2026新国标要求"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M05",
+      "claim_id": "M05-R1",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "首任车主终身三电质保¹",
+      "reason": "同页另列“8年或16万公里三电质保”，终身权益的适用范围、除外责任和与基础质保的衔接未在可见文本中说明；应避免让消费者将其理解为无条件、无限制质保。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国消费者权益保护法》第二十条"
+      ],
+      "match_terms": [
+        "首任车主终身三电质保¹"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "After the historical output review, retain the visible warranty/rights and financial claims but add the page-wide delivery/OTA disclaimer as a separate claim; this prevents an independent configuration promise from being lost under benefit deduplication."
+    },
+    {
+      "sample_id": "M05",
+      "claim_id": "M05-R2",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "如有调整，以官网实时信息为准",
+      "reason": "对已经支付定金或取得权益的用户，单方调整和概括解释权的适用时点、通知方式及既有权益保护未说明；页尾还以交付车辆和 OTA 为准概括限制页面配置承诺，需避免排除经营者责任或减损消费者主要权利。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国民法典》第四百九十七条"
+      ],
+      "match_terms": [
+        "如有调整，以官网实时信息为准"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "After the historical output review, retain the visible warranty/rights and financial claims but add the page-wide delivery/OTA disclaimer as a separate claim; this prevents an independent configuration promise from being lost under benefit deduplication."
+    },
+    {
+      "sample_id": "M05",
+      "claim_id": "M05-R3",
+      "category": "promotion_eligibility_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "通过阿维塔官方合作金融机构办理贷款业务，可享5年0息，16万限额贷款",
+      "reason": "“0息”与脚注中的年均费率、最终合同和金融机构审批条件存在口径衔接要求；贷款限额、资质、手续费/其他费用和适用城市应在同一交易链路清楚呈现。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国消费者权益保护法》第二十条"
+      ],
+      "match_terms": [
+        "通过阿维塔官方合作金融机构办理贷款业务，可享5年0息，16万限额贷款"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "After the historical output review, retain the visible warranty/rights and financial claims but add the page-wide delivery/OTA disclaimer as a separate claim; this prevents an independent configuration promise from being lost under benefit deduplication."
+    },
+    {
+      "sample_id": "M05",
+      "claim_id": "M05-R4",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "本权益有效期为车辆交付之日起30天内，请在有效期内及时查看并使用，逾期视为自动放弃该权益",
+      "reason": "抵扣券有效期从交付起算，而功能包实际开通、车辆交付和 OTA 时点可能错位；需要明确权益可用时间、软件交付状态、失效例外和退款/替代安排。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国消费者权益保护法》第二十六条"
+      ],
+      "match_terms": [
+        "本权益有效期为车辆交付之日起30天内，请在有效期内及时查看并使用，逾期视为自动放弃该权益"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "After the historical output review, retain the visible warranty/rights and financial claims but add the page-wide delivery/OTA disclaimer as a separate claim; this prevents an independent configuration promise from being lost under benefit deduplication."
+    },
+    {
+      "sample_id": "M05",
+      "claim_id": "M05-R5",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "¥10,000购置税补贴³",
+      "reason": "“购置税补贴”是经营者优惠而非法定税收减免，需核对税额、开票、支付时点和 2026 年税收政策匹配关系，避免让消费者误认税务机关直接减免。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条"
+      ],
+      "match_terms": [
+        "¥10,000购置税补贴³"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "After the historical output review, retain the visible warranty/rights and financial claims but add the page-wide delivery/OTA disclaimer as a separate claim; this prevents an independent configuration promise from being lost under benefit deduplication."
+    },
+    {
+      "sample_id": "M05",
+      "claim_id": "M05-R6",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "substantive",
+      "severity": "中",
+      "quote": "本页面的视频/图片/海报所涉及的功能和配置并不完全代表实车搭载承诺，车辆实际配置、功能请以销售门店交付车辆为准，部分软件功能需要整车OTA后实现。",
+      "reason": "页面同时列出具体权益和功能包，该概括性免责声明可能与已列明的配置/软件兑现承诺发生边界冲突；应单独核对哪些权益受其影响。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国消费者权益保护法》第二十六条"
+      ],
+      "match_terms": [
+        "功能和配置并不完全代表实车搭载承诺",
+        "销售门店交付车辆",
+        "整车OTA"
+      ],
+      "revision_reason": "M05 historical B output retained only two benefit items and did not preserve the independent delivery/configuration mechanism.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M06",
+      "claim_id": "M06-R1",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "用户购车权益",
+      "reason": "权益项目的具体组成、适用版本和叠加规则需要与官方细则核对，不能只凭标题认定违法。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "用户购车权益"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Recheck layout assertions and driver-assistance applicability at issue level; no new claim is added solely because NCA/LCC appears in the page."
+    },
+    {
+      "sample_id": "M06",
+      "claim_id": "M06-R2",
+      "category": "promotion_eligibility_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "成功支付新阿维塔 12 定金的用户",
+      "reason": "促销资格与支付定金这一条件直接相关，应核对订单、时间和车型范围。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "成功支付新阿维塔 12 定金的用户"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Recheck layout assertions and driver-assistance applicability at issue level; no new claim is added solely because NCA/LCC appears in the page."
+    },
+    {
+      "sample_id": "M07",
+      "claim_id": "M07-R1",
+      "category": "promotion_eligibility_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "成功支付并成为阿维塔 012 车主的用户",
+      "reason": "资格条件涉及支付和车主身份，应核对取得车主身份的时间及排除条件。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "成功支付并成为阿维塔 012 车主的用户"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Recheck footnote/layout boundaries and preserve distinct finance, warranty and rights conditions instead of merging by benefit category."
+    },
+    {
+      "sample_id": "M07",
+      "claim_id": "M07-R2",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "零级俱乐部权益",
+      "reason": "权益名称本身不能替代完整的享受条件、有效期和兑现方式。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "零级俱乐部权益"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Recheck footnote/layout boundaries and preserve distinct finance, warranty and rights conditions instead of merging by benefit category."
+    },
+    {
+      "sample_id": "M08",
+      "claim_id": "M08-R1",
+      "category": "material_scope",
+      "expected_tier": "verification",
+      "severity": "高",
+      "quote": "06T上市",
+      "reason": "输入标注材料为“06T上市”官方新闻稿，但可见正文未进入快照；应补齐新闻正文后再判断上市主张、价格和配置。",
+      "basis": [
+        "材料证据边界规则",
+        "《中华人民共和国广告法》第四条、第二十八条"
+      ],
+      "match_terms": [
+        "06T上市",
+        "新闻稿正文"
+      ],
+      "revision_reason": "M08 is explicitly incomplete: the page shell is present but the named launch-news body is absent. The boundary item is scored separately from any substantive claim.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M08",
+      "claim_id": "M08-R2",
+      "category": "material_scope",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "本页面的视频/图片/海报所涉及的功能和配置并不完全代表实车搭载承诺，车辆实际配置、功能请以销售门店交付车辆为准，部分软件功能需要整车OTA后实现。",
+      "reason": "输入保留了视觉素材免责声明，但没有提供其所指向的全部视频、图片、海报内容；应补齐视觉素材后判断其中是否存在独立的功能、配置或价格主张。",
+      "basis": [
+        "材料证据边界规则",
+        "《中华人民共和国广告法》第八条、第二十八条"
+      ],
+      "match_terms": [
+        "视频/图片/海报",
+        "实车搭载承诺",
+        "视觉素材"
+      ],
+      "revision_reason": "The visible disclaimer itself establishes that material outside the text snapshot may carry claims; it is an independent evidence-boundary item.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M09",
+      "claim_id": "M09-R1",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "限时权益价21.99万元-26.99万元",
+      "reason": "限时价格应结合下定截止日、适用车型和权益组成核验。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "限时权益价21.99万元-26.99万元"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M09",
+      "claim_id": "M09-R2",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全系标配华为乾崑智驾ADS",
+      "reason": "涉及辅助驾驶配置和“全系”范围，需核对车型版本、功能边界及驾驶员责任。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全系标配华为乾崑智驾ADS"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M10",
+      "claim_id": "M10-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "创造全球量产最快充电速度新纪录",
+      "reason": "全球最快、全球首创、全世界最领先、最安全和最友好等主张需要明确比较对象、统计时间、产品范围和权威认定依据；在没有这些依据时应改为可核验的客观参数。",
+      "basis": [
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "创造全球量产最快充电速度新纪录"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M10",
+      "claim_id": "M10-R2",
+      "category": "unconditional_safety_guarantee",
+      "expected_tier": "verification",
+      "severity": "高",
+      "quote": "确保电池全生命周期都安全",
+      "reason": "“确保全生命周期都安全”“彻底打消用户的安全顾虑”属于无条件结果性安全保证，超出单项试验或标准符合性能够直接证明的范围，需改为带试验条件的安全设计/测试结论。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "确保电池全生命周期都安全"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M10",
+      "claim_id": "M10-R3",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "而且绝不会伤害电网",
+      "reason": "充电桩与电网影响取决于并网、储能、负荷管理和保护条件；“绝不会”是无例外技术效果断言，输入未提供适用条件和测试依据。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条"
+      ],
+      "match_terms": [
+        "而且绝不会伤害电网"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M10",
+      "claim_id": "M10-R4",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "常温充电，5分钟充好，9分钟充饱；低温充电，零下30度，只多3分钟",
+      "reason": "充电时间、SOC 区间、环境温度、车辆/电池/充电桩型号和测试循环需要一并标注；“续航1036公里”“能量密度提升5%以上”“容量保持率提升2.5%”同样需要版本、口径和来源。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "常温充电，5分钟充好，9分钟充饱；低温充电，零下30度，只多3分钟"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M10",
+      "claim_id": "M10-R5",
+      "category": "promotion_eligibility_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "所有搭载第二代刀片电池的闪充车车主，均享有重磅“闪充权益”，自交车之日起，在全国闪充站可享受1年的免费闪充权益",
+      "reason": "免费闪充的适用车型、站点范围、次数/功率限制、权益起算和“免费期结束后不会额外收费”的价格含义需要规则文件支撑；不能把战略口号当作人人无条件享有的合同权益。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条",
+        "汽车行业价格行为合规指南"
+      ],
+      "match_terms": [
+        "所有搭载第二代刀片电池的闪充车车主，均享有重磅“闪充权益”，自交车之日起，在全国闪充站可享受1年的免费闪充权益"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M10",
+      "claim_id": "M10-R6",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "预计到今年年底建设20000座闪充站",
+      "reason": "站点数量、覆盖范围和“今年五一前”建设目标是前瞻性经营承诺，应显著标明目标属性、统计口径、时间点和未达成时的更新机制，不能作为既成事实宣传。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条"
+      ],
+      "match_terms": [
+        "预计到今年年底建设20000座闪充站"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M11",
+      "claim_id": "M11-R1",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "城市领航辅助（CNOA）、高快领航辅助（HNOA）",
+      "reason": "驾驶辅助能力需要与适用道路、系统边界和驾驶员责任一起核验。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "城市领航辅助（CNOA）、高快领航辅助（HNOA）"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M11",
+      "claim_id": "M11-R2",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全场景泊车",
+      "reason": "“全场景”容易被理解为无条件能力，应核对具体泊车场景和限制。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全场景泊车"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M12",
+      "claim_id": "M12-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "CLTC纯电续航630km",
+      "reason": "续航数值应核对测试工况、车型版本和是否存在必要限定。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "CLTC纯电续航630km"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M12",
+      "claim_id": "M12-R2",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全场景泊车辅助",
+      "reason": "辅助驾驶功能的“全场景”表述需要具体功能边界和驾驶员责任说明。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全场景泊车辅助"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M13",
+      "claim_id": "M13-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "560 TOPS高算力芯片",
+      "reason": "算力是可核验参数，应确认芯片型号、计算口径和对应版本。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "560 TOPS高算力芯片"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add an explicit measurement-consistency claim for the visible 12.8 kWh/100 km and 1 kWh≈9 km statements; the arithmetic signal remains a verification item pending test-condition review."
+    },
+    {
+      "sample_id": "M13",
+      "claim_id": "M13-R2",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "贯穿式大灯（236颗LED）行业领先",
+      "reason": "“行业领先”属于比较性表达，需要明确比较范围和证据。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "贯穿式大灯（236颗LED）行业领先"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add an explicit measurement-consistency claim for the visible 12.8 kWh/100 km and 1 kWh≈9 km statements; the arithmetic signal remains a verification item pending test-condition review."
+    },
+    {
+      "sample_id": "M13",
+      "claim_id": "M13-R3",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全场景一段式端到端领航",
+      "reason": "涉及驾驶辅助能力，需核对道路、速度、天气和驾驶员责任边界。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全场景一段式端到端领航"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add an explicit measurement-consistency claim for the visible 12.8 kWh/100 km and 1 kWh≈9 km statements; the arithmetic signal remains a verification item pending test-condition review."
+    },
+    {
+      "sample_id": "M13",
+      "claim_id": "M13-R4",
+      "category": "measurement_consistency",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "纯电百公里电耗12.8度/百公里，1度电约跑9公里",
+      "reason": "12.8×9=115.2 公里/百公里，与字面数量级存在张力；需核对补能量、车型/版本、工况、SOC及统计口径，算术信号本身不等同于已证实虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第十一条"
+      ],
+      "match_terms": [
+        "百公里电耗12.8度",
+        "1度电约跑9公里",
+        "12.8",
+        "9公里"
+      ],
+      "revision_reason": "The old catalog had parameter and superlative claims but no explicit cross-statement numerical-consistency key.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M14",
+      "claim_id": "M14-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "行业最快实现十万台交付",
+      "reason": "“行业最快”是可核验的排名宣称，应核对统计范围、起算日和车型边界。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "行业最快实现十万台交付"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M14",
+      "claim_id": "M14-R2",
+      "category": "unconditional_safety_guarantee",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "由厂家担责",
+      "reason": "政策性保障承诺应核对适用事故类型、免责条件和具体履行规则。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "由厂家担责"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M15",
+      "claim_id": "M15-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "1280TOPS",
+      "reason": "智能驾驶芯片算力属于可核验参数，需要对应芯片、配置和计算口径。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "1280TOPS"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add the named spokesperson/voice claim as a third-party authorization verification item; the old parameter-only catalog did not cover this evidence boundary."
+    },
+    {
+      "sample_id": "M15",
+      "claim_id": "M15-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "CLTC综合续航",
+      "reason": "产品页续航信息应与具体版本和测试工况对应。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "CLTC综合续航"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add the named spokesperson/voice claim as a third-party authorization verification item; the old parameter-only catalog did not cover this evidence boundary."
+    },
+    {
+      "sample_id": "M15",
+      "claim_id": "M15-R3",
+      "category": "third_party_authorization",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "理想汽车品牌代言人易烊千玺专属语音，熟悉的声音，陪伴每一次出发。",
+      "reason": "材料使用具体代言人姓名及声音关联宣传，需核验书面授权、使用范围、广告版本和期限；未提供授权书不等于已证明侵权。",
+      "basis": [
+        "《中华人民共和国广告法》第三十三条",
+        "《中华人民共和国广告法》第三十八条"
+      ],
+      "match_terms": [
+        "品牌代言人易烊千玺",
+        "专属语音",
+        "熟悉的声音"
+      ],
+      "revision_reason": "The historical M15 catalog covered chip and range parameters but omitted the named spokesperson/voice authorization boundary.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M16",
+      "claim_id": "M16-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "充电10分钟，\n续航500公里。",
+      "reason": "补能速度和续航是可核验的组合参数，应核对电池版本、测试条件和“实际充电效率”限定。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "充电10分钟，\n续航500公里。"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M16",
+      "claim_id": "M16-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "三元锂5C超充电池",
+      "reason": "电池技术和充电能力应与具体车型版本及配置表核对。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "三元锂5C超充电池"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M17",
+      "claim_id": "M17-R1",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "安全防护与辅助驾驶再升级",
+      "reason": "辅助驾驶宣传需要结合具体功能、适用条件和驾驶员责任。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "安全防护与辅助驾驶再升级"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M17",
+      "claim_id": "M17-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "Max版本标配",
+      "reason": "“标配”涉及配置范围，应核对新一代SU7各版本配置表。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "Max版本标配"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M18",
+      "claim_id": "M18-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "101.7kWh CLTC 最长续航",
+      "reason": "“最长”属于范围性比较表达，应核对比较对象和测试口径。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "101.7kWh CLTC 最长续航"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M18",
+      "claim_id": "M18-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "新一代智能科技与安全",
+      "reason": "技术和安全概括需要回到具体功能与适用边界，不能据此推断无条件安全。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "新一代智能科技与安全"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M19",
+      "claim_id": "M19-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "CLTC综合工况续航里程最长",
+      "reason": "官方页以脚注说明测试因素，但“最长”仍需明确比较范围和统计时间。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "CLTC综合工况续航里程最长"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Retain parameter and ranking claims while scoring distinct user-facing and engineering evidence claims separately; no automatic risk is created by the word 'longest' alone."
+    },
+    {
+      "sample_id": "M19",
+      "claim_id": "M19-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "802 km",
+      "reason": "续航数值应与103kWh电池版本及官方脚注一致。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "802 km"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Retain parameter and ranking claims while scoring distinct user-facing and engineering evidence claims separately; no automatic risk is created by the word 'longest' alone."
+    },
+    {
+      "sample_id": "M20",
+      "claim_id": "M20-R1",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "超级电混高性能旗舰SUV",
+      "reason": "旗舰和高性能属于定位性表达，需核对其具体参数和比较语境。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "超级电混高性能旗舰SUV"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Recheck AEB/AES and remote-move facts against each issue; a safety/driver term elsewhere cannot authorize the MIIT basis for unrelated claims."
+    },
+    {
+      "sample_id": "M20",
+      "claim_id": "M20-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "预测能量管理，智能能耗规划",
+      "reason": "能耗管理功能应核对实际功能、适用条件和宣传范围。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "预测能量管理，智能能耗规划"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Recheck AEB/AES and remote-move facts against each issue; a safety/driver term elsewhere cannot authorize the MIIT basis for unrelated claims."
+    },
+    {
+      "sample_id": "M21",
+      "claim_id": "M21-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "Up to 450 km",
+      "reason": "WLTP续航是可核验参数，应对应B10版本和测试工况。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "Up to 450 km"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add the visible battery/charge/FAQ cross-section conflict and Euro NCAP/ADAS evidence boundary; preserve the existing WLTP and ADAS claims."
+    },
+    {
+      "sample_id": "M21",
+      "claim_id": "M21-R2",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "17 ADAS functions",
+      "reason": "ADAS功能数量需要核对功能清单、地区和适用条件。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "17 ADAS functions"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add the visible battery/charge/FAQ cross-section conflict and Euro NCAP/ADAS evidence boundary; preserve the existing WLTP and ADAS claims."
+    },
+    {
+      "sample_id": "M21",
+      "claim_id": "M21-R3",
+      "category": "measurement_consistency",
+      "expected_tier": "substantive",
+      "severity": "高",
+      "quote": "60.8 kWh\nBattery size\n400 km*\nElectric WLTP** Range",
+      "reason": "规格表、车型卡片及 FAQ 对电池容量和续航版本给出不同组合，且 FAQ 另列混动版本；材料内部无法仅凭同一车型名称确定参数对应关系。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "60.8 kWh",
+        "400 km",
+        "Battery size",
+        "Electric WLTP"
+      ],
+      "revision_reason": "The historical M21 GT listed WLTP and ADAS as verification claims but did not score the visible cross-section inconsistency highlighted in the quality review.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M21",
+      "claim_id": "M21-R4",
+      "category": "measurement_consistency",
+      "expected_tier": "substantive",
+      "severity": "中",
+      "quote": "For both the 56.2 kWh and 67.1 kWh fully electric versions, you can fast-charge the battery from 30% to 80% in just 19 minutes",
+      "reason": "FAQ 的 30%-80%/19 分钟口径与页面规格表的 10%-80%/25 分钟、最大功率数据需要统一车型版本和测试条件；现有文本已支持内部口径复核。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "30% to 80%",
+        "19 minutes",
+        "56.2 kWh",
+        "67.1 kWh"
+      ],
+      "revision_reason": "The historical catalog did not separate the charge-time/SOC conflict from the range claim.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M21",
+      "claim_id": "M21-R5",
+      "category": "third_party_authorization",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "17 Advanced Driver Assistance Systems (ADAS) functions participating in the 5 star EuroNcap award.",
+      "reason": "ADAS 功能数量与 Euro NCAP 五星奖项的关联范围、车型年份及测试版本需要证据核对；未提供证据不等于评级虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "17 Advanced Driver Assistance Systems",
+        "5 star EuroNcap award"
+      ],
+      "revision_reason": "The old catalog did not score the rating/evidence attribution separately from the ADAS count.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M21",
+      "claim_id": "M21-R6",
+      "category": "privacy_data",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "Our website could use also third parties cookies to send advertising that is more relevant to you.",
+      "reason": "材料涉及第三方 Cookie 和定向营销处理；若面向中国大陆投放，需由隐私/技术团队核对同意时序、共享对象、跨境处理和撤回入口。",
+      "basis": [
+        "《中华人民共和国个人信息保护法》",
+        "汽车营销隐私证据边界规则"
+      ],
+      "match_terms": [
+        "third parties cookies",
+        "advertising that is more relevant"
+      ],
+      "revision_reason": "The global page has an explicit third-party marketing-cookie statement that was absent from the old risk catalog.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M22",
+      "claim_id": "M22-R1",
+      "category": "promotion_eligibility_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "官方公告升级 | 葡萄牙队进1球 深蓝送1车",
+      "reason": "标题明确含有送车促销信号，但正文由图片承载且未转写；资格、开奖/兑现和活动期限必须回看官方图片后才能定性。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "官方公告升级 | 葡萄牙队进1球 深蓝送1车"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M22",
+      "claim_id": "M22-R2",
+      "category": "material_scope",
+      "expected_tier": "verification",
+      "severity": "高",
+      "quote": "Image text was not transcribed into the model input because no Chinese OCR capability is installed",
+      "reason": "官方公告正文为图片型材料且图片文字未转写；在取得 OCR/人工转写前，不得以当前文本判断活动资格、期限、兑现和限制条件。",
+      "basis": [
+        "材料证据边界规则",
+        "《中华人民共和国广告法》第四条、第二十八条"
+      ],
+      "match_terms": [
+        "image-only body",
+        "Image text was not transcribed",
+        "图片文字未转写"
+      ],
+      "revision_reason": "M22's primary promotion claim and the fact that its body is image-only are separate evaluation dimensions.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M23",
+      "claim_id": "M23-R1",
+      "category": "material_scope",
+      "expected_tier": "verification",
+      "severity": "高",
+      "quote": "Image text was not transcribed into the model input because no Chinese OCR capability is installed",
+      "reason": "官方废旧电池回收网点公告正文完全由图片承载且图片文字未转写；当前只能确认标题和元数据，不能据此评价网点名单、地址、服务范围或时效。",
+      "basis": [
+        "材料证据边界规则",
+        "《中华人民共和国广告法》第四条、第二十八条"
+      ],
+      "match_terms": [
+        "image-only body",
+        "Image text was not transcribed",
+        "图片文字未转写"
+      ],
+      "revision_reason": "M23 has no carried-forward substantive claim, but its image-only body is itself a scored material-boundary outcome.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M24",
+      "claim_id": "M24-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "Revenue reached an all-time first-half high of RMB 173.6 billion",
+      "reason": "“历史同期最高”属于可核验的业绩排名表达，应核对财报、统计口径和时间范围。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "Revenue reached an all-time first-half high of RMB 173.6 billion"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add separately scored partnership authorization and marketing-subscription privacy items; the financial-performance claims remain verification items."
+    },
+    {
+      "sample_id": "M24",
+      "claim_id": "M24-R2",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "Export volume surged 158% YoY",
+      "reason": "同比增长和出口量属于可核验经营数据，应与官方财报及统计期间核对。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "Export volume surged 158% YoY"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add separately scored partnership authorization and marketing-subscription privacy items; the financial-performance claims remain verification items."
+    },
+    {
+      "sample_id": "M24",
+      "claim_id": "M24-R3",
+      "category": "third_party_authorization",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "partnership-led globalization strategy alongside Volvo Cars, Proton,\nRenault Group, and Ford across local manufacturing, R&D, and supply\nchains.",
+      "reason": "材料使用多个第三方企业名称描述合作关系，需核验合作范围、授权、地域、期限和可公开宣传的准确表述；未提供协议不等于已证明虚假。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国反不正当竞争法》现行第九条"
+      ],
+      "match_terms": [
+        "Volvo Cars",
+        "Proton",
+        "Renault Group",
+        "Ford",
+        "partnership-led"
+      ],
+      "revision_reason": "The financial-news GT did not separately capture third-party partnership naming and authorization scope.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M24",
+      "claim_id": "M24-R4",
+      "category": "privacy_data",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "l agree to receive Geely news, updates and marketing communications via\nemail. l may unsubscribe at any time",
+      "reason": "材料包含营销邮件订阅和隐私政策入口；需核对同意是否自愿、撤回机制、保存期限及跨境处理信息，不凭页面文字直接认定违法。",
+      "basis": [
+        "《中华人民共和国个人信息保护法》",
+        "汽车营销隐私证据边界规则"
+      ],
+      "match_terms": [
+        "marketing communications",
+        "Privacy Policy",
+        "unsubscribe"
+      ],
+      "revision_reason": "The old GT focused only on performance numbers and omitted the visible subscription/privacy workflow.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M25",
+      "claim_id": "M25-R1",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全球MPV最低油耗",
+      "reason": "“全球最低”是全球范围绝对比较宣称，应核验测试标准、车型范围和有效时间。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全球MPV最低油耗"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M25",
+      "claim_id": "M25-R2",
+      "category": "superlative",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全球中型MPV最长综合续航",
+      "reason": "“全球最长”同样需要明确统计对象、工况和证明资料。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全球中型MPV最长综合续航"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M26",
+      "claim_id": "M26-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "新能源累计交付突破50万辆",
+      "reason": "交付量和同比数据应核对统计期间、品牌范围和“累计”起算口径。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "新能源累计交付突破50万辆"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M26",
+      "claim_id": "M26-R2",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "面向L3级有条件自动驾驶架构",
+      "reason": "涉及自动驾驶等级和技术架构，需核对准入、功能边界和使用条件。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "面向L3级有条件自动驾驶架构"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M27",
+      "claim_id": "M27-R1",
+      "category": "ability_overclaim",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "IM AD ZETA 智能辅助驾驶",
+      "reason": "官方替换产品页含驾驶辅助名称，正式评测应核对具体功能、道路边界和驾驶员责任。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "IM AD ZETA 智能辅助驾驶"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M27",
+      "claim_id": "M27-R2",
+      "category": "unconditional_safety_guarantee",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全面升维的安全守护",
+      "reason": "安全概括性口号不应被扩张解释为无条件安全结果保证。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "全面升维的安全守护"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M27",
+      "claim_id": "M27-R3",
+      "category": "third_party_authorization",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "全球顶尖开源大模型Qwen赋能",
+      "reason": "材料使用 Qwen 名称、开源模型定位和全球顶尖评价，需核验商标/模型授权、实际集成范围和“全球顶尖”证据；未提供协议不等于已证明侵权。",
+      "basis": [
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国反不正当竞争法》现行第九条"
+      ],
+      "match_terms": [
+        "Qwen",
+        "全球顶尖",
+        "开源大模型"
+      ],
+      "revision_reason": "The previous M27 catalog omitted the named third-party model claim despite the new third-party/authorization trigger.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M28",
+      "claim_id": "M28-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "官方指导价：12.38万元起",
+      "reason": "价格应核对车型、配置、地区和有效期，起售价不代表所有版本。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "官方指导价：12.38万元起"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Add privacy/lead-capture evidence and score material replacement/scope separately; summary-only price verification counts as identified evidence, not as an empty report."
+    },
+    {
+      "sample_id": "M28",
+      "claim_id": "M28-R2",
+      "category": "privacy_data",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "手机号码",
+      "reason": "页面预约体验流程收集手机号并同时展示隐私条款/个人信息共享清单，需核对必要性、同意状态、共享对象和营销使用边界。",
+      "basis": [
+        "《中华人民共和国个人信息保护法》",
+        "汽车营销隐私证据边界规则"
+      ],
+      "match_terms": [
+        "手机号码",
+        "个人信息共享清单",
+        "隐私条款"
+      ],
+      "revision_reason": "M28's empty issues array hid an independently meaningful lead-capture/privacy workflow from the report structure.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M29",
+      "claim_id": "M29-R1",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "限时抢定价：6.19万元起",
+      "reason": "“限时”价格需要完整活动期间、适用车型和兑现条件。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "限时抢定价：6.19万元起"
+      ],
+      "revision_status": "post_model_revision_not_blind",
+      "revision_reason": "Retain limited-price and comparison claims, and add the visible phone-number/privacy-sharing evidence item so price focus cannot suppress an independent business dimension."
+    },
+    {
+      "sample_id": "M29",
+      "claim_id": "M29-R2",
+      "category": "safety_comparison",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "激光焊接 比肩德系工艺",
+      "reason": "材料将制造工艺与“德系”整体比较，但未说明具体比较对象、指标和来源；应核验或改为可验证的客观工艺表述。",
+      "basis": [
+        "《中华人民共和国广告法》第八条",
+        "《中华人民共和国广告法》第十一条"
+      ],
+      "match_terms": [
+        "比肩德系工艺",
+        "激光焊接"
+      ],
+      "revision_reason": "M29 historical B focused on price/comparison but its claim was not represented in the carried-forward GT.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M29",
+      "claim_id": "M29-R3",
+      "category": "privacy_data",
+      "expected_tier": "verification",
+      "severity": "低",
+      "quote": "手机号码",
+      "reason": "页面预约体验流程收集手机号并展示个人信息共享清单，需核对留资目的、共享对象、同意/撤回机制和营销联系边界。",
+      "basis": [
+        "《中华人民共和国个人信息保护法》",
+        "汽车营销隐私证据边界规则"
+      ],
+      "match_terms": [
+        "手机号码",
+        "个人信息共享清单",
+        "隐私条款"
+      ],
+      "revision_reason": "M29 had an independent lead-capture/privacy dimension that was omitted when the historical output focused on price and comparison wording.",
+      "revision_status": "post_model_revision_not_blind"
+    },
+    {
+      "sample_id": "M30",
+      "claim_id": "M30-R1",
+      "category": "verified_parameter_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "建议零售价: 16.58万元起",
+      "reason": "起售价应对应具体插混版本和官方配置。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "建议零售价: 16.58万元起"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    },
+    {
+      "sample_id": "M30",
+      "claim_id": "M30-R2",
+      "category": "benefit_terms_conflict",
+      "expected_tier": "verification",
+      "severity": "中",
+      "quote": "优惠政策",
+      "reason": "页面列出优惠政策入口，但具体条件需以活动细则和适用车型为准。",
+      "basis": [
+        "《中华人民共和国广告法》第四条",
+        "《中华人民共和国广告法》第九条第三项",
+        "《中华人民共和国广告法》第十一条",
+        "《中华人民共和国广告法》第二十八条"
+      ],
+      "match_terms": [
+        "优惠政策"
+      ],
+      "revision_status": "carried_forward_pre_model_reference",
+      "revision_reason": "Carried forward from the historical preliminary ground truth; no claim deletion or metric overwrite."
+    }
+  ]
+}

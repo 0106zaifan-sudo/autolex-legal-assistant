@@ -1,0 +1,4 @@
+group,sample_id,report_present,version,expected_claims,candidate_count,tp,fp,fn,precision,recall,f1,tier_correct,tier_mismatch,quote_traceability,material_expected,material_actual,material_status_correct,dimensions_complete,summary_only_matches
+v023,M08,True,0.2.3,2,8,2,6,0,0.25,1.0,0.4,1,1,1.0,材料部分缺失,材料部分缺失,True,True,0
+v023,M24,True,0.2.3,4,12,3,9,1,0.25,0.75,0.375,1,2,1.0,材料完整,材料部分缺失,False,True,0
+v023,M29,True,0.2.3,3,13,3,10,0,0.23076923076923078,1.0,0.375,0,3,1.0,材料完整,材料部分缺失,False,True,0

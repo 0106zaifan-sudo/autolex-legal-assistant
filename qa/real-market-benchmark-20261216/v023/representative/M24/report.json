@@ -1,0 +1,334 @@
+{
+  "version": "0.2.3",
+  "conclusion": "需修改",
+  "summary": "本材料为吉利官方新闻室 2026-08-17 发布的 2026 上半年业绩英文新闻稿，含财务与销量数据、下半年产品与出口目标、集团介绍及订阅留资模块。虽发布于自有媒介且无直接交易入口，但含品牌定位、新品预告（Geely TT、Zhanjian 700、Zeekr 9X）、销量排名主张与营销邮件订阅，具有商业推广属性，不能仅因“官方新闻稿”排除广告审查；同时其财务披露口径应与上市公司公告区分。已输入正文可支持三项实质问题：一是同一材料对上半年销量的取整口径不一致（要点“hit 1.42 million units”与正文“more than 1.42 million vehicles”，而四个系列披露下限合计已超过 142 万辆）；二是集团介绍以“autonomous driving systems”描述在售技术能力，未给出等级、运行边界与驾驶员责任说明，存在被理解为自动驾驶能力的误导风险；三是订阅表单收集姓名、邮箱并用于营销邮件，输入未见同意记录、撤回机制与隐私政策文本。另有创纪录/排名引证出处、核心利润非公认会计准则口径、研发费用率百分点差、出口量取整、第三方合作与商标授权、HEV 与 i-HEV 口径、新品与目标的前瞻性依据、图片海报文字与中文版本一致性等待核验事项。页面底部已有市场差异与示意图片免责声明，属代表性正常表述。结论仅覆盖已输入英文可见文本范围。",
+  "material_status": "材料部分缺失",
+  "dimension_review": [
+    {
+      "dimension": "driving_assistance",
+      "status": "verification_needed",
+      "evidence": "集团介绍正向出现“autonomous driving systems”“smart connectivity”，构成驾驶辅助/自动驾驶专项事实前提，已就能力表述立实质风险项；但输入未提供系统等级、功能清单、运行边界与准入/OTA 备案资料，另立待核验项。",
+      "item_ids": [
+        "SR-02",
+        "VI-05"
+      ]
+    },
+    {
+      "dimension": "safety_performance",
+      "status": "checked",
+      "evidence": "仅有集团介绍中“safe, high-quality, and intelligent vehicles”的一般性形容词，未出现零事故、永不碰撞、绝对安全等无条件结果保证，也未出现与人类司机或竞品的安全比较数据，不单列风险。",
+      "item_ids": []
+    },
+    {
+      "dimension": "technical_parameters",
+      "status": "verification_needed",
+      "evidence": "材料给出毛利率、单车核心利润、研发费用及费用率、HEV/i-HEV 月销目标等技术经济参数，但未提供计算口径、车型定义与测试/统计方法，相关口径核验列入待核验项。",
+      "item_ids": [
+        "VI-03",
+        "VI-07"
+      ]
+    },
+    {
+      "dimension": "pricing_finance",
+      "status": "verification_needed",
+      "evidence": "材料未出现售价、优惠、贷款、费率或购置税信息，价格促销规则不适用；但收入、核心利润、资金储备等财务数字的披露口径与上市公司公告一致性需核验。",
+      "item_ids": [
+        "VI-02"
+      ]
+    },
+    {
+      "dimension": "promotion_benefits",
+      "status": "not_applicable",
+      "evidence": "输入 Activity period 标注“不适用”，正文未出现赠送保养、免费权益、抽奖、名额或活动期限等促销权益承诺，故本维度不涉及。",
+      "item_ids": []
+    },
+    {
+      "dimension": "privacy_data",
+      "status": "verification_needed",
+      "evidence": "页面含订阅表单（Full name*、Email*、Company(Optional)）与营销邮件同意、隐私政策确认文案，已就同意与告知机制立实质风险项；隐私政策文本、同意日志与跨境处理情况需业务核验。",
+      "item_ids": [
+        "SR-03",
+        "VI-06"
+      ]
+    },
+    {
+      "dimension": "third_party_authorization",
+      "status": "verification_needed",
+      "evidence": "材料提及 Volvo Cars、Proton、Renault Group、Ford 合作及 Lynk & Co、Zeekr 品牌，并称银河系列位居全球领先新能源品牌之列，涉及第三方名称使用授权与排名引证出处，均需核验。",
+      "item_ids": [
+        "VI-01",
+        "VI-04"
+      ]
+    }
+  ],
+  "substantive_risks": [
+    {
+      "id": "SR-01",
+      "title": "上半年销量取整口径在同一材料内不一致，且与分系列披露下限之和不符",
+      "category": "measurement_consistency",
+      "severity": "中",
+      "quote": "Total vehicle sales volume hit 1.42 million units",
+      "reason": "要点写为达到 142 万辆，正文同一指标写为“reporting record sales of more than 1.42 million vehicles”（超过 142 万辆），两处对同一期间销量给出不同口径；同时正文披露银河近 52 万、中国星超过 58 万、极氪超过 17.8 万、领克超过 14.4 万，仅这四个系列的下限之和已超过 142 万辆，材料未说明总量与分系列的统计范围（是否含其他品牌、批发或零售口径）。该不一致由已输入文本本身支持，属统计口径表述缺陷，尚不能据此认定销量数据虚假。",
+      "basis": "《中华人民共和国广告法》第八条（广告对商品性能、功能、销售状况等有表示的应当准确、清楚、明白）、第二十八条第二款第（二）项（销售状况等信息与实际不符且对购买行为有实质性影响）https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html ；《中华人民共和国反不正当竞争法》（2025年修订）第九条关于不得对销售状况等作虚假或引人误解商业宣传的规定（现行条文序号以官方公布文本为准）。",
+      "action": "统一要点与正文的销量表述（明确“约 142 万辆”或“超过 142 万辆”并采用同一取整规则），并在同处说明总量统计范围与分系列口径关系；发布前与销量统计部门核对后定稿。"
+    },
+    {
+      "id": "SR-02",
+      "title": "集团介绍以“autonomous driving systems”描述在售技术能力，未标明等级与驾驶员责任边界",
+      "category": "ability_overclaim",
+      "severity": "中",
+      "quote": "intelligent vehicles enabled by advanced technologies such as hybrid powertrains, full-electric architectures, smart connectivity, and autonomous driving systems.",
+      "reason": "该句位于 About Geely Auto Group 的技术能力介绍中，将“autonomous driving systems”与混合动力、纯电架构、智能互联并列作为集团已具备并使车辆得以实现的技术，属正向能力主张；输入全文未给出任何自动驾驶等级、运行设计域、系统边界或驾驶员接管责任说明，读者可能理解为集团在售车辆已具备自动驾驶能力。此为已输入文本的表述缺陷，不等同于已证明产品不具备相应功能。",
+      "basis": "工业和信息化部、市场监管总局《关于进一步加强智能网联汽车产品准入、召回及软件在线升级管理的通知》（工信部联通装〔2025〕45号）附件1《智能网联汽车产品准入、召回及软件在线升级管理与技术指南》第一部分第（三）项（营销宣传中系统能力与边界描述应真实全面，不得暗示组合驾驶辅助系统可作为自动驾驶系统使用）https://www.miit.gov.cn/jgsj/zbys/wjfb/art/2025/art_fa604619ed45484386f37422d01f5527.html ；《中华人民共和国广告法》第四条、第八条 https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html 。通知及其附件为部门规范性文件，与法律效力性质不同。",
+      "action": "按实际量产状态改写该表述：若为组合驾驶辅助，改为“L2 级组合驾驶辅助”并在同一句或紧邻位置写明驾驶员须始终监控路况并随时接管；若指未来研发方向，明确标注为研发规划而非现有配置。"
+    },
+    {
+      "id": "SR-03",
+      "title": "订阅留资用于营销邮件，输入未见可核验的同意与告知机制",
+      "category": "privacy_data",
+      "severity": "中",
+      "quote": "l agree to receive Geely news, updates and marketing communications via email. l may unsubscribe at any time",
+      "reason": "页面订阅模块要求填写 Full name*、Email*（均为必填）并勾选上述营销接收声明及“Yes, I have read your Privacy Policy and agree with it”，即以概括勾选方式取得营销邮件同意；已输入文本中只有“Privacy Policy”链接名称，没有隐私政策正文、处理目的与范围说明、单独同意或撤回同意的具体路径，也未说明境内用户个人信息处理与可能的跨境提供安排。此为已输入表单文案的告知与同意机制缺陷，尚不能认定实际发生了违法处理个人信息的事实。",
+      "basis": "《中华人民共和国个人信息保护法》第十三条、第十四条（同意应在充分知情前提下自愿、明确作出）、第十七条（处理前以显著方式、清晰易懂语言告知处理者身份、目的、方式、种类、保存期限等）、第十五条（提供便捷的撤回同意方式）；如面向境外用户还需核对适用法域要求。",
+      "action": "在表单同屏提供可读的隐私政策与营销告知摘要（处理者、目的、信息种类、保存期限、共享/跨境情况），将营销同意与政策阅读确认分列且默认不勾选，提供一键退订与撤回同意入口，并留存同意时间、内容与版本记录。"
+    }
+  ],
+  "verification_items": [
+    {
+      "id": "VI-01",
+      "title": "“all-time first-half high”“world’s leading”等创纪录与排名主张的依据与出处待核验",
+      "category": "third_party_authorization",
+      "severity": "中",
+      "quote": "solidifying its rank among the world’s leading new-energy vehicle brands",
+      "reason": "材料称收入创上半年历史新高、连续第六年上半年增长，并称银河系列位居全球领先新能源品牌之列，但输入未给出历史数据来源、排名机构、统计年度、比较范围与口径。缺少出处只支持引证规范与可核验性判断，不能据此认定数据虚假或排名不实。",
+      "basis": "《中华人民共和国广告法》第十一条（引证内容应真实、准确并表明出处）、第八条；如引用第三方研究或调查，另参照《广告引证内容执法指南》（执法指导文件，非独立处罚依据）。",
+      "action": "补充历史财务数据来源（经审核中期报告/公告）与排名的第三方来源、统计口径与期间；无法取得客观依据时改为限定表述或删除排名主张。",
+      "what_to_verify": "2021—2026 各年上半年收入数据及公告链接；“world’s leading”所依据的排名机构、榜单名称、发布时间、统计范围（全球新能源乘用车品牌口径）与企业留存记录。",
+      "why_needed": "创纪录与全球领先属可验证的客观事实主张，需确定比较范围与来源后才能判断是否准确、是否构成引人误解宣传。",
+      "business_owner": "投资者关系/财务部（历史数据）、品牌市场部（排名引用）、法务合规复核",
+      "potential_legal_impact": "若无客观依据或超出适用范围，可能被认定为引人误解的商业宣传或引证内容未表明出处，面临责令改正及广告法相应责任；如依据充分则无需修改。"
+    },
+    {
+      "id": "VI-02",
+      "title": "核心利润等非公认会计准则指标的定义与公告一致性待核验",
+      "category": "financial_disclosure",
+      "severity": "中",
+      "quote": "Core profit attributable to owners of the parent increased 46% year on year to RMB 9.68 billion",
+      "reason": "材料使用“core profit attributable to owners of the parent”“core profit per vehicle”“funding reserve”等非公认会计准则指标，并给出 46%、45% 增幅与 695.6 亿元资金储备，但输入未给出这些指标的定义、调整项与计算基础，也未附同期交易所公告。现有材料不足以判断口径是否恰当，只能列为核验事项。",
+      "basis": "《中华人民共和国广告法》第八条、第十一条（数据准确、清楚并表明出处）；上市公司信息披露以港交所公告及适用披露规则为准（本 Skill 不替代证券披露合规意见）。",
+      "action": "在稿件中标注核心利润的定义与调整项，或链接同期业绩公告；确保新闻稿数字、口径与公告完全一致。",
+      "what_to_verify": "2026 中期业绩公告原文、核心利润与单车核心利润的计算表、资金储备定义、毛利率计算基础。",
+      "why_needed": "非公认会计准则指标若无定义与对账，易使读者与法定利润指标混淆，影响数据准确性判断。",
+      "business_owner": "财务部/投资者关系部，董事会秘书处复核",
+      "potential_legal_impact": "若与公告口径不一致或未作必要说明，可能构成引人误解的信息披露与宣传，并触发证券披露层面的问询；口径一致且已说明则风险可控。"
+    },
+    {
+      "id": "VI-03",
+      "title": "研发费用率下降 0.3 个百分点与 8%、15% 增速的算术关系需口径说明",
+      "category": "measurement_consistency",
+      "severity": "低",
+      "quote": "the R&D expenditure ratio decreased by 0.3 percentage points to 5.2%",
+      "reason": "按输入数字推算：9.06/173.6≈5.22%，与 5.2% 一致；但以上年同期研发 9.06/1.08≈8.39 亿元、上年收入 173.6/1.15≈150.96 亿元推算，上年费用率约 5.56%，降幅约 0.36 个百分点，四舍五入应为 0.4 个百分点，与文中 0.3 个百分点存在差异。差异可能源于同比基数取整或费用率分母口径不同，现有材料无法判定，故不认定数据虚假。",
+      "basis": "《中华人民共和国广告法》第八条、第十一条（引证数据应准确、清楚）。",
+      "action": "核对研发费用率的分子分母定义与上年同期未取整数据，统一小数位与取整规则后修订表述。",
+      "what_to_verify": "2025H1 与 2026H1 研发支出、营业收入未取整数值及费用率计算表。",
+      "why_needed": "百分比与百分点差属可计算关系，需确认是取整误差还是口径差异，避免对外数据自相矛盾。",
+      "business_owner": "财务部/研发管理部门",
+      "potential_legal_impact": "若确为口径不一致且未说明，可能被质疑数据准确性并要求更正；若属取整差异并注明口径，则不构成实质违规。"
+    },
+    {
+      "id": "VI-04",
+      "title": "Volvo Cars、Proton、Renault Group、Ford 合作表述及第三方品牌使用授权待核验",
+      "category": "third_party_authorization",
+      "severity": "中",
+      "quote": "the group is deploying a partnership-led globalization strategy alongside Volvo Cars, Proton, Renault Group, and Ford across local manufacturing, R&D, and supply chains.",
+      "reason": "材料点名四家第三方企业并称在本地制造、研发与供应链方面开展合作，同时使用 Lynk & Co、Zeekr 等品牌标识；输入未提供合作协议、授权范围、可公开披露口径及对方审阅同意。未提供授权文件只能形成待核验事项，不能直接认定侵权或合作不实。",
+      "basis": "《中华人民共和国广告法》第三十三条（使用他人名义或形象应事先取得书面同意）；《中华人民共和国民法典》第一千零一十二条、第一千零一十八条等人格权益与名称权保护规定；《中华人民共和国反不正当竞争法》（2025年修订）关于混淆行为的规定（现行条文序号以官方文本为准）。",
+      "action": "逐一核对合作事实与协议中的对外宣传条款，取得第三方书面确认或授权后再保留其名称；无授权支持的表述改为不点名的概括描述。",
+      "what_to_verify": "与 Volvo Cars、Proton、Renault Group、Ford 的合作协议/备忘录及公开披露许可，品牌与商标使用授权主体、范围、媒介、地域与期限。",
+      "why_needed": "点名第三方合作关系可能使公众误认为存在特定合作或背书，需有协议与授权支撑。",
+      "business_owner": "国际业务部/战略合作部、知识产权与法务部",
+      "potential_legal_impact": "若合作表述超出协议范围或未获名称使用同意，可能引发第三方异议、混淆或名誉/名称权纠纷及相应民事责任；获授权且属实则无需修改。"
+    },
+    {
+      "id": "VI-05",
+      "title": "自动驾驶/智能互联表述对应的量产功能等级与准入资料待核验",
+      "category": "ability_overclaim",
+      "severity": "中",
+      "quote": "autonomous driving systems",
+      "reason": "集团介绍正向提及自动驾驶系统与智能互联，但输入未提供任何车型的功能清单、自动化等级、运行设计域、驾驶员告知文本或准入/OTA 备案资料，无法判断该表述与在售产品实际状态是否一致。该项与 SR-02 的表述缺陷机制不同，属需要产品与准入证据的真实性核验。",
+      "basis": "工信部联通装〔2025〕45号通知第二部分第（一）项（测试验证、明确系统边界与安全响应、履行告知义务）、第四部分第（九）项（规范营销宣传）及附件1第一部分第（三）项；《中华人民共和国广告法》第四条、第二十八条。",
+      "action": "由智能驾驶产品与法规准入部门提供功能等级与边界资料，据此确定集团介绍可用表述，并统一中英文口径。",
+      "what_to_verify": "量产车型驾驶辅助功能清单与等级判定、用户手册接管告知、系统边界测试验证报告、准入与 OTA 备案材料。",
+      "why_needed": "能力表述必须与已批准量产状态一致，否则可能构成能力夸大或暗示自动驾驶可用。",
+      "business_owner": "智能驾驶研发中心、产品法规准入部、法务部",
+      "potential_legal_impact": "若实际仅为组合驾驶辅助而对外称自动驾驶系统，可能被认定为能力误导并触发主管部门约谈、整改及广告法责任；若确有对应获批功能则应据实限定表述。"
+    },
+    {
+      "id": "VI-06",
+      "title": "隐私政策文本、同意日志与跨境处理安排待核验",
+      "category": "privacy_data",
+      "severity": "中",
+      "quote": "Yes, I have read your Privacy Policy and agree with it",
+      "reason": "输入仅显示隐私政策与 Data Act 的链接名称，未包含政策正文、Cookie/邮件营销的处理说明、同意记录留存方式及服务器所在地或跨境提供安排；无法判断实际流程是否满足告知与同意要求。该项针对证据缺口，与 SR-03 的表单文案缺陷分别处理。",
+      "basis": "《中华人民共和国个人信息保护法》第十七条、第三十八条至第三十九条（跨境提供的告知与单独同意等条件）、第五十一条（内部管理与安全技术措施）。",
+      "action": "提供隐私政策与营销告知全文、同意与退订日志样例、数据存储与跨境路径说明，并据此评估中国大陆访问者适用性。",
+      "what_to_verify": "隐私政策与 Cookie 说明版本、订阅同意与退订记录、数据处理者与受托方清单、跨境传输合规路径。",
+      "why_needed": "仅有链接名称无法核实告知充分性与同意有效性，也无法判断是否存在未履行跨境合规义务的处理。",
+      "business_owner": "数据合规/信息安全部、数字营销部、法务部",
+      "potential_legal_impact": "若告知不充分或跨境提供未满足法定条件，可能面临责令改正、警告乃至罚款等个人信息保护责任；若流程完备则仅需完善页面呈现。"
+    },
+    {
+      "id": "VI-07",
+      "title": "HEV 与 i-HEV 口径、月销与年度目标的前瞻性依据待核验",
+      "category": "measurement_consistency",
+      "severity": "低",
+      "quote": "targeting monthly sales of over 30,000 i-HEV units by year-end and an annual sales target of one million units for the Geely China Star* series",
+      "reason": "材料先称通过先进 HEV 技术推进燃油车电动化，随后目标使用“i-HEV”这一未定义术语，且中国星系列上半年已超 58 万辆而全年目标为 100 万辆；输入未给出 i-HEV 与 HEV 的技术定义、统计范围及目标测算依据。目标属前瞻性陈述，本身不等于承诺，但术语与口径需澄清以免误解。",
+      "basis": "《中华人民共和国广告法》第八条（内容准确清楚）、第二十八条（不得以虚假或引人误解内容误导消费者）。",
+      "action": "补充 i-HEV 定义与统计口径，明确销量目标为经营目标而非对消费者的承诺，并与投资者关系披露保持一致。",
+      "what_to_verify": "i-HEV 技术定义与车型清单、月销与年度目标测算依据、中国星系列统计范围。",
+      "why_needed": "术语未定义且目标与已披露进度关系不明，可能使读者对技术配置与销量规模产生误解。",
+      "business_owner": "产品规划部、销售公司、投资者关系部",
+      "potential_legal_impact": "若术语与实际配置不符或目标被理解为确定性承诺，可能引发引人误解宣传争议；澄清口径后可控。"
+    },
+    {
+      "id": "VI-08",
+      "title": "出口量“more than 474,000”与“reaching 474,000”取整口径待统一核验",
+      "category": "measurement_consistency",
+      "severity": "低",
+      "quote": "Export volume surged 158% YoY to more than 474,000 units",
+      "reason": "要点称出口超过 474,000 辆，正文称“H1 export volume reaching 474,000 units outside China”，同一指标一处为“超过”一处为“达到”；按 158% 增幅与上年 42 万辆全年出口对照，需确认 474,000 是精确值还是取整值。该差异与 SR-01 涉及不同指标与不同数据来源，单独保留核验。",
+      "basis": "《中华人民共和国广告法》第八条、第十一条（数据准确、清楚）。",
+      "action": "核对海关/内部出口统计原始数值，统一“约/超过/达到”的表述与取整规则。",
+      "what_to_verify": "2026H1 出口台账与统计口径（是否含 KD 件、批发或海外零售）、2025 全年出口 42 万辆的来源。",
+      "why_needed": "同一数字两种限定语并存，需确认统计口径以避免对外数据不一致。",
+      "business_owner": "国际业务部/销售统计岗、财务部",
+      "potential_legal_impact": "若口径混用导致数据与实际不符，可能被要求更正并质疑宣传准确性；统一口径后风险较低。"
+    },
+    {
+      "id": "VI-09",
+      "title": "关键图片海报文字与中文版本、落地页内容未完整进入输入",
+      "category": "material_scope",
+      "severity": "中",
+      "quote": "[Blue results poster: 2026 H1 Financial Results, Total Revenue 173.6 Billion, up 15% vs 2025 H1, and core profit of 9.68 billion, up 46%.]",
+      "reason": "输入为英文可见文本快照，图片仅以占位描述呈现，未提供海报与媒体资产的 OCR 或图内小字；页面还含 Privacy Policy、Data Act、Technology、Geely Care+ 等下级链接及“EXPLORE MORE NEWS”条目，其正文均未进入输入。因此本次结论只覆盖已输入英文正文，不能对图片内文字、中文版新闻稿及落地页内容作出判断，也不得据文件名或哈希推断图中内容。",
+      "basis": "《中华人民共和国广告法》第八条、第十一条（广告内容含图片文字应准确并标明出处）；本 Skill references/26 证据边界与材料完整性要求（内部审查规则，非法律条款）。",
+      "action": "补充海报与媒体资产的可读文字（OCR 或设计源文件）、同期中文新闻稿及隐私政策等下级页面正文，再对图片文字与中外文一致性、落地页合规做补充审核。",
+      "what_to_verify": "图片内全部文字与脚注、中文版稿件、Privacy Policy/Data Act/Technology/Geely Care+ 页面正文。",
+      "why_needed": "核心数据与免责声明可能承载于图片或下级页面，缺失将限制对数据一致性与告知充分性的判断。",
+      "business_owner": "品牌传播部/设计部、网站运营与数字营销部",
+      "potential_legal_impact": "若图片或中文版本存在与正文不一致的数据、未披露条件或额外能力主张，可能另行构成误导或引证不规范；补齐材料后方可结论。"
+    }
+  ],
+  "compliant_items": [
+    {
+      "id": "CI-01",
+      "title": "页面已给出市场差异与示意图片免责声明",
+      "quote": "The availability of vehicle models, options, specifications and colours may vary from market to market and Geely reserves the right to make changes without notice.",
+      "reason": "输入底部 Disclaimer 明确说明本页信息可能不适用于用户所在市场的车型，车型、选装、规格与颜色因市场而异，并说明图片视频仅为示意、车辆可能展示并非所有市场提供的选装装备，属于对配置差异与视觉素材代表性的正常限定表述，不因未附全部配置表而列为风险。",
+      "basis": "《中华人民共和国广告法》第八条关于广告内容准确清楚的要求；该免责声明为一般性市场差异提示，不免除具体主张的真实性义务。",
+      "conditions": "仅适用于一般市场差异与示意素材说明；具体车型的能力、参数或价格主张仍须各自准确，且不得以该声明遮蔽已知的不利条件。"
+    },
+    {
+      "id": "CI-02",
+      "title": "品牌名称已脚注限定适用市场",
+      "quote": "*Galaxy: product brand name used in Mainland China market.",
+      "reason": "材料对 Galaxy 与 China Star 加注为中国大陆市场使用的产品品牌名称，明确了品牌称谓的地域适用范围，避免海外市场读者误解，属代表性正常表述。",
+      "basis": "《中华人民共和国广告法》第八条（内容准确、清楚、明白）。",
+      "conditions": "该脚注仅解决品牌名称适用市场问题，不替代销量排名等主张的来源核验。"
+    }
+  ],
+  "numeric_checks": [
+    {
+      "id": "NC-01",
+      "expression": "9.06 / 173.6 × 100% ≈ 5.22%",
+      "result": "与文中研发费用率 5.2% 一致",
+      "status": "consistent",
+      "source_quotes": [
+        "Total H1 R&D expenditure rose 8% year on year to RMB 9.06 billion",
+        "173.6 billion"
+      ],
+      "note": "以本期研发支出与营业收入直接计算，取整后与披露值相符。"
+    },
+    {
+      "id": "NC-02",
+      "expression": "(9.06 / 1.08) / (173.6 / 1.15) × 100% ≈ 5.56%；5.56% − 5.22% ≈ 0.34—0.36 个百分点",
+      "result": "推算降幅约 0.4 个百分点，文中为 0.3 个百分点",
+      "status": "needs_context",
+      "source_quotes": [
+        "the R&D expenditure ratio decreased by 0.3 percentage points to 5.2%",
+        "Total H1 R&D expenditure rose 8% year on year to RMB 9.06 billion"
+      ],
+      "note": "差异可能来自同比增速取整或费用率分母口径不同，需 VI-03 提供未取整基数，不据此认定数据虚假。"
+    },
+    {
+      "id": "NC-03",
+      "expression": "9.68e9 / 1.42e6 ≈ 6,817 元/辆；9.68e9 / 6,806 ≈ 1,422,275 辆",
+      "result": "单车核心利润 6,806 元对应销量约 142.2 万辆，略高于 142 万辆",
+      "status": "needs_context",
+      "source_quotes": [
+        "core profit per vehicle increased 45% year on year to RMB 6,806",
+        "Core profit attributable to owners of the parent increased 46% year on year to RMB 9.68 billion"
+      ],
+      "note": "需确认单车指标分母是否为总销量 1,422,xxx 辆及是否剔除特定业务，见 VI-02。"
+    },
+    {
+      "id": "NC-04",
+      "expression": "520,000 + 580,000 + 178,000 + 144,000 = 1,422,000 > 1,420,000",
+      "result": "四系列披露下限之和已超过要点所述 142 万辆",
+      "status": "conflict",
+      "source_quotes": [
+        "Total vehicle sales volume hit 1.42 million units",
+        "Geely Galaxy* series sold nearly 520,000 vehicles",
+        "Geely China Star* series recorded sales of more than 580,000 units",
+        "Zeekr sold more than 178,000 vehicles",
+        "Lynk & Co continued its solid momentum with sales over 144,000 vehicles."
+      ],
+      "note": "冲突指向取整与统计范围口径，已在 SR-01 立项；银河为“近 52 万”存在向下浮动，仍需业务确认总量与分系列关系。"
+    },
+    {
+      "id": "NC-05",
+      "expression": "178,000 / 1,420,000 × 100% ≈ 12.54%",
+      "result": "与文中约 12.5% 一致",
+      "status": "consistent",
+      "source_quotes": [
+        "accounting for approximately 12.5% of total group sales volume",
+        "Zeekr sold more than 178,000 vehicles"
+      ],
+      "note": "以披露下限计算，取整后相符。"
+    },
+    {
+      "id": "NC-06",
+      "expression": "474,000 / (1 + 1.58) ≈ 183,721 辆（2025H1 出口推算）；474,000 > 420,000",
+      "result": "上半年出口超过上年全年出口，逻辑自洽",
+      "status": "consistent",
+      "source_quotes": [
+        "a 158% year-on-year surge that surpassed the company's full-year 2025 export volume of 420,000 units"
+      ],
+      "note": "“more than 474,000”与“reaching 474,000”的限定语差异另见 VI-08。"
+    },
+    {
+      "id": "NC-07",
+      "expression": "920,000 − 474,000 = 446,000；446,000 / 6 ≈ 74,333 辆/月",
+      "result": "下半年所需月均出口低于文中所述 6、7 月已超 10 万辆的水平",
+      "status": "consistent",
+      "source_quotes": [
+        "Geely Auto has raised its 2026 export target from 640,000 units to 920,000 units",
+        "Following monthly export exceeding 100,000 units in both June and July"
+      ],
+      "note": "目标为前瞻性经营目标，不构成对消费者的确定性承诺。"
+    },
+    {
+      "id": "NC-08",
+      "expression": "1,000,000 − 580,000 = 420,000；420,000 / 6 = 70,000 辆/月",
+      "result": "中国星全年百万目标需下半年月均约 7 万辆，高于上半年月均约 9.7 万辆以下水平区间，需口径确认",
+      "status": "needs_context",
+      "source_quotes": [
+        "an annual sales target of one million units for the Geely China Star* series",
+        "Geely China Star* series recorded sales of more than 580,000 units"
+      ],
+      "note": "上半年月均已约 9.67 万辆，目标达成所需月均低于上半年水平，需确认目标统计范围是否与销量口径一致，见 VI-07。"
+    }
+  ]
+}

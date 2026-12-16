@@ -1,0 +1,1 @@
+technical failure attempt 1: http=400, curl=0, finish_reason=None, response_bytes=0
