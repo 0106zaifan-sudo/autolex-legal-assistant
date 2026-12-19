@@ -1,0 +1,4898 @@
+{
+  "as_of": "2026-12-19",
+  "summary": {
+    "material_count": 30,
+    "input_hash_matches": 30,
+    "knowledge_card_load_counts": {
+      "27-智能驾驶与OTA.md": 26,
+      "28-技术参数与测试证据.md": 28,
+      "29-汽车金融与价格.md": 26,
+      "30-汽车三包与售后权益.md": 23,
+      "31-留资隐私与汽车数据.md": 28,
+      "32-比较引证与执法案例.md": 26
+    },
+    "law_source_load_counts": {
+      "AD": 30,
+      "AUCL2025": 30,
+      "CONSUMER26": 30,
+      "CIVIL": 30,
+      "EXTREME": 26,
+      "CITATION": 29,
+      "ADAS45": 26,
+      "ADAS45-ATT1": 26,
+      "GB40429": 26,
+      "GB18386-1": 28,
+      "GB38031-2025": 24,
+      "PRICE56": 26,
+      "AUTO_PRICE": 27,
+      "LOAN3": 19,
+      "AUTO_SALES": 27,
+      "WARRANTY43": 23,
+      "PIPL": 28,
+      "AUTO_DATA": 12,
+      "INTERNET_AD": 30,
+      "TM2019": 25
+    },
+    "case_load_counts": {
+      "CASE-WARRANTY": 23,
+      "CASE-LOAN": 19,
+      "CASE-CONFIG": 28
+    },
+    "new_system_chars_sum": 886944,
+    "r1_system_chars_sum": 725964,
+    "char_change_percent": 22.17,
+    "new_system_chars_avg": 29564.8,
+    "r1_system_chars_avg": 24198.8,
+    "new_system_chars_max": 31844,
+    "new_card_count_min": 0,
+    "new_card_count_max": 6,
+    "live_model_calls": 0,
+    "measured_token_or_latency": null
+  },
+  "samples": [
+    {
+      "id": "M01",
+      "input_hash_matches": true,
+      "input_sha256": "8b8c84271829ee7a0bc423b28c8f9710ca64f3db82edff8578a70890b415de80",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "智能驾驶",
+          "technical": "充电",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "权益",
+          "warranty": "售后",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "首个",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "正文"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M02",
+      "input_hash_matches": true,
+      "input_sha256": "55d652f7571b72e89104bd5b585cd7827bc119b804de690ae741204f6aadcd43",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "充电",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "限时",
+          "warranty": "售后",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "领先",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "正文"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M03",
+      "input_hash_matches": true,
+      "input_sha256": "f89310db1ecad6eab87c6a3a5ba3f837012923f06d918183b21ffac77db876b0",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "领航",
+          "technical": "充电",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "限时",
+          "warranty": "售后",
+          "privacy": "预约",
+          "comparison": "首款",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "正文"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M04",
+      "input_hash_matches": true,
+      "input_sha256": "4def626864e7f70a70ae551d705925953d4c6d4dfe185217b8e38eca6ea0d92e",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "充电",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "权益",
+          "warranty": "售后",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "销量",
+          "ip": "芯片",
+          "internet": "https://"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M05",
+      "input_hash_matches": true,
+      "input_sha256": "a67ab7475f0f66974f04ff3d6ac9d83faa6edd3ac884d4b195e369d538f74883",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "LCC",
+          "technical": "补能",
+          "battery": "电池",
+          "finance": "定金",
+          "loan": "0息",
+          "promotion": "限时",
+          "warranty": "售后",
+          "privacy": "预约",
+          "ip": "联名",
+          "internet": "页面",
+          "material": "正文"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M06",
+      "input_hash_matches": true,
+      "input_sha256": "4d01d5f28dcd05876c76fe16f861dde5d4dbb2daf896a9710bfb5663884cbd93",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "LCC",
+          "technical": "补能",
+          "battery": "电池",
+          "finance": "定金",
+          "loan": "0息",
+          "promotion": "限时",
+          "warranty": "售后",
+          "privacy": "预约",
+          "ip": "联名",
+          "internet": "页面",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M07",
+      "input_hash_matches": true,
+      "input_sha256": "bb4e2b3ebd757ce79b5e6b029fbf568e8bc5e9882a292a2e0fc0056680ad3db2",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "OTA",
+          "technical": "补能",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "权益",
+          "warranty": "售后",
+          "privacy": "预约",
+          "ip": "联名",
+          "internet": "页面",
+          "material": "附件"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M08",
+      "input_hash_matches": true,
+      "input_sha256": "36971e6bbc0f11efac79c1b6f8d6d20f9f0421565bfcf0ad04ca99dced98f3c3",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "OTA",
+          "technical": "补能",
+          "battery": "电池",
+          "warranty": "售后",
+          "privacy": "预约",
+          "ip": "联名",
+          "internet": "https://",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 29481,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 68611,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M09",
+      "input_hash_matches": true,
+      "input_sha256": "357661a7d8ae42fd48fb252e7e15a94398e568b444a249efe622f3581a1b6431",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "补能",
+          "battery": "电池",
+          "finance": "价格",
+          "loan": "金融",
+          "promotion": "限时",
+          "warranty": "质保",
+          "privacy": "预约",
+          "comparison": "领先",
+          "ip": "联名",
+          "internet": "https://",
+          "material": "正文"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M10",
+      "input_hash_matches": true,
+      "input_sha256": "357f8f0f279ac002216e2aed6f8341379a5546dfb86a9b2abceb1e8675e9ae01",
+      "retrieval": {
+        "modules": [
+          "core",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "technical": "Charging",
+          "battery": "电池",
+          "finance": "financ",
+          "loan": "financ",
+          "promotion": "权益",
+          "warranty": "售后",
+          "privacy": "注册",
+          "comparison": "sales",
+          "ip": "合作",
+          "internet": "https://",
+          "material": "正文"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 27083,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 62191,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M11",
+      "input_hash_matches": true,
+      "input_sha256": "8ec0cbf4333126b1cff04ce6f7050d8a5c2fe9bb1c829e90d15abac87125136c",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "Charging",
+          "battery": "电池",
+          "finance": "financ",
+          "loan": "financ",
+          "warranty": "售后",
+          "privacy": "注册",
+          "car_data": "智能座舱",
+          "comparison": "sales",
+          "ip": "licens",
+          "internet": "https://"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M12",
+      "input_hash_matches": true,
+      "input_sha256": "a61a85c77e381c5c14d4bbb539333c7708b3a5b9e1bf7be9b1d36e6daab25b92",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "Charging",
+          "battery": "电池",
+          "finance": "financ",
+          "loan": "financ",
+          "warranty": "售后",
+          "privacy": "注册",
+          "car_data": "智能座舱",
+          "comparison": "sales",
+          "ip": "licens",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M13",
+      "input_hash_matches": true,
+      "input_sha256": "b0fb3629cb20737ee5a3e26affa515504308c1773342883cee2a08ddd5f48379",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "领航",
+          "technical": "安全",
+          "battery": "电芯",
+          "privacy": "隐私",
+          "car_data": "声纹",
+          "comparison": "领先",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 26730,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 62060,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M14",
+      "input_hash_matches": true,
+      "input_sha256": "a5898fe3588be470c30eedaa4986bd263c471506bc5f0e84b719617c9c54f9af",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "智能驾驶",
+          "technical": "安全",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "权益",
+          "warranty": "兜底",
+          "privacy": "预约",
+          "comparison": "销量",
+          "ip": "合作",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M15",
+      "input_hash_matches": true,
+      "input_sha256": "1ff1678625028fa37cbb0e055ec6a7cc320054b5366450c9474af885f164a135",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "智能驾驶",
+          "technical": "充电",
+          "battery": "电池",
+          "finance": "现金",
+          "loan": "金融",
+          "promotion": "权益",
+          "warranty": "质保",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "统计",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M16",
+      "input_hash_matches": true,
+      "input_sha256": "71af84995995df920d5a662b2a349705c0c902efc1d3f0e6ff84fa9a1d22959c",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "充电",
+          "battery": "电池",
+          "finance": "售价",
+          "loan": "首付",
+          "promotion": "权益",
+          "warranty": "质保",
+          "privacy": "预约",
+          "comparison": "最高",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31676,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73604,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M17",
+      "input_hash_matches": true,
+      "input_sha256": "426822fa6aabc832d6a7f95a94976a00c3eeda86630be38146aef115cab1e8b1",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "安全",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "warranty": "维修",
+          "privacy": "智能座舱",
+          "car_data": "智能座舱",
+          "comparison": "对比",
+          "ip": "声音",
+          "internet": "https://",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M18",
+      "input_hash_matches": true,
+      "input_sha256": "7b1361627e1be77cb32dea8b070760d27bcc9aad246d4b37a83515128956cefe",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "安全",
+          "battery": "电池",
+          "finance": "金融",
+          "loan": "金融",
+          "promotion": "权益",
+          "warranty": "维修",
+          "privacy": "智能座舱",
+          "car_data": "智能座舱",
+          "comparison": "对比",
+          "ip": "®",
+          "internet": "https://",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31844,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73900,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M19",
+      "input_hash_matches": true,
+      "input_sha256": "42e0b82cf1f6e00ffe28b44a0d3f0953ee4dd32ed0f682e2dd793d01760c7a71",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "CLTC",
+          "battery": "电池",
+          "promotion": "权益",
+          "warranty": "质保",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "领先",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31432,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73180,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M20",
+      "input_hash_matches": true,
+      "input_sha256": "5fba8447217ab2bd8765d9c104cd7be0d8a88964086870c11b77aba082ad134a",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "AEB",
+          "technical": "安全",
+          "battery": "电芯",
+          "finance": "保险",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "最高",
+          "ip": "声音",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 30498,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 71130,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M21",
+      "input_hash_matches": true,
+      "input_sha256": "20f5295bc3db2f089f102cbd18beab51b416104653ec072099c5ef86366acbdc",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "loan",
+          "warranty",
+          "privacy",
+          "internet"
+        ],
+        "matched_terms": {
+          "driving": "OTA",
+          "technical": "WLTP",
+          "battery": "battery",
+          "finance": "Financ",
+          "loan": "Financ",
+          "warranty": "Warranty",
+          "privacy": "Privac",
+          "internet": "https://"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 28986,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 67372,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M22",
+      "input_hash_matches": true,
+      "input_sha256": "11acf81c348a1c383091081eecd1abfe799c51f4cca32abe03eda9c7e90a37ea",
+      "retrieval": {
+        "modules": [
+          "core",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "internet": "https://",
+          "material": "image-only"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "15-互联网广告.md",
+          "20-广告行为与管理责任.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "INTERNET_AD"
+        ],
+        "case_ids": [],
+        "excluded": [],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 14917,
+      "r1_system_chars": 21052,
+      "candidate_system_utf8_bytes": 34039,
+      "r1_system_utf8_bytes": 50386,
+      "live_calls": 0
+    },
+    {
+      "id": "M23",
+      "input_hash_matches": true,
+      "input_sha256": "659256ec61d9cd1a68fe14e70f94d9acfe65e4f6fa8710e52ec29ad1aa87c91e",
+      "retrieval": {
+        "modules": [
+          "core",
+          "technical",
+          "battery",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "battery": "电池",
+          "internet": "https://",
+          "material": "image-only"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "15-互联网广告.md",
+          "20-广告行为与管理责任.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "28-技术参数与测试证据.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "CITATION",
+          "GB18386-1",
+          "GB38031-2025",
+          "INTERNET_AD"
+        ],
+        "case_ids": [
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 17442,
+      "r1_system_chars": 22641,
+      "candidate_system_utf8_bytes": 39500,
+      "r1_system_utf8_bytes": 54323,
+      "live_calls": 0
+    },
+    {
+      "id": "M24",
+      "input_hash_matches": true,
+      "input_sha256": "e0371dd7e8801d8c81225a80b5e9f027e5bcd4f2e5435c37383d5a720e7f6755",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "finance",
+          "loan",
+          "privacy",
+          "comparison",
+          "internet"
+        ],
+        "matched_terms": {
+          "driving": "autonomous driving",
+          "finance": "Financ",
+          "loan": "Financ",
+          "privacy": "Privac",
+          "comparison": "sales",
+          "internet": "https://"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "29-汽车金融与价格.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "PIPL",
+          "INTERNET_AD"
+        ],
+        "case_ids": [
+          "CASE-LOAN"
+        ],
+        "excluded": [
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 25807,
+      "r1_system_chars": 21760,
+      "candidate_system_utf8_bytes": 60090,
+      "r1_system_utf8_bytes": 52111,
+      "live_calls": 0
+    },
+    {
+      "id": "M25",
+      "input_hash_matches": true,
+      "input_sha256": "264944c5e2e73443d24d96cb4829457a52b7ea72848e21e73e91c2342ad364fe",
+      "retrieval": {
+        "modules": [
+          "core",
+          "technical",
+          "finance",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "technical": "加速",
+          "promotion": "礼包",
+          "warranty": "维修",
+          "privacy": "预约",
+          "comparison": "销量",
+          "ip": "联名",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "GB18386-1",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 26444,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 61112,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M26",
+      "input_hash_matches": true,
+      "input_sha256": "752db6fc7ecde40252da566842dbee6cf7cd1e1a376ea13b88f647bf380649f9",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "L3",
+          "technical": "百公里",
+          "battery": "电池",
+          "finance": "补贴",
+          "promotion": "权益",
+          "warranty": "终身",
+          "privacy": "预约",
+          "comparison": "销量",
+          "ip": "芯片",
+          "internet": "https://",
+          "material": "动态"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31264,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 72884,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M27",
+      "input_hash_matches": true,
+      "input_sha256": "1fbc7848b716280d85557350ac4a5cdeb076057c363f525900ffb36514bb18b2",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "battery",
+          "finance",
+          "promotion",
+          "warranty",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet"
+        ],
+        "matched_terms": {
+          "driving": "辅助驾驶",
+          "technical": "安全",
+          "battery": "电池",
+          "promotion": "权益",
+          "warranty": "维修",
+          "privacy": "预约",
+          "comparison": "顶尖",
+          "ip": "合作",
+          "internet": "官网"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "GB38031-2025",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "GB38031-2020",
+            "reason": "retired"
+          },
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31264,
+      "r1_system_chars": 23615,
+      "candidate_system_utf8_bytes": 72884,
+      "r1_system_utf8_bytes": 56710,
+      "live_calls": 0
+    },
+    {
+      "id": "M28",
+      "input_hash_matches": true,
+      "input_sha256": "edf2029295d2f873b17c03aa0185164b2d87c9d15d6341409121284f9ebe20ac",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "finance",
+          "privacy",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "ACC",
+          "technical": "工况",
+          "finance": "指导价",
+          "privacy": "预约",
+          "internet": "官网",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "31-留资隐私与汽车数据.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "PIPL",
+          "INTERNET_AD"
+        ],
+        "case_ids": [
+          "CASE-CONFIG"
+        ],
+        "excluded": [],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 27392,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 64190,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M29",
+      "input_hash_matches": true,
+      "input_sha256": "f7fecd0b3d8ea00b83747a545d40babf21f7ddacbf7223399fda557cd2faa486",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "finance",
+          "promotion",
+          "privacy",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "OTA",
+          "technical": "油耗",
+          "promotion": "限时",
+          "privacy": "预约",
+          "comparison": "比肩",
+          "ip": "芯片",
+          "internet": "官网",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "PRICE56",
+          "AUTO_PRICE",
+          "AUTO_SALES",
+          "PIPL",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 30103,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 70475,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    },
+    {
+      "id": "M30",
+      "input_hash_matches": true,
+      "input_sha256": "19a690b6601adc857a2c1d6f2d1c561c96f6f00f7d62b4b60c9c130fb4d0fa7e",
+      "retrieval": {
+        "modules": [
+          "core",
+          "driving",
+          "technical",
+          "finance",
+          "loan",
+          "promotion",
+          "warranty",
+          "privacy",
+          "car_data",
+          "comparison",
+          "ip",
+          "internet",
+          "material"
+        ],
+        "matched_terms": {
+          "driving": "L2",
+          "technical": "充电",
+          "finance": "优惠",
+          "loan": "分期",
+          "promotion": "优惠",
+          "warranty": "保养",
+          "privacy": "预约",
+          "car_data": "智能座舱",
+          "comparison": "测试数据",
+          "ip": "授权",
+          "internet": "https://",
+          "material": "视频"
+        },
+        "inherited_references": [
+          "00-广告定性.md",
+          "01-广告形式合规.md",
+          "02-政治与公共价值.md",
+          "03-虚假与误导.md",
+          "04-绝对化用语.md",
+          "05-格式条款与消费者权益.md",
+          "06-不正当竞争.md",
+          "21-汽车营销专项.md",
+          "22-汽车广告审查去重与输出.md",
+          "23-跨模型输出适配.md",
+          "14-促销有奖销售.md",
+          "15-互联网广告.md",
+          "16-代言与推荐.md",
+          "17-商标与专利.md",
+          "24-第三方合作授权与代言.md",
+          "20-广告行为与管理责任.md",
+          "25-金融权益与隐私.md",
+          "26-证据边界与材料完整性.md"
+        ],
+        "inherited_reference_sections": {
+          "00-广告定性.md": [
+            "full"
+          ],
+          "01-广告形式合规.md": [
+            "full"
+          ],
+          "02-政治与公共价值.md": [
+            "full"
+          ],
+          "03-虚假与误导.md": [
+            "full"
+          ],
+          "04-绝对化用语.md": [
+            "full"
+          ],
+          "05-格式条款与消费者权益.md": [
+            "full"
+          ],
+          "06-不正当竞争.md": [
+            "full"
+          ],
+          "21-汽车营销专项.md": [
+            "## 一、组合驾驶辅助功能",
+            "## 二、汽车价格及促销",
+            "## 三、汽车性能、充电和权益承诺"
+          ],
+          "22-汽车广告审查去重与输出.md": [
+            "## 合并原则",
+            "## 审核优先级校准（不改变原版风险识别）",
+            "## 法源引注精度"
+          ],
+          "23-跨模型输出适配.md": [
+            "full"
+          ],
+          "14-促销有奖销售.md": [
+            "full"
+          ],
+          "15-互联网广告.md": [
+            "full"
+          ],
+          "16-代言与推荐.md": [
+            "full"
+          ],
+          "17-商标与专利.md": [
+            "full"
+          ],
+          "24-第三方合作授权与代言.md": [
+            "full"
+          ],
+          "20-广告行为与管理责任.md": [
+            "full"
+          ],
+          "25-金融权益与隐私.md": [
+            "full"
+          ],
+          "26-证据边界与材料完整性.md": [
+            "full"
+          ]
+        },
+        "knowledge_cards": [
+          "27-智能驾驶与OTA.md",
+          "28-技术参数与测试证据.md",
+          "29-汽车金融与价格.md",
+          "30-汽车三包与售后权益.md",
+          "31-留资隐私与汽车数据.md",
+          "32-比较引证与执法案例.md"
+        ],
+        "source_ids": [
+          "AD",
+          "AUCL2025",
+          "CONSUMER26",
+          "CIVIL",
+          "EXTREME",
+          "CITATION",
+          "ADAS45",
+          "ADAS45-ATT1",
+          "GB40429",
+          "GB18386-1",
+          "PRICE56",
+          "AUTO_PRICE",
+          "LOAN3",
+          "AUTO_SALES",
+          "WARRANTY43",
+          "PIPL",
+          "AUTO_DATA",
+          "INTERNET_AD",
+          "TM2019"
+        ],
+        "case_ids": [
+          "CASE-WARRANTY",
+          "CASE-LOAN",
+          "CASE-CONFIG"
+        ],
+        "excluded": [
+          {
+            "id": "TM2026",
+            "reason": "not_yet_available"
+          },
+          {
+            "id": "CASE-COMPARE",
+            "reason": "full_page_pending_review"
+          },
+          {
+            "id": "CASE-EXTREME",
+            "reason": "full_page_pending_review"
+          }
+        ],
+        "note": "Keyword retrieval only; not a legal result or guarantee of coverage."
+      },
+      "candidate_system_chars": 31617,
+      "r1_system_chars": 24496,
+      "candidate_system_utf8_bytes": 73541,
+      "r1_system_utf8_bytes": 58922,
+      "live_calls": 0
+    }
+  ]
+}
