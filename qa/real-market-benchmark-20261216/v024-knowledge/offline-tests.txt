@@ -1,0 +1,39 @@
+V0.2.4 Knowledge
+test_all_30_frozen_inputs_hash_unchanged_and_build (__main__.KnowledgeTests.test_all_30_frozen_inputs_hash_unchanged_and_build) ... ok
+test_battery_transition (__main__.KnowledgeTests.test_battery_transition) ... ok
+test_comparison_case_pending (__main__.KnowledgeTests.test_comparison_case_pending) ... ok
+test_dependencies (__main__.KnowledgeTests.test_dependencies) ... ok
+test_dependency_modified_fail_closed (__main__.KnowledgeTests.test_dependency_modified_fail_closed) ... ok
+test_empty_input (__main__.KnowledgeTests.test_empty_input) ... ok
+test_exact_section_selection (__main__.KnowledgeTests.test_exact_section_selection) ... ok
+test_future_review_warning (__main__.KnowledgeTests.test_future_review_warning) ... ok
+test_future_trademark_version (__main__.KnowledgeTests.test_future_trademark_version) ... ok
+test_general_safety_no_driver_source (__main__.KnowledgeTests.test_general_safety_no_driver_source) ... ok
+test_guideline_publication_boundary (__main__.KnowledgeTests.test_guideline_publication_boundary) ... ok
+test_inherited_legal_corrections (__main__.KnowledgeTests.test_inherited_legal_corrections) ... ok
+test_internet_reference_loaded (__main__.KnowledgeTests.test_internet_reference_loaded) ... ok
+test_l2_and_noa_adjacent_chinese (__main__.KnowledgeTests.test_l2_and_noa_adjacent_chinese) ... ok
+test_material_scope (__main__.KnowledgeTests.test_material_scope) ... ok
+test_mobile_phone_alias (__main__.KnowledgeTests.test_mobile_phone_alias) ... ok
+test_negation_still_retrieves_but_not_legal_judgment (__main__.KnowledgeTests.test_negation_still_retrieves_but_not_legal_judgment) ... ok
+test_neutral_does_not_load_six_cards (__main__.KnowledgeTests.test_neutral_does_not_load_six_cards) ... ok
+test_old_review_date_guard (__main__.KnowledgeTests.test_old_review_date_guard) ... ok
+test_ota_ascii_word_boundary (__main__.KnowledgeTests.test_ota_ascii_word_boundary) ... ok
+test_privacy_and_vehicle_data_scope (__main__.KnowledgeTests.test_privacy_and_vehicle_data_scope) ... ok
+test_promotion_and_loan_loaded_separately (__main__.KnowledgeTests.test_promotion_and_loan_loaded_separately) ... ok
+test_registry_ids_and_schema (__main__.KnowledgeTests.test_registry_ids_and_schema) ... ok
+test_same_schema_and_input_no_mutation (__main__.KnowledgeTests.test_same_schema_and_input_no_mutation) ... ok
+test_standard_metadata_only (__main__.KnowledgeTests.test_standard_metadata_only) ... ok
+test_warranty_source_and_case (__main__.KnowledgeTests.test_warranty_source_and_case) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.219s
+
+OK
+
+Frozen Stability R1
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.335s
+
+OK
