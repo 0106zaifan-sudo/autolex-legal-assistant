@@ -1,0 +1,443 @@
+{
+  "schema": "autoclaim-source-registry-1",
+  "reviewed_on": "2026-12-19",
+  "jurisdiction": "中国大陆",
+  "sources": [
+    {
+      "id": "AD",
+      "title": "中华人民共和国广告法",
+      "kind": "法律",
+      "version": "2021修正",
+      "available_from": "2021-04-29",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_5474cf75173c45d6a0379730fb4e8d97.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第4、8、9、11、12、28、33、38条按事实关联；第26条仅房地产。",
+      "modules": [
+        "core"
+      ]
+    },
+    {
+      "id": "AUCL2025",
+      "title": "中华人民共和国反不正当竞争法",
+      "kind": "法律",
+      "version": "2025修订",
+      "available_from": "2025-10-15",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.cnipa.gov.cn/art/2026/5/20/art_104_206437.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第9条虚假商业宣传，第11条有奖销售，第12条商业诋毁。此前日期不套用该版。",
+      "modules": [
+        "core"
+      ]
+    },
+    {
+      "id": "CONSUMER26",
+      "title": "中华人民共和国消费者权益保护法",
+      "kind": "法律",
+      "version": "2013修正",
+      "available_from": "2014-03-15",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_0a323e046fba43f0b6e9e977f1e8d5fc.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第26条格式条款；第29条消费者个人信息。",
+      "modules": [
+        "core"
+      ]
+    },
+    {
+      "id": "CIVIL",
+      "title": "中华人民共和国民法典",
+      "kind": "法律",
+      "version": "2020通过",
+      "available_from": "2021-01-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://ipc.court.gov.cn/zh-cn/news/view-371.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第473条广告/要约邀请；496—498条格式条款；1012、1018、1019、1023条姓名肖像声音。",
+      "modules": [
+        "core"
+      ]
+    },
+    {
+      "id": "EXTREME",
+      "title": "广告绝对化用语执法指南",
+      "kind": "执法指南",
+      "version": "2023年第6号",
+      "available_from": "2023-03-20",
+      "valid_until_exclusive": null,
+      "date_basis": "official_web_publication",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2023/art_64279265c896452f8f638f2de12b8003.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "结合语境、指向及适用条件；不是独立行政处罚依据。",
+      "modules": [
+        "comparison"
+      ]
+    },
+    {
+      "id": "CITATION",
+      "title": "广告引证内容执法指南",
+      "kind": "执法指南",
+      "version": "2026年第20号",
+      "available_from": "2026-06-12",
+      "valid_until_exclusive": null,
+      "date_basis": "official_web_publication",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/ggjgs/art/2026/art_8962fc1e4eb44a87b93d265af43b6940.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "实验测量、统计调查、文献及广告引证；核对真实性、出处与范围，不把指导作为独立处罚条款。",
+      "modules": [
+        "comparison",
+        "technical"
+      ]
+    },
+    {
+      "id": "ADAS45",
+      "title": "关于进一步加强智能网联汽车产品准入、召回及软件在线升级管理的通知",
+      "kind": "行政规范性文件",
+      "version": "工信部联通装〔2025〕45号",
+      "available_from": "2025-02-25",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.miit.gov.cn/jgsj/zbys/wjfb/art/2025/art_fa604619ed45484386f37422d01f5527.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第二部分（一）测试、系统边界及告知，第四部分（九）营销管理；仅与相关驾驶辅助/OTA主张关联。",
+      "modules": [
+        "driving"
+      ]
+    },
+    {
+      "id": "ADAS45-ATT1",
+      "title": "智能网联汽车产品准入、召回及软件在线升级管理与技术指南",
+      "kind": "行政规范性文件附件",
+      "version": "45号通知附件1",
+      "available_from": "2025-02-25",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://wap.miit.gov.cn/cms_files/filemanager/1226211233/attach/20252/705d5b16071e4ae0a8da6209ba9596cf.pdf",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第一部分（三）系统能力、边界与组合辅助宣传；（四）用户告知。仅在逐问题有正向驾驶辅助事实且适用时引用。",
+      "modules": [
+        "driving"
+      ]
+    },
+    {
+      "id": "GB40429",
+      "title": "汽车驾驶自动化分级",
+      "kind": "推荐性国家标准",
+      "version": "GB/T 40429-2021",
+      "available_from": "2022-03-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=CA6C0E542CB4C983E05397BE0A0AED11",
+      "verification": "official_metadata_only",
+      "reviewed_on": "2026-12-19",
+      "scope": "术语、分级核对；未核验全文，不引用具体技术条款，不据此证明车型等级。",
+      "modules": [
+        "driving"
+      ]
+    },
+    {
+      "id": "GB18386-1",
+      "title": "电动汽车能量消耗量和续驶里程试验方法 第1部分：轻型汽车",
+      "kind": "推荐性国家标准",
+      "version": "GB/T 18386.1-2021",
+      "available_from": "2021-10-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=BD89DE8E07723D08E05397BE0A0A4FAD",
+      "verification": "official_metadata_only",
+      "reviewed_on": "2026-12-19",
+      "scope": "核对轻型汽车试验适用性、测试报告、工况；未核验全文，不引用具体参数。",
+      "modules": [
+        "technical"
+      ]
+    },
+    {
+      "id": "GB38031-2020",
+      "title": "电动汽车用动力蓄电池安全要求",
+      "kind": "强制性国家标准",
+      "version": "GB 38031-2020",
+      "available_from": "2021-01-01",
+      "valid_until_exclusive": "2026-07-01",
+      "date_basis": "effective_date",
+      "official_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=A5835FE0ED59032FE05397BE0A0A540B",
+      "verification": "official_metadata_only",
+      "reviewed_on": "2026-12-19",
+      "scope": "历史版本，2026-07-01废止；过渡及个别车型适用需核验；未核验全文。",
+      "modules": [
+        "battery"
+      ]
+    },
+    {
+      "id": "GB38031-2025",
+      "title": "电动汽车用动力蓄电池安全要求",
+      "kind": "强制性国家标准",
+      "version": "GB 38031-2025",
+      "available_from": "2026-07-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=31D72E7FB9BF92EDE06397BE0A0AC2E0",
+      "verification": "official_metadata_only",
+      "reviewed_on": "2026-12-19",
+      "scope": "替代2020版；新旧适用需结合车型和过渡规则；元数据不足以说明测试项目、限值或已经达标。",
+      "modules": [
+        "battery"
+      ]
+    },
+    {
+      "id": "PRICE56",
+      "title": "明码标价和禁止价格欺诈规定",
+      "kind": "部门规章",
+      "version": "市场监管总局令56号",
+      "available_from": "2022-07-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_9a1f82a007964950a1a0f6c056f2fedf.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第19条（四）误导标价，（六）不利价格条件弱化并诱骗交易。",
+      "modules": [
+        "finance"
+      ]
+    },
+    {
+      "id": "AUTO_PRICE",
+      "title": "汽车行业价格行为合规指南",
+      "kind": "合规指南",
+      "version": "2026年第10号",
+      "available_from": "2026-02-12",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/jjjzs/art/2026/art_10120651065444b5b3b070dcae41e98a.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第15—19条销售价格、促销、赠送服务和风险情形；非独立处罚依据。",
+      "modules": [
+        "finance",
+        "warranty"
+      ]
+    },
+    {
+      "id": "LOAN3",
+      "title": "中国人民银行公告〔2021〕第3号",
+      "kind": "央行公告",
+      "version": "2021年第3号",
+      "available_from": "2021-03-31",
+      "valid_until_exclusive": null,
+      "date_basis": "announcement_date",
+      "official_url": "https://jrjg.ln.gov.cn/lnsdfjrjddlj/ywzq/jgjg/703CFB652D124AE5B7B880ADB49084CB/index.shtml",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "贷款营销应适当展示年化利率；适用贷款机构及公告列举平台等。核对费用及现金流，不能无数据推断。",
+      "modules": [
+        "loan"
+      ]
+    },
+    {
+      "id": "AUTO_SALES",
+      "title": "汽车销售管理办法",
+      "kind": "部门规章",
+      "version": "商务部令2017年第1号",
+      "available_from": "2017-07-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.mofcom.gov.cn/zfxxgk/zc/gz/art/2021/art_95d7efc27e8e437fbc2cd9d7d884862a.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "汽车销售明码标示、保险等强制销售行为及披露，以适用主体与事实为限。",
+      "modules": [
+        "finance",
+        "warranty"
+      ]
+    },
+    {
+      "id": "WARRANTY43",
+      "title": "家用汽车产品修理更换退货责任规定",
+      "kind": "部门规章",
+      "version": "市场监管总局令43号",
+      "available_from": "2022-01-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6be7658b4a754005b6c6c25f137076ee.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第2—4条适用范围与销售者责任；商业权益不能削减法定责任；具体期限及过渡条件另查。",
+      "modules": [
+        "warranty"
+      ]
+    },
+    {
+      "id": "PIPL",
+      "title": "中华人民共和国个人信息保护法",
+      "kind": "法律",
+      "version": "2021通过",
+      "available_from": "2021-11-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.cac.gov.cn/2021-08/20/c_1631050028355286.htm",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第13条处理基础、第17条告知、第23条对其他处理者提供、第24条自动化决策、第28—30条敏感信息。按实际流程。",
+      "modules": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "AUTO_DATA",
+      "title": "汽车数据安全管理若干规定（试行）",
+      "kind": "部门规章",
+      "version": "2021年第7号令",
+      "available_from": "2021-10-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.cac.gov.cn/2021-08/20/c_1631049984897667.htm",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "车内处理等倡导原则、汽车数据及敏感个人信息处理要求；仅实际汽车数据场景。",
+      "modules": [
+        "car_data"
+      ]
+    },
+    {
+      "id": "INTERNET_AD",
+      "title": "互联网广告管理办法",
+      "kind": "部门规章",
+      "version": "市场监管总局令72号",
+      "available_from": "2023-05-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20234/W020230320579023662253.pdf?fileName=W020230320579023662253.pdf",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "广告识别、互联网媒介及投放、档案管理；依据实际传播形式和事实。",
+      "modules": [
+        "internet",
+        "privacy"
+      ]
+    },
+    {
+      "id": "TM2019",
+      "title": "中华人民共和国商标法",
+      "kind": "法律",
+      "version": "2019修正",
+      "available_from": "2019-11-01",
+      "valid_until_exclusive": "2027-01-01",
+      "date_basis": "effective_date",
+      "official_url": "https://www.cnipa.gov.cn/art/2019/6/25/art_104_67808.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第9条注册标记为权利；授权、混淆、冒用等需对应事实。",
+      "modules": [
+        "ip"
+      ]
+    },
+    {
+      "id": "TM2026",
+      "title": "中华人民共和国商标法",
+      "kind": "法律",
+      "version": "2026修订",
+      "available_from": "2027-01-01",
+      "valid_until_exclusive": null,
+      "date_basis": "effective_date",
+      "official_url": "https://www.cnipa.gov.cn/art/2026/6/26/art_95_206942.html",
+      "verification": "official_text_or_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "第5条注册标记为权利；第87条2027-01-01施行，到期前不得用该版作现行依据；届时再核验。",
+      "modules": [
+        "ip"
+      ]
+    },
+    {
+      "id": "CASE-WARRANTY",
+      "title": "江苏省市场监管局违法广告典型案例三",
+      "kind": "官方历史案例",
+      "version": "2026-08-27发布",
+      "available_from": "2026-08-27",
+      "valid_until_exclusive": null,
+      "date_basis": "official_web_publication",
+      "official_url": "https://scjgj.jiangsu.gov.cn/art/2026/8/27/art_70154_11821499.html",
+      "verification": "official_case_summary",
+      "reviewed_on": "2026-12-19",
+      "scope": "质保适用范围未明确，查证仅电池；案例不能推定本次宣传违法。",
+      "modules": [
+        "warranty"
+      ]
+    },
+    {
+      "id": "CASE-COMPARE",
+      "title": "广东省市场监管局十四宗典型案例五",
+      "kind": "官方历史案例",
+      "version": "公开索引摘要；发布日期未独立确认",
+      "available_from": "2026-12-19",
+      "valid_until_exclusive": null,
+      "date_basis": "reviewed_on",
+      "official_url": "https://www.zijin.gov.cn/hyzjscjdj/gkmlpt/content/0/686/post_686516.html",
+      "verification": "official_index_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "对比营销商业诋毁历史案；原案2019法条号不迁移，具体发布日期未作为已核实事项；保守从本次核验日可用。 官方网页直接打开失败，待取得正文复核；本次只保留索引摘要来源，禁止模型引用。",
+      "modules": [
+        "comparison"
+      ]
+    },
+    {
+      "id": "CASE-EXTREME",
+      "title": "临川区典型案例：互联网广告绝对化用语",
+      "kind": "官方历史案例",
+      "version": "2024-03-13发布",
+      "available_from": "2024-03-13",
+      "valid_until_exclusive": null,
+      "date_basis": "official_web_publication",
+      "official_url": "https://www.jxlc.gov.cn/art/2024/3/13/art_22346_4172274.html",
+      "verification": "official_index_excerpt",
+      "reviewed_on": "2026-12-19",
+      "scope": "4S店整改后仍使用绝对化用语；公开摘要无具体词，不编造。 官方网页直接打开失败，暂仅索引摘要，待正文复核；禁止模型引用。",
+      "modules": [
+        "comparison"
+      ]
+    },
+    {
+      "id": "CASE-LOAN",
+      "title": "常德市市场监管局2021民生领域铁拳行动典型案例一",
+      "kind": "官方历史案例",
+      "version": "2021-08-19发布",
+      "available_from": "2021-08-19",
+      "valid_until_exclusive": null,
+      "date_basis": "official_web_publication",
+      "official_url": "https://amr.hunan.gov.cn/xxx/szdtx/202108/t20210819_20377166.html",
+      "verification": "official_case_summary",
+      "reviewed_on": "2026-12-19",
+      "scope": "按揭购车时低息或无利息承诺与已查明另收前期利息费用不一致；应比对合同、收费、口头与广告，不移植处罚条款。",
+      "modules": [
+        "loan"
+      ]
+    },
+    {
+      "id": "CASE-CONFIG",
+      "title": "2019年常德十大消费维权典型案例七",
+      "kind": "官方历史案例",
+      "version": "2020-03-17发布",
+      "available_from": "2020-03-17",
+      "valid_until_exclusive": null,
+      "date_basis": "official_web_publication",
+      "official_url": "https://scjg.changde.gov.cn/xwzx/tzgg/content_729528",
+      "verification": "official_case_summary",
+      "reviewed_on": "2026-12-19",
+      "scope": "交易声称在售车型，调查发现真实车辆年款不同并经过选装；核对车型号、合格证及销售合同。本案涉及销售事实而非单纯宣传评价。",
+      "modules": [
+        "technical"
+      ]
+    }
+  ]
+}
