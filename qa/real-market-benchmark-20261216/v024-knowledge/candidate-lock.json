@@ -1,0 +1,24 @@
+{
+  "version": "0.2.4-knowledge",
+  "parent": "e1b83f4831e3292b20509f24add86d8017748058",
+  "file_hashes": {
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/CORE.md": "144bbc1f9dd6e35a5b37e556cb2448ab89421c42828c71e330b92aad8650f61a",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/SKILL.md": "53d4db276b4a5eae178c993c4f3e5d30a5a3579a63fd893b1e33c835d7c432fb",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/base-lock.json": "139ac79830c08873615531d33d18abd9121216f1e9e6a9c2f74f30f99fe56395",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/27-智能驾驶与OTA.md": "ab24dd13cac115ac35ba315c37d4361b3db13f2ce3860a1b8252afd14786830d",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/28-技术参数与测试证据.md": "1c5da110007b54f1104e4cf67730d5a182d538167f464dca7148326c04ce9db7",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/29-汽车金融与价格.md": "0b5bdbb936a069ff4d626da77d0791fe1010248ed8b5e8ee3cae850b1dc2385c",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/30-汽车三包与售后权益.md": "f97d1f365634b7757c6720cbdf5ba3a00711799d951050d1531bbfc92e281ca5",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/31-留资隐私与汽车数据.md": "c0eb1104a3bca6c4685c3ab18f6dd936967cd433a37952213db1813f1f8a38f1",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/32-比较引证与执法案例.md": "2c562d55eab16542f5d71df607dd2be0ca69954bce0a64d83606bdf6a21da3dc",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/CASES.md": "f1f093462c44521678081df971cb92096cab41588d8668fe4098227c1d0e534a",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/references/source-registry.json": "a30c63151b18e0df90ac706879e3159f10754dc679fbf1f10fb2dd504d6a630c",
+    ".agents/skills/autoclaim-auto-review-v024-knowledge/scripts/build_prompt.py": "f864443231bd7caaffe1b14b1c5ddd1bb14d719d48152f9a3048f700a485ac16",
+    "qa/audit_v024_knowledge.py": "9da015c8662e7b09e441c9f0cd0a58dd36c39df3c3a3cbba48636a95fe592617",
+    "qa/real-market-benchmark-20261216/v024-knowledge/knowledge-review.md": "b8e4141d78910216ab69033cfb4c10261754c16e26842a6b05ff2e545df71f08",
+    "qa/real-market-benchmark-20261216/v024-knowledge/offline-routing-30.json": "3f23598897c2268d0d5fee2085e7ee1a5e102f64b8038c0d5363ad95820d3c6c",
+    "qa/real-market-benchmark-20261216/v024-knowledge/offline-tests.txt": "83241e5a39ee916673b088e2f2d9b5865b77a4eb20701ae8fd5b4213cb41cade",
+    "qa/test_v024_knowledge.py": "933cc0e1ba618b6d8570349fddb8983579b36db8f552c61c805b49053f729e68"
+  },
+  "live_model_calls": 0
+}
